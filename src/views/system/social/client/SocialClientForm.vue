@@ -7,10 +7,10 @@
       :rules="formRules"
       label-width="120px"
     >
-      <el-form-item label="应用名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入应用名" />
+      <el-form-item label="應用名" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入應用名" />
       </el-form-item>
-      <el-form-item label="社交平台" prop="socialType">
+      <el-form-item label="社交平臺" prop="socialType">
         <el-radio-group v-model="formData.socialType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -21,7 +21,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item label="使用者型別" prop="userType">
         <el-radio-group v-model="formData.userType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -32,22 +32,22 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="客户端编号" prop="clientId">
-        <el-input v-model="formData.clientId" placeholder="请输入客户端编号,对应各平台的appKey" />
+      <el-form-item label="客戶端編號" prop="clientId">
+        <el-input v-model="formData.clientId" placeholder="請輸入客戶端編號,對應各平臺的appKey" />
       </el-form-item>
-      <el-form-item label="客户端密钥" prop="clientSecret">
+      <el-form-item label="客戶端金鑰" prop="clientSecret">
         <el-input
           v-model="formData.clientSecret"
-          placeholder="请输入客户端密钥,对应各平台的appSecret"
+          placeholder="請輸入客戶端金鑰,對應各平臺的appSecret"
         />
       </el-form-item>
       <el-form-item label="agentId" prop="agentId" v-if="formData!.socialType === 30">
-        <el-input v-model="formData.agentId" placeholder="授权方的网页应用 ID，有则填" />
+        <el-input v-model="formData.agentId" placeholder="授權方的網頁應用 ID，有則填" />
       </el-form-item>
       <el-form-item label="publicKey" prop="publicKey" v-if="formData!.socialType === 40">
-        <el-input v-model="formData.publicKey" placeholder="请输入 publicKey 公钥" />
+        <el-input v-model="formData.publicKey" placeholder="請輸入 publicKey 公鑰" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item label="狀態" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -60,7 +60,7 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -69,13 +69,13 @@
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as SocialClientApi from '@/api/system/social/client'
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: undefined,
@@ -88,22 +88,22 @@ const formData = ref({
   status: 0
 })
 const formRules = reactive({
-  name: [{ required: true, message: '应用名不能为空', trigger: 'blur' }],
-  socialType: [{ required: true, message: '社交平台不能为空', trigger: 'blur' }],
-  userType: [{ required: true, message: '用户类型不能为空', trigger: 'blur' }],
-  clientId: [{ required: true, message: '客户端编号不能为空', trigger: 'blur' }],
-  clientSecret: [{ required: true, message: '客户端密钥不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '應用名不能為空', trigger: 'blur' }],
+  socialType: [{ required: true, message: '社交平臺不能為空', trigger: 'blur' }],
+  userType: [{ required: true, message: '使用者型別不能為空', trigger: 'blur' }],
+  clientId: [{ required: true, message: '客戶端編號不能為空', trigger: 'blur' }],
+  clientSecret: [{ required: true, message: '客戶端金鑰不能為空', trigger: 'blur' }],
+  status: [{ required: true, message: '狀態不能為空', trigger: 'blur' }]
 })
-const formRef = ref() // 表单 Ref
+const formRef = ref() // 表單 Ref
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -113,16 +113,16 @@ const open = async (type: string, id?: number) => {
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 校驗表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // 提交请求
+  // 提交請求
   formLoading.value = true
   try {
     const data = formData.value as unknown as SocialClientApi.SocialClientVO
@@ -134,14 +134,14 @@ const submitForm = async () => {
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
   }
 }
 
-/** 重置表单 */
+/** 重置表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

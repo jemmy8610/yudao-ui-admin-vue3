@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="功能权限" url="https://doc.iocoder.cn/resource-permission" />
-  <doc-alert title="菜单路由" url="https://doc.iocoder.cn/vue3/route/" />
+  <doc-alert title="功能許可權" url="https://doc.iocoder.cn/resource-permission" />
+  <doc-alert title="選單路由" url="https://doc.iocoder.cn/vue3/route/" />
 
-  <!-- 搜索工作栏 -->
+  <!-- 搜尋工作欄 -->
   <ContentWrap>
     <el-form
       ref="queryFormRef"
@@ -11,21 +11,21 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="菜单名称" prop="name">
+      <el-form-item label="選單名稱" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入菜单名称"
+          placeholder="請輸入選單名稱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item label="狀態" prop="status">
         <el-select
           v-model="queryParams.status"
           class="!w-240px"
           clearable
-          placeholder="请选择菜单状态"
+          placeholder="請選擇選單狀態"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -38,7 +38,7 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
@@ -55,11 +55,11 @@
         </el-button>
         <el-button plain type="danger" @click="toggleExpandAll">
           <Icon class="mr-5px" icon="ep:sort" />
-          展开/折叠
+          展開/摺疊
         </el-button>
         <el-button plain @click="refreshMenu">
           <Icon class="mr-5px" icon="ep:refresh" />
-          刷新菜单缓存
+          重新整理選單快取
         </el-button>
       </el-form-item>
     </el-form>
@@ -83,7 +83,7 @@
     </el-auto-resizer>
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <MenuForm ref="formRef" @success="getList" />
 </template>
 <script lang="tsx" setup>
@@ -102,18 +102,18 @@ import type { VNode } from 'vue'
 
 defineOptions({ name: 'SystemMenu' })
 
-// 虚拟列表表格（Column<T> 的 T 为单元格数据 cellData 的类型，各列取自 MenuVO 不同字段）
+// 虛擬列表表格（Column<T> 的 T 為單元格資料 cellData 的型別，各列取自 MenuVO 不同欄位）
 const columns: Column<MenuVO[keyof MenuVO]>[] = [
   {
     key: 'name',
-    title: '菜单名称',
+    title: '選單名稱',
     dataKey: 'name',
     width: 250,
     fixed: TableV2FixedDir.LEFT
   },
   {
     key: 'icon',
-    title: '图标',
+    title: '圖示',
     dataKey: 'icon',
     width: 100,
     align: 'center',
@@ -129,35 +129,35 @@ const columns: Column<MenuVO[keyof MenuVO]>[] = [
   },
   {
     key: 'permission',
-    title: '权限标识',
+    title: '許可權標識',
     dataKey: 'permission',
     width: 300
   },
   {
     key: 'component',
-    title: '组件路径',
+    title: '元件路徑',
     dataKey: 'component',
     width: 500
   },
   {
     key: 'componentName',
-    title: '组件名称',
+    title: '元件名稱',
     dataKey: 'componentName',
     width: 200
   },
   {
     key: 'status',
-    title: '状态',
+    title: '狀態',
     dataKey: 'status',
     width: 60,
     fixed: TableV2FixedDir.RIGHT,
     cellRenderer: ({ rowData }) => {
-      // 检查权限
+      // 檢查許可權
       if (!checkPermi(['system:menu:update'])) {
         return <DictTag type={DICT_TYPE.COMMON_STATUS} value={rowData.status} />
       }
 
-      // 如果有权限，渲染 ElSwitch
+      // 如果有許可權，渲染 ElSwitch
       return (
         <ElSwitch
           v-model={rowData.status}
@@ -166,7 +166,7 @@ const columns: Column<MenuVO[keyof MenuVO]>[] = [
           loading={menuStatusUpdating.value[rowData.id]}
           class="ml-4px"
           onChange={(val) => {
-            // active/inactive-value 均为数字状态（0 开启、1 禁用），收窄 change 的联合类型
+            // active/inactive-value 均為數字狀態（0 開啟、1 禁用），收窄 change 的聯合型別
             if (typeof val === 'number') handleStatusChanged(rowData, val)
           }}
         />
@@ -180,10 +180,10 @@ const columns: Column<MenuVO[keyof MenuVO]>[] = [
     width: 160,
     fixed: TableV2FixedDir.RIGHT,
     cellRenderer: ({ rowData }) => {
-      // 定义按钮列表
+      // 定義按鈕列表
       const buttons: VNode[] = []
 
-      // 检查权限并添加按钮
+      // 檢查許可權並新增按鈕
       if (checkPermi(['system:menu:update'])) {
         buttons.push(
           <ElButton key="edit" link type="primary" onClick={() => openForm('update', rowData.id)}>
@@ -206,37 +206,37 @@ const columns: Column<MenuVO[keyof MenuVO]>[] = [
       if (checkPermi(['system:menu:delete'])) {
         buttons.push(
           <ElButton key="delete" link type="danger" onClick={() => handleDelete(rowData.id)}>
-            删除
+            刪除
           </ElButton>
         )
       }
-      // 如果没有权限，返回空内容（cellRenderer 需返回 VNode）
+      // 如果沒有許可權，返回空內容（cellRenderer 需返回 VNode）
       if (buttons.length === 0) {
         return <></>
       }
-      // 渲染按钮列表
+      // 渲染按鈕列表
       return <>{buttons}</>
     }
   }
 ]
 
 const { wsCache } = useCache()
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const loading = ref(true) // 列表的加载中
-const list = ref<any[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const list = ref<any[]>([]) // 列表的資料
 const queryParams = reactive({
   name: undefined,
   status: undefined
 })
-const queryFormRef = ref() // 搜索的表单
-const isExpandAll = ref(false) // 是否展开，默认全部折叠
+const queryFormRef = ref() // 搜尋的表單
+const isExpandAll = ref(false) // 是否展開，預設全部摺疊
 
-// 添加展开行控制
+// 新增展開行控制
 const expandedRowKeys = ref<number[]>([])
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -247,71 +247,71 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number, parentId?: number) => {
   formRef.value.open(type, id, parentId)
 }
 
-/** 展开/折叠操作 */
+/** 展開/摺疊操作 */
 const toggleExpandAll = () => {
   if (!isExpandAll.value) {
-    // 展开所有
+    // 展開所有
     expandedRowKeys.value = list.value.map((item) => item.id)
   } else {
-    // 折叠所有
+    // 摺疊所有
     expandedRowKeys.value = []
   }
   isExpandAll.value = !isExpandAll.value
 }
 
-/** 刷新菜单缓存按钮操作 */
+/** 重新整理選單快取按鈕操作 */
 const refreshMenu = async () => {
   try {
-    await message.confirm('即将更新缓存刷新浏览器！', '刷新菜单缓存')
-    // 清空，从而触发刷新
+    await message.confirm('即將更新快取重新整理瀏覽器！', '重新整理選單快取')
+    // 清空，從而觸發重新整理
     wsCache.delete(CACHE_KEY.USER)
     wsCache.delete(CACHE_KEY.ROLE_ROUTERS)
-    // 刷新浏览器
+    // 重新整理瀏覽器
     location.reload()
   } catch {}
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await MenuApi.deleteMenu(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 开启/关闭菜单的状态 */
-const menuStatusUpdating = ref({}) // 菜单状态更新中的 menu 映射。key：菜单编号，value：是否更新中
+/** 開啟/關閉選單的狀態 */
+const menuStatusUpdating = ref({}) // 選單狀態更新中的 menu 對映。key：選單編號，value：是否更新中
 const handleStatusChanged = async (menu: MenuVO, val: number) => {
-  // 1. 标记 menu.id 更新中
+  // 1. 標記 menu.id 更新中
   menuStatusUpdating.value[menu.id] = true
   try {
-    // 2. 发起更新状态
+    // 2. 發起更新狀態
     menu.status = val
     await MenuApi.updateMenu(menu)
   } finally {
-    // 3. 标记 menu.id 更新完成
+    // 3. 標記 menu.id 更新完成
     menuStatusUpdating.value[menu.id] = false
   }
 }

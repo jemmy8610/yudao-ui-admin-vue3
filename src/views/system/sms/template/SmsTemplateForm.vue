@@ -7,8 +7,8 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="短信渠道编号" prop="channelId">
-        <el-select v-model="formData.channelId" placeholder="请选择短信渠道编号">
+      <el-form-item label="簡訊渠道編號" prop="channelId">
+        <el-select v-model="formData.channelId" placeholder="請選擇簡訊渠道編號">
           <el-option
             v-for="channel in channelList"
             :key="channel.id"
@@ -20,8 +20,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="短信类型" prop="type">
-        <el-select v-model="formData.type" placeholder="请选择短信类型">
+      <el-form-item label="簡訊型別" prop="type">
+        <el-select v-model="formData.type" placeholder="請選擇簡訊型別">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE)"
             :key="dict.value"
@@ -30,16 +30,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编号" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入模板编号" />
+      <el-form-item label="模板編號" prop="code">
+        <el-input v-model="formData.code" placeholder="請輸入模板編號" />
       </el-form-item>
-      <el-form-item label="模板名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入模板名称" />
+      <el-form-item label="模板名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入模板名稱" />
       </el-form-item>
-      <el-form-item label="模板内容" prop="content">
-        <el-input v-model="formData.content" placeholder="请输入模板内容" type="textarea" />
+      <el-form-item label="模板內容" prop="content">
+        <el-input v-model="formData.content" placeholder="請輸入模板內容" type="textarea" />
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item label="開啟狀態" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -50,15 +50,15 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="短信 API 模板编号" prop="apiTemplateId">
-        <el-input v-model="formData.apiTemplateId" placeholder="请输入短信 API 的模板编号" />
+      <el-form-item label="簡訊 API 模板編號" prop="apiTemplateId">
+        <el-input v-model="formData.apiTemplateId" placeholder="請輸入簡訊 API 的模板編號" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item label="備註" prop="remark">
+        <el-input v-model="formData.remark" placeholder="請輸入備註" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -71,13 +71,13 @@ import { CommonStatusEnum } from '@/utils/constants'
 
 defineOptions({ name: 'SystemSmsTemplateForm' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別
 const formData = ref<SmsTemplateApi.SmsTemplateVO>({
   id: undefined,
   type: undefined,
@@ -90,23 +90,23 @@ const formData = ref<SmsTemplateApi.SmsTemplateVO>({
   channelId: undefined
 })
 const formRules = reactive({
-  type: [{ required: true, message: '短信类型不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '开启状态不能为空', trigger: 'blur' }],
-  code: [{ required: true, message: '模板编码不能为空', trigger: 'blur' }],
-  name: [{ required: true, message: '模板名称不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '模板内容不能为空', trigger: 'blur' }],
-  apiTemplateId: [{ required: true, message: '短信 API 的模板编号不能为空', trigger: 'blur' }],
-  channelId: [{ required: true, message: '短信渠道编号不能为空', trigger: 'change' }]
+  type: [{ required: true, message: '簡訊型別不能為空', trigger: 'change' }],
+  status: [{ required: true, message: '開啟狀態不能為空', trigger: 'blur' }],
+  code: [{ required: true, message: '模板編碼不能為空', trigger: 'blur' }],
+  name: [{ required: true, message: '模板名稱不能為空', trigger: 'blur' }],
+  content: [{ required: true, message: '模板內容不能為空', trigger: 'blur' }],
+  apiTemplateId: [{ required: true, message: '簡訊 API 的模板編號不能為空', trigger: 'blur' }],
+  channelId: [{ required: true, message: '簡訊渠道編號不能為空', trigger: 'change' }]
 })
-const formRef = ref() // 表单 Ref
-const channelList = ref<SmsChannelApi.SmsChannelVO[]>([]) // 短信渠道列表
+const formRef = ref() // 表單 Ref
+const channelList = ref<SmsChannelApi.SmsChannelVO[]>([]) // 簡訊渠道列表
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -115,15 +115,15 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 加载渠道列表
+  // 載入渠道列表
   channelList.value = await SmsChannelApi.getSimpleSmsChannelList()
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 校驗表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -138,14 +138,14 @@ const submitForm = async () => {
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
   }
 }
 
-/** 重置表单 */
+/** 重置表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

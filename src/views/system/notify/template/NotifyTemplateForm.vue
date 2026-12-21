@@ -7,20 +7,20 @@
       label-width="140px"
       v-loading="formLoading"
     >
-      <el-form-item label="模版编码" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入模版编码" />
+      <el-form-item label="模版編碼" prop="code">
+        <el-input v-model="formData.code" placeholder="請輸入模版編碼" />
       </el-form-item>
-      <el-form-item label="模板名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入模版名称" />
+      <el-form-item label="模板名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入模版名稱" />
       </el-form-item>
-      <el-form-item label="发件人名称" prop="nickname">
-        <el-input v-model="formData.nickname" placeholder="请输入发件人名称" />
+      <el-form-item label="發件人名稱" prop="nickname">
+        <el-input v-model="formData.nickname" placeholder="請輸入發件人名稱" />
       </el-form-item>
-      <el-form-item label="模板内容" prop="content">
-        <el-input type="textarea" v-model="formData.content" placeholder="请输入模板内容" />
+      <el-form-item label="模板內容" prop="content">
+        <el-input type="textarea" v-model="formData.content" placeholder="請輸入模板內容" />
       </el-form-item>
-      <el-form-item label="类型" prop="type">
-        <el-select v-model="formData.type" placeholder="请选择类型">
+      <el-form-item label="型別" prop="type">
+        <el-select v-model="formData.type" placeholder="請選擇型別">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE)"
             :key="dict.value"
@@ -29,7 +29,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item label="開啟狀態" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -40,12 +40,12 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item label="備註" prop="remark">
+        <el-input v-model="formData.remark" placeholder="請輸入備註" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -54,12 +54,12 @@
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as NotifyTemplateApi from '@/api/system/notify/template'
 import { CommonStatusEnum } from '@/utils/constants'
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別
 const formData = ref<NotifyTemplateApi.NotifyTemplateVO>({
   id: undefined,
   name: '',
@@ -72,22 +72,22 @@ const formData = ref<NotifyTemplateApi.NotifyTemplateVO>({
   remark: ''
 })
 const formRules = reactive({
-  type: [{ required: true, message: '消息类型不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '开启状态不能为空', trigger: 'blur' }],
-  code: [{ required: true, message: '模板编码不能为空', trigger: 'blur' }],
-  name: [{ required: true, message: '模板名称不能为空', trigger: 'blur' }],
-  nickname: [{ required: true, message: '发件人姓名不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '模板内容不能为空', trigger: 'blur' }]
+  type: [{ required: true, message: '訊息型別不能為空', trigger: 'change' }],
+  status: [{ required: true, message: '開啟狀態不能為空', trigger: 'blur' }],
+  code: [{ required: true, message: '模板編碼不能為空', trigger: 'blur' }],
+  name: [{ required: true, message: '模板名稱不能為空', trigger: 'blur' }],
+  nickname: [{ required: true, message: '發件人姓名不能為空', trigger: 'blur' }],
+  content: [{ required: true, message: '模板內容不能為空', trigger: 'blur' }]
 })
-const formRef = ref() // 表单 Ref
+const formRef = ref() // 表單 Ref
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = type
   formType.value = type
   resetForm()
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -97,12 +97,12 @@ const open = async (type: string, id?: number) => {
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 校驗表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -117,13 +117,13 @@ const submitForm = async () => {
       message.success('修改成功')
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
   }
 }
-/** 重置表单 */
+/** 重置表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

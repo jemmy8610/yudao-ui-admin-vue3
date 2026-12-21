@@ -12,32 +12,32 @@ export interface MailAccountVO {
   timeout: number
 }
 
-// 查询邮箱账号列表
+// 查詢郵箱帳號列表
 export const getMailAccountPage = async (params: PageParam) => {
   return await request.get({ url: '/system/mail-account/page', params })
 }
 
-// 查询邮箱账号详情
+// 查詢郵箱帳號詳情
 export const getMailAccount = async (id: number) => {
   return await request.get({ url: '/system/mail-account/get?id=' + id })
 }
 
-// 新增邮箱账号
+// 新增郵箱帳號
 export const createMailAccount = async (data: MailAccountVO) => {
   return await request.post({ url: '/system/mail-account/create', data })
 }
 
-// 修改邮箱账号
+// 修改郵箱帳號
 export const updateMailAccount = async (data: MailAccountVO) => {
   return await request.put({ url: '/system/mail-account/update', data })
 }
 
-// 删除邮箱账号
+// 刪除郵箱帳號
 export const deleteMailAccount = async (id: number) => {
   return await request.delete({ url: '/system/mail-account/delete?id=' + id })
 }
 
-// 批量删除邮箱账号
+// 批次刪除郵箱帳號
 export const deleteMailAccountList = async (ids: number[]) => {
   return await request.delete({
     url: '/system/mail-account/delete-list',
@@ -45,7 +45,7 @@ export const deleteMailAccountList = async (ids: number[]) => {
   })
 }
 
-// 获得邮箱账号精简列表
+// 獲得郵箱帳號精簡列表
 export const getSimpleMailAccountList = async () => {
   return request.get({ url: '/system/mail-account/simple-list' })
 }

@@ -38,7 +38,7 @@ const props = withDefaults(
     filterable: true,
     checkStrictly: false,
     showAllLevels: true,
-    placeholder: '请选择地区'
+    placeholder: '請選擇地區'
   }
 )
 
@@ -46,10 +46,10 @@ const emit = defineEmits<{
   'update:modelValue': [value: number | undefined]
 }>()
 
-const areaTree = ref<Tree[]>([]) // 地区树
-const loading = ref(false) // 地区树的加载中
+const areaTree = ref<Tree[]>([]) // 地區樹
+const loading = ref(false) // 地區樹的載入中
 
-/** 级联选择器配置 */
+/** 級聯選擇器配置 */
 const cascaderProps = computed(() => ({
   ...defaultProps,
   checkStrictly: props.checkStrictly,
@@ -62,12 +62,12 @@ const cascaderProps = computed(() => ({
   emitPath: false
 }))
 
-/** 选中变化 */
+/** 選中變化 */
 const handleChange = (value: unknown) => {
   emit('update:modelValue', typeof value === 'number' ? value : undefined)
 }
 
-/** 获得地区树 */
+/** 獲得地區樹 */
 const getAreaTree = async () => {
   loading.value = true
   try {

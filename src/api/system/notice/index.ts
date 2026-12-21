@@ -11,12 +11,12 @@ export interface NoticeVO {
   createTime: Date
 }
 
-// 查询公告列表
+// 查詢公告列表
 export const getNoticePage = (params: PageParam) => {
   return request.get({ url: '/system/notice/page', params })
 }
 
-// 查询公告详情
+// 查詢公告詳情
 export const getNotice = (id: number) => {
   return request.get({ url: '/system/notice/get?id=' + id })
 }
@@ -31,17 +31,17 @@ export const updateNotice = (data: NoticeVO) => {
   return request.put({ url: '/system/notice/update', data })
 }
 
-// 删除公告
+// 刪除公告
 export const deleteNotice = (id: number) => {
   return request.delete({ url: '/system/notice/delete?id=' + id })
 }
 
-// 批量删除公告
+// 批次刪除公告
 export const deleteNoticeList = (ids: number[]) => {
   return request.delete({ url: '/system/notice/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 推送公告，transport 为推送方式：WEBSOCKET、SSE
+// 推送公告，transport 為推送方式：WEBSOCKET、SSE
 export const pushNotice = (id: number, transport: 'WEBSOCKET' | 'SSE' = 'WEBSOCKET') => {
   return request.post({ url: '/system/notice/push?id=' + id + '&transport=' + transport })
 }

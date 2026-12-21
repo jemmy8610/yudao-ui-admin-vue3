@@ -1,26 +1,26 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="详情" width="800">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="詳情" width="800">
     <el-descriptions v-loading="detailLoading" :column="1" border>
-      <el-descriptions-item label="日志主键" min-width="120">
+      <el-descriptions-item label="日誌主鍵" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮箱账号">
+      <el-descriptions-item label="郵箱帳號">
         {{ accountList.find((account) => account.id === detailData.accountId)?.mail }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮件模板">
+      <el-descriptions-item label="郵件模板">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版发送人名称">
+      <el-descriptions-item label="模版傳送人名稱">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item label="接收用户">
+      <el-descriptions-item label="接收使用者">
         <span v-if="detailData.userType && detailData.userId">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
           ({{ detailData.userId }})
         </span>
-        <span v-else>无</span>
+        <span v-else>無</span>
       </el-descriptions-item>
-      <el-descriptions-item label="接收信息">
+      <el-descriptions-item label="接收資訊">
         <div>
           <div v-if="detailData.toMails && detailData.toMails.length > 0">
             收件：
@@ -42,28 +42,28 @@
           </div>
         </div>
       </el-descriptions-item>
-      <el-descriptions-item label="邮件标题">
+      <el-descriptions-item label="郵件標題">
         {{ detailData.templateTitle }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮件内容">
+      <el-descriptions-item label="郵件內容">
         <div v-dompurify-html="detailData.templateContent"></div>
       </el-descriptions-item>
-      <el-descriptions-item label="邮件参数">
+      <el-descriptions-item label="郵件引數">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item label="建立時間">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送状态">
+      <el-descriptions-item label="傳送狀態">
         <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="detailData.sendStatus" />
       </el-descriptions-item>
-      <el-descriptions-item label="发送时间">
+      <el-descriptions-item label="傳送時間">
         {{ formatDate(detailData.sendTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送返回的消息编号">
+      <el-descriptions-item label="傳送返回的訊息編號">
         {{ detailData.sendMessageId }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送异常">
+      <el-descriptions-item label="傳送異常">
         {{ detailData.sendException }}
       </el-descriptions-item>
     </el-descriptions>
@@ -77,15 +77,15 @@ import * as MailAccountApi from '@/api/system/mail/account'
 
 defineOptions({ name: 'SystemMailLogDetail' })
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const detailLoading = ref(false) // 表单的加载中
-const detailData = ref({} as MailLogApi.MailLogVO) // 详情数据
-const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 邮箱账号列表
+const dialogVisible = ref(false) // 彈窗的是否展示
+const detailLoading = ref(false) // 表單的載入中
+const detailData = ref({} as MailLogApi.MailLogVO) // 詳情資料
+const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 郵箱帳號列表
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (id: number) => {
   dialogVisible.value = true
-  // 设置数据
+  // 設定資料
   detailLoading.value = true
   try {
     detailData.value = {} as MailLogApi.MailLogVO
@@ -95,5 +95,5 @@ const open = async (id: number) => {
     detailLoading.value = false
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>

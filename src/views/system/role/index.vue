@@ -1,9 +1,9 @@
 <template>
-  <doc-alert title="功能权限" url="https://doc.iocoder.cn/resource-permission" />
-  <doc-alert title="数据权限" url="https://doc.iocoder.cn/data-permission" />
+  <doc-alert title="功能許可權" url="https://doc.iocoder.cn/resource-permission" />
+  <doc-alert title="資料許可權" url="https://doc.iocoder.cn/data-permission" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -11,26 +11,26 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="角色名称" prop="name">
+      <el-form-item label="角色名稱" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入角色名称"
+          placeholder="請輸入角色名稱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="角色标识" prop="code">
+      <el-form-item label="角色標識" prop="code">
         <el-input
           v-model="queryParams.code"
           class="!w-240px"
           clearable
-          placeholder="请输入角色标识"
+          placeholder="請輸入角色標識"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" class="!w-240px" clearable placeholder="请选择状态">
+      <el-form-item label="狀態" prop="status">
+        <el-select v-model="queryParams.status" class="!w-240px" clearable placeholder="請選擇狀態">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -39,13 +39,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-placeholder="結束日期"
+          start-placeholder="開始日期"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -53,7 +53,7 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
@@ -76,7 +76,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          匯出
         </el-button>
         <el-button
           v-hasPermi="['system:role:delete']"
@@ -86,7 +86,7 @@
           @click="handleDeleteBatch"
         >
           <Icon class="mr-5px" icon="ep:delete" />
-          批量删除
+          批次刪除
         </el-button>
       </el-form-item>
     </el-form>
@@ -96,17 +96,17 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column align="center" label="角色编号" prop="id" />
-      <el-table-column align="center" label="角色名称" prop="name" />
-      <el-table-column label="角色类型" align="center" prop="type">
+      <el-table-column align="center" label="角色編號" prop="id" />
+      <el-table-column align="center" label="角色名稱" prop="name" />
+      <el-table-column label="角色型別" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_ROLE_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="角色标识" prop="code" />
-      <el-table-column align="center" label="显示顺序" prop="sort" />
-      <el-table-column align="center" label="备注" prop="remark" />
-      <el-table-column align="center" label="状态" prop="status">
+      <el-table-column align="center" label="角色標識" prop="code" />
+      <el-table-column align="center" label="顯示順序" prop="sort" />
+      <el-table-column align="center" label="備註" prop="remark" />
+      <el-table-column align="center" label="狀態" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
@@ -114,7 +114,7 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        label="建立時間"
         prop="createTime"
         width="180"
       />
@@ -126,27 +126,27 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            編輯
           </el-button>
           <el-button
             v-hasPermi="['system:permission:assign-role-menu']"
             link
             preIcon="ep:basketball"
-            title="菜单权限"
+            title="選單許可權"
             type="primary"
             @click="openAssignMenuForm(scope.row)"
           >
-            菜单权限
+            選單許可權
           </el-button>
           <el-button
             v-hasPermi="['system:permission:assign-role-data-scope']"
             link
             preIcon="ep:coin"
-            title="数据权限"
+            title="資料許可權"
             type="primary"
             @click="openDataPermissionForm(scope.row)"
           >
-            数据权限
+            資料許可權
           </el-button>
           <el-button
             v-hasPermi="['system:role:delete']"
@@ -154,12 +154,12 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            刪除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       v-model:limit="queryParams.pageSize"
       v-model:page="queryParams.pageNo"
@@ -168,11 +168,11 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <RoleForm ref="formRef" @success="getList" />
-  <!-- 表单弹窗：菜单权限 -->
+  <!-- 表單彈窗：選單許可權 -->
   <RoleAssignMenuForm ref="assignMenuFormRef" @success="getList" />
-  <!-- 表单弹窗：数据权限 -->
+  <!-- 表單彈窗：資料許可權 -->
   <RoleDataPermissionForm ref="dataPermissionFormRef" @success="getList" />
 </template>
 <script lang="ts" setup>
@@ -186,12 +186,12 @@ import RoleDataPermissionForm from './RoleDataPermissionForm.vue'
 
 defineOptions({ name: 'SystemRole' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<RoleApi.RoleVO[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<RoleApi.RoleVO[]>([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -200,10 +200,10 @@ const queryParams = reactive({
   status: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
-const exportLoading = ref(false) // 导出的加载中
+const queryFormRef = ref() // 搜尋的表單
+const exportLoading = ref(false) // 匯出的載入中
 
-/** 查询角色列表 */
+/** 查詢角色列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -215,50 +215,50 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 数据权限操作 */
+/** 資料許可權操作 */
 const dataPermissionFormRef = ref()
 const openDataPermissionForm = async (row: RoleApi.RoleVO) => {
   dataPermissionFormRef.value.open(row)
 }
 
-/** 菜单权限操作 */
+/** 選單許可權操作 */
 const assignMenuFormRef = ref()
 const openAssignMenuForm = async (row: RoleApi.RoleVO) => {
   assignMenuFormRef.value.open(row)
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await RoleApi.deleteRole(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除按钮操作 */
+/** 批次刪除按鈕操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows: RoleApi.RoleVO[]) => {
   checkedIds.value = rows.map((row) => row.id)
@@ -266,26 +266,26 @@ const handleRowCheckboxChange = (rows: RoleApi.RoleVO[]) => {
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await RoleApi.deleteRoleList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 导出按钮操作 */
+/** 匯出按鈕操作 */
 const handleExport = async () => {
   try {
-    // 导出的二次确认
+    // 匯出的二次確認
     await message.exportConfirm()
-    // 发起导出
+    // 發起匯出
     exportLoading.value = true
     const data = await RoleApi.exportRole(queryParams)
-    download.excel(data, '角色数据.xls')
+    download.excel(data, '角色資料.xls')
   } catch {
   } finally {
     exportLoading.value = false

@@ -22,12 +22,12 @@ export interface MailLogVO {
   sendException: string
 }
 
-// 查询邮件日志列表
+// 查詢郵件日誌列表
 export const getMailLogPage = async (params: PageParam) => {
   return await request.get({ url: '/system/mail-log/page', params })
 }
 
-// 查询邮件日志详情
+// 查詢郵件日誌詳情
 export const getMailLog = async (id: number) => {
   return await request.get({ url: '/system/mail-log/get?id=' + id })
 }

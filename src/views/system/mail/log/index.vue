@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="邮件配置" url="https://doc.iocoder.cn/mail" />
+  <doc-alert title="郵件配置" url="https://doc.iocoder.cn/mail" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="接收邮箱" prop="toMail">
+      <el-form-item label="接收郵箱" prop="toMail">
         <el-input
           v-model="queryParams.toMail"
-          placeholder="请输入接收邮箱"
+          placeholder="請輸入接收郵箱"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="邮箱账号" prop="accountId">
+      <el-form-item label="郵箱帳號" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
-          placeholder="请选择邮箱账号"
+          placeholder="請選擇郵箱帳號"
           clearable
           class="!w-240px"
         >
@@ -34,19 +34,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编号" prop="templateId">
+      <el-form-item label="模板編號" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
-          placeholder="请输入模板编号"
+          placeholder="請輸入模板編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="发送状态" prop="sendStatus">
+      <el-form-item label="傳送狀態" prop="sendStatus">
         <el-select
           v-model="queryParams.sendStatus"
-          placeholder="请选择发送状态"
+          placeholder="請選擇傳送狀態"
           clearable
           class="!w-240px"
         >
@@ -58,19 +58,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item label="使用者編號" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入用户编号"
+          placeholder="請輸入使用者編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item label="使用者型別" prop="userType">
         <el-select
           v-model="queryParams.userType"
-          placeholder="请选择用户类型"
+          placeholder="請選擇使用者型別"
           clearable
           class="!w-240px"
         >
@@ -82,18 +82,18 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="发送时间" prop="sendTime">
+      <el-form-item label="傳送時間" prop="sendTime">
         <el-date-picker
           v-model="queryParams.sendTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
       </el-form-item>
     </el-form>
@@ -102,15 +102,15 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="編號" align="center" prop="id" />
       <el-table-column
-        label="发送时间"
+        label="傳送時間"
         align="center"
         prop="sendTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="接收用户" align="center" width="150">
+      <el-table-column label="接收使用者" align="center" width="150">
         <template #default="scope">
           <div v-if="scope.row.userType && scope.row.userId">
             <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
@@ -119,7 +119,7 @@
           <div v-else>-</div>
         </template>
       </el-table-column>
-      <el-table-column label="接收信息" align="center" width="300">
+      <el-table-column label="接收資訊" align="center" width="300">
         <template #default="scope">
           <div class="text-left">
             <div v-if="scope.row.toMails && scope.row.toMails.length > 0">
@@ -143,18 +143,18 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="邮件标题" align="center" prop="templateTitle" width="200" />
-      <el-table-column label="发送状态" align="center" width="120">
+      <el-table-column label="郵件標題" align="center" prop="templateTitle" width="200" />
+      <el-table-column label="傳送狀態" align="center" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="scope.row.sendStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="邮箱账号" align="center" width="200">
+      <el-table-column label="郵箱帳號" align="center" width="200">
         <template #default="scope">
           {{ getAccountMail(scope.row.accountId) }}
         </template>
       </el-table-column>
-      <el-table-column label="模板编号" align="center" prop="templateId" />
+      <el-table-column label="模板編號" align="center" prop="templateId" />
       <el-table-column label="操作" align="center" fixed="right" class-name="fixed-width">
         <template #default="scope">
           <el-button
@@ -163,12 +163,12 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:mail-log:query']"
           >
-            详情
+            詳情
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -177,7 +177,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：详情 -->
+  <!-- 表單彈窗：詳情 -->
   <MailLogDetail ref="detailRef" />
 </template>
 <script lang="ts" setup>
@@ -189,10 +189,10 @@ import MailLogDetail from './MailLogDetail.vue'
 
 defineOptions({ name: 'SystemMailLog' })
 
-const loading = ref(false) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<MailLogApi.MailLogVO[]>([]) // 列表的数据
-const queryFormRef = ref() // 搜索的表单
+const loading = ref(false) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<MailLogApi.MailLogVO[]>([]) // 列表的資料
+const queryFormRef = ref() // 搜尋的表單
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -204,9 +204,9 @@ const queryParams = reactive({
   userType: undefined,
   sendTime: []
 })
-const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 邮箱账号列表
+const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 郵箱帳號列表
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -218,25 +218,25 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 详情操作 */
+/** 詳情操作 */
 const detailRef = ref()
 const openDetail = (data: MailLogApi.MailLogVO) => {
   detailRef.value.open(data.id)
 }
 
-/** 获取邮箱账号名称 */
+/** 獲取郵箱帳號名稱 */
 const getAccountMail = (accountId: number) => {
   const account = accountList.value.find((account) => account.id === accountId)
   return account?.mail || ''
@@ -245,7 +245,7 @@ const getAccountMail = (accountId: number) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载邮箱账号列表
+  // 載入郵箱帳號列表
   accountList.value = await MailAccountApi.getSimpleMailAccountList()
 })
 </script>

@@ -280,8 +280,10 @@ const handleGenTable = async (row: CodegenApi.CodegenTableVO) => {
 
 /** 初始化 **/
 onMounted(async () => {
-  await getList()
-  // 加载数据源列表
-  dataSourceConfigList.value = await DataSourceConfigApi.getDataSourceConfigList()
+  const [, dataSourceList] = await Promise.all([
+    getList(),
+    DataSourceConfigApi.getDataSourceConfigList()
+  ])
+  dataSourceConfigList.value = dataSourceList
 })
 </script>

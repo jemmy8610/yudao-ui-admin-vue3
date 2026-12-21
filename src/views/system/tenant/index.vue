@@ -1,7 +1,7 @@
 <template>
-  <doc-alert title="SaaS 多租户" url="https://doc.iocoder.cn/saas-tenant/" />
+  <doc-alert title="SaaS 多租戶" url="https://doc.iocoder.cn/saas-tenant/" />
 
-  <!-- 搜索 -->
+  <!-- 搜尋 -->
   <ContentWrap>
     <el-form
       class="-mb-15px"
@@ -10,37 +10,37 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="租户名" prop="name">
+      <el-form-item label="租戶名" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入租户名"
+          placeholder="請輸入租戶名"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="联系人" prop="contactName">
+      <el-form-item label="聯絡人" prop="contactName">
         <el-input
           v-model="queryParams.contactName"
-          placeholder="请输入联系人"
+          placeholder="請輸入聯絡人"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="联系手机" prop="contactMobile">
+      <el-form-item label="聯絡手機" prop="contactMobile">
         <el-input
           v-model="queryParams.contactMobile"
-          placeholder="请输入联系手机"
+          placeholder="請輸入聯絡手機"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="租户状态" prop="status">
+      <el-form-item label="租戶狀態" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择租户状态"
+          placeholder="請選擇租戶狀態"
           clearable
           class="!w-240px"
         >
@@ -52,13 +52,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -67,7 +67,7 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon icon="ep:search" class="mr-5px" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" />
@@ -90,7 +90,7 @@
           v-hasPermi="['system:tenant:export']"
         >
           <Icon icon="ep:download" class="mr-5px" />
-          导出
+          匯出
         </el-button>
         <el-button
           type="danger"
@@ -100,7 +100,7 @@
           v-hasPermi="['system:tenant:delete']"
         >
           <Icon icon="ep:delete" class="mr-5px" />
-          批量删除
+          批次刪除
         </el-button>
       </el-form-item>
     </el-form>
@@ -110,11 +110,11 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="租户编号" align="center" prop="id" />
-      <el-table-column label="租户名" align="center" prop="name" />
-      <el-table-column label="租户套餐" align="center" prop="packageId">
+      <el-table-column label="租戶編號" align="center" prop="id" />
+      <el-table-column label="租戶名" align="center" prop="name" />
+      <el-table-column label="租戶套餐" align="center" prop="packageId">
         <template #default="scope">
-          <el-tag v-if="scope.row.packageId === 0" type="danger">系统租户</el-tag>
+          <el-tag v-if="scope.row.packageId === 0" type="danger">系統租戶</el-tag>
           <template v-else v-for="item in packageList">
             <el-tag type="success" :key="item.id" v-if="item.id === scope.row.packageId">
               {{ item.name }}
@@ -122,21 +122,21 @@
           </template>
         </template>
       </el-table-column>
-      <el-table-column label="联系人" align="center" prop="contactName" />
-      <el-table-column label="联系手机" align="center" prop="contactMobile" />
-      <el-table-column label="账号额度" align="center" prop="accountCount">
+      <el-table-column label="聯絡人" align="center" prop="contactName" />
+      <el-table-column label="聯絡手機" align="center" prop="contactMobile" />
+      <el-table-column label="帳號額度" align="center" prop="accountCount">
         <template #default="scope">
           <el-tag>{{ scope.row.accountCount }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column
-        label="过期时间"
+        label="過期時間"
         align="center"
         prop="expireTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="绑定域名" align="center" prop="websites" width="180">
+      <el-table-column label="繫結域名" align="center" prop="websites" width="180">
         <template #default="scope">
           <el-tag v-for="website in scope.row.websites || []" :key="website" class="mr-1 mb-1">
             {{ website }}
@@ -144,13 +144,13 @@
           <span v-if="!scope.row.websites || scope.row.websites.length === 0">-</span>
         </template>
       </el-table-column>
-      <el-table-column label="租户状态" align="center" prop="status">
+      <el-table-column label="租戶狀態" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         width="180"
@@ -164,7 +164,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:tenant:update']"
           >
-            编辑
+            編輯
           </el-button>
           <el-button
             link
@@ -172,12 +172,12 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:tenant:delete']"
           >
-            删除
+            刪除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -186,7 +186,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <TenantForm ref="formRef" @success="getList" />
 </template>
 <script lang="ts" setup>
@@ -199,12 +199,12 @@ import TenantForm from './TenantForm.vue'
 
 defineOptions({ name: 'SystemTenant' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -214,11 +214,11 @@ const queryParams = reactive({
   status: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
-const exportLoading = ref(false) // 导出的加载中
-const packageList = ref([] as TenantPackageApi.TenantPackageVO[]) //租户套餐列表
+const queryFormRef = ref() // 搜尋的表單
+const exportLoading = ref(false) // 匯出的載入中
+const packageList = ref([] as TenantPackageApi.TenantPackageVO[]) //租戶套餐列表
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -230,38 +230,38 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await TenantApi.deleteTenant(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除按钮操作 */
+/** 批次刪除按鈕操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows: TenantApi.TenantVO[]) => {
   checkedIds.value = rows.map((row) => row.id)
@@ -269,26 +269,26 @@ const handleRowCheckboxChange = (rows: TenantApi.TenantVO[]) => {
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await TenantApi.deleteTenantList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 导出按钮操作 */
+/** 匯出按鈕操作 */
 const handleExport = async () => {
   try {
-    // 导出的二次确认
+    // 匯出的二次確認
     await message.exportConfirm()
-    // 发起导出
+    // 發起匯出
     exportLoading.value = true
     const data = await TenantApi.exportTenant(queryParams)
-    download.excel(data, '租户列表.xls')
+    download.excel(data, '租戶列表.xls')
   } catch {
   } finally {
     exportLoading.value = false
@@ -298,7 +298,7 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 获取租户套餐列表
+  // 獲取租戶套餐列表
   packageList.value = await TenantPackageApi.getTenantPackageList()
 })
 </script>

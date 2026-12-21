@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="短信配置" url="https://doc.iocoder.cn/sms/" />
+  <doc-alert title="簡訊配置" url="https://doc.iocoder.cn/sms/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="手机号" prop="mobile">
+      <el-form-item label="手機號" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
-          placeholder="请输入手机号"
+          placeholder="請輸入手機號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="短信渠道" prop="channelId">
+      <el-form-item label="簡訊渠道" prop="channelId">
         <el-select
           v-model="queryParams.channelId"
-          placeholder="请选择短信渠道"
+          placeholder="請選擇簡訊渠道"
           clearable
           class="!w-240px"
         >
@@ -37,19 +37,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编号" prop="templateId">
+      <el-form-item label="模板編號" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
-          placeholder="请输入模板编号"
+          placeholder="請輸入模板編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="发送状态" prop="sendStatus">
+      <el-form-item label="傳送狀態" prop="sendStatus">
         <el-select
           v-model="queryParams.sendStatus"
-          placeholder="请选择发送状态"
+          placeholder="請選擇傳送狀態"
           clearable
           class="!w-240px"
         >
@@ -61,20 +61,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="发送时间" prop="sendTime">
+      <el-form-item label="傳送時間" prop="sendTime">
         <el-date-picker
           v-model="queryParams.sendTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="接收状态" prop="receiveStatus">
+      <el-form-item label="接收狀態" prop="receiveStatus">
         <el-select
           v-model="queryParams.receiveStatus"
-          placeholder="请选择接收状态"
+          placeholder="請選擇接收狀態"
           clearable
           class="!w-240px"
         >
@@ -86,18 +86,18 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="接收时间" prop="receiveTime">
+      <el-form-item label="接收時間" prop="receiveTime">
         <el-date-picker
           v-model="queryParams.receiveTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
         <el-button
           type="success"
@@ -106,7 +106,7 @@
           :loading="exportLoading"
           v-hasPermi="['system:sms-log:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> 匯出
         </el-button>
       </el-form-item>
     </el-form>
@@ -115,15 +115,15 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="編號" align="center" prop="id" />
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="手机号" align="center" prop="mobile" width="120">
+      <el-table-column label="手機號" align="center" prop="mobile" width="120">
         <template #default="scope">
           <div>{{ scope.row.mobile }}</div>
           <div v-if="scope.row.userType && scope.row.userId">
@@ -132,20 +132,20 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="短信内容" align="center" prop="templateContent" width="300" />
-      <el-table-column label="发送状态" align="center" width="180">
+      <el-table-column label="簡訊內容" align="center" prop="templateContent" width="300" />
+      <el-table-column label="傳送狀態" align="center" width="180">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_SEND_STATUS" :value="scope.row.sendStatus" />
           <div>{{ formatDate(scope.row.sendTime) }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="接收状态" align="center" width="180">
+      <el-table-column label="接收狀態" align="center" width="180">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_RECEIVE_STATUS" :value="scope.row.receiveStatus" />
           <div>{{ formatDate(scope.row.receiveTime) }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="短信渠道" align="center" width="120">
+      <el-table-column label="簡訊渠道" align="center" width="120">
         <template #default="scope">
           <div>
             {{ channelList.find((channel) => channel.id === scope.row.channelId)?.signature }}
@@ -153,8 +153,8 @@
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE" :value="scope.row.channelCode" />
         </template>
       </el-table-column>
-      <el-table-column label="模板编号" align="center" prop="templateId" />
-      <el-table-column label="短信类型" align="center" prop="templateType">
+      <el-table-column label="模板編號" align="center" prop="templateId" />
+      <el-table-column label="簡訊型別" align="center" prop="templateType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE" :value="scope.row.templateType" />
         </template>
@@ -167,12 +167,12 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:sms-log:query']"
           >
-            详情
+            詳情
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -181,7 +181,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：详情 -->
+  <!-- 表單彈窗：詳情 -->
   <SmsLogDetail ref="detailRef" />
 </template>
 <script lang="ts" setup>
@@ -194,12 +194,12 @@ import SmsLogDetail from './SmsLogDetail.vue'
 
 defineOptions({ name: 'SystemSmsLog' })
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const loading = ref(false) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<SmsLogApi.SmsLogVO[]>([]) // 列表的数据
-const queryFormRef = ref() // 搜索的表单
+const loading = ref(false) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<SmsLogApi.SmsLogVO[]>([]) // 列表的資料
+const queryFormRef = ref() // 搜尋的表單
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -211,10 +211,10 @@ const queryParams = reactive({
   sendTime: [],
   receiveTime: []
 })
-const exportLoading = ref(false) // 导出的加载中
-const channelList = ref<SmsChannelApi.SmsChannelVO[]>([]) // 短信渠道列表
+const exportLoading = ref(false) // 匯出的載入中
+const channelList = ref<SmsChannelApi.SmsChannelVO[]>([]) // 簡訊渠道列表
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -226,34 +226,34 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 导出按钮操作 */
+/** 匯出按鈕操作 */
 const handleExport = async () => {
   try {
-    // 导出的二次确认
+    // 匯出的二次確認
     await message.exportConfirm()
-    // 发起导出
+    // 發起匯出
     exportLoading.value = true
     const data = await SmsLogApi.exportSmsLog(queryParams)
-    download.excel(data, '短信日志.xls')
+    download.excel(data, '簡訊日誌.xls')
   } catch {
   } finally {
     exportLoading.value = false
   }
 }
 
-/** 详情操作 */
+/** 詳情操作 */
 const detailRef = ref()
 const openDetail = (data: SmsLogApi.SmsLogVO) => {
   detailRef.value.open(data)
@@ -262,7 +262,7 @@ const openDetail = (data: SmsLogApi.SmsLogVO) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载渠道列表
+  // 載入渠道列表
   channelList.value = await SmsChannelApi.getSimpleSmsChannelList()
 })
 </script>

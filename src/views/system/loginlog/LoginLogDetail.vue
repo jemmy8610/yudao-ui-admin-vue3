@@ -1,25 +1,25 @@
 <template>
-  <Dialog v-model="dialogVisible" title="详情" width="800">
+  <Dialog v-model="dialogVisible" title="詳情" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="日志编号" min-width="120">
+      <el-descriptions-item label="日誌編號" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="登录类型">
+      <el-descriptions-item label="登入型別">
         <dict-tag :type="DICT_TYPE.SYSTEM_LOGIN_TYPE" :value="detailData.logType" />
       </el-descriptions-item>
-      <el-descriptions-item label="用户名称">
+      <el-descriptions-item label="使用者名稱">
         {{ detailData.username }}
       </el-descriptions-item>
-      <el-descriptions-item label="登录地址">
+      <el-descriptions-item label="登入地址">
         {{ detailData.userIp }}
       </el-descriptions-item>
-      <el-descriptions-item label="浏览器">
+      <el-descriptions-item label="瀏覽器">
         {{ detailData.userAgent }}
       </el-descriptions-item>
-      <el-descriptions-item label="登陆结果">
+      <el-descriptions-item label="登入結果">
         <dict-tag :type="DICT_TYPE.SYSTEM_LOGIN_RESULT" :value="detailData.result" />
       </el-descriptions-item>
-      <el-descriptions-item label="登录日期">
+      <el-descriptions-item label="登入日期">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
@@ -32,14 +32,14 @@ import * as LoginLogApi from '@/api/system/loginLog'
 
 defineOptions({ name: 'SystemLoginLogDetail' })
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const detailLoading = ref(false) // 表单的加载中
-const detailData = ref({} as LoginLogApi.LoginLogVO) // 详情数据
+const dialogVisible = ref(false) // 彈窗的是否展示
+const detailLoading = ref(false) // 表單的載入中
+const detailData = ref({} as LoginLogApi.LoginLogVO) // 詳情資料
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (data: LoginLogApi.LoginLogVO) => {
   dialogVisible.value = true
-  // 设置数据
+  // 設定資料
   detailLoading.value = true
   try {
     detailData.value = data
@@ -47,5 +47,5 @@ const open = async (data: LoginLogApi.LoginLogVO) => {
     detailLoading.value = false
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>

@@ -1,13 +1,13 @@
 <!--
-  部门树选择组件（通用复用）
+  部門樹選擇元件（通用複用）
 
-  功能：搜索输入框 + 部门树，支持点击同一节点取消选中
+  功能：搜尋輸入框 + 部門樹，支援點選同一節點取消選中
   Props:
-    filterPlaceholder — 搜索输入框占位文字（默认 '请输入部门名称'）
+    filterPlaceholder — 搜尋輸入框佔位文字（預設 '請輸入部門名稱'）
   Events:
-    node-click(deptId: number | undefined) — 点击节点后触发，取消选中时传 undefined
+    node-click(deptId: number | undefined) — 點選節點後觸發，取消選中時傳 undefined
   Expose:
-    reset() — 清空选中状态（供外部重置按钮调用）
+    reset() — 清空選中狀態（供外部重置按鈕呼叫）
 -->
 <template>
   <div class="h-full">
@@ -41,10 +41,10 @@ defineOptions({ name: 'DeptTreeSelect' })
 
 withDefaults(
   defineProps<{
-    filterPlaceholder?: string // 搜索输入框占位文字
+    filterPlaceholder?: string // 搜尋輸入框佔位文字
   }>(),
   {
-    filterPlaceholder: '请输入部门名称'
+    filterPlaceholder: '請輸入部門名稱'
   }
 )
 
@@ -52,43 +52,43 @@ const emit = defineEmits<{
   'node-click': [deptId: number | undefined]
 }>()
 
-const filterText = ref('') // 过滤关键字
-const deptList = ref<Tree[]>([]) // 部门树数据
-const treeRef = ref<InstanceType<typeof ElTree>>() // 树 Ref
-let currentNodeId: number | null = null // 当前选中的节点 ID
+const filterText = ref('') // 過濾關鍵字
+const deptList = ref<Tree[]>([]) // 部門樹資料
+const treeRef = ref<InstanceType<typeof ElTree>>() // 樹 Ref
+let currentNodeId: number | null = null // 當前選中的節點 ID
 
-/** 加载部门树 */
+/** 載入部門樹 */
 const loadTree = async () => {
   const res = await DeptApi.getSimpleDeptList()
   deptList.value = handleTree(res)
 }
 
-/** 基于名字过滤 */
+/** 基於名字過濾 */
 const filterNode = (name: string, data: Tree) => {
   if (!name) return true
   return data.name.includes(name)
 }
 
-/** 监听过滤关键字 */
+/** 監聽過濾關鍵字 */
 watch(filterText, (val) => {
   treeRef.value?.filter(val)
 })
 
-/** 处理节点点击：支持点击同一节点取消选中 */
+/** 處理節點點選：支援點選同一節點取消選中 */
 const handleNodeClick = (row: { [key: string]: any }) => {
   if (currentNodeId === row.id) {
-    // 再次点击同一节点 → 取消选中
+    // 再次點選同一節點 → 取消選中
     treeRef.value?.setCurrentKey(undefined)
     currentNodeId = null
     emit('node-click', undefined)
   } else {
-    // 选中新节点
+    // 選中新節點
     currentNodeId = row.id
     emit('node-click', row.id)
   }
 }
 
-/** 清空选中状态（供外部重置按钮调用） */
+/** 清空選中狀態（供外部重置按鈕呼叫） */
 const reset = () => {
   currentNodeId = null
   filterText.value = ''

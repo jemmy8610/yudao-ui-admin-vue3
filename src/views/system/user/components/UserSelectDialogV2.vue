@@ -1,61 +1,61 @@
 <!--
-  系统用户弹窗选择器（V2，支持单选/多选）
+  系統使用者彈窗選擇器（V2，支援單選/多選）
 
-  对齐 MdVendorSelectDialog 架构模式 + userSelect 左侧部门树
-  搜索字段 & 展示字段：用户名称、用户昵称、部门、手机号码
+  對齊 MdVendorSelectDialog 架構模式 + userSelect 左側部門樹
+  搜尋欄位 & 展示欄位：使用者名稱、使用者暱稱、部門、手機號碼
 
   Props:
-    multiple — true 多选（checkbox），false 单选（radio）；默认 true
-    deptId   — 部门 ID
+    multiple — true 多選（checkbox），false 單選（radio）；預設 true
+    deptId   — 部門 ID
   Events:
-    selected(rows: UserVO[]) — 确认选择后触发，单选时数组长度为 1
+    selected(rows: UserVO[]) — 確認選擇後觸發，單選時陣列長度為 1
   Expose:
-    open(selectedIds?: number[]) — 打开弹窗，可传入已选 ID 用于预选高亮
+    open(selectedIds?: number[]) — 開啟彈窗，可傳入已選 ID 用於預選高亮
 -->
 <template>
   <Dialog :title="title" v-model="dialogVisible" width="80%" align-center append-to-body>
     <el-row class="h-[calc(100vh-196px)]" :gutter="15">
-      <!-- 左侧部门树 -->
+      <!-- 左側部門樹 -->
       <el-col class="h-full" :span="5" :xs="24">
         <ContentWrap class="h-full" :body-style="{ height: '100%', '--el-card-padding': '0px' }">
           <DeptTreeSelect ref="deptTreeRef" @node-click="handleDeptNodeClick" />
         </ContentWrap>
       </el-col>
-      <!-- 右侧：搜索表单 + 用户表格 -->
+      <!-- 右側：搜尋表單 + 使用者表格 -->
       <el-col class="h-full overflow-auto" :span="19" :xs="24">
         <ContentWrap>
           <el-form class="-mb-[15px]" :inline="true" :model="queryParams" label-width="72px">
-            <el-form-item label="用户名称">
+            <el-form-item label="使用者名稱">
               <el-input
                 v-model="queryParams.username"
-                placeholder="请输入用户名称"
+                placeholder="請輸入使用者名稱"
                 clearable
                 @keyup.enter="handleQuery"
                 class="!w-240px"
               />
             </el-form-item>
-            <el-form-item label="用户昵称">
+            <el-form-item label="使用者暱稱">
               <el-input
                 v-model="queryParams.nickname"
-                placeholder="请输入用户昵称"
+                placeholder="請輸入使用者暱稱"
                 clearable
                 @keyup.enter="handleQuery"
                 class="!w-240px"
               />
             </el-form-item>
-            <el-form-item label="手机号码">
+            <el-form-item label="手機號碼">
               <el-input
                 v-model="queryParams.mobile"
-                placeholder="请输入手机号码"
+                placeholder="請輸入手機號碼"
                 clearable
                 @keyup.enter="handleQuery"
                 class="!w-240px"
               />
             </el-form-item>
-            <el-form-item label="状态">
+            <el-form-item label="狀態">
               <el-select
                 v-model="queryParams.status"
-                placeholder="请选择状态"
+                placeholder="請選擇狀態"
                 clearable
                 class="!w-240px"
               >
@@ -69,7 +69,7 @@
             </el-form-item>
             <el-form-item>
               <el-button @click="handleQuery">
-                <Icon icon="ep:search" class="mr-5px" /> 搜索
+                <Icon icon="ep:search" class="mr-5px" /> 搜尋
               </el-button>
               <el-button @click="resetQuery">
                 <Icon icon="ep:refresh" class="mr-5px" /> 重置
@@ -77,7 +77,7 @@
             </el-form-item>
           </el-form>
         </ContentWrap>
-        <!-- 数据表格：单选 radio / 多选 checkbox 统一在一个 table 内 -->
+        <!-- 資料表格：單選 radio / 多選 checkbox 統一在一個 table 內 -->
         <ContentWrap
           class="h-[calc(100%-var(--content-wrap-padding,10px)*2-var(--content-wrap-margin,15px)*2-32px*2-3px*2-2px)] !mb-0"
           :body-style="{ height: '100%', padding: 'var(--content-wrap-padding,10px)' }"
@@ -95,7 +95,7 @@
             @row-click="handleRowClick"
             @row-dblclick="handleRowDblClick"
           >
-            <!-- 多选：checkbox（reserve-selection 保证跨页勾选不丢失） -->
+            <!-- 多選：checkbox（reserve-selection 保證跨頁勾選不丟失） -->
             <el-table-column
               v-if="multiple"
               type="selection"
@@ -104,7 +104,7 @@
               width="50"
               align="center"
             />
-            <!-- 单选：radio -->
+            <!-- 單選：radio -->
             <el-table-column v-else width="50" align="center">
               <template #default="{ row }">
                 <el-radio
@@ -116,18 +116,18 @@
                 />
               </template>
             </el-table-column>
-            <el-table-column label="用户编号" align="center" prop="id" width="150" />
-            <el-table-column label="用户名称" align="center" prop="username" width="150" />
-            <el-table-column label="用户昵称" align="left" prop="nickname" min-width="150" />
-            <el-table-column label="部门" align="center" prop="deptName" width="150" />
-            <el-table-column label="手机号码" align="center" prop="mobile" width="130" />
-            <el-table-column label="状态" align="center" prop="status" width="80">
+            <el-table-column label="使用者編號" align="center" prop="id" width="150" />
+            <el-table-column label="使用者名稱" align="center" prop="username" width="150" />
+            <el-table-column label="使用者暱稱" align="left" prop="nickname" min-width="150" />
+            <el-table-column label="部門" align="center" prop="deptName" width="150" />
+            <el-table-column label="手機號碼" align="center" prop="mobile" width="130" />
+            <el-table-column label="狀態" align="center" prop="status" width="80">
               <template #default="scope">
                 <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
               </template>
             </el-table-column>
             <el-table-column
-              label="创建时间"
+              label="建立時間"
               align="center"
               prop="createTime"
               :formatter="dateFormatter"
@@ -144,7 +144,7 @@
       </el-col>
     </el-row>
     <template #footer>
-      <el-button type="primary" @click="confirmSelect">确 定</el-button>
+      <el-button type="primary" @click="confirmSelect">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -166,11 +166,11 @@ type UserSelectRow = UserApi.UserVO & {
 const props = withDefaults(
   defineProps<{
     title?: string
-    multiple?: boolean // true 多选（checkbox），false 单选（radio）
-    deptId?: number // 部门 ID
+    multiple?: boolean // true 多選（checkbox），false 單選（radio）
+    deptId?: number // 部門 ID
   }>(),
   {
-    title: '人员选择',
+    title: '人員選擇',
     multiple: true
   }
 )
@@ -180,47 +180,47 @@ const emit = defineEmits<{
   selected: [rows: UserApi.UserVO[], activityId?: any]
 }>()
 
-const dialogVisible = ref(false) // 弹窗是否展示
-const loading = ref(false) // 列表加载中
-const list = ref<UserSelectRow[]>([]) // 用户列表
-const total = ref(0) // 总条数
+const dialogVisible = ref(false) // 彈窗是否展示
+const loading = ref(false) // 列表載入中
+const list = ref<UserSelectRow[]>([]) // 使用者列表
+const total = ref(0) // 總條數
 const activityId = ref()
 
-// ==================== 部门树 ====================
-const deptTreeRef = ref() // 部门树 Ref
+// ==================== 部門樹 ====================
+const deptTreeRef = ref() // 部門樹 Ref
 
-/** 部门节点点击 */
+/** 部門節點點選 */
 const handleDeptNodeClick = (deptId: number | undefined) => {
   queryParams.deptId = deptId
   handleQuery()
 }
 
-// ==================== 选中状态 ====================
+// ==================== 選中狀態 ====================
 const tableRef = ref() // 表格 Ref
-const selectedRows = ref<UserSelectRow[]>([]) // 多选模式：选中行
-const selectedRadioId = ref<number>() // 单选模式：选中 ID
-const currentRadioRow = ref<UserSelectRow>() // 单选模式：选中行对象
-const preSelectedIds = ref<number[]>([]) // 打开弹窗时传入的已选 ID
-const preDisabledIds = ref<number[]>([]) // 打开弹窗时传入的禁选 ID
+const selectedRows = ref<UserSelectRow[]>([]) // 多選模式：選中行
+const selectedRadioId = ref<number>() // 單選模式：選中 ID
+const currentRadioRow = ref<UserSelectRow>() // 單選模式：選中行物件
+const preSelectedIds = ref<number[]>([]) // 開啟彈窗時傳入的已選 ID
+const preDisabledIds = ref<number[]>([]) // 開啟彈窗時傳入的禁選 ID
 
-/** 多选：是否可以选中 */
+/** 多選：是否可以選中 */
 const selectable = (row: UserSelectRow) => {
   return !preDisabledIds.value.includes(row.id)
 }
 
-/** 多选：checkbox 变化 */
+/** 多選：checkbox 變化 */
 const handleSelectionChange = (rows: UserSelectRow[]) => {
   if (props.multiple) {
     selectedRows.value = rows
   }
 }
 
-/** 单选：radio 变化 */
+/** 單選：radio 變化 */
 const handleRadioChange = (row: UserSelectRow) => {
   currentRadioRow.value = row
 }
 
-/** 单击行：单选模式下点击整行即选中（降低操作成本），多选不处理（避免和 dblclick 冲突） */
+/** 單擊行：單選模式下點選整行即選中（降低操作成本），多選不處理（避免和 dblclick 衝突） */
 const handleRowClick = (row: UserSelectRow) => {
   if (row.disabled) {
     return
@@ -232,7 +232,7 @@ const handleRowClick = (row: UserSelectRow) => {
   currentRadioRow.value = row
 }
 
-/** 双击行：多选模式切换勾选，单选模式直接确认 */
+/** 雙擊行：多選模式切換勾選，單選模式直接確認 */
 const handleRowDblClick = (row: UserSelectRow) => {
   if (row.disabled) {
     return
@@ -246,18 +246,18 @@ const handleRowDblClick = (row: UserSelectRow) => {
   confirmSelect()
 }
 
-// ==================== 用户查询 ====================
+// ==================== 使用者查詢 ====================
 const queryParams = reactive({
-  pageNo: 1, // 页码
-  pageSize: 10, // 每页条数
-  username: undefined as string | undefined, // 用户名称
-  nickname: undefined as string | undefined, // 用户昵称
-  mobile: undefined as string | undefined, // 手机号码
-  status: CommonStatusEnum.ENABLE as number | undefined, // 状态：默认只查启用
-  deptId: undefined as number | undefined // 部门 ID（从左侧树选择）
+  pageNo: 1, // 頁碼
+  pageSize: 10, // 每頁條數
+  username: undefined as string | undefined, // 使用者名稱
+  nickname: undefined as string | undefined, // 使用者暱稱
+  mobile: undefined as string | undefined, // 手機號碼
+  status: CommonStatusEnum.ENABLE as number | undefined, // 狀態：預設只查啟用
+  deptId: undefined as number | undefined // 部門 ID（從左側樹選擇）
 })
 
-/** 查询用户列表 */
+/** 查詢使用者列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -274,7 +274,7 @@ const getList = async () => {
   }
 }
 
-/** 恢复预选状态（当前页可见范围内） */
+/** 恢復預選狀態（當前頁可見範圍內） */
 const applyPreSelection = () => {
   if (preSelectedIds.value.length === 0) {
     return
@@ -298,34 +298,34 @@ const applyPreSelection = () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置查询条件 */
+/** 重置查詢條件 */
 const resetQuery = () => {
   queryParams.username = undefined
   queryParams.mobile = undefined
   queryParams.status = CommonStatusEnum.ENABLE
   queryParams.deptId = undefined
-  // 清空部门树选中
+  // 清空部門樹選中
   deptTreeRef.value?.reset()
   handleQuery()
 }
 
-/** 确认选择 */
+/** 確認選擇 */
 const confirmSelect = () => {
   if (props.multiple) {
     if (selectedRows.value.length === 0) {
-      message.warning('请至少选择一条数据')
+      message.warning('請至少選擇一條資料')
       return
     }
     emit('selected', selectedRows.value, activityId.value)
   } else {
     if (!currentRadioRow.value) {
-      message.warning('请选择一条数据')
+      message.warning('請選擇一條資料')
       return
     }
     emit('selected', [currentRadioRow.value], activityId.value)
@@ -333,25 +333,25 @@ const confirmSelect = () => {
   dialogVisible.value = false
 }
 
-// ==================== 打开弹窗 ====================
+// ==================== 開啟彈窗 ====================
 
-/** 打开弹窗，可传入已选 ID 用于预选高亮 */
+/** 開啟彈窗，可傳入已選 ID 用於預選高亮 */
 const open = async (selectedIds?: number[], disabledIds?: number[], _activityId?: any) => {
   preDisabledIds.value = disabledIds ?? []
   activityId.value = _activityId
   dialogVisible.value = true
-  // 重置查询条件 + 页码，避免二次打开继承上次过滤上下文
+  // 重置查詢條件 + 頁碼，避免二次開啟繼承上次過濾上下文
   queryParams.username = undefined
   queryParams.mobile = undefined
   queryParams.status = CommonStatusEnum.ENABLE
   queryParams.deptId = props.deptId
   queryParams.pageNo = 1
-  // 清空上一次的选中状态
+  // 清空上一次的選中狀態
   selectedRows.value = []
   selectedRadioId.value = undefined
   currentRadioRow.value = undefined
   preSelectedIds.value = (selectedIds ?? []).filter((id) => !preDisabledIds.value.includes(id))
-  // 清空部门树选中 + 多选模式清空跨页缓存的勾选
+  // 清空部門樹選中 + 多選模式清空跨頁快取的勾選
   await nextTick()
   deptTreeRef.value?.reset()
   tableRef.value?.clearSelection()
@@ -364,7 +364,7 @@ defineExpose({ open })
 </script>
 
 <style lang="scss" scoped>
-/* 隐藏 radio 的 label 文字，只保留圆圈 */
+/* 隱藏 radio 的 label 文字，只保留圓圈 */
 .radio-no-label {
   :deep(.el-radio__label) {
     display: none;

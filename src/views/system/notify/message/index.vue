@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="站内信配置" url="https://doc.iocoder.cn/notify/" />
+  <doc-alert title="站內信配置" url="https://doc.iocoder.cn/notify/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item label="使用者編號" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入用户编号"
+          placeholder="請輸入使用者編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item label="使用者型別" prop="userType">
         <el-select
           v-model="queryParams.userType"
-          placeholder="请选择用户类型"
+          placeholder="請選擇使用者型別"
           clearable
           class="!w-240px"
         >
@@ -34,19 +34,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编码" prop="templateCode">
+      <el-form-item label="模板編碼" prop="templateCode">
         <el-input
           v-model="queryParams.templateCode"
-          placeholder="请输入模板编码"
+          placeholder="請輸入模板編碼"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="模版类型" prop="templateType">
+      <el-form-item label="模版型別" prop="templateType">
         <el-select
           v-model="queryParams.templateType"
-          placeholder="请选择模版类型"
+          placeholder="請選擇模版型別"
           clearable
           class="!w-240px"
         >
@@ -58,19 +58,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
       </el-form-item>
     </el-form>
@@ -79,24 +79,24 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="用户类型" align="center" prop="userType">
+      <el-table-column label="編號" align="center" prop="id" />
+      <el-table-column label="使用者型別" align="center" prop="userType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
-      <el-table-column label="用户编号" align="center" prop="userId" width="80" />
-      <el-table-column label="模板编码" align="center" prop="templateCode" width="80" />
-      <el-table-column label="发送人名称" align="center" prop="templateNickname" width="180" />
+      <el-table-column label="使用者編號" align="center" prop="userId" width="80" />
+      <el-table-column label="模板編碼" align="center" prop="templateCode" width="80" />
+      <el-table-column label="傳送人名稱" align="center" prop="templateNickname" width="180" />
       <el-table-column
-        label="模版内容"
+        label="模版內容"
         align="center"
         prop="templateContent"
         width="200"
         show-overflow-tooltip
       />
       <el-table-column
-        label="模版参数"
+        label="模版引數"
         align="center"
         prop="templateParams"
         width="180"
@@ -104,25 +104,25 @@
       >
         <template #default="scope"> {{ scope.row.templateParams }}</template>
       </el-table-column>
-      <el-table-column label="模版类型" align="center" prop="templateType" width="120">
+      <el-table-column label="模版型別" align="center" prop="templateType" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="scope.row.templateType" />
         </template>
       </el-table-column>
-      <el-table-column label="是否已读" align="center" prop="readStatus" width="100">
+      <el-table-column label="是否已讀" align="center" prop="readStatus" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.readStatus" />
         </template>
       </el-table-column>
       <el-table-column
-        label="阅读时间"
+        label="閱讀時間"
         align="center"
         prop="readTime"
         width="180"
         :formatter="dateFormatter"
       />
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         width="180"
@@ -136,12 +136,12 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:notify-message:query']"
           >
-            详情
+            詳情
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -150,7 +150,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：详情 -->
+  <!-- 表單彈窗：詳情 -->
   <NotifyMessageDetail ref="detailRef" />
 </template>
 <script lang="ts" setup>
@@ -161,9 +161,9 @@ import NotifyMessageDetail from './NotifyMessageDetail.vue'
 
 defineOptions({ name: 'SystemNotifyMessage' })
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<NotifyMessageApi.NotifyMessageVO[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<NotifyMessageApi.NotifyMessageVO[]>([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -173,9 +173,9 @@ const queryParams = reactive({
   templateType: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
+const queryFormRef = ref() // 搜尋的表單
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -187,19 +187,19 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 详情操作 */
+/** 詳情操作 */
 const detailRef = ref()
 const openDetail = (data: NotifyMessageApi.NotifyMessageVO) => {
   detailRef.value.open(data)

@@ -1,40 +1,40 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="详情">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="詳情">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="编号" min-width="120">
+      <el-descriptions-item label="編號" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="用户类型">
+      <el-descriptions-item label="使用者型別">
         <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
       </el-descriptions-item>
-      <el-descriptions-item label="用户编号">
+      <el-descriptions-item label="使用者編號">
         {{ detailData.userId }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版编号">
+      <el-descriptions-item label="模版編號">
         {{ detailData.templateId }}
       </el-descriptions-item>
-      <el-descriptions-item label="模板编码">
+      <el-descriptions-item label="模板編碼">
         {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送人名称">
+      <el-descriptions-item label="傳送人名稱">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版内容">
+      <el-descriptions-item label="模版內容">
         {{ detailData.templateContent }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版参数">
+      <el-descriptions-item label="模版引數">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版类型">
+      <el-descriptions-item label="模版型別">
         <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="detailData.templateType" />
       </el-descriptions-item>
-      <el-descriptions-item label="是否已读">
+      <el-descriptions-item label="是否已讀">
         <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="detailData.readStatus" />
       </el-descriptions-item>
-      <el-descriptions-item label="阅读时间">
+      <el-descriptions-item label="閱讀時間">
         {{ formatDate(detailData.readTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item label="建立時間">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
@@ -47,14 +47,14 @@ import * as NotifyMessageApi from '@/api/system/notify/message'
 
 defineOptions({ name: 'SystemNotifyMessageDetail' })
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const detailLoading = ref(false) // 表单的加载中
-const detailData = ref({} as NotifyMessageApi.NotifyMessageVO) // 详情数据
+const dialogVisible = ref(false) // 彈窗的是否展示
+const detailLoading = ref(false) // 表單的載入中
+const detailData = ref({} as NotifyMessageApi.NotifyMessageVO) // 詳情資料
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (data: NotifyMessageApi.NotifyMessageVO) => {
   dialogVisible.value = true
-  // 设置数据
+  // 設定資料
   detailLoading.value = true
   try {
     detailData.value = data
@@ -62,5 +62,5 @@ const open = async (data: NotifyMessageApi.NotifyMessageVO) => {
     detailLoading.value = false
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>

@@ -1,7 +1,7 @@
 <template>
-  <Dialog v-model="dialogVisible" title="选择推送方式" width="560">
+  <Dialog v-model="dialogVisible" title="選擇推送方式" width="560">
     <div class="mb-12px text-13px text-[var(--el-text-color-secondary)]">
-      推送方式只影响本次通知的接收通道，客户端需要已建立对应协议的连接。
+      推送方式隻影響本次通知的接收通道，客戶端需要已建立對應協議的連線。
     </div>
     <el-radio-group v-model="pushMode" class="w-full !block">
       <el-card
@@ -33,7 +33,7 @@
     </el-radio-group>
     <template #footer>
       <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" :loading="formLoading" @click="submitForm">确认推送</el-button>
+      <el-button type="primary" :loading="formLoading" @click="submitForm">確認推送</el-button>
     </template>
   </Dialog>
 </template>
@@ -45,7 +45,7 @@ defineOptions({ name: 'SystemNoticePushForm' })
 
 type PushMode = 'WEBSOCKET' | 'SSE'
 
-/** 推送方式：每种协议各自的使用文档 */
+/** 推送方式：每種協議各自的使用文件 */
 const PUSH_MODES: {
   value: PushMode
   label: string
@@ -56,31 +56,31 @@ const PUSH_MODES: {
   {
     value: 'WEBSOCKET',
     label: 'WebSocket 推送',
-    description: '全双工长连接，适合双向通信和在线交互，使用 ping/pong 保持连接。',
-    docText: 'WebSocket 文档',
+    description: '全雙工長連線，適合雙向通訊和線上互動，使用 ping/pong 保持連線。',
+    docText: 'WebSocket 文件',
     docUrl: 'https://doc.iocoder.cn/websocket/'
   },
   {
     value: 'SSE',
     label: 'SSE 推送',
-    description: '基于 HTTP 的服务端单向推送，适合通知类消息，EventSource 按 retry 自动重连。',
-    docText: 'SSE 文档',
-    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 文档待发布，发布后确认路径
+    description: '基於 HTTP 的服務端單向推送，適合通知類訊息，EventSource 按 retry 自動重連。',
+    docText: 'SSE 文件',
+    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 文件待發布，發布後確認路徑
   }
 ]
-const PUSH_MODE_KEY = 'yudao.push.mode' // 上次选择的推送方式
+const PUSH_MODE_KEY = 'yudao.push.mode' // 上次選擇的推送方式
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogVisible = ref(false) // 彈窗的是否展示
 const formLoading = ref(false) // 推送中
-const noticeId = ref<number>() // 待推送的公告编号
+const noticeId = ref<number>() // 待推送的公告編號
 const pushMode = ref<PushMode>('WEBSOCKET') // 推送方式
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (id: number) => {
   noticeId.value = id
-  // 默认选中上次的推送方式；该方式未开启、另一种已开启时，改为选中另一种
+  // 預設選中上次的推送方式；該方式未開啟、另一種已開啟時，改為選中另一種
   const lastMode = localStorage.getItem(PUSH_MODE_KEY) === 'SSE' ? 'SSE' : 'WEBSOCKET'
   const config = await SseApi.getSseConfig()
   const enabled = { WEBSOCKET: config?.websocketEnabled, SSE: config?.sseEnabled }
@@ -88,9 +88,9 @@ const open = async (id: number) => {
   pushMode.value = !enabled[lastMode] && enabled[otherMode] ? otherMode : lastMode
   dialogVisible.value = true
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 确认推送 */
+/** 確認推送 */
 const submitForm = async () => {
   formLoading.value = true
   try {

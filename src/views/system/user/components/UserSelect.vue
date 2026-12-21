@@ -1,4 +1,4 @@
-<!-- 系统用户选择器：纯下拉，前端过滤（支持 nickname），展示部门 -->
+<!-- 系統使用者選擇器：純下拉，前端過濾（支援 nickname），展示部門 -->
 <template>
   <el-select
     v-model="selectValue"
@@ -36,7 +36,7 @@ const props = withDefaults(
   {
     disabled: false,
     clearable: true,
-    placeholder: '请选择用户'
+    placeholder: '請選擇使用者'
   }
 )
 
@@ -53,7 +53,7 @@ const selectValue = computed({
   set: (val) => emit('update:modelValue', val)
 })
 
-/** 前端过滤（nickname + deptName） */
+/** 前端過濾（nickname + deptName） */
 const handleFilter = (query: string) => {
   if (!query) {
     filteredList.value = allList.value
@@ -67,13 +67,13 @@ const handleFilter = (query: string) => {
   )
 }
 
-/** 选中变化 */
+/** 選中變化 */
 const handleChange = (val: number | undefined) => {
   const item = allList.value.find((o) => o.id === val)
   emit('change', item)
 }
 
-/** 加载用户列表 */
+/** 載入使用者列表 */
 onMounted(async () => {
   allList.value = await UserApi.getSimpleUserList()
   filteredList.value = allList.value

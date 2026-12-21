@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="三方登录" url="https://doc.iocoder.cn/social-user/" />
+  <doc-alert title="三方登入" url="https://doc.iocoder.cn/social-user/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -10,12 +10,12 @@
       class="-mb-15px"
       label-width="120px"
     >
-      <el-form-item label="社交平台" prop="type">
+      <el-form-item label="社交平臺" prop="type">
         <el-select
           v-model="queryParams.type"
           class="!w-240px"
           clearable
-          placeholder="请选择社交平台"
+          placeholder="請選擇社交平臺"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -25,12 +25,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="用户昵称" prop="nickname">
+      <el-form-item label="使用者暱稱" prop="nickname">
         <el-input
           v-model="queryParams.nickname"
           class="!w-240px"
           clearable
-          placeholder="请输入用户昵称"
+          placeholder="請輸入使用者暱稱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
@@ -39,17 +39,17 @@
           v-model="queryParams.openid"
           class="!w-240px"
           clearable
-          placeholder="请输入社交 openid"
+          placeholder="請輸入社交 openid"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-placeholder="結束日期"
+          start-placeholder="開始日期"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -57,7 +57,7 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
@@ -70,14 +70,14 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="社交平台" prop="type">
+      <el-table-column align="center" label="社交平臺" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column align="center" label="社交 openid" prop="openid" />
-      <el-table-column align="center" label="用户昵称" prop="nickname" />
-      <el-table-column align="center" label="用户头像" prop="avatar">
+      <el-table-column align="center" label="使用者暱稱" prop="nickname" />
+      <el-table-column align="center" label="使用者頭像" prop="avatar">
         <template #default="{ row }">
           <el-image :src="row.avatar" class="h-30px w-30px" @click="imagePreview(row.avatar)" />
         </template>
@@ -85,14 +85,14 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        label="建立時間"
         prop="createTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        label="更新時間"
         prop="updateTime"
         width="180px"
       />
@@ -104,12 +104,12 @@
             type="primary"
             @click="openDetail(scope.row.id)"
           >
-            详情
+            詳情
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       v-model:limit="queryParams.pageSize"
       v-model:page="queryParams.pageNo"
@@ -118,7 +118,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：详情 -->
+  <!-- 表單彈窗：詳情 -->
   <SocialUserDetail ref="detailRef" />
 </template>
 
@@ -131,9 +131,9 @@ import { createImageViewer } from '@/components/ImageViewer'
 
 defineOptions({ name: 'SocialUser' })
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -142,9 +142,9 @@ const queryParams = reactive({
   nickname: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
+const queryFormRef = ref() // 搜尋的表單
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -156,13 +156,13 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
@@ -174,7 +174,7 @@ const imagePreview = (imgUrl: string) => {
   })
 }
 
-/** 详情操作 */
+/** 詳情操作 */
 const detailRef = ref()
 const openDetail = (id: number) => {
   detailRef.value.open(id)

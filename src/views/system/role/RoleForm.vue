@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="角色名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入角色名称" />
+      <el-form-item label="角色名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入角色名稱" />
       </el-form-item>
-      <el-form-item label="角色标识" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入角色标识" />
+      <el-form-item label="角色標識" prop="code">
+        <el-input v-model="formData.code" placeholder="請輸入角色標識" />
       </el-form-item>
-      <el-form-item label="显示顺序" prop="sort">
-        <el-input v-model="formData.sort" placeholder="请输入显示顺序" />
+      <el-form-item label="顯示順序" prop="sort">
+        <el-input v-model="formData.sort" placeholder="請輸入顯示順序" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" clearable placeholder="请选择状态">
+      <el-form-item label="狀態" prop="status">
+        <el-select v-model="formData.status" clearable placeholder="請選擇狀態">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -26,12 +26,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输备注" type="textarea" />
+      <el-form-item label="備註" prop="remark">
+        <el-input v-model="formData.remark" placeholder="請輸備註" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -43,13 +43,13 @@ import * as RoleApi from '@/api/system/role'
 
 defineOptions({ name: 'SystemRoleForm' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: '',
@@ -59,21 +59,21 @@ const formData = ref({
   remark: ''
 })
 const formRules = reactive({
-  name: [{ required: true, message: '角色名称不能为空', trigger: 'blur' }],
-  code: [{ required: true, message: '角色标识不能为空', trigger: 'change' }],
-  sort: [{ required: true, message: '显示顺序不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
-  remark: [{ required: false, message: '备注不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '角色名稱不能為空', trigger: 'blur' }],
+  code: [{ required: true, message: '角色標識不能為空', trigger: 'change' }],
+  sort: [{ required: true, message: '顯示順序不能為空', trigger: 'change' }],
+  status: [{ required: true, message: '狀態不能為空', trigger: 'change' }],
+  remark: [{ required: false, message: '備註不能為空', trigger: 'blur' }]
 })
-const formRef = ref() // 表单 Ref
+const formRef = ref() // 表單 Ref
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -84,7 +84,7 @@ const open = async (type: string, id?: number) => {
   }
 }
 
-/** 重置表单 */
+/** 重置表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
@@ -96,16 +96,16 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 校驗表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // 提交请求
+  // 提交請求
   formLoading.value = true
   try {
     const data = formData.value as unknown as RoleApi.RoleVO
@@ -117,7 +117,7 @@ const submitForm = async () => {
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false

@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="OAuth 2.0（SSO 单点登录)" url="https://doc.iocoder.cn/oauth2/" />
+  <doc-alert title="OAuth 2.0（SSO 單點登入)" url="https://doc.iocoder.cn/oauth2/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作欄 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="90px"
     >
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item label="使用者編號" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入用户编号"
+          placeholder="請輸入使用者編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item label="使用者型別" prop="userType">
         <el-select
           v-model="queryParams.userType"
-          placeholder="请选择用户类型"
+          placeholder="請選擇使用者型別"
           clearable
           class="!w-240px"
         >
@@ -34,17 +34,17 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户端编号" prop="clientId">
+      <el-form-item label="客戶端編號" prop="clientId">
         <el-input
           v-model="queryParams.clientId"
-          placeholder="请输入客户端编号"
+          placeholder="請輸入客戶端編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
       </el-form-item>
     </el-form>
@@ -53,23 +53,23 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="访问令牌" align="center" prop="accessToken" width="300" />
-      <el-table-column label="刷新令牌" align="center" prop="refreshToken" width="300" />
-      <el-table-column label="用户编号" align="center" prop="userId" />
-      <el-table-column label="用户类型" align="center" prop="userType">
+      <el-table-column label="訪問令牌" align="center" prop="accessToken" width="300" />
+      <el-table-column label="重新整理令牌" align="center" prop="refreshToken" width="300" />
+      <el-table-column label="使用者編號" align="center" prop="userId" />
+      <el-table-column label="使用者型別" align="center" prop="userType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
       <el-table-column
-        label="过期时间"
+        label="過期時間"
         align="center"
         prop="expiresTime"
         :formatter="dateFormatter"
         width="180"
       />
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
@@ -83,12 +83,12 @@
             @click="handleForceLogout(scope.row.accessToken)"
             v-hasPermi="['system:oauth2-token:delete']"
           >
-            强退
+            強退
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -105,12 +105,12 @@ import * as OAuth2AccessTokenApi from '@/api/system/oauth2/token'
 
 defineOptions({ name: 'SystemTokenClient' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -118,9 +118,9 @@ const queryParams = reactive({
   userType: undefined,
   clientId: null
 })
-const queryFormRef = ref() // 搜索的表单
+const queryFormRef = ref() // 搜尋的表單
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -132,27 +132,27 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重置按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 强制退出操作 */
+/** 強制退出操作 */
 const handleForceLogout = async (accessToken: string) => {
   try {
-    // 删除的二次确认
-    await message.confirm('是否要强制退出用户')
-    // 发起删除
+    // 刪除的二次確認
+    await message.confirm('是否要強制退出使用者')
+    // 發起刪除
     await OAuth2AccessTokenApi.deleteAccessToken(accessToken)
     message.success(t('common.success'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }

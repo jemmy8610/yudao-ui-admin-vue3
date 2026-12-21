@@ -1,21 +1,21 @@
 <!--
-  系统用户选择器 V2：只读输入框 + 点击弹窗选择
+  系統使用者選擇器 V2：只讀輸入框 + 點選彈窗選擇
 
-  对齐 MdVendorSelect 架构模式
+  對齊 MdVendorSelect 架構模式
 
-  交互：显示为只读 el-input，点击打开弹窗进行选择
+  互動：顯示為只讀 el-input，點選開啟彈窗進行選擇
   Props:
-    modelValue  — 绑定的用户 ID（v-model）
-    defaultCurrentUser — 默认选中当前用户
-    multiple    — 默认 false
+    modelValue  — 繫結的使用者 ID（v-model）
+    defaultCurrentUser — 預設選中當前使用者
+    multiple    — 預設 false
     disabled    — 是否禁用
-    disabledIds — 禁用的用户 ID
-    clearable   — 是否允许清空（鼠标悬停时显示清除图标）
-    placeholder — 占位文字
-    deptId      — 部门 ID
+    disabledIds — 禁用的使用者 ID
+    clearable   — 是否允許清空（滑鼠懸停時顯示清除圖示）
+    placeholder — 佔位文字
+    deptId      — 部門 ID
   Events:
     update:modelValue — v-model 更新
-    change(item | items)      — 选中用户变化时触发，传递完整 UserVO（清空时为 undefined | []）
+    change(item | items)      — 選中使用者變化時觸發，傳遞完整 UserVO（清空時為 undefined | []）
 -->
 <template>
   <div
@@ -30,10 +30,10 @@
       <template #content>
         <div v-if="selectedItems.length > 0" class="flex gap-[10px]">
           <div v-for="selectedItem in selectedItems" :key="selectedItem.id" class="leading-6">
-            <div>用户名称：{{ selectedItem.username }}</div>
-            <div>用户昵称：{{ selectedItem.nickname }}</div>
-            <div>部门：{{ (selectedItem as any).deptName || '-' }}</div>
-            <div>手机号码：{{ selectedItem.mobile || '-' }}</div>
+            <div>使用者名稱：{{ selectedItem.username }}</div>
+            <div>使用者暱稱：{{ selectedItem.nickname }}</div>
+            <div>部門：{{ (selectedItem as any).deptName || '-' }}</div>
+            <div>手機號碼：{{ selectedItem.mobile || '-' }}</div>
           </div>
         </div>
       </template>
@@ -47,7 +47,7 @@
       />
     </el-tooltip>
   </div>
-  <!-- 弹窗必须放在 div 外部，否则弹窗内的点击事件会冒泡到 div 触发 handleClick -->
+  <!-- 彈窗必須放在 div 外部，否則彈窗內的點選事件會冒泡到 div 觸發 handleClick -->
   <!-- Dialog append-to-body 即可-->
   <UserSelectDialogV2
     ref="dialogRef"
@@ -63,28 +63,28 @@ import { Search, CircleClose } from '@element-plus/icons-vue'
 import UserSelectDialogV2 from './UserSelectDialogV2.vue'
 import { useUserStoreWithOut } from '@/store/modules/user'
 
-// 组件有两个根节点（div + Dialog），Vue 不会自动继承 attrs；
-// 手动透传到外层 div，确保父组件传入的 class / style 等生效
+// 元件有兩個根節點（div + Dialog），Vue 不會自動繼承 attrs；
+// 手動透傳到外層 div，確保父元件傳入的 class / style 等生效
 const attrs = useAttrs()
 
 defineOptions({ name: 'UserSelectV2', inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: number | number[] // 绑定的用户 ID
-    defaultCurrentUser?: boolean // 默认选中当前用户
-    multiple?: boolean // 是否多选
+    modelValue?: number | number[] // 繫結的使用者 ID
+    defaultCurrentUser?: boolean // 預設選中當前使用者
+    multiple?: boolean // 是否多選
     disabled?: boolean // 是否禁用
-    disabledIds?: number[] // 禁用的用户 ID
-    clearable?: boolean // 是否允许清空
-    placeholder?: string // 占位文字
-    deptId?: number // 部门 ID
+    disabledIds?: number[] // 禁用的使用者 ID
+    clearable?: boolean // 是否允許清空
+    placeholder?: string // 佔位文字
+    deptId?: number // 部門 ID
   }>(),
   {
     defaultCurrentUser: false,
     disabled: false,
     clearable: true,
-    placeholder: '请选择用户'
+    placeholder: '請選擇使用者'
   }
 )
 
@@ -93,28 +93,28 @@ const emit = defineEmits<{
   change: [item: UserApi.UserVO | UserApi.UserVO[] | undefined]
 }>()
 
-const dialogRef = ref() // 弹窗 Ref
-const hovering = ref(false) // 鼠标是否悬停
+const dialogRef = ref() // 彈窗 Ref
+const hovering = ref(false) // 滑鼠是否懸停
 
-// ==================== 名称回显 ====================
-const selectedItems = ref<UserApi.UserVO[]>([]) // 当前选中的用户
+// ==================== 名稱回顯 ====================
+const selectedItems = ref<UserApi.UserVO[]>([]) // 當前選中的使用者
 
-/** 输入框显示文本：展示用户昵称，保持简洁 */
+/** 輸入框顯示文字：展示使用者暱稱，保持簡潔 */
 const displayLabel = computed(() => {
   return selectedItems.value.map((item) => item.nickname || item.username).join('、')
 })
 
-/** 是否显示清除图标 */
+/** 是否顯示清除圖示 */
 const showClear = computed(() => {
   return props.clearable && !props.disabled && hovering.value && props.modelValue != null
 })
 
-/** 后缀图标：悬停且有值时显示清除，否则显示搜索 */
+/** 字尾圖示：懸停且有值時顯示清除，否則顯示搜尋 */
 const suffixIcon = computed(() => {
   return showClear.value ? CircleClose : Search
 })
 
-/** 根据 ID 查询用户信息（用于编辑回显） */
+/** 根據 ID 查詢使用者資訊（用於編輯回顯） */
 const resolveItemById = async (id: number | number[] | undefined) => {
   if (id === null || id === undefined) {
     selectedItems.value = []
@@ -134,7 +134,7 @@ const resolveItemById = async (id: number | number[] | undefined) => {
   }
 }
 
-/** 监听 modelValue 变化，触发回显 */
+/** 監聽 modelValue 變化，觸發回顯 */
 watch(
   () => props.modelValue,
   (val) => {
@@ -143,14 +143,14 @@ watch(
   { deep: true, immediate: true }
 )
 
-// ==================== 点击交互 ====================
+// ==================== 點選互動 ====================
 
-/** 点击组件：清除或打开弹窗 */
+/** 點選元件：清除或開啟彈窗 */
 const handleClick = (e: MouseEvent) => {
   if (props.disabled) {
     return
   }
-  // 点击清除图标：清空选中
+  // 點選清除圖示：清空選中
   const target = e.target as HTMLElement
   if (showClear.value && target.closest('.el-input__suffix')) {
     e.stopPropagation()
@@ -164,7 +164,7 @@ const handleClick = (e: MouseEvent) => {
     }
     return
   }
-  // 打开弹窗，传入当前选中 ID 用于预选高亮
+  // 開啟彈窗，傳入當前選中 ID 用於預選高亮
   const selectedIds = props.multiple
     ? props.modelValue || []
     : props.modelValue !== null && props.modelValue !== undefined
@@ -173,7 +173,7 @@ const handleClick = (e: MouseEvent) => {
   dialogRef.value.open(selectedIds, props.disabledIds)
 }
 
-/** 弹窗选中回调 */
+/** 彈窗選中回撥 */
 const handleSelected = (rows: UserApi.UserVO[]) => {
   if (!rows || rows.length === 0) {
     return
@@ -192,7 +192,7 @@ const handleSelected = (rows: UserApi.UserVO[]) => {
   }
 }
 
-/** 检查是否有有效的预设值 */
+/** 檢查是否有有效的預設值 */
 const hasValidPresetValue = (): boolean => {
   const value = props.modelValue as any
   if (value === undefined || value === null || value === '') {
@@ -205,7 +205,7 @@ const hasValidPresetValue = (): boolean => {
 }
 
 onMounted(() => {
-  /** 默认选中当前用户 */
+  /** 預設選中當前使用者 */
   if (props.defaultCurrentUser && !hasValidPresetValue()) {
     const userStore = useUserStoreWithOut()
     const user = userStore.getUser
@@ -222,7 +222,7 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-/* :deep 用于穿透 el-input 内部元素的 cursor 样式，UnoCSS 无法直接处理组件内部 DOM */
+/* :deep 用於穿透 el-input 內部元素的 cursor 樣式，UnoCSS 無法直接處理元件內部 DOM */
 .is-select-clickable {
   :deep(.el-input__wrapper),
   :deep(.el-input__inner) {

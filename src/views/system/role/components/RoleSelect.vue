@@ -1,4 +1,4 @@
-<!-- 系统角色选择器：纯下拉，前端过滤（支持 name / code） -->
+<!-- 系統角色選擇器：純下拉，前端過濾（支援 name / code） -->
 <template>
   <el-select
     v-model="selectValue"
@@ -36,7 +36,7 @@ const props = withDefaults(
   {
     disabled: false,
     clearable: true,
-    placeholder: '请选择角色'
+    placeholder: '請選擇角色'
   }
 )
 
@@ -53,7 +53,7 @@ const selectValue = computed({
   set: (val) => emit('update:modelValue', val)
 })
 
-/** 前端过滤（name + code） */
+/** 前端過濾（name + code） */
 const handleFilter = (query: string) => {
   if (!query) {
     filteredList.value = allList.value
@@ -66,13 +66,13 @@ const handleFilter = (query: string) => {
   )
 }
 
-/** 选中变化 */
+/** 選中變化 */
 const handleChange = (val: number | undefined) => {
   const item = allList.value.find((o) => o.id === val)
   emit('change', item)
 }
 
-/** 加载角色列表 */
+/** 載入角色列表 */
 onMounted(async () => {
   allList.value = await getSimpleRoleList()
   filteredList.value = allList.value

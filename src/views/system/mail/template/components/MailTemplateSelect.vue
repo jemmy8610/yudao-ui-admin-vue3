@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { getSimpleMailTemplateList, type MailTemplateSimpleVO } from '@/api/system/mail/template'
 
-/** 邮件模板下拉选择器 */
+/** 郵件模板下拉選擇器 */
 defineOptions({ name: 'MailTemplateSelect' })
 
 withDefaults(
@@ -33,7 +33,7 @@ withDefaults(
   {
     disabled: false,
     modelValue: undefined,
-    placeholder: '请选择邮件模板'
+    placeholder: '請選擇郵件模板'
   }
 )
 

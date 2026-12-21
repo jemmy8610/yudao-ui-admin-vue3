@@ -38,7 +38,7 @@ withDefaults(
     disabled: false,
     clearable: true,
     filterable: true,
-    placeholder: '请选择部门'
+    placeholder: '請選擇部門'
   }
 )
 
@@ -46,10 +46,10 @@ const emit = defineEmits<{
   'update:modelValue': [value: number | number[] | undefined]
 }>()
 
-const deptTree = ref<Tree[]>([]) // 部门树
-const loading = ref(false) // 部门树的加载中
+const deptTree = ref<Tree[]>([]) // 部門樹
+const loading = ref(false) // 部門樹的載入中
 
-/** 选中变化 */
+/** 選中變化 */
 const handleChange = (value: unknown) => {
   if (Array.isArray(value)) {
     emit('update:modelValue', value.map(parseId).filter(isIdType))
@@ -58,7 +58,7 @@ const handleChange = (value: unknown) => {
   emit('update:modelValue', parseId(value))
 }
 
-/** 获得部门树 */
+/** 獲得部門樹 */
 const getDeptTree = async () => {
   loading.value = true
   try {

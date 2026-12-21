@@ -16,27 +16,27 @@ export interface PermissionAssignRoleDataScopeReqVO {
   dataScopeDeptIds: number[]
 }
 
-// 查询角色拥有的菜单权限
+// 查詢角色擁有的選單許可權
 export const getRoleMenuList = async (roleId: number) => {
   return await request.get({ url: '/system/permission/list-role-menus?roleId=' + roleId })
 }
 
-// 赋予角色菜单权限
+// 賦予角色選單許可權
 export const assignRoleMenu = async (data: PermissionAssignRoleMenuReqVO) => {
   return await request.post({ url: '/system/permission/assign-role-menu', data })
 }
 
-// 赋予角色数据权限
+// 賦予角色資料許可權
 export const assignRoleDataScope = async (data: PermissionAssignRoleDataScopeReqVO) => {
   return await request.post({ url: '/system/permission/assign-role-data-scope', data })
 }
 
-// 查询用户拥有的角色数组
+// 查詢使用者擁有的角色陣列
 export const getUserRoleList = async (userId: number) => {
   return await request.get({ url: '/system/permission/list-user-roles?userId=' + userId })
 }
 
-// 赋予用户角色
+// 賦予使用者角色
 export const assignUserRole = async (data: PermissionAssignUserRoleReqVO) => {
   return await request.post({ url: '/system/permission/assign-user-role', data })
 }

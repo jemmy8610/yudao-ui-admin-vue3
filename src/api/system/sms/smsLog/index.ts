@@ -26,12 +26,12 @@ export interface SmsLogVO {
   createTime: Date | null
 }
 
-// 查询短信日志列表
+// 查詢簡訊日誌列表
 export const getSmsLogPage = (params: PageParam) => {
   return request.get({ url: '/system/sms-log/page', params })
 }
 
-// 导出短信日志
+// 匯出簡訊日誌
 export const exportSmsLog = (params) => {
   return request.download({ url: '/system/sms-log/export-excel', params })
 }

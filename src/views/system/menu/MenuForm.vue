@@ -7,7 +7,7 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item label="上级菜单">
+      <el-form-item label="上級選單">
         <el-tree-select
           v-model="formData.parentId"
           :data="menuTree"
@@ -17,10 +17,10 @@
           node-key="id"
         />
       </el-form-item>
-      <el-form-item label="菜单名称" prop="name">
-        <el-input v-model="formData.name" clearable placeholder="请输入菜单名称" />
+      <el-form-item label="選單名稱" prop="name">
+        <el-input v-model="formData.name" clearable placeholder="請輸入選單名稱" />
       </el-form-item>
-      <el-form-item label="菜单类型" prop="type">
+      <el-form-item label="選單型別" prop="type">
         <el-radio-group v-model="formData.type">
           <el-radio-button
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MENU_TYPE)"
@@ -31,37 +31,37 @@
           </el-radio-button>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="菜单图标">
+      <el-form-item v-if="formData.type !== 3" label="選單圖示">
         <IconSelect v-model="formData.icon" clearable />
       </el-form-item>
       <el-form-item v-if="formData.type !== 3" label="路由地址" prop="path">
         <template #label>
           <Tooltip
-            message="访问的路由地址，如：`user`。如需外网地址时，则以 `http(s)://` 开头"
+            message="訪問的路由地址，如：`user`。如需外網地址時，則以 `http(s)://` 開頭"
             title="路由地址"
           />
         </template>
-        <el-input v-model="formData.path" clearable placeholder="请输入路由地址" />
+        <el-input v-model="formData.path" clearable placeholder="請輸入路由地址" />
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="组件地址" prop="component">
-        <el-input v-model="formData.component" clearable placeholder="例如说：system/user/index" />
+      <el-form-item v-if="formData.type === 2" label="元件地址" prop="component">
+        <el-input v-model="formData.component" clearable placeholder="例如說：system/user/index" />
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="组件名字" prop="componentName">
-        <el-input v-model="formData.componentName" clearable placeholder="例如说：SystemUser" />
+      <el-form-item v-if="formData.type === 2" label="元件名字" prop="componentName">
+        <el-input v-model="formData.componentName" clearable placeholder="例如說：SystemUser" />
       </el-form-item>
-      <el-form-item v-if="formData.type !== 1" label="权限标识" prop="permission">
+      <el-form-item v-if="formData.type !== 1" label="許可權標識" prop="permission">
         <template #label>
           <Tooltip
-            message="Controller 方法上的权限字符，如：@PreAuthorize(`@ss.hasPermission('system:user:list')`)"
-            title="权限标识"
+            message="Controller 方法上的許可權字元，如：@PreAuthorize(`@ss.hasPermission('system:user:list')`)"
+            title="許可權標識"
           />
         </template>
-        <el-input v-model="formData.permission" clearable placeholder="请输入权限标识" />
+        <el-input v-model="formData.permission" clearable placeholder="請輸入許可權標識" />
       </el-form-item>
-      <el-form-item label="显示排序" prop="sort">
+      <el-form-item label="顯示排序" prop="sort">
         <el-input-number v-model="formData.sort" :min="0" clearable controls-position="right" />
       </el-form-item>
-      <el-form-item label="菜单状态" prop="status">
+      <el-form-item label="選單狀態" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -72,42 +72,42 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="显示状态" prop="visible">
+      <el-form-item v-if="formData.type !== 3" label="顯示狀態" prop="visible">
         <template #label>
-          <Tooltip message="选择隐藏时，路由将不会出现在侧边栏，但仍然可以访问" title="显示状态" />
+          <Tooltip message="選擇隱藏時，路由將不會出現在側邊欄，但仍然可以訪問" title="顯示狀態" />
         </template>
         <el-radio-group v-model="formData.visible">
-          <el-radio key="true" :value="true" border>显示</el-radio>
-          <el-radio key="false" :value="false" border>隐藏</el-radio>
+          <el-radio key="true" :value="true" border>顯示</el-radio>
+          <el-radio key="false" :value="false" border>隱藏</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="总是显示" prop="alwaysShow">
+      <el-form-item v-if="formData.type !== 3" label="總是顯示" prop="alwaysShow">
         <template #label>
           <Tooltip
-            message="选择不是时，当该菜单只有一个子菜单时，不展示自己，直接展示子菜单"
-            title="总是显示"
+            message="選擇不是時，當該選單隻有一個子選單時，不展示自己，直接展示子選單"
+            title="總是顯示"
           />
         </template>
         <el-radio-group v-model="formData.alwaysShow">
-          <el-radio key="true" :value="true" border>总是</el-radio>
+          <el-radio key="true" :value="true" border>總是</el-radio>
           <el-radio key="false" :value="false" border>不是</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="缓存状态" prop="keepAlive">
+      <el-form-item v-if="formData.type === 2" label="快取狀態" prop="keepAlive">
         <template #label>
           <Tooltip
-            message="选择缓存时，则会被 `keep-alive` 缓存，必须填写「组件名称」字段"
-            title="缓存状态"
+            message="選擇快取時，則會被 `keep-alive` 快取，必須填寫「元件名稱」欄位"
+            title="快取狀態"
           />
         </template>
         <el-radio-group v-model="formData.keepAlive">
-          <el-radio key="true" :value="true" border>缓存</el-radio>
-          <el-radio key="false" :value="false" border>不缓存</el-radio>
+          <el-radio key="true" :value="true" border>快取</el-radio>
+          <el-radio key="false" :value="false" border>不快取</el-radio>
         </el-radio-group>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -122,13 +122,13 @@ import { defaultProps, handleTree } from '@/utils/tree'
 defineOptions({ name: 'SystemMenuForm' })
 
 const { wsCache } = useCache()
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: '',
@@ -146,15 +146,15 @@ const formData = ref({
   alwaysShow: true
 })
 const formRules = reactive({
-  name: [{ required: true, message: '菜单名称不能为空', trigger: 'blur' }],
-  type: [{ required: true, message: '菜单类型不能为空', trigger: 'blur' }],
-  sort: [{ required: true, message: '菜单顺序不能为空', trigger: 'blur' }],
-  path: [{ required: true, message: '路由地址不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '選單名稱不能為空', trigger: 'blur' }],
+  type: [{ required: true, message: '選單型別不能為空', trigger: 'blur' }],
+  sort: [{ required: true, message: '選單順序不能為空', trigger: 'blur' }],
+  path: [{ required: true, message: '路由地址不能為空', trigger: 'blur' }],
+  status: [{ required: true, message: '狀態不能為空', trigger: 'blur' }]
 })
-const formRef = ref() // 表单 Ref
+const formRef = ref() // 表單 Ref
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (type: string, id?: number, parentId?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
@@ -163,7 +163,7 @@ const open = async (type: string, id?: number, parentId?: number) => {
   if (parentId) {
     formData.value.parentId = parentId
   }
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -172,19 +172,19 @@ const open = async (type: string, id?: number, parentId?: number) => {
       formLoading.value = false
     }
   }
-  // 获得菜单列表
+  // 獲得選單列表
   await getTree()
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 校驗表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // 提交请求
+  // 提交請求
   formLoading.value = true
   try {
     if (
@@ -193,10 +193,10 @@ const submitForm = async () => {
     ) {
       if (!isExternal(formData.value.path)) {
         if (formData.value.parentId === 0 && formData.value.path.charAt(0) !== '/') {
-          message.error('路径必须以 / 开头')
+          message.error('路徑必須以 / 開頭')
           return
         } else if (formData.value.parentId !== 0 && formData.value.path.charAt(0) === '/') {
-          message.error('路径不能以 / 开头')
+          message.error('路徑不能以 / 開頭')
           return
         }
       }
@@ -210,26 +210,26 @@ const submitForm = async () => {
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
-    // 清空，从而触发刷新
+    // 清空，從而觸發重新整理
     wsCache.delete(CACHE_KEY.ROLE_ROUTERS)
   }
 }
 
-/** 获取下拉框[上级菜单]的数据  */
-const menuTree = ref<Tree[]>([]) // 树形结构
+/** 獲取下拉框[上級選單]的資料  */
+const menuTree = ref<Tree[]>([]) // 樹形結構
 const getTree = async () => {
   menuTree.value = []
   const res = await MenuApi.getSimpleMenusList()
-  let menu: Tree = { id: 0, name: '主类目', children: [] }
+  let menu: Tree = { id: 0, name: '主類目', children: [] }
   menu.children = handleTree(res)
   menuTree.value.push(menu)
 }
 
-/** 重置表单 */
+/** 重置表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
@@ -250,7 +250,7 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-/** 判断 path 是不是外部的 HTTP 等链接 */
+/** 判斷 path 是不是外部的 HTTP 等連結 */
 const isExternal = (path: string) => {
   return /^(https?:|mailto:|tel:)/.test(path)
 }

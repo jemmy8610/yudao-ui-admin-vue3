@@ -18,17 +18,17 @@ export interface UserVO {
   createTime: Date
 }
 
-// 获取用户精简信息列表
+// 獲取使用者精簡資訊列表
 export const getSimpleUserList = (): Promise<UserVO[]> => {
   return request.get({ url: '/system/user/simple-list' })
 }
 
-// 按用户编号查询用户精简信息（点头像弹名片）
+// 按使用者編號查詢使用者精簡資訊（點頭像彈名片）
 export const getSimpleUser = (id: number | string) => {
   return request.get<UserVO>({ url: '/system/user/get-simple', params: { id } })
 }
 
-// 按昵称模糊搜索用户（加好友）
+// 按暱稱模糊搜尋使用者（加好友）
 export const getSimpleUserListByNickname = (nickname: string) => {
   return request.get<UserVO[]>({
     url: '/system/user/list-by-nickname',
@@ -36,52 +36,52 @@ export const getSimpleUserListByNickname = (nickname: string) => {
   })
 }
 
-// 查询用户管理列表
+// 查詢使用者管理列表
 export const getUserPage = (params: PageParam) => {
   return request.get({ url: '/system/user/page', params })
 }
 
-// 查询用户管理列表
+// 查詢使用者管理列表
 export const getUserList = (ids: number[]) => {
   return request.get({ url: '/system/user/list', params: { ids: ids.join(',') } })
 }
 
-// 查询用户详情
+// 查詢使用者詳情
 export const getUser = (id: number) => {
   return request.get({ url: '/system/user/get?id=' + id })
 }
 
-// 新增用户
+// 新增使用者
 export const createUser = (data: UserVO) => {
   return request.post({ url: '/system/user/create', data })
 }
 
-// 修改用户
+// 修改使用者
 export const updateUser = (data: UserVO) => {
   return request.put({ url: '/system/user/update', data })
 }
 
-// 删除用户
+// 刪除使用者
 export const deleteUser = (id: number) => {
   return request.delete({ url: '/system/user/delete?id=' + id })
 }
 
-// 批量删除用户
+// 批次刪除使用者
 export const deleteUserList = (ids: number[]) => {
   return request.delete({ url: '/system/user/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 导出用户
+// 匯出使用者
 export const exportUser = (params: any) => {
   return request.download({ url: '/system/user/export-excel', params })
 }
 
-// 下载用户导入模板
+// 下載使用者匯入模板
 export const importUserTemplate = () => {
   return request.download({ url: '/system/user/get-import-template' })
 }
 
-// 用户密码重置
+// 使用者密碼重置
 export const resetUserPassword = (id: number, password: string) => {
   const data = {
     id,
@@ -90,7 +90,7 @@ export const resetUserPassword = (id: number, password: string) => {
   return request.put({ url: '/system/user/update-password', data: data })
 }
 
-// 用户状态修改
+// 使用者狀態修改
 export const updateUserStatus = (id: number, status: number) => {
   const data = {
     id,

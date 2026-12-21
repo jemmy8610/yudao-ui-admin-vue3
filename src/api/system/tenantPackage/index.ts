@@ -12,32 +12,32 @@ export interface TenantPackageVO {
   createTime: Date
 }
 
-// 查询租户套餐列表
+// 查詢租戶套餐列表
 export const getTenantPackagePage = (params: PageParam) => {
   return request.get({ url: '/system/tenant-package/page', params })
 }
 
-// 获得租户
+// 獲得租戶
 export const getTenantPackage = (id: number) => {
   return request.get({ url: '/system/tenant-package/get?id=' + id })
 }
 
-// 新增租户套餐
+// 新增租戶套餐
 export const createTenantPackage = (data: TenantPackageVO) => {
   return request.post({ url: '/system/tenant-package/create', data })
 }
 
-// 修改租户套餐
+// 修改租戶套餐
 export const updateTenantPackage = (data: TenantPackageVO) => {
   return request.put({ url: '/system/tenant-package/update', data })
 }
 
-// 删除租户套餐
+// 刪除租戶套餐
 export const deleteTenantPackage = (id: number) => {
   return request.delete({ url: '/system/tenant-package/delete?id=' + id })
 }
 
-// 批量删除租户套餐
+// 批次刪除租戶套餐
 export const deleteTenantPackageList = (ids: number[]) => {
   return request.delete({
     url: '/system/tenant-package/delete-list',
@@ -45,7 +45,7 @@ export const deleteTenantPackageList = (ids: number[]) => {
   })
 }
 
-// 获取租户套餐精简信息列表
+// 獲取租戶套餐精簡資訊列表
 export const getTenantPackageList = () => {
   return request.get({ url: '/system/tenant-package/simple-list' })
 }

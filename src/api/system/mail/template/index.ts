@@ -25,36 +25,36 @@ export interface MailTemplateSimpleVO {
   code: string
 }
 
-// 查询邮件模版精简列表
+// 查詢郵件模版精簡列表
 export const getSimpleMailTemplateList = async () => {
   return await request.get({ url: '/system/mail-template/simple-list' })
 }
-// 查询邮件模版列表
+// 查詢郵件模版列表
 export const getMailTemplatePage = async (params: PageParam) => {
   return await request.get({ url: '/system/mail-template/page', params })
 }
 
-// 查询邮件模版详情
+// 查詢郵件模版詳情
 export const getMailTemplate = async (id: number) => {
   return await request.get({ url: '/system/mail-template/get?id=' + id })
 }
 
-// 新增邮件模版
+// 新增郵件模版
 export const createMailTemplate = async (data: MailTemplateVO) => {
   return await request.post({ url: '/system/mail-template/create', data })
 }
 
-// 修改邮件模版
+// 修改郵件模版
 export const updateMailTemplate = async (data: MailTemplateVO) => {
   return await request.put({ url: '/system/mail-template/update', data })
 }
 
-// 删除邮件模版
+// 刪除郵件模版
 export const deleteMailTemplate = async (id: number) => {
   return await request.delete({ url: '/system/mail-template/delete?id=' + id })
 }
 
-// 批量删除邮件模版
+// 批次刪除郵件模版
 export const deleteMailTemplateList = async (ids: number[]) => {
   return await request.delete({
     url: '/system/mail-template/delete-list',
@@ -62,7 +62,7 @@ export const deleteMailTemplateList = async (ids: number[]) => {
   })
 }
 
-// 发送邮件
+// 傳送郵件
 export const sendMail = (data: MailSendReqVO) => {
   return request.post({ url: '/system/mail-template/send-mail', data })
 }

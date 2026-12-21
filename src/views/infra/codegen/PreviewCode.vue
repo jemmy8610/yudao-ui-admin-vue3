@@ -59,13 +59,21 @@ import { useClipboard } from '@vueuse/core'
 import { handleTree2 } from '@/utils/tree'
 import * as CodegenApi from '@/api/infra/codegen'
 
-import hljs from 'highlight.js' // 导入代码高亮文件
+import hljs from 'highlight.js/lib/core' // 按需导入代码高亮核心，避免引入全量语言包
 import 'highlight.js/styles/github.css' // 导入代码高亮样式
 import java from 'highlight.js/lib/languages/java'
-import xml from 'highlight.js/lib/languages/java'
+import xml from 'highlight.js/lib/languages/xml'
 import javascript from 'highlight.js/lib/languages/javascript'
 import sql from 'highlight.js/lib/languages/sql'
 import typescript from 'highlight.js/lib/languages/typescript'
+
+hljs.registerLanguage('java', java)
+hljs.registerLanguage('xml', xml)
+hljs.registerLanguage('html', xml)
+hljs.registerLanguage('vue', xml)
+hljs.registerLanguage('javascript', javascript)
+hljs.registerLanguage('sql', sql)
+hljs.registerLanguage('typescript', typescript)
 
 defineOptions({ name: 'InfraCodegenPreviewCode' })
 
@@ -196,21 +204,11 @@ const copy = async (text: string) => {
  */
 const highlightedCode = (item) => {
   const language = item.filePath.substring(item.filePath.lastIndexOf('.') + 1)
-  const result = hljs.highlight(language, item.code || '', true)
+  const result = hljs.getLanguage(language)
+    ? hljs.highlight(item.code || '', { language, ignoreIllegals: true })
+    : hljs.highlightAuto(item.code || '')
   return result.value || '&nbsp;'
 }
-
-/** 初始化 **/
-onMounted(async () => {
-  // 注册代码高亮的各种语言
-  hljs.registerLanguage('java', java)
-  hljs.registerLanguage('xml', xml)
-  hljs.registerLanguage('html', xml)
-  hljs.registerLanguage('vue', xml)
-  hljs.registerLanguage('javascript', javascript)
-  hljs.registerLanguage('sql', sql)
-  hljs.registerLanguage('typescript', typescript)
-})
 </script>
 <style lang="scss">
 .app-infra-codegen-preview-container {

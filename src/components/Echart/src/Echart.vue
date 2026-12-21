@@ -418,7 +418,7 @@ defineExpose({ chart: computed(() => chartInstance.value) })
 
 onActivated(() => {
   if (echartRef) {
-    echartRef.resize()
+    requestAnimationFrame(() => echartRef?.resize())
   }
 })
 </script>
