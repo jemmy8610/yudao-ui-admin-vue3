@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 滚动文件json
+ * @Descripttion: 滾動檔案json
  * @version:
  * @Author: qianlishi
  * @Date: 2021-08-29 07:00:00
@@ -10,31 +10,31 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetMarquee = {
   code: 'widget-marquee',
   type: 'text',
-  tabName: '文本栏',
-  label: '滚动文本',
+  tabName: '文字欄',
+  label: '滾動文字',
   icon: 'iconhengxiangwenzi',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '跑马灯'
+        value: '跑馬燈'
       },
       {
         type: 'el-input-text',
-        label: '文本内容',
+        label: '文字內容',
         name: 'text',
         required: false,
         placeholder: '',
-        value: '滚动文本'
+        value: '滾動文字'
       },
       {
         type: 'el-input-text',
-        label: '拼接内容',
+        label: '拼接內容',
         name: 'joinText',
         required: false,
         placeholder: '',
@@ -42,7 +42,7 @@ export const widgetMarquee = {
       },
       {
         type: 'el-input-number',
-        label: '字体字号',
+        label: '字型字號',
         name: 'fontSize',
         required: false,
         placeholder: '',
@@ -50,7 +50,7 @@ export const widgetMarquee = {
       },
       {
         type: 'vue-color',
-        label: '字体颜色',
+        label: '字型顏色',
         name: 'color',
         required: false,
         placeholder: '',
@@ -58,7 +58,7 @@ export const widgetMarquee = {
       },
       {
         type: 'el-input-number',
-        label: '字体间距',
+        label: '字型間距',
         name: 'letterSpacing',
         required: false,
         placeholder: '',
@@ -66,7 +66,7 @@ export const widgetMarquee = {
       },
       {
         type: 'vue-color',
-        label: '字体背景',
+        label: '字型背景',
         name: 'background',
         required: false,
         placeholder: '',
@@ -74,24 +74,24 @@ export const widgetMarquee = {
       },
       {
         type: 'el-select',
-        label: '文字粗细',
+        label: '文字粗細',
         name: 'fontWeight',
         required: false,
         placeholder: '',
         selectOptions: [
           { code: 'normal', name: '正常' },
-          { code: 'bold', name: '粗体' },
-          { code: 'bolder', name: '特粗体' },
-          { code: 'lighter', name: '细体' }
+          { code: 'bold', name: '粗體' },
+          { code: 'bolder', name: '特粗體' },
+          { code: 'lighter', name: '細體' }
         ],
         value: 'normal'
       }
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -99,18 +99,18 @@ export const widgetMarquee = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -118,13 +118,13 @@ export const widgetMarquee = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
-        value: '文本框'
+        value: '文字框'
       },
       {
         type: 'dycustComponents',
@@ -139,11 +139,11 @@ export const widgetMarquee = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -151,7 +151,7 @@ export const widgetMarquee = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -159,10 +159,10 @@ export const widgetMarquee = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 100
       },
       {
@@ -170,7 +170,7 @@ export const widgetMarquee = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 40
       }
     ]

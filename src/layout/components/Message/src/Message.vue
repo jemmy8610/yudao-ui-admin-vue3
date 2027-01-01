@@ -11,25 +11,25 @@ const { t } = useI18n()
 const { push } = useRouter()
 const userStore = useUserStoreWithOut()
 const activeName = ref('notice')
-const unreadCount = ref(0) // 未读消息数量
-const list = ref<any[]>([]) // 消息列表
+const unreadCount = ref(0) // 未讀訊息數量
+const list = ref<any[]>([]) // 訊息列表
 let unreadCountTimer: ReturnType<typeof setInterval> | undefined
 
-// 获得消息列表
+// 獲得訊息列表
 const getList = async () => {
   list.value = await NotifyMessageApi.getUnreadNotifyMessageList()
-  // 强制设置 unreadCount 为 0，避免小红点因为轮询太慢，不消除
+  // 強制設定 unreadCount 為 0，避免小紅點因為輪詢太慢，不消除
   unreadCount.value = 0
 }
 
-// 获得未读消息数
+// 獲得未讀訊息數
 const getUnreadCount = async () => {
   NotifyMessageApi.getUnreadNotifyMessageCount().then((data) => {
     unreadCount.value = data
   })
 }
 
-// 跳转我的站内信
+// 跳轉我的站內信
 const goMyList = () => {
   push({
     name: 'MyNotifyMessage'
@@ -38,9 +38,9 @@ const goMyList = () => {
 
 // ========== 初始化 =========
 onMounted(() => {
-  // 首次加载小红点
+  // 首次載入小紅點
   getUnreadCount()
-  // 轮询刷新小红点
+  // 輪詢重新整理小紅點
   unreadCountTimer = setInterval(
     () => {
       if (userStore.getIsSetUser) {
@@ -62,10 +62,10 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="message">
-    <!-- 弹层开始打开（before-enter）时刷新列表：鼠标点击与键盘 Enter / Space 打开均只请求一次 -->
+    <!-- 彈層開始開啟（before-enter）時重新整理列表：滑鼠點選與鍵盤 Enter / Space 開啟均只請求一次 -->
     <ElPopover :width="400" placement="bottom" trigger="click" @before-enter="getList">
       <template #reference>
-        <!-- 原生 button 作为触发器，可键盘聚焦并带可访问名称 -->
+        <!-- 原生 button 作為觸發器，可鍵盤聚焦並帶可存取名稱 -->
         <button :aria-label="t('layout.message')" class="message-trigger" type="button">
           <ElBadge :is-dot="unreadCount > 0" class="item">
             <Icon :size="18" class="cursor-pointer" icon="ep:bell" :color="color" />
@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
         </button>
       </template>
       <ElTabs v-model="activeName">
-        <ElTabPane label="我的站内信" name="notice">
+        <ElTabPane label="我的站內信" name="notice">
           <el-scrollbar class="message-list">
             <template v-for="item in list" :key="item.id">
               <div class="message-item">
@@ -94,18 +94,18 @@ onBeforeUnmount(() => {
       <!-- 更多 -->
       <div style="margin-top: 10px; text-align: right">
         <el-button type="primary" @click="goMyList">
-          <Icon icon="ep:view" class="mr-1px" /> 查看全部
+          <Icon icon="ep:view" class="mr-1px" /> 檢視全部
         </el-button>
       </div>
     </ElPopover>
   </div>
 </template>
 <style lang="scss" scoped>
-// 铃铛对齐修复：
-// DOM 链路 div.message > ElPopover > ElBadge(inline-block) > Icon
-// 默认 ElBadge 是 inline-block，在父 flex 容器里按 baseline 对齐，导致图标比其他 ElIcon 视觉偏下 1-2px
-// 解法：让 .message 本身变 flex-center 容器，且穿透设置内部 .el-badge 也为 flex-center
-// 这样从父到子整条链路都走几何中心对齐，不再受 inline-block baseline 影响
+// 鈴鐺對齊修復：
+// DOM 鏈路 div.message > ElPopover > ElBadge(inline-block) > Icon
+// 預設 ElBadge 是 inline-block，在父 flex 容器裡按 baseline 對齊，導致圖示比其他 ElIcon 視覺偏下 1-2px
+// 解法：讓 .message 本身變 flex-center 容器，且穿透設定內部 .el-badge 也為 flex-center
+// 這樣從父到子整條鏈路都走幾何中心對齊，不再受 inline-block baseline 影響
 .message {
   display: flex;
   align-items: center;
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   }
 }
 
-// 触发器原生 button：重置默认样式并沿用 flex 居中，保留 focus outline
+// 觸發器原生 button：重設預設樣式並沿用 flex 居中，保留 focus outline
 :where(.message-trigger) {
   display: flex;
   padding: 0;

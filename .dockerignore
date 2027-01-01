@@ -1,5 +1,5 @@
-# Dockerfile.dev 只需要依赖清单与 workspace 配置；
-# 源码、.env*、node_modules、构建产物、.git、output 等一律不进入构建上下文
+# Dockerfile.dev 只需要依賴清單與 workspace 配置；
+# 原始碼、.env*、node_modules、構建產物、.git、output 等一律不進入構建上下文
 *
 !package.json
 !pnpm-lock.yaml

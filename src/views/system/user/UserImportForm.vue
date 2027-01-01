@@ -29,7 +29,7 @@
             type="primary"
             @click="importTemplate"
           >
-            下載模板
+            下載範本
           </el-link>
         </div>
       </template>
@@ -117,9 +117,9 @@ const submitFormError = (): void => {
   formLoading.value = false
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = async (): Promise<void> => {
-  // 重置上傳狀態和檔案
+  // 重設上傳狀態和檔案
   formLoading.value = false
   await nextTick()
   uploadRef.value?.clearFiles()
@@ -130,9 +130,9 @@ const handleExceed = (): void => {
   message.error('最多隻能上傳一個檔案！')
 }
 
-/** 下載模板操作 */
+/** 下載範本操作 */
 const importTemplate = async () => {
   const res = await UserApi.importUserTemplate()
-  download.excel(res, '使用者匯入模版.xls')
+  download.excel(res, '使用者匯入範本.xls')
 }
 </script>

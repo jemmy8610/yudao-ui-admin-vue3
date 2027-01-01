@@ -1,7 +1,7 @@
 <template>
   <doc-alert title="站內信配置" url="https://doc.iocoder.cn/notify/" />
 
-  <!-- 搜尋工作欄 -->
+  <!-- 搜尋工作列 -->
   <ContentWrap>
     <el-form
       class="-mb-15px"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="模板名稱" prop="name">
+      <el-form-item label="範本名稱" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="請輸入模板名稱"
+          placeholder="請輸入範本名稱"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="模板編號" prop="code">
+      <el-form-item label="範本編號" prop="code">
         <el-input
           v-model="queryParams.code"
-          placeholder="請輸入模版編碼"
+          placeholder="請輸入範本編碼"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -56,7 +56,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="primary"
           plain
@@ -83,14 +83,14 @@
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
       <el-table-column
-        label="模板編碼"
+        label="範本編碼"
         align="center"
         prop="code"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板名稱"
+        label="範本名稱"
         align="center"
         prop="name"
         width="120"
@@ -103,7 +103,7 @@
       </el-table-column>
       <el-table-column label="傳送人名稱" align="center" prop="nickname" />
       <el-table-column
-        label="模板內容"
+        label="範本內容"
         align="center"
         prop="content"
         width="200"
@@ -208,7 +208,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

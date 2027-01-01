@@ -1,136 +1,94 @@
-<template>
-  <div class="h-100vh w-100vw overflow-hidden bg-[var(--el-bg-color-page)]">
-    <!-- 加载中 -->
-    <div
-      v-if="state === 'loading'"
-      class="flex wh-full items-center justify-center"
-      v-loading="true"
-    ></div>
-
-    <!-- 链接失效或出错 -->
-    <div v-else-if="state === 'invalid'" class="flex wh-full items-center justify-center">
-      <el-result icon="warning" title="链接无法访问" :sub-title="errorMessage">
-        <template #extra>
-          <el-button type="primary" @click="init">重新访问</el-button>
-        </template>
-      </el-result>
-    </div>
-
-    <!-- 输入分享码 -->
-    <div v-else-if="state === 'password'" class="flex wh-full items-center justify-center">
-      <el-card class="w-360px" shadow="never">
-        <div class="mb-20px text-center text-18px font-600 text-[var(--el-text-color-primary)]">
-          {{ info?.reportName || '报表分享' }}
-        </div>
-        <el-alert
-          v-if="passwordNotice"
-          class="mb-12px"
-          type="warning"
-          :closable="false"
-          show-icon
-          :title="passwordNotice"
-        />
-        <el-form @submit.prevent="handleVerify">
-          <el-form-item label="分享码">
-            <el-input v-model="password" maxlength="10" placeholder="请输入分享码" clearable />
-          </el-form-item>
-          <el-button type="primary" class="w-full" :loading="verifying" @click="handleVerify">
-            查看报表
-          </el-button>
-        </el-form>
-      </el-card>
-    </div>
-
-    <!-- 报表内容：按报表类型渲染大屏或 Excel 查看器 -->
-    <template v-else-if="state === 'ready'">
-      <DashboardViewer
-        v-if="info?.reportType === AJ_REPORT_TYPE.DASHBOARD"
-        :key="viewerKey"
-        :share-token="accessToken"
-      />
-      <ExcelViewer
-        v-else
-        :share-token="accessToken"
-        :file-name="info?.reportName"
-        :refresh-token="refreshAccessToken"
-      />
-    </template>
-  </div>
-</template>
+<!-- 報表分享訪問頁 -->
 <script lang="ts" setup>
-import * as ShareAccessApi from '@/api/report/ajreport/share/access'
+import type { AjShareInfoRespVO, AjShareVerifyRespVO } from '@/api/report/ajreport/share/access'
+
 import {
-  setShareAccessToken,
-  setShareAccessRejectedHandler
-} from '../../dashboard/components/core/data/shareAccess'
+  NETWORK_ERROR_CODE,
+  getShareAccessInfo,
+  getShareDashboard,
+  getShareDocument,
+  getSharePrint,
+  verifyShareAccess
+} from '@/api/report/ajreport/share/access'
+import { AJ_REPORT_TYPE } from '@/utils/constants'
 import {
-  AJ_REPORT_TYPE,
   AJ_SHARE_TOKEN_MAX_RETRY,
   getShareTokenRefreshDelay,
   getShareTokenRetryDelay
-} from '../../utils/constants'
+} from '@/views/report/ajreport/utils'
+
+import {
+  setShareAccessToken,
+  setShareAccessRejectedHandler
+} from '../../dashboard/components/core/data/share-access'
 
 defineOptions({ name: 'ReportAjShareLink' })
 
-// 两个查看器体积大，只在通过校验后按类型加载
+// 各檢視器體積大，只在透過校驗後按型別載入
 const DashboardViewer = defineAsyncComponent(() => import('../../dashboard/viewer/index.vue'))
-const ExcelViewer = defineAsyncComponent(() => import('../../excel/viewer/index.vue'))
+const ExcelViewer = defineAsyncComponent(() => import('../../document/excel/viewer/index.vue'))
+const WordViewer = defineAsyncComponent(() => import('../../document/word/viewer/index.vue'))
+const PdfViewer = defineAsyncComponent(() => import('../../document/pdf/viewer/index.vue'))
+const PrintViewer = defineAsyncComponent(() => import('../../print/viewer/index.vue'))
 
-const route = useRoute() // 路由
-const message = useMessage() // 消息弹窗
+const route = useRoute()
+const message = useMessage()
 
-/** 访问令牌在 sessionStorage 里的键前缀；只存短时令牌和到期时刻，不存分享码 */
-const STORAGE_KEY_PREFIX = 'ajreport:share-access:'
-const state = ref<'loading' | 'invalid' | 'password' | 'ready'>('loading') // 页面状态：加载中、失效、输分享码、展示报表
-const errorMessage = ref('分享链接已失效') // 失效页的说明
-const passwordNotice = ref('') // 回到输码页时的说明，例如「访问时间已到」
-const info = ref<ShareAccessApi.AjShareAccessInfoVO>() // 分享信息：报表名称、类型、是否需要分享码
-const password = ref('') // 只保存在内存里，用于令牌到期前续期；刷新页面后不保留
-const verifying = ref(false) // 校验分享码中
-const accessToken = ref('') // 当前访问令牌，传给查看器
-const viewerKey = ref(0) // 大屏查看器的 key：重新校验后重建
-let tokenExpiresAt = 0 // 当前访问令牌的到期时刻（毫秒）
-let refreshTimer: ReturnType<typeof setTimeout> | undefined // 续期定时器
-let retryCount = 0 // 本次续期遇到临时错误后已重试的次数，换到新令牌后清零
-let disposed = false // 页面已离开：之后返回的请求不再替换令牌、安排续期
+const STORAGE_KEY_PREFIX = 'ajreport:share-access:' // 訪問令牌的 sessionStorage 鍵字首；只存短時令牌和到期時刻，不存分享碼
+const state = ref<'loading' | 'invalid' | 'password' | 'ready'>('loading') // 頁面狀態：載入中、失效、輸分享碼、展示報表
+const errorMessage = ref('分享連結已失效') // 失效頁的說明
+const passwordNotice = ref('') // 回到輸碼頁時的說明，例如「訪問時間已到」
+const info = ref<AjShareInfoRespVO>() // 分享資訊：報表名稱、型別、是否需要分享碼
+const password = ref('') // 只儲存在記憶體裡，用於令牌到期前續期；重新整理頁面後不保留
+const verifying = ref(false)
+const accessToken = ref('') // 當前訪問令牌，傳給檢視器
+const viewerKey = ref(0) // 大屏檢視器的 key：重新校驗後重建
+let tokenExpiresAt = 0 // 當前訪問令牌的到期時刻（毫秒）
+let refreshTimer: ReturnType<typeof setTimeout> | undefined // 續期定時器
+let retryCount = 0 // 本次續期遇到臨時錯誤後已重試的次數，換到新令牌後清零
+let disposed = false // 頁面已離開：之後返回的請求不再替換令牌、安排續期
 
-const shareCode = computed(() => String(route.params.shareCode || '')) // 分享编码，取自路由
-const isDashboard = computed(() => info.value?.reportType === AJ_REPORT_TYPE.DASHBOARD) // 是否大屏
-/** 能自动续期：没有分享码的分享，或页面内存里还有本次输入的分享码 */
-const canRenew = computed(() => !info.value?.passwordRequired || !!password.value)
+const shareCode = computed(() => String(route.params.shareCode || '')) // 分享編碼，取自路由
+const isDashboard = computed(() => info.value?.reportType === AJ_REPORT_TYPE.DASHBOARD)
+const canRenew = computed(() => !info.value?.passwordRequired || !!password.value) // 能自動續期：沒有分享碼的分享，或頁面記憶體裡還有本次輸入的分享碼
 
-// ========== 令牌的 sessionStorage 暂存（刷新页面时在令牌有效期内免输分享码） ==========
+// ========== 令牌的 sessionStorage 暫存（重新整理頁面時在令牌有效期內免輸分享碼） ==========
 
-/** 当前分享在 sessionStorage 里的键 */
-const storageKey = () => STORAGE_KEY_PREFIX + shareCode.value
+/** 當前分享在 sessionStorage 裡的鍵 */
+function storageKey() {
+  return STORAGE_KEY_PREFIX + shareCode.value
+}
 
-/** 暂存当前访问令牌和到期时刻 */
-const saveStoredToken = () => {
+/** 暫存當前訪問令牌和到期時刻 */
+function saveStoredToken() {
   try {
     sessionStorage.setItem(
       storageKey(),
       JSON.stringify({ accessToken: accessToken.value, expiresAt: tokenExpiresAt })
     )
   } catch {
-    // 存储不可用（隐私模式等）时只是刷新后要重新输入分享码
+    // 儲存不可用（隱私模式等）時只是重新整理後要重新輸入分享碼
   }
 }
 
-/** 读取暂存的访问令牌；没有或内容损坏时返回 undefined */
-const loadStoredToken = (): { accessToken: string; expiresAt: number } | undefined => {
+/** 讀取暫存的訪問令牌；沒有或內容損壞時返回 undefined */
+function loadStoredToken(): { accessToken: string; expiresAt: number } | undefined {
   try {
     const stored = JSON.parse(sessionStorage.getItem(storageKey()) || 'null')
     if (stored && typeof stored.accessToken === 'string' && Number(stored.expiresAt) > 0) {
-      return { accessToken: stored.accessToken, expiresAt: Number(stored.expiresAt) }
+      return {
+        accessToken: stored.accessToken,
+        expiresAt: Number(stored.expiresAt)
+      }
     }
   } catch {
-    // 内容损坏按没有处理
+    // 內容損壞按沒有處理
   }
   return undefined
 }
 
-/** 清除暂存的访问令牌 */
-const clearStoredToken = () => {
+/** 清除暫存的訪問令牌 */
+function clearStoredToken() {
   try {
     sessionStorage.removeItem(storageKey())
   } catch {
@@ -138,29 +96,29 @@ const clearStoredToken = () => {
   }
 }
 
-// ========== 状态切换 ==========
+// ========== 狀態切換 ==========
 
-/** 取消续期定时器 */
-const clearRefreshTimer = () => {
+/** 取消續期定時器 */
+function clearRefreshTimer() {
   if (refreshTimer) {
     clearTimeout(refreshTimer)
     refreshTimer = undefined
   }
 }
 
-/** 切到失效页并弹出提示（形式同原版的「分享链接已失效」提示，另有常驻页面和「重新访问」入口） */
-const showInvalid = (msg?: string, silent = false) => {
+/** 切到失效頁並彈出提示（形式同原版的「分享連結已失效」提示，另有常駐頁面和「重新訪問」入口） */
+function showInvalid(msg?: string, silent = false) {
   clearRefreshTimer()
   clearStoredToken()
-  errorMessage.value = msg || '分享链接已失效'
+  errorMessage.value = msg || '分享連結已失效'
   state.value = 'invalid'
   if (!silent) {
     message.error(errorMessage.value)
   }
 }
 
-/** 回到输分享码页：令牌到期且页面内没有分享码可用于续期时 */
-const backToPassword = (notice: string) => {
+/** 回到輸分享碼頁：令牌到期且頁面內沒有分享碼可用於續期時 */
+function backToPassword(notice: string) {
   clearRefreshTimer()
   clearStoredToken()
   accessToken.value = ''
@@ -169,25 +127,24 @@ const backToPassword = (notice: string) => {
   state.value = 'password'
 }
 
-/** 是否临时错误（网络错误、5xx）：令牌未到期时稍后重试，不切失效页 */
-const isTransientError = (error: any) => {
+/** 是否臨時錯誤（網路錯誤、5xx）：令牌未到期時稍後重試，不切失效頁 */
+function isTransientError(error: any) {
   const code = error?.code
-  return (
-    code === ShareAccessApi.NETWORK_ERROR_CODE ||
-    (typeof code === 'number' && code >= 500 && code < 600)
-  )
+  return code === NETWORK_ERROR_CODE || (typeof code === 'number' && code >= 500 && code < 600)
 }
 
-// ========== 令牌与续期 ==========
+// ========== 令牌與續期 ==========
 
-/** 使用新的访问令牌：暂存、交给大屏查看器，并安排下次续期 */
-const applyToken = (token: ShareAccessApi.AjShareAccessTokenVO) => {
-  if (disposed) return
+/** 使用新的訪問令牌：暫存、交給大屏檢視器，並安排下次續期 */
+function applyToken(token: AjShareVerifyRespVO) {
+  if (disposed) {
+    return
+  }
   retryCount = 0
   accessToken.value = token.accessToken
   tokenExpiresAt = Date.now() + token.expiresIn * 1000
   saveStoredToken()
-  // 大屏查看器通过 dashboard/components/core/api 持有令牌，直接替换，不重建组件
+  // 大屏檢視器透過 dashboard/components/core/api 持有令牌，直接替換，不重建元件
   if (isDashboard.value) {
     setShareAccessToken(token.accessToken)
   }
@@ -195,25 +152,27 @@ const applyToken = (token: ShareAccessApi.AjShareAccessTokenVO) => {
 }
 
 /**
- * 重新校验并换取新的访问令牌；分享被撤销、过期或被锁定时切到失效页并抛出错误
+ * 重新校驗並換取新的訪問令牌；分享被撤銷、過期或被鎖定時切到失效頁並丟擲錯誤
  *
- * @param silent 为 true 时不弹提示：由 Excel 查看器调用，它会把抛出的错误自己提示出来，避免弹两次
+ * @param silent 為 true 時不彈提示：由 Excel 檢視器呼叫，它會把丟擲的錯誤自己提示出來，避免彈兩次
  */
-const renewAccessToken = async (silent: boolean) => {
+async function renewAccessToken(silent: boolean) {
   if (!canRenew.value) {
-    // 刷新页面后恢复的令牌没有分享码可用于续期：到期就回到输码页
-    const notice = '访问时间已到，请重新输入分享码'
+    // 重新整理頁面後恢復的令牌沒有分享碼可用於續期：到期就回到輸碼頁
+    const notice = '訪問時間已到，請重新輸入分享碼'
     backToPassword(notice)
     throw new Error(notice)
   }
   try {
-    const token = await ShareAccessApi.verifyShareAccess(shareCode.value, password.value)
+    const token = await verifyShareAccess(shareCode.value, password.value)
     applyToken(token)
     return token.accessToken
   } catch (error: any) {
-    if (disposed) throw error
+    if (disposed) {
+      throw error
+    }
     if (isTransientError(error) && scheduleRetry()) {
-      // 网络抖动：令牌还没到期，过一会儿再试（有次数上限），不切失效页
+      // 網路抖動：令牌還沒到期，過一會兒再試（有次數上限），不切失效頁
       throw error
     }
     showInvalid(error?.message, silent)
@@ -221,32 +180,36 @@ const renewAccessToken = async (silent: boolean) => {
   }
 }
 
-/** 传给 Excel 查看器：请求遇「链接已失效」时先静默换令牌 */
-const refreshAccessToken = () => renewAccessToken(true)
+/** 傳給 Excel、Word、PDF、列印模板檢視器：請求遇「連結已失效」時先靜默換令牌 */
+function refreshAccessToken() {
+  return renewAccessToken(true)
+}
 
-let rejectedHandling: Promise<void> | undefined // 正在处理的「取数被拒」，同一时刻只处理一次
+let rejectedHandling: Promise<void> | undefined // 正在處理的「取數被拒」，同一時刻只處理一次
 
 /**
- * 大屏查看器的取数被服务端拒绝（令牌失效、分享撤销或过期）：立即重新校验，不等下一次续期。
- * 分享仍可用则换新令牌继续；已撤销、已过期则切到失效页。同一时刻多个组件被拒只处理一次。
+ * 大屏檢視器的取數被服務端拒絕（令牌失效、分享撤銷或過期）：立即重新校驗，不等下一次續期。
+ * 分享仍可用則換新令牌繼續；已撤銷、已過期則切到失效頁。同一時刻多個元件被拒只處理一次。
  */
-const handleViewerRejected = () => {
-  if (state.value !== 'ready' || rejectedHandling) return
+function handleViewerRejected() {
+  if (state.value !== 'ready' || rejectedHandling) {
+    return
+  }
   rejectedHandling = (async () => {
     if (canRenew.value) {
       await renewAccessToken(false)
       return
     }
-    // 刷新页面后恢复的令牌没有分享码可用于续期：先确认分享本身是否还有效
+    // 重新整理頁面後恢復的令牌沒有分享碼可用於續期：先確認分享本身是否還有效
     try {
-      await ShareAccessApi.getShareAccessInfo(shareCode.value)
+      await getShareAccessInfo(shareCode.value)
     } catch (error: any) {
       if (!isTransientError(error)) {
         showInvalid(error?.message)
       }
       return
     }
-    backToPassword('访问已失效，请重新输入分享码')
+    backToPassword('訪問已失效，請重新輸入分享碼')
   })()
     .catch(() => {})
     .finally(() => {
@@ -255,13 +218,15 @@ const handleViewerRejected = () => {
 }
 
 /**
- * 续期遇到临时错误：令牌到期前隔一会儿重试，最多 AJ_SHARE_TOKEN_MAX_RETRY 次
+ * 續期遇到臨時錯誤：令牌到期前隔一會兒重試，最多 AJ_SHARE_TOKEN_MAX_RETRY 次
  *
- * @return 是否安排了重试；令牌已到期或次数用完时返回 false，由调用方切失效页
+ * @return 是否安排了重試；令牌已到期或次數用完時返回 false，由呼叫方切失效頁
  */
-const scheduleRetry = () => {
+function scheduleRetry() {
   const delay = getShareTokenRetryDelay(tokenExpiresAt - Date.now())
-  if (disposed || delay < 0 || retryCount >= AJ_SHARE_TOKEN_MAX_RETRY) return false
+  if (disposed || delay < 0 || retryCount >= AJ_SHARE_TOKEN_MAX_RETRY) {
+    return false
+  }
   retryCount++
   clearRefreshTimer()
   refreshTimer = setTimeout(() => {
@@ -270,47 +235,56 @@ const scheduleRetry = () => {
   return true
 }
 
-/** 令牌到期前续期：访问令牌有效期短，长时间停留的大屏需要换新令牌；按实际剩余时间安排，剩余再短也在到期前续期 */
-const scheduleRefresh = () => {
+/** 令牌到期前續期：訪問令牌有效期短，長時間停留的大屏需要換新令牌；按實際剩餘時間安排，剩餘再短也在到期前續期 */
+function scheduleRefresh() {
   clearRefreshTimer()
-  if (disposed) return
+  if (disposed) {
+    return
+  }
   const remainMs = tokenExpiresAt - Date.now()
-  // 没有分享码可用于续期：到期时回到输码页
+  // 沒有分享碼可用於續期：到期時回到輸碼頁
   const delay = canRenew.value ? getShareTokenRefreshDelay(remainMs) : Math.max(0, remainMs)
   refreshTimer = setTimeout(() => {
     renewAccessToken(false).catch(() => {})
   }, delay)
 }
 
-/** 校验分享码（没有设置分享码的分享传空）并进入查看器 */
-const verify = async () => {
-  const token = await ShareAccessApi.verifyShareAccess(shareCode.value, password.value)
+/** 校驗分享碼（沒有設定分享碼的分享傳空）並進入檢視器 */
+async function verify() {
+  const token = await verifyShareAccess(shareCode.value, password.value)
   viewerKey.value++
   state.value = 'ready'
   applyToken(token)
 }
 
-/** 刷新页面后：sessionStorage 里的令牌仍有效时直接进入查看器；服务端不认（已撤销、已失效）则丢弃 */
-const tryRestore = async (): Promise<boolean> => {
+/** 重新整理頁面後：sessionStorage 裡的令牌仍有效時直接進入檢視器；服務端不認（已撤銷、已失效）則丟棄 */
+async function tryRestore(): Promise<boolean> {
   const stored = loadStoredToken()
-  if (!stored) return false
+  if (!stored) {
+    return false
+  }
   const remainMs = stored.expiresAt - Date.now()
   if (remainMs < 5000) {
     clearStoredToken()
     return false
   }
   try {
-    // 先用令牌取一次报表，确认服务端仍认可，再渲染查看器
+    // 先用令牌取一次報表，確認服務端仍認可，再渲染檢視器
     if (isDashboard.value) {
-      await ShareAccessApi.getShareDashboard(stored.accessToken)
+      await getShareDashboard(stored.accessToken)
+    } else if (info.value?.reportType === AJ_REPORT_TYPE.PRINT) {
+      await getSharePrint(stored.accessToken)
     } else {
-      await ShareAccessApi.getShareExcel(stored.accessToken)
+      // Excel、Word、PDF 報表共用資料包表的匿名介面
+      await getShareDocument(stored.accessToken)
     }
   } catch {
     clearStoredToken()
     return false
   }
-  if (disposed) return true
+  if (disposed) {
+    return true
+  }
   accessToken.value = stored.accessToken
   tokenExpiresAt = stored.expiresAt
   if (isDashboard.value) {
@@ -322,12 +296,14 @@ const tryRestore = async (): Promise<boolean> => {
   return true
 }
 
-/** 输分享码页点「查看报表」 */
-const handleVerify = async () => {
-  // 按回车时表单提交会触发一次，防止重复提交（每次输错都会计入锁定次数）
-  if (verifying.value) return
+/** 輸分享碼頁點「檢視報表」 */
+async function handleVerify() {
+  // 按回車時表單提交會觸發一次，防止重複提交（每次輸錯都會計入鎖定次數）
+  if (verifying.value) {
+    return
+  }
   if (!password.value) {
-    message.warning('请输入分享码')
+    message.warning('請輸入分享碼')
     return
   }
   verifying.value = true
@@ -335,28 +311,30 @@ const handleVerify = async () => {
     await verify()
     passwordNotice.value = ''
   } catch (error: any) {
-    message.error(error?.message || '分享码输入不正确')
+    message.error(error?.message || '分享碼輸入不正確')
   } finally {
     verifying.value = false
   }
 }
 
-/** 进入分享：取分享信息，按需恢复令牌、输分享码或直接校验 */
-const init = async () => {
+/** 進入分享：取分享資訊，按需恢復令牌、輸分享碼或直接校驗 */
+async function init() {
   if (!shareCode.value) {
     state.value = 'invalid'
     return
   }
   state.value = 'loading'
   try {
-    info.value = await ShareAccessApi.getShareAccessInfo(shareCode.value)
+    info.value = await getShareAccessInfo(shareCode.value)
     if (info.value.reportName) {
       document.title = info.value.reportName
     }
     if (info.value.passwordRequired) {
-      if (await tryRestore()) return
+      if (await tryRestore()) {
+        return
+      }
       if (password.value) {
-        // 失效页点「重新访问」：页面内存里还有本次输入的分享码，不必重输
+        // 失效頁點「重新訪問」：頁面記憶體裡還有本次輸入的分享碼，不必重輸
         await verify()
         return
       }
@@ -375,10 +353,88 @@ onMounted(() => {
   init()
 })
 
-/** 离开页面：停止续期（进行中的续期返回后也不再安排），解除大屏取数被拒的回调 */
+/** 離開頁面：停止續期（進行中的續期返回後也不再安排），解除大屏取數被拒的回撥 */
 onBeforeUnmount(() => {
   disposed = true
   clearRefreshTimer()
   setShareAccessRejectedHandler(null)
 })
 </script>
+
+<template>
+  <div class="h-100vh w-100vw overflow-hidden bg-[var(--el-bg-color-page)]">
+    <!-- 載入中 -->
+    <div
+      v-if="state === 'loading'"
+      class="flex wh-full items-center justify-center"
+      v-loading="true"
+    ></div>
+
+    <!-- 連結失效或出錯 -->
+    <div v-else-if="state === 'invalid'" class="flex wh-full items-center justify-center">
+      <ElResult icon="warning" title="連結無法訪問" :sub-title="errorMessage">
+        <template #extra>
+          <ElButton type="primary" @click="init">重新訪問</ElButton>
+        </template>
+      </ElResult>
+    </div>
+
+    <!-- 輸入分享碼 -->
+    <div v-else-if="state === 'password'" class="flex wh-full items-center justify-center">
+      <ElCard class="w-360px" shadow="never">
+        <div class="mb-20px text-center text-18px font-600 text-[var(--el-text-color-primary)]">
+          {{ info?.reportName || '報表分享' }}
+        </div>
+        <ElAlert
+          v-if="passwordNotice"
+          class="mb-12px"
+          type="warning"
+          :closable="false"
+          show-icon
+          :title="passwordNotice"
+        />
+        <ElForm @submit.prevent="handleVerify">
+          <ElFormItem label="分享碼">
+            <ElInput v-model="password" maxlength="10" placeholder="請輸入分享碼" clearable />
+          </ElFormItem>
+          <ElButton type="primary" class="w-full" :loading="verifying" @click="handleVerify">
+            檢視報表
+          </ElButton>
+        </ElForm>
+      </ElCard>
+    </div>
+
+    <!-- 報表內容：按報表型別渲染大屏、Word、PDF 報表、列印模板或 Excel 檢視器 -->
+    <template v-else-if="state === 'ready'">
+      <DashboardViewer
+        v-if="info?.reportType === AJ_REPORT_TYPE.DASHBOARD"
+        :key="viewerKey"
+        :share-token="accessToken"
+      />
+      <WordViewer
+        v-else-if="info?.reportType === AJ_REPORT_TYPE.WORD"
+        :share-token="accessToken"
+        :file-name="info?.reportName"
+        :refresh-token="refreshAccessToken"
+      />
+      <PdfViewer
+        v-else-if="info?.reportType === AJ_REPORT_TYPE.PDF"
+        :share-token="accessToken"
+        :file-name="info?.reportName"
+        :refresh-token="refreshAccessToken"
+      />
+      <PrintViewer
+        v-else-if="info?.reportType === AJ_REPORT_TYPE.PRINT"
+        :share-token="accessToken"
+        :file-name="info?.reportName"
+        :refresh-token="refreshAccessToken"
+      />
+      <ExcelViewer
+        v-else
+        :share-token="accessToken"
+        :file-name="info?.reportName"
+        :refresh-token="refreshAccessToken"
+      />
+    </template>
+  </div>
+</template>

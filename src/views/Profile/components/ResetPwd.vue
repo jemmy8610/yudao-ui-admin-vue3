@@ -32,7 +32,7 @@ const password = reactive({
   confirmPassword: ''
 })
 
-// 表单校验
+// 表單驗證
 const equalToPassword = (_rule, value) => {
   if (password.newPassword !== value) {
     return Promise.reject(new Error(t('profile.password.diffPwd')))
@@ -40,7 +40,7 @@ const equalToPassword = (_rule, value) => {
   return Promise.resolve()
 }
 
-// 提示文案在校验时按当前语言取值，不刷新切换语言后同样生效
+// 提示文案在驗證時按目前語言取值，不重新整理切換語言後同樣生效
 const rules = reactive<FormRules>({
   oldPassword: [
     { required: true, message: () => t('profile.password.oldPwdMsg'), trigger: 'blur' },

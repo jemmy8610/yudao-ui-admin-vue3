@@ -9,23 +9,23 @@ const { getPrefixCls } = useDesign()
 
 const prefixCls = getPrefixCls('count-to')
 
-// 原生运行时 props 声明（上游已移除 propTypes），默认值不变，保留 decimals >= 0 的运行时校验
+// 原生執行時 props 宣告（上游已移除 propTypes），預設值不變，保留 decimals >= 0 的執行時驗證
 const props = defineProps({
-  startVal: { type: Number, default: 0 }, // 开始播放值
-  endVal: { type: Number, default: 2021 }, // 最终值
-  duration: { type: Number, default: 3000 }, // 动画时长
-  autoplay: { type: Boolean, default: true }, // 是否自动播放动画, 默认播放
-  decimals: { type: Number, default: 0, validator: (value: number) => value >= 0 }, // 显示的小数位数, 默认不显示小数
-  decimal: { type: String, default: '.' }, // 小数分隔符号, 默认为点
-  separator: { type: String, default: ',' }, // 数字每三位的分隔符, 默认为逗号
-  prefix: { type: String, default: '' }, // 前缀, 数值前面显示的内容
-  suffix: { type: String, default: '' }, // 后缀, 数值后面显示的内容
-  useEasing: { type: Boolean, default: true }, // 是否使用缓动效果, 默认启用
+  startVal: { type: Number, default: 0 }, // 開始播放值
+  endVal: { type: Number, default: 2021 }, // 最終值
+  duration: { type: Number, default: 3000 }, // 動畫時長
+  autoplay: { type: Boolean, default: true }, // 是否自動播放動畫, 預設播放
+  decimals: { type: Number, default: 0, validator: (value: number) => value >= 0 }, // 顯示的小數位數, 預設不顯示小數
+  decimal: { type: String, default: '.' }, // 小數分隔符號, 預設為點
+  separator: { type: String, default: ',' }, // 數字每三位的分隔符, 預設為逗號
+  prefix: { type: String, default: '' }, // 字首, 數值前面顯示的內容
+  suffix: { type: String, default: '' }, // 字尾, 數值後面顯示的內容
+  useEasing: { type: Boolean, default: true }, // 是否使用緩動效果, 預設啟用
   easingFn: {
     type: Function as PropType<(t: number, b: number, c: number, d: number) => number>,
     default(t: number, b: number, c: number, d: number) {
       return (c * (-Math.pow(2, (-10 * t) / d) + 1) * 1024) / 1023 + b
-    } // 缓动函数
+    } // 緩動函式
   }
 })
 

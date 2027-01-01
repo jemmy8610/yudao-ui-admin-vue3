@@ -6,7 +6,7 @@
   互動：顯示為只讀 el-input，點選開啟彈窗進行選擇
   Props:
     modelValue  — 繫結的使用者 ID（v-model）
-    defaultCurrentUser — 預設選中當前使用者
+    defaultCurrentUser — 預設選中目前使用者
     multiple    — 預設 false
     disabled    — 是否禁用
     disabledIds — 禁用的使用者 ID
@@ -72,7 +72,7 @@ defineOptions({ name: 'UserSelectV2', inheritAttrs: false })
 const props = withDefaults(
   defineProps<{
     modelValue?: number | number[] // 繫結的使用者 ID
-    defaultCurrentUser?: boolean // 預設選中當前使用者
+    defaultCurrentUser?: boolean // 預設選中目前使用者
     multiple?: boolean // 是否多選
     disabled?: boolean // 是否禁用
     disabledIds?: number[] // 禁用的使用者 ID
@@ -97,7 +97,7 @@ const dialogRef = ref() // 彈窗 Ref
 const hovering = ref(false) // 滑鼠是否懸停
 
 // ==================== 名稱回顯 ====================
-const selectedItems = ref<UserApi.UserVO[]>([]) // 當前選中的使用者
+const selectedItems = ref<UserApi.UserVO[]>([]) // 目前選中的使用者
 
 /** 輸入框顯示文字：展示使用者暱稱，保持簡潔 */
 const displayLabel = computed(() => {
@@ -164,7 +164,7 @@ const handleClick = (e: MouseEvent) => {
     }
     return
   }
-  // 開啟彈窗，傳入當前選中 ID 用於預選高亮
+  // 開啟彈窗，傳入目前選中 ID 用於預選高亮
   const selectedIds = props.multiple
     ? props.modelValue || []
     : props.modelValue !== null && props.modelValue !== undefined
@@ -205,7 +205,7 @@ const hasValidPresetValue = (): boolean => {
 }
 
 onMounted(() => {
-  /** 預設選中當前使用者 */
+  /** 預設選中目前使用者 */
   if (props.defaultCurrentUser && !hasValidPresetValue()) {
     const userStore = useUserStoreWithOut()
     const user = userStore.getUser

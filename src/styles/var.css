@@ -1,14 +1,14 @@
 :root {
   --login-bg-color: #293146;
 
-  /* 尺寸：侧栏 224/72、一级导航栏 72、Logo 50、标签栏 38、外层内距 20 */
+  /* 尺寸：側欄 224/72、一級導航欄 72、Logo 50、標籤欄 38、外層內距 20 */
   --left-menu-max-width: 224px;
 
   --left-menu-min-width: 72px;
 
   --layout-rail-width: 72px;
 
-  /* 菜单 / Logo / 头部颜色：无 THEME 自定义时由此处按明暗提供（暗色值见下方 .dark），已保存的自定义颜色以内联变量覆盖 */
+  /* 選單 / Logo / 頭部顏色：無 THEME 自定義時由此處按明暗提供（暗色值見下方 .dark），已儲存的自定義顏色以內聯變數覆蓋 */
   --left-menu-bg-color: #fff;
 
   --left-menu-bg-light-color: #fff;
@@ -39,7 +39,7 @@
 
   --top-header-hover-color: #f4f5fb;
 
-  /* 暗色下工具栏底色：默认跟随头部色；已保存自定义头部色时由 app store 内联为 --el-bg-color（保持原暗色表现） */
+  /* 暗色下工具列底色：預設跟隨頭部色；已儲存自定義頭部色時由 app store 內聯為 --el-bg-color（保持原暗色表現） */
   --top-tool-dark-bg-color: var(--top-header-bg-color);
 
   --top-tool-height: var(--logo-height);
@@ -49,7 +49,7 @@
   --tags-view-height: 38px;
   /* header start */
 
-  /* tab menu start：展开宽度即上游一级导航栏宽度，收起 30px 为芋道保留 */
+  /* tab menu start：展開寬度即上游一級導航欄寬度，收起 30px 為芋道保留 */
   --tab-menu-max-width: var(--layout-rail-width);
 
   --tab-menu-min-width: 30px;
@@ -65,20 +65,20 @@
 
   --transition-time-02: 0.2s;
 
-  /* 壳层分隔线与浮层阴影 */
+  /* 殼層分隔線與浮層陰影 */
   --layout-border-color: #e7eaf0;
 
   --layout-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 4%);
 }
 
-/* 系统开启“减少动态效果”时，布局侧栏、菜单面板、固定头部的过渡立即完成 */
+/* 系統開啟“減少動態效果”時，佈局側欄、選單面板、固定頭部的過渡立即完成 */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-time-02: 0s;
   }
 }
 
-/* 移动端侧栏抽屉宽度，与 ConfigGlobal 的 768 断点一致 */
+/* 移動端側欄抽屜寬度，與 ConfigGlobal 的 768 斷點一致 */
 @media (width < 768px) {
   :root {
     --left-menu-max-width: min(82vw, 224px);
@@ -92,7 +92,7 @@
 
   --layout-shadow: 0 1px 2px rgb(0 0 0 / 18%), 0 10px 30px rgb(0 0 0 / 18%);
 
-  /* 无自定义主题时的暗色壳层 */
+  /* 無自定義主題時的暗色殼層 */
   --left-menu-bg-color: #111827;
 
   --left-menu-bg-light-color: #151e30;
@@ -115,9 +115,9 @@
 }
 
 /*
- * Element Plus 中性色（文字 / 边框 / 填充 / 背景）。
- * 主题色色阶为未自定义主色时的默认值，已保存的自定义主色由 appStore 以内联变量覆盖。
- * html:root 的优先级高于 Element Plus 的 :root；html:root.dark 高于其 html.dark，与引入顺序无关。
+ * Element Plus 中性色（文字 / 邊框 / 填充 / 背景）。
+ * 主題色色階為未自定義主色時的預設值，已儲存的自定義主色由 appStore 以內聯變數覆蓋。
+ * html:root 的優先順序高於 Element Plus 的 :root；html:root.dark 高於其 html.dark，與引入順序無關。
  */
 html:root {
   --el-color-primary: #409eff;

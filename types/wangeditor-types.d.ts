@@ -2,7 +2,7 @@ import { SlateDescendant } from '@wangeditor-next/editor'
 
 declare module 'slate' {
   interface CustomTypes {
-    // 扩展 text
+    // 擴充套件 text
     Text: {
       text: string
       bold?: boolean
@@ -18,7 +18,7 @@ declare module 'slate' {
       fontFamily?: string
     }
 
-    // 扩展 Element 的 type 属性
+    // 擴充套件 Element 的 type 屬性
     Element: {
       type: string
       children: SlateDescendant[]

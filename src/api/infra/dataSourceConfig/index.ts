@@ -9,22 +9,22 @@ export interface DataSourceConfigVO {
   createTime?: Date
 }
 
-// 新增数据源配置
+// 新增資料來源設定
 export const createDataSourceConfig = (data: DataSourceConfigVO) => {
   return request.post({ url: '/infra/data-source-config/create', data })
 }
 
-// 修改数据源配置
+// 修改資料來源設定
 export const updateDataSourceConfig = (data: DataSourceConfigVO) => {
   return request.put({ url: '/infra/data-source-config/update', data })
 }
 
-// 删除数据源配置
+// 刪除資料來源設定
 export const deleteDataSourceConfig = (id: number) => {
   return request.delete({ url: '/infra/data-source-config/delete?id=' + id })
 }
 
-// 批量删除数据源配置
+// 批次刪除資料來源設定
 export const deleteDataSourceConfigList = (ids: number[]) => {
   return request.delete({
     url: '/infra/data-source-config/delete-list',
@@ -32,12 +32,12 @@ export const deleteDataSourceConfigList = (ids: number[]) => {
   })
 }
 
-// 查询数据源配置详情
+// 查詢資料來源設定詳情
 export const getDataSourceConfig = (id: number) => {
   return request.get({ url: '/infra/data-source-config/get?id=' + id })
 }
 
-// 查询数据源配置列表
+// 查詢資料來源設定列表
 export const getDataSourceConfigList = () => {
   return request.get({ url: '/infra/data-source-config/list' })
 }

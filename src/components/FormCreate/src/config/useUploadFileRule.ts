@@ -2,7 +2,7 @@ import { generateUUID } from '@/utils'
 import { localeProps, makeRequiredRule } from '@/components/FormCreate/src/utils'
 
 export const useUploadFileRule = () => {
-  const label = '文件上传'
+  const label = '檔案上傳'
   const name = 'UploadFile'
   return {
     icon: 'icon-upload',
@@ -23,7 +23,7 @@ export const useUploadFileRule = () => {
         {
           type: 'select',
           field: 'fileType',
-          title: '文件类型',
+          title: '檔案型別',
           value: ['doc', 'xls', 'ppt', 'txt', 'pdf'],
           options: [
             { label: 'doc', value: 'doc' },
@@ -39,19 +39,19 @@ export const useUploadFileRule = () => {
         {
           type: 'switch',
           field: 'autoUpload',
-          title: '是否在选取文件后立即进行上传',
+          title: '是否在選取檔案後立即進行上傳',
           value: true
         },
         {
           type: 'switch',
           field: 'drag',
-          title: '拖拽上传',
+          title: '拖拽上傳',
           value: false
         },
         {
           type: 'switch',
           field: 'isShowTip',
-          title: '是否显示提示',
+          title: '是否顯示提示',
           value: true
         },
         {
@@ -64,7 +64,7 @@ export const useUploadFileRule = () => {
         {
           type: 'inputNumber',
           field: 'limit',
-          title: '数量限制',
+          title: '數量限制',
           value: 5,
           props: { min: 0 }
         },

@@ -1,34 +1,34 @@
 <template>
-  <Dialog v-model="dialogVisible" title="任务详细" width="700px">
+  <Dialog v-model="dialogVisible" title="任務詳細" width="700px">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="任务编号" min-width="60">
+      <el-descriptions-item label="任務編號" min-width="60">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="任务名称">
+      <el-descriptions-item label="任務名稱">
         {{ detailData.name }}
       </el-descriptions-item>
-      <el-descriptions-item label="任务状态">
+      <el-descriptions-item label="任務狀態">
         <dict-tag :type="DICT_TYPE.INFRA_JOB_STATUS" :value="detailData.status" />
       </el-descriptions-item>
-      <el-descriptions-item label="处理器的名字">
+      <el-descriptions-item label="處理器的名字">
         {{ detailData.handlerName }}
       </el-descriptions-item>
-      <el-descriptions-item label="处理器的参数">
+      <el-descriptions-item label="處理器的引數">
         {{ detailData.handlerParam }}
       </el-descriptions-item>
-      <el-descriptions-item label="Cron 表达式">
+      <el-descriptions-item label="Cron 表示式">
         {{ detailData.cronExpression }}
       </el-descriptions-item>
-      <el-descriptions-item label="重试次数">
+      <el-descriptions-item label="重試次數">
         {{ detailData.retryCount }}
       </el-descriptions-item>
-      <el-descriptions-item label="重试间隔">
+      <el-descriptions-item label="重試間隔">
         {{ detailData.retryInterval + ' 毫秒' }}
       </el-descriptions-item>
-      <el-descriptions-item label="监控超时时间">
-        {{ detailData.monitorTimeout > 0 ? detailData.monitorTimeout + ' 毫秒' : '未开启' }}
+      <el-descriptions-item label="監控超時時間">
+        {{ detailData.monitorTimeout > 0 ? detailData.monitorTimeout + ' 毫秒' : '未開啟' }}
       </el-descriptions-item>
-      <el-descriptions-item label="后续执行时间">
+      <el-descriptions-item label="後續執行時間">
         <el-timeline>
           <el-timeline-item
             v-for="(nextTime, index) in nextTimes"
@@ -49,25 +49,25 @@ import * as JobApi from '@/api/infra/job'
 
 defineOptions({ name: 'InfraJobDetail' })
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const detailLoading = ref(false) // 表单的加载中
-const detailData = ref({} as JobApi.JobVO) // 详情数据
-const nextTimes = ref([]) // 下一轮执行时间的数组
+const dialogVisible = ref(false) // 彈窗的是否展示
+const detailLoading = ref(false) // 表單的載入中
+const detailData = ref({} as JobApi.JobVO) // 詳情資料
+const nextTimes = ref([]) // 下一輪執行時間的陣列
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (id: number) => {
   dialogVisible.value = true
-  // 查看，设置数据
+  // 檢視，設定資料
   if (id) {
     detailLoading.value = true
     try {
       detailData.value = await JobApi.getJob(id)
-      // 获取下一次执行时间
+      // 取得下一次執行時間
       nextTimes.value = await JobApi.getJobNextTimes(id)
     } finally {
       detailLoading.value = false
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>

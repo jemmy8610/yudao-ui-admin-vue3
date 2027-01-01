@@ -6,25 +6,25 @@ const { wsCache } = useCache()
 const AccessTokenKey = 'ACCESS_TOKEN'
 const RefreshTokenKey = 'REFRESH_TOKEN'
 
-// 获取token
+// 取得token
 export const getAccessToken = () => {
-  // 此处与TokenKey相同，此写法解决初始化时Cookies中不存在TokenKey报错
+  // 此處與TokenKey相同，此寫法解決初始化時Cookies中不存在TokenKey報錯
   const accessToken = wsCache.get(AccessTokenKey)
   return accessToken ? accessToken : wsCache.get('ACCESS_TOKEN')
 }
 
-// 刷新token
+// 重新整理token
 export const getRefreshToken = () => {
   return wsCache.get(RefreshTokenKey)
 }
 
-// 设置token
+// 設定token
 export const setToken = (token: TokenType) => {
   wsCache.set(RefreshTokenKey, token.refreshToken)
   wsCache.set(AccessTokenKey, token.accessToken)
 }
 
-// 删除token
+// 刪除token
 export const removeToken = () => {
   wsCache.delete(AccessTokenKey)
   wsCache.delete(RefreshTokenKey)
@@ -34,15 +34,15 @@ export const removeToken = () => {
 export const formatToken = (token: string): string => {
   return 'Bearer ' + token
 }
-// ========== 账号相关 ==========
+// ========== 帳號相關 ==========
 
-/** 获取当前登录用户编号 */
+/** 取得目前登入使用者編號 */
 export const getCurrentUserId = (): number => {
   const user = wsCache.get(CACHE_KEY.USER)?.user
   return user?.id || 0
 }
 
-/** 记住我：只缓存租户名、账号，不缓存密码 */
+/** 記住我：只快取租戶名、帳號，不快取密碼 */
 export type LoginFormType = {
   tenantName: string
   username: string
@@ -51,7 +51,7 @@ export type LoginFormType = {
 
 const LOGIN_FORM_EXPIRE_SECONDS = 30 * 24 * 60 * 60
 
-/** 白名单挑选可缓存的字段，忽略 password、captchaVerification 等其它字段 */
+/** 白名單挑選可快取的欄位，忽略 password、captchaVerification 等其它欄位 */
 const pickLoginForm = (loginForm: Partial<LoginFormType>): LoginFormType => {
   return {
     tenantName: loginForm.tenantName ?? '',
@@ -60,7 +60,7 @@ const pickLoginForm = (loginForm: Partial<LoginFormType>): LoginFormType => {
   }
 }
 
-/** 获得登录表单缓存的剩余有效秒数；无法解析时，按完整有效期处理 */
+/** 獲得登入表單快取的剩餘有效秒數；無法解析時，按完整有效期處理 */
 const getLoginFormExpireSeconds = (): number => {
   try {
     const expireTime = JSON.parse(localStorage.getItem(CACHE_KEY.LoginForm) || '{}').e
@@ -77,7 +77,7 @@ export const getLoginForm = (): LoginFormType | undefined => {
     return undefined
   }
   const loginForm = pickLoginForm(cache)
-  // 兼容旧缓存：旧版本会缓存可还原的加密密码，这里丢弃后按原有效期重写
+  // 相容舊快取：舊版本會快取可還原的加密密碼，這裡丟棄後按原有效期重寫
   if (Object.keys(cache).some((key) => !(key in loginForm))) {
     const expireSeconds = getLoginFormExpireSeconds()
     if (expireSeconds > 0) {
@@ -97,7 +97,7 @@ export const removeLoginForm = () => {
   wsCache.delete(CACHE_KEY.LoginForm)
 }
 
-// ========== 租户相关 ==========
+// ========== 租戶相關 ==========
 
 export const getTenantId = () => {
   return wsCache.get(CACHE_KEY.TenantId)

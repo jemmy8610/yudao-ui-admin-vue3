@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
+  <doc-alert title="會員使用者、標籤、分組" url="https://doc.iocoder.cn/member/user/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,29 +10,29 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="标签名称" prop="name">
+      <el-form-item label="標籤名稱" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入标签名称"
+          placeholder="請輸入標籤名稱"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button type="primary" @click="openForm('create')" v-hasPermi="['member:tag:create']">
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
@@ -43,10 +43,10 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="150px" />
-      <el-table-column label="标签名称" align="center" prop="name" />
+      <el-table-column label="編號" align="center" prop="id" width="150px" />
+      <el-table-column label="標籤名稱" align="center" prop="name" />
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
@@ -60,7 +60,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['member:tag:update']"
           >
-            编辑
+            編輯
           </el-button>
           <el-button
             link
@@ -68,12 +68,12 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['member:tag:delete']"
           >
-            删除
+            刪除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -82,7 +82,7 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <TagForm ref="formRef" @success="getList" />
 </template>
 
@@ -90,21 +90,21 @@
 import { dateFormatter } from '@/utils/formatTime'
 import * as TagApi from '@/api/member/tag'
 import TagForm from './TagForm.vue'
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   name: null,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
+const queryFormRef = ref() // 搜尋的表單
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -116,33 +116,33 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await TagApi.deleteMemberTag(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }

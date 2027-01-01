@@ -2,7 +2,7 @@
   <doc-alert title="郵件配置" url="https://doc.iocoder.cn/mail" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,19 +10,19 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="接收郵箱" prop="toMail">
+      <el-form-item label="接收信箱" prop="toMail">
         <el-input
           v-model="queryParams.toMail"
-          placeholder="請輸入接收郵箱"
+          placeholder="請輸入接收信箱"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="郵箱帳號" prop="accountId">
+      <el-form-item label="信箱帳號" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
-          placeholder="請選擇郵箱帳號"
+          placeholder="請選擇信箱帳號"
           clearable
           class="!w-240px"
         >
@@ -34,10 +34,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板編號" prop="templateId">
+      <el-form-item label="範本編號" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
-          placeholder="請輸入模板編號"
+          placeholder="請輸入範本編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -94,7 +94,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -149,12 +149,12 @@
           <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="scope.row.sendStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="郵箱帳號" align="center" width="200">
+      <el-table-column label="信箱帳號" align="center" width="200">
         <template #default="scope">
           {{ getAccountMail(scope.row.accountId) }}
         </template>
       </el-table-column>
-      <el-table-column label="模板編號" align="center" prop="templateId" />
+      <el-table-column label="範本編號" align="center" prop="templateId" />
       <el-table-column label="操作" align="center" fixed="right" class-name="fixed-width">
         <template #default="scope">
           <el-button
@@ -204,7 +204,7 @@ const queryParams = reactive({
   userType: undefined,
   sendTime: []
 })
-const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 郵箱帳號列表
+const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 信箱帳號列表
 
 /** 查詢列表 */
 const getList = async () => {
@@ -224,7 +224,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
@@ -236,7 +236,7 @@ const openDetail = (data: MailLogApi.MailLogVO) => {
   detailRef.value.open(data.id)
 }
 
-/** 獲取郵箱帳號名稱 */
+/** 取得信箱帳號名稱 */
 const getAccountMail = (accountId: number) => {
   const account = accountList.value.find((account) => account.id === accountId)
   return account?.mail || ''
@@ -245,7 +245,7 @@ const getAccountMail = (accountId: number) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 載入郵箱帳號列表
+  // 載入信箱帳號列表
   accountList.value = await MailAccountApi.getSimpleMailAccountList()
 })
 </script>

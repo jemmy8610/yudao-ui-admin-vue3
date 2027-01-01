@@ -1,8 +1,8 @@
 /**
- * 判断是否 十六进制颜色值.
- * 输入形式可为 #fff000 #f00
+ * 判斷是否 十六進位制顏色值.
+ * 輸入形式可為 #fff000 #f00
  *
- * @param   String  color   十六进制颜色值
+ * @param   String  color   十六進位制顏色值
  * @return  Boolean
  */
 export const isHexColor = (color: string) => {
@@ -11,10 +11,10 @@ export const isHexColor = (color: string) => {
 }
 
 /**
- * RGB 颜色值转换为 十六进制颜色值.
- * r, g, 和 b 需要在 [0, 255] 范围内
+ * RGB 顏色值轉換為 十六進位制顏色值.
+ * r, g, 和 b 需要在 [0, 255] 範圍內
  *
- * @return  String          类似#ff00ff
+ * @return  String          類似#ff00ff
  * @param r
  * @param g
  * @param b
@@ -44,7 +44,7 @@ export const hexToRGB = (hex: string, opacity?: number) => {
     for (let i = 1; i < 7; i += 2) {
       sColorChange.push(parseInt('0x' + sHex.slice(i, i + 2)))
     }
-    // 显式传入的透明度（含 0）均输出 RGBA
+    // 顯式傳入的透明度（含 0）均輸出 RGBA
     return opacity !== undefined
       ? 'RGBA(' + sColorChange.join(',') + ',' + opacity + ')'
       : 'RGB(' + sColorChange.join(',') + ')'
@@ -135,7 +135,7 @@ const contrast = (rgb1: string[], rgb2: number[]) => {
  * @param hexColor - Last selected color by the user
  */
 export const calculateBestTextColor = (hexColor: string) => {
-  // 按 HEX（#fff / #ffffff，兼容不带 #）解析出 R、G、B 数值再计算对比度
+  // 按 HEX（#fff / #ffffff，相容不帶 #）解析出 R、G、B 數值再計算對比度
   const hex = hexColor.startsWith('#') ? hexColor : `#${hexColor}`
   const rgbColor = hexToRGB(hex)
     .replace(/(?:\(|\)|rgb|RGB)*/g, '')
@@ -157,7 +157,7 @@ const subtractLight = (color: string, amount: number) => {
   return c.toString(16).length > 1 ? c.toString(16) : `0${c.toString(16)}`
 }
 
-// 预设颜色
+// 預設顏色
 export const PREDEFINE_COLORS = [
   '#ff4500',
   '#ff8c00',
@@ -199,10 +199,10 @@ export const mix = (color1: string, color2: string, weight: number = 0.5): strin
 
 /**
  * getCssColorVariable
- * @description 获取css变量的颜色值
- * @param colorVariable css变量名
+ * @description 取得css變數的顏色值
+ * @param colorVariable css變數名
  * @param opacity 透明度
- * @returns {string} 颜色值
+ * @returns {string} 顏色值
  * @example getCssColorVariable('--el-color-primary', 0.5)
  * @example getCssColorVariable('--el-color-primary')
  * @example getCssColorVariable()

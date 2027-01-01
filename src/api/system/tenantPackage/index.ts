@@ -45,7 +45,7 @@ export const deleteTenantPackageList = (ids: number[]) => {
   })
 }
 
-// 獲取租戶套餐精簡資訊列表
+// 取得租戶套餐精簡資訊列表
 export const getTenantPackageList = () => {
   return request.get({ url: '/system/tenant-package/simple-list' })
 }

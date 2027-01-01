@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 超链接文本
+ * @Descripttion: 超連結文字
  * @version:
  * @Author: qianlishi
  * @Date: 2021-08-29 07:03:58
@@ -10,31 +10,31 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetHref = {
   code: 'widget-href',
   type: 'text',
-  tabName: '文本栏',
-  label: '超链接',
+  tabName: '文字欄',
+  label: '超連結',
   icon: 'iconchaolianjie',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '超链接'
+        value: '超連結'
       },
       {
         type: 'el-input-text',
-        label: '文本内容',
+        label: '文字內容',
         name: 'text',
         required: false,
         placeholder: '',
-        value: '超链接'
+        value: '超連結'
       },
       {
         type: 'el-input-number',
-        label: '字体字号',
+        label: '字型字號',
         name: 'fontSize',
         required: false,
         placeholder: '',
@@ -42,7 +42,7 @@ export const widgetHref = {
       },
       {
         type: 'vue-color',
-        label: '字体颜色',
+        label: '字型顏色',
         name: 'color',
         required: false,
         placeholder: '',
@@ -50,7 +50,7 @@ export const widgetHref = {
       },
       {
         type: 'el-input-number',
-        label: '字体间距',
+        label: '字型間距',
         name: 'letterSpacing',
         required: false,
         placeholder: '',
@@ -58,7 +58,7 @@ export const widgetHref = {
       },
       {
         type: 'vue-color',
-        label: '字体背景',
+        label: '字型背景',
         name: 'background',
         required: false,
         placeholder: '',
@@ -66,40 +66,40 @@ export const widgetHref = {
       },
       {
         type: 'el-select',
-        label: '文字粗细',
+        label: '文字粗細',
         name: 'fontWeight',
         required: false,
         placeholder: '',
         selectOptions: [
           { code: 'normal', name: '正常' },
-          { code: 'bold', name: '粗体' },
-          { code: 'bolder', name: '特粗体' },
-          { code: 'lighter', name: '细体' }
+          { code: 'bold', name: '粗體' },
+          { code: 'bolder', name: '特粗體' },
+          { code: 'lighter', name: '細體' }
         ],
         value: 'normal'
       },
       {
         type: 'el-select',
-        label: '对齐方式',
+        label: '對齊方式',
         name: 'textAlign',
         required: false,
         placeholder: '',
         selectOptions: [
           { code: 'center', name: '居中' },
-          { code: 'left', name: '左对齐' },
-          { code: 'right', name: '右对齐' }
+          { code: 'left', name: '左對齊' },
+          { code: 'right', name: '右對齊' }
         ],
         value: 'center'
       },
       {
-        // 默认顶部，同原来：旧大屏载入时缺的项按这里的默认值补，编辑其它项保存后也仍在顶部
+        // 預設頂部，同原來：舊大屏載入時缺的項按這裡的預設值補，編輯其它項儲存後也仍在頂部
         type: 'el-select',
-        label: '垂直对齐',
+        label: '垂直對齊',
         name: 'verticalAlign',
         required: false,
         placeholder: '',
         selectOptions: [
-          { code: 'top', name: '顶部' },
+          { code: 'top', name: '頂部' },
           { code: 'center', name: '居中' },
           { code: 'bottom', name: '底部' }
         ],
@@ -107,34 +107,34 @@ export const widgetHref = {
       },
       {
         type: 'el-radio-group',
-        label: '跳转方式',
+        label: '跳轉方式',
         name: 'jumpMode',
         required: false,
         placeholder: '',
         selectOptions: [
           {
             code: 'self',
-            name: '本窗口'
+            name: '本視窗'
           },
           {
             code: 'other',
-            name: '新窗口'
+            name: '新視窗'
           }
         ],
         value: 'self'
       },
       {
         type: 'el-input-text',
-        label: '超链地址',
+        label: '超鏈地址',
         name: 'linkAdress',
         required: false,
         placeholder: '',
         value: 'http://www.baidu.com'
       },
       {
-        // 只显示 http、https 或本站路径的图片，与文字同在链接内
+        // 只顯示 http、https 或本站路徑的圖片，與文字同在連結內
         type: 'image-select',
-        label: '图标',
+        label: '圖示',
         name: 'iconUrl',
         required: false,
         placeholder: '',
@@ -142,34 +142,34 @@ export const widgetHref = {
       },
       {
         type: 'el-select',
-        label: '图标位置',
+        label: '圖示位置',
         name: 'iconPosition',
         required: false,
         placeholder: '',
         selectOptions: [
-          { code: 'left', name: '左图右文' },
-          { code: 'right', name: '左文右图' },
-          { code: 'top', name: '上图下文' },
-          { code: 'bottom', name: '上文下图' }
+          { code: 'left', name: '左圖右文' },
+          { code: 'right', name: '左文右圖' },
+          { code: 'top', name: '上圖下文' },
+          { code: 'bottom', name: '上文下圖' }
         ],
         value: 'left'
       },
       {
         type: 'el-input-number',
-        label: '图标大小',
+        label: '圖示大小',
         name: 'iconSize',
         required: false,
         placeholder: '',
         value: 24
       }
     ],
-    // 数据
+    // 資料
     data: [],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -177,7 +177,7 @@ export const widgetHref = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -185,10 +185,10 @@ export const widgetHref = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 100
       },
       {
@@ -196,7 +196,7 @@ export const widgetHref = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 40
       }
     ]

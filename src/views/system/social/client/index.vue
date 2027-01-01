@@ -2,7 +2,7 @@
   <doc-alert title="三方登入" url="https://doc.iocoder.cn/social-user/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -19,12 +19,12 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="社交平臺" prop="socialType">
+      <el-form-item label="社交平台" prop="socialType">
         <el-select
           v-model="queryParams.socialType"
           class="!w-240px"
           clearable
-          placeholder="請選擇社交平臺"
+          placeholder="請選擇社交平台"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -75,7 +75,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
         <el-button
           v-hasPermi="['system:social-client:create']"
@@ -95,7 +95,7 @@
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column align="center" label="編號" prop="id" />
       <el-table-column align="center" label="應用名" prop="name" />
-      <el-table-column align="center" label="社交平臺" prop="socialType">
+      <el-table-column align="center" label="社交平台" prop="socialType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="scope.row.socialType" />
         </template>
@@ -195,7 +195,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

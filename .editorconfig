@@ -1,12 +1,12 @@
 root = true
 [*.{js,ts,vue}]
-charset = utf-8 # 设置文件字符集为 utf-8
-end_of_line = lf # 控制换行类型(lf | cr | crlf)
-insert_final_newline = true # 始终在文件末尾插入一个新行
-indent_style = space # 缩进风格（tab | space）
-indent_size = 2 # 缩进大小
-max_line_length = 100 # 最大行长度
+charset = utf-8 # 設定檔案字符集為 utf-8
+end_of_line = lf # 控制換行型別(lf | cr | crlf)
+insert_final_newline = true # 始終在檔案末尾插入一個新行
+indent_style = space # 縮排風格（tab | space）
+indent_size = 2 # 縮排大小
+max_line_length = 100 # 最大行長度
 
-[*.md] # 仅 md 文件适用以下规则
-max_line_length = off # 关闭最大行长度限制
-trim_trailing_whitespace = false # 关闭末尾空格修剪
+[*.md] # 僅 md 檔案適用以下規則
+max_line_length = off # 關閉最大行長度限制
+trim_trailing_whitespace = false # 關閉末尾空格修剪

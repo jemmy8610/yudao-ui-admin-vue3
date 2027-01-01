@@ -1,36 +1,180 @@
+<!-- 大屏列表頁 -->
+<script lang="ts" setup>
+import type { AjReportPageReqVO, AjReportRespVO } from '@/api/report/ajreport/report'
+import type { FormInstance } from 'element-plus'
+
+import { formatDateTime } from '@/utils/formatTime'
+import { checkPermi } from '@/utils/permission'
+import { openWindow } from '@/utils/window'
+import { deleteDashboard, getDashboardPage } from '@/api/report/ajreport/dashboard'
+import { AJ_PERMISSION, AJ_REPORT_TYPE } from '@/utils/constants'
+
+import { ReportCard } from '../components'
+import { ShareForm } from '../share/components'
+import DashboardForm from './modules/form.vue'
+import DashboardCopyForm from './modules/copy-form.vue'
+
+defineOptions({ name: 'ReportAjDashboard' })
+
+const message = useMessage()
+const router = useRouter()
+
+const loading = ref(true)
+const total = ref(0)
+const list = ref<AjReportRespVO[]>([])
+const queryParams = reactive<AjReportPageReqVO>({
+  pageNo: 1,
+  pageSize: 8,
+  name: undefined,
+  code: undefined
+})
+const queryFormRef = ref<FormInstance>()
+
+/** 重新整理列表 */
+async function handleRefresh() {
+  loading.value = true
+  try {
+    const data = await getDashboardPage({
+      ...queryParams,
+      type: AJ_REPORT_TYPE.DASHBOARD
+    })
+    list.value = data.list
+    total.value = data.total
+  } finally {
+    loading.value = false
+  }
+}
+
+/** 搜尋列表 */
+function handleQuery() {
+  queryParams.pageNo = 1
+  handleRefresh()
+}
+
+/** 重置搜尋條件 */
+function handleReset() {
+  queryFormRef.value?.resetFields()
+  handleQuery()
+}
+
+const formRef = ref<InstanceType<typeof DashboardForm>>()
+/** 新增或編輯大屏 */
+function handleForm(id?: number) {
+  formRef.value?.open(id)
+}
+
+const copyFormRef = ref<InstanceType<typeof DashboardCopyForm>>()
+
+/** 在新視窗開啟預覽、設計頁 */
+function handleOpenPage(row: { code: string }, page: 'viewer' | 'designer') {
+  const route = router.resolve({
+    path: `/report/aj/dashboard/${page}`,
+    query: { reportCode: row.code }
+  })
+  openWindow(route.href)
+}
+
+const hasMoreAction = computed(() =>
+  checkPermi([
+    AJ_PERMISSION.DASHBOARD.update,
+    AJ_PERMISSION.DASHBOARD.create,
+    AJ_PERMISSION.DASHBOARD.share,
+    AJ_PERMISSION.DASHBOARD.delete
+  ])
+) // 「更多」裡至少有一個有許可權的操作時才顯示
+
+/** 更多操作 */
+function handleCommand(command: string, row: AjReportRespVO) {
+  switch (command) {
+    case 'update':
+      handleForm(row.id)
+      break
+    case 'copy':
+      copyFormRef.value?.open(row)
+      break
+    case 'share':
+      handleShare(row)
+      break
+    case 'delete':
+      return handleDelete(row)
+  }
+}
+
+const shareFormRef = ref<InstanceType<typeof ShareForm>>()
+/** 分享大屏 */
+function handleShare(row: AjReportRespVO) {
+  shareFormRef.value?.open({
+    reportCode: row.code,
+    reportName: row.name,
+    reportType: AJ_REPORT_TYPE.DASHBOARD
+  })
+}
+
+/** 刪除大屏 */
+async function handleDelete(row: AjReportRespVO) {
+  try {
+    // 後端連帶刪除大屏內容，並同時撤銷該大屏的全部分享
+    await message.delConfirm(
+      `是否確認刪除大屏「${row.name}」？刪除會同時撤銷該大屏的全部分享，分享連結將無法訪問。`
+    )
+  } catch {
+    return
+  }
+  // 發起刪除
+  await deleteDashboard(row.id!)
+  message.success('刪除成功')
+  // 重新整理列表：刪除當前頁最後一張卡片時，回到上一頁
+  if (list.value.length === 1 && queryParams.pageNo && queryParams.pageNo > 1) {
+    queryParams.pageNo--
+  }
+  await handleRefresh()
+}
+
+/** 初始化 */
+onMounted(handleRefresh)
+</script>
+
 <template>
   <ContentWrap>
-    <!-- 搜索工作栏 -->
-    <el-form
+    <!-- 搜尋工作欄 -->
+    <ElForm
       class="-mb-15px"
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="名称" prop="name">
-        <el-input
+      <ElFormItem label="名稱" prop="name">
+        <ElInput
           v-model="queryParams.name"
-          placeholder="名称"
+          placeholder="名稱"
           clearable
           class="!w-240px"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
-      <el-form-item label="报表编码" prop="code">
-        <el-input
+      </ElFormItem>
+      <ElFormItem label="報表編碼" prop="code">
+        <ElInput
           v-model="queryParams.code"
-          placeholder="报表编码"
+          placeholder="報表編碼"
           clearable
           class="!w-240px"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 查询</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-      </el-form-item>
-    </el-form>
+      </ElFormItem>
+      <ElFormItem>
+        <ElButton @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 查詢</ElButton>
+        <ElButton @click="handleReset"><Icon icon="ep:refresh" class="mr-5px" /> 重置</ElButton>
+        <ElButton
+          type="primary"
+          plain
+          @click="handleForm()"
+          v-hasPermi="['report:aj:dashboard:create']"
+        >
+          <Icon icon="ep:plus" class="mr-5px" /> 新增
+        </ElButton>
+      </ElFormItem>
+    </ElForm>
   </ContentWrap>
 
   <!-- 卡片列表 -->
@@ -39,73 +183,67 @@
       v-loading="loading"
       class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] min-h-120px gap-20px"
     >
-      <div
+      <ReportCard
         v-for="item in list"
         :key="item.id"
-        class="group overflow-hidden border border-[var(--el-border-color-lighter)] rounded-6px border-solid bg-[var(--el-bg-color)] transition-shadow duration-200 hover:[box-shadow:var(--el-box-shadow-light)]"
+        :title="item.name"
+        :code="item.code"
+        icon="ep:picture"
+        :cover-url="item.picUrl"
       >
-        <div
-          class="relative h-160px flex items-center justify-center bg-[var(--el-fill-color-light)] text-[var(--el-text-color-placeholder)]"
-        >
-          <img
-            v-if="item.picUrl"
-            class="h-full w-full object-cover"
-            :src="item.picUrl"
-            :alt="item.name"
-            loading="lazy"
-          />
-          <Icon v-else icon="ep:picture" :size="48" />
-          <!-- 悬停或聚焦时出现操作按钮；触屏没有悬停，按钮常显 -->
-          <div
-            class="absolute inset-0 flex items-center justify-center gap-16px bg-[var(--el-overlay-color-lighter)] opacity-0 transition-opacity duration-200 [@media(hover:none)]:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
+        {{ formatDateTime(item.updateTime) }}
+        <template #actions>
+          <ElButton
+            link
+            type="primary"
+            @click="handleOpenPage(item, 'viewer')"
+            v-hasPermi="['report:aj:dashboard:query']"
           >
-            <el-button
-              circle
-              title="分享"
-              @click="openShare(item)"
-              v-hasPermi="['report:aj:dashboard:share']"
-            >
-              <Icon icon="ep:share" />
-            </el-button>
-            <el-button
-              circle
-              title="预览"
-              @click="openReportPage(item, 'viewer')"
-              v-hasPermi="['report:aj:dashboard:query']"
-            >
-              <Icon icon="ep:view" />
-            </el-button>
-            <el-button
-              circle
-              title="设计"
-              @click="openReportPage(item, 'designer')"
-              v-hasPermi="['report:aj:dashboard:design']"
-            >
-              <Icon icon="ep:edit" />
-            </el-button>
-            <el-button
-              circle
-              title="删除"
-              @click="handleDelete(item)"
-              v-hasPermi="['report:aj:report:delete']"
-            >
-              <Icon icon="ep:delete" />
-            </el-button>
-          </div>
-        </div>
-        <div class="px-14px py-10px">
-          <div class="truncate text-15px text-[var(--el-text-color-primary)]" :title="item.name">
-            {{ item.name }}
-          </div>
-          <div class="mt-4px text-12px text-[var(--el-text-color-secondary)]">
-            {{ formatDate(item.updateTime) }}
-          </div>
-        </div>
-      </div>
+            <Icon icon="ep:view" class="mr-3px" /> 預覽
+          </ElButton>
+          <ElButton
+            link
+            type="primary"
+            @click="handleOpenPage(item, 'designer')"
+            v-hasPermi="['report:aj:dashboard:design']"
+          >
+            <Icon icon="ep:edit" class="mr-3px" /> 設計
+          </ElButton>
+          <ElDropdown
+            v-if="hasMoreAction"
+            trigger="click"
+            @command="(command) => handleCommand(command, item)"
+          >
+            <ElButton type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</ElButton>
+            <template #dropdown>
+              <ElDropdownMenu>
+                <ElDropdownItem
+                  command="update"
+                  v-if="checkPermi([AJ_PERMISSION.DASHBOARD.update])"
+                >
+                  編輯
+                </ElDropdownItem>
+                <ElDropdownItem command="copy" v-if="checkPermi([AJ_PERMISSION.DASHBOARD.create])">
+                  複製
+                </ElDropdownItem>
+                <ElDropdownItem command="share" v-if="checkPermi([AJ_PERMISSION.DASHBOARD.share])">
+                  分享
+                </ElDropdownItem>
+                <ElDropdownItem
+                  command="delete"
+                  v-if="checkPermi([AJ_PERMISSION.DASHBOARD.delete])"
+                >
+                  刪除
+                </ElDropdownItem>
+              </ElDropdownMenu>
+            </template>
+          </ElDropdown>
+        </template>
+      </ReportCard>
     </div>
-    <el-empty v-if="!loading && list.length === 0" description="暂无报表" />
-    <!-- 分页 -->
-    <el-pagination
+    <ElEmpty v-if="!loading && list.length === 0" description="暫無報表" />
+    <!-- 分頁 -->
+    <ElPagination
       v-show="total > 0"
       v-model:current-page="queryParams.pageNo"
       v-model:page-size="queryParams.pageSize"
@@ -115,99 +253,14 @@
       class="float-right mb-15px mt-15px"
       layout="total, sizes, prev, pager, next, jumper"
       @size-change="handleQuery"
-      @current-change="getList"
+      @current-change="handleRefresh"
     />
   </ContentWrap>
 
-  <!-- 分享弹窗 -->
+  <!-- 表單彈窗：新增/修改 -->
+  <DashboardForm ref="formRef" @success="handleRefresh" />
+  <!-- 複製彈窗 -->
+  <DashboardCopyForm ref="copyFormRef" @success="handleRefresh" />
+  <!-- 分享彈窗 -->
   <ShareForm ref="shareFormRef" />
 </template>
-<script lang="ts" setup>
-import { formatDate } from '@/utils/formatTime'
-import * as ReportApi from '@/api/report/ajreport/report'
-import { AJ_REPORT_TYPE } from '../utils/constants'
-import ShareForm from '../share/ShareForm.vue'
-
-defineOptions({ name: 'ReportAjDashboard' })
-
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
-const router = useRouter() // 路由
-
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总数
-const list = ref<ReportApi.AjReportVO[]>([]) // 列表的数据
-const queryParams = reactive<ReportApi.AjReportPageReqVO>({
-  pageNo: 1,
-  pageSize: 8,
-  name: undefined,
-  code: undefined
-})
-const queryFormRef = ref() // 搜索的表单
-
-/** 查询大屏列表 */
-const getList = async () => {
-  loading.value = true
-  try {
-    const data = await ReportApi.getReportPage({ ...queryParams, type: AJ_REPORT_TYPE.DASHBOARD })
-    list.value = data.list
-    total.value = data.total
-  } finally {
-    loading.value = false
-  }
-}
-
-/** 搜索按钮操作 */
-const handleQuery = () => {
-  queryParams.pageNo = 1
-  getList()
-}
-
-/** 重置按钮操作 */
-const resetQuery = () => {
-  queryFormRef.value.resetFields()
-  handleQuery()
-}
-
-/** 在新窗口打开预览、设计页 */
-const openReportPage = (row: ReportApi.AjReportVO, page: 'viewer' | 'designer') => {
-  const route = router.resolve({
-    path: `/report/aj/dashboard/${page}`,
-    query: { reportCode: row.code }
-  })
-  window.open(route.href, '_blank')
-}
-
-/** 分享操作 */
-const shareFormRef = ref()
-const openShare = (row: ReportApi.AjReportVO) => {
-  shareFormRef.value.open({
-    reportCode: row.code,
-    reportName: row.name,
-    reportType: AJ_REPORT_TYPE.DASHBOARD
-  })
-}
-
-/** 删除操作 */
-const handleDelete = async (row: ReportApi.AjReportVO) => {
-  try {
-    // 删除的二次确认：后端连带删除大屏内容；分享记录保留，但访问时按链接失效处理
-    await message.delConfirm(
-      `是否确认删除大屏「${row.name}」？删除后，该大屏的分享链接将无法访问。`
-    )
-    // 发起删除
-    await ReportApi.deleteReport(row.id!)
-    message.success(t('common.delSuccess'))
-    // 刷新列表：删除当前页最后一张卡片时，回到上一页
-    if (list.value.length === 1 && queryParams.pageNo && queryParams.pageNo > 1) {
-      queryParams.pageNo--
-    }
-    await getList()
-  } catch {}
-}
-
-/** 初始化 **/
-onMounted(() => {
-  getList()
-})
-</script>

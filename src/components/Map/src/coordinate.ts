@@ -1,25 +1,25 @@
 /**
- * 地图坐标系转换工具
+ * 地圖座標系轉換工具
  *
- * BD09：百度地图坐标；GCJ02：国测局坐标（微信、腾讯等）
- * 中国大陆范围外百度、微信均使用 WGS84，坐标保持不变
- * 参数统一先经度、后纬度
+ * BD09：百度地圖座標；GCJ02：國測局座標（微信、騰訊等）
+ * 中國大陸範圍外百度、微信均使用 WGS84，座標保持不變
+ * 引數統一先經度、後緯度
  */
 
-/** 经纬度坐标 */
+/** 經緯度座標 */
 export interface MapCoordinate {
-  latitude: number // 纬度
-  longitude: number // 经度
+  latitude: number // 緯度
+  longitude: number // 經度
 }
 
 const X_PI = (Math.PI * 3000) / 180
 
-/** 判断坐标是否位于中国大陆转换范围外 */
+/** 判斷座標是否位於中國大陸轉換範圍外 */
 const isOutsideChina = (longitude: number, latitude: number) => {
   return longitude < 72.004 || longitude > 137.8347 || latitude < 0.8293 || latitude > 55.8271
 }
 
-/** 转换为有限数字，空白和非数字返回 undefined */
+/** 轉換為有限數字，空白和非數字返回 undefined */
 const toFiniteNumber = (value: unknown) => {
   if (typeof value === 'number') {
     return Number.isFinite(value) ? value : undefined
@@ -31,7 +31,7 @@ const toFiniteNumber = (value: unknown) => {
   return undefined
 }
 
-/** 解析经纬度，任一值缺失或非有限数字时返回 undefined；0 是合法坐标 */
+/** 解析經緯度，任一值缺失或非有限數字時返回 undefined；0 是合法座標 */
 export const toMapCoordinate = (
   longitude: unknown,
   latitude: unknown
@@ -44,7 +44,7 @@ export const toMapCoordinate = (
   return { longitude: lng, latitude: lat }
 }
 
-/** GCJ02 转 BD09，中国大陆范围外不偏移 */
+/** GCJ02 轉 BD09，中國大陸範圍外不偏移 */
 export const gcj02ToBd09 = (longitude: number, latitude: number): MapCoordinate => {
   if (isOutsideChina(longitude, latitude)) {
     return { longitude, latitude }
@@ -57,7 +57,7 @@ export const gcj02ToBd09 = (longitude: number, latitude: number): MapCoordinate 
   }
 }
 
-/** BD09 转 GCJ02：先按公式近似反算，再用正算结果迭代校正；中国大陆范围外不偏移 */
+/** BD09 轉 GCJ02：先按公式近似反算，再用正算結果迭代校正；中國大陸範圍外不偏移 */
 export const bd09ToGcj02 = (longitude: number, latitude: number): MapCoordinate => {
   if (isOutsideChina(longitude, latitude)) {
     return { longitude, latitude }

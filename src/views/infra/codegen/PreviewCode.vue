@@ -3,16 +3,16 @@
     v-model="dialogVisible"
     align-center
     class="app-infra-codegen-preview-container"
-    title="代码预览"
+    title="程式碼預覽"
     width="80%"
   >
     <div class="flex">
-      <!-- 代码目录树 -->
+      <!-- 程式碼目錄樹 -->
       <el-card
         v-loading="loading"
         :gutter="12"
         class="w-1/3"
-        element-loading-text="生成文件目录中..."
+        element-loading-text="生成檔案目錄中..."
         shadow="hover"
       >
         <el-scrollbar height="100%">
@@ -27,12 +27,12 @@
           />
         </el-scrollbar>
       </el-card>
-      <!-- 代码 -->
+      <!-- 程式碼 -->
       <el-card
         v-loading="loading"
         :gutter="12"
         class="ml-3 w-2/3"
-        element-loading-text="加载代码中..."
+        element-loading-text="載入程式碼中..."
         shadow="hover"
       >
         <el-tabs v-model="preview.activeName">
@@ -59,8 +59,8 @@ import { useClipboard } from '@vueuse/core'
 import { handleTree2 } from '@/utils/tree'
 import * as CodegenApi from '@/api/infra/codegen'
 
-import hljs from 'highlight.js/lib/core' // 按需导入代码高亮核心，避免引入全量语言包
-import 'highlight.js/styles/github.css' // 导入代码高亮样式
+import hljs from 'highlight.js/lib/core' // 按需匯入程式碼高亮核心，避免引入全量語言包
+import 'highlight.js/styles/github.css' // 匯入程式碼高亮樣式
 import java from 'highlight.js/lib/languages/java'
 import xml from 'highlight.js/lib/languages/xml'
 import javascript from 'highlight.js/lib/languages/javascript'
@@ -77,18 +77,18 @@ hljs.registerLanguage('typescript', typescript)
 
 defineOptions({ name: 'InfraCodegenPreviewCode' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const loading = ref(false) // 加载中的状态
+const dialogVisible = ref(false) // 彈窗的是否展示
+const loading = ref(false) // 載入中的狀態
 const preview = reactive({
-  fileTree: [], // 文件树
-  activeName: '' // 激活的文件名
+  fileTree: [], // 檔案樹
+  activeName: '' // 啟用的檔名
 })
 const previewCodegen = ref<CodegenApi.CodegenPreviewVO[]>()
 
-/** 点击文件 */
+/** 點選檔案 */
 const handleNodeClick = async (data, node) => {
   if (node && !node.isLeaf) {
     return false
@@ -96,41 +96,41 @@ const handleNodeClick = async (data, node) => {
   preview.activeName = data.id
 }
 
-/** 生成 files 目录 **/
+/** 生成 files 目錄 **/
 interface filesType {
   id: string
   label: string
   parentId: string
 }
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (id: number) => {
   dialogVisible.value = true
   try {
     loading.value = true
-    // 生成代码
+    // 生成程式碼
     const data = await CodegenApi.previewCodegen(id)
     previewCodegen.value = data
-    // 处理文件
+    // 處理檔案
     let file = handleFiles(data)
     preview.fileTree = handleTree2(file, 'id', 'parentId', 'children', '/')
-    // 点击首个文件
+    // 點選首個檔案
     preview.activeName = data[0].filePath
   } finally {
     loading.value = false
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 处理文件 */
+/** 處理檔案 */
 const handleFiles = (datas: CodegenApi.CodegenPreviewVO[]) => {
   let exists = {} // key：file 的 id；value：true
   let files: filesType[] = []
-  // 遍历每个元素
+  // 遍歷每個元素
   for (const data of datas) {
     let paths = data.filePath.split('/')
-    let fullPath = '' // 从头开始的路径，用于生成 id
-    // 特殊处理 java 文件
+    let fullPath = '' // 從頭開始的路徑，用於生成 id
+    // 特殊處理 java 檔案
     if (paths[paths.length - 1].indexOf('.java') >= 0) {
       let newPaths: string[] = []
       for (let i = 0; i < paths.length; i++) {
@@ -140,7 +140,7 @@ const handleFiles = (datas: CodegenApi.CodegenPreviewVO[]) => {
           continue
         }
         newPaths.push(path)
-        // 特殊处理中间的 package，进行合并
+        // 特殊處理中間的 package，進行合併
         let tmp = ''
         while (i < paths.length) {
           path = paths[i + 1]
@@ -150,7 +150,7 @@ const handleFiles = (datas: CodegenApi.CodegenPreviewVO[]) => {
             path === 'dal' ||
             path === 'enums' ||
             path === 'service' ||
-            path === 'vo' || // 下面三个，主要是兜底。可能考虑到有人改了包结构
+            path === 'vo' || // 下面三個，主要是兜底。可能考慮到有人改了包結構
             path === 'mysql' ||
             path === 'dataobject'
           ) {
@@ -165,28 +165,28 @@ const handleFiles = (datas: CodegenApi.CodegenPreviewVO[]) => {
       }
       paths = newPaths
     }
-    // 遍历每个 path， 拼接成树
+    // 遍歷每個 path， 拼接成樹
     for (let i = 0; i < paths.length; i++) {
-      // 已经添加到 files 中，则跳过
+      // 已經新增到 files 中，則跳過
       let oldFullPath = fullPath
-      // 下面的 replaceAll 的原因，是因为上面包处理了，导致和 tabs 不匹配，所以 replaceAll 下
+      // 下面的 replaceAll 的原因，是因為上面包處理了，導致和 tabs 不匹配，所以 replaceAll 下
       fullPath = fullPath.length === 0 ? paths[i] : fullPath.replaceAll('.', '/') + '/' + paths[i]
       if (exists[fullPath]) {
         continue
       }
-      // 添加到 files 中
+      // 新增到 files 中
       exists[fullPath] = true
       files.push({
         id: fullPath,
         label: paths[i],
-        parentId: oldFullPath || '/' // "/" 为根节点
+        parentId: oldFullPath || '/' // "/" 為根節點
       })
     }
   }
   return files
 }
 
-/** 复制 **/
+/** 複製 **/
 const copy = async (text: string) => {
   const { copy, copied, isSupported } = useClipboard({ legacy: true, source: text })
   if (!isSupported) {
@@ -200,7 +200,7 @@ const copy = async (text: string) => {
 }
 
 /**
- * 代码高亮
+ * 程式碼高亮
  */
 const highlightedCode = (item) => {
   const language = item.filePath.substring(item.filePath.lastIndexOf('.') + 1)

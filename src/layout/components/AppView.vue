@@ -15,14 +15,14 @@ const getCaches = computed((): string[] => {
   return tagsViewStore.getCachedViews
 })
 
-//region 无感刷新
+//region 無感重新整理
 const routerAlive = ref(true)
-// 无感刷新，防止出现页面闪烁白屏
+// 無感重新整理，防止出現頁面閃爍白屏
 const reload = () => {
   routerAlive.value = false
   nextTick(() => (routerAlive.value = true))
 }
-// 为组件后代提供刷新方法
+// 為元件後代提供重新整理方法
 provide('reload', reload)
 //endregion
 </script>

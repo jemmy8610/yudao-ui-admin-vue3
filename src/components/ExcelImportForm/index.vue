@@ -1,4 +1,4 @@
-<!-- 通用 Excel 导入弹窗：基础资料导入（创建/更新）与单据明细导入（解析回填）共用 -->
+<!-- 通用 Excel 匯入彈窗：基礎資料匯入（建立/更新）與單據明細匯入（解析回填）共用 -->
 <template>
   <Dialog v-model="dialogVisible" :title="title" width="400">
     <el-upload
@@ -16,27 +16,27 @@
       drag
     >
       <Icon icon="ep:upload" />
-      <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+      <div class="el-upload__text">將檔案拖到此處，或<em>點選上傳</em></div>
       <template #tip>
         <div class="el-upload__tip text-center">
           <div v-if="showUpdateSupport" class="el-upload__tip">
             <el-checkbox v-model="updateSupport" />
-            是否更新已经存在的{{ businessName }}数据
+            是否更新已經存在的{{ businessName }}資料
           </div>
-          <span>仅允许导入 xls、xlsx 格式文件。</span>
+          <span>僅允許匯入 xls、xlsx 格式檔案。</span>
           <el-link
             :underline="false"
             style="font-size: 12px; vertical-align: baseline"
             type="primary"
             @click="importTemplate"
           >
-            下载模板
+            下載範本
           </el-link>
         </div>
       </template>
     </el-upload>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -50,42 +50,42 @@ defineOptions({ name: 'ExcelImportForm' })
 
 const props = withDefaults(
   defineProps<{
-    /** 导入接口前缀，例如 /erp/product/product */
+    /** 匯入介面字首，例如 /erp/product/product */
     action: string
-    /** 弹窗标题 */
+    /** 彈窗標題 */
     title?: string
-    /** 业务名称，用于提示文案 */
+    /** 業務名稱，用於提示文案 */
     businessName?: string
-    /** 模板下载文件名 */
+    /** 範本下載檔名 */
     templateFileName?: string
-    /** 是否展示「更新已存在数据」勾选框 */
+    /** 是否展示「更新已存在資料」勾選框 */
     showUpdateSupport?: boolean
-    /** names：基础资料；rows：单据明细解析回填 */
+    /** names：基礎資料；rows：單據明細解析回填 */
     mode?: 'names' | 'rows'
   }>(),
   {
-    title: '导入',
-    businessName: '数据',
-    templateFileName: '导入模板.xls',
+    title: '匯入',
+    businessName: '資料',
+    templateFileName: '匯入範本.xls',
     showUpdateSupport: true,
     mode: 'names'
   }
 )
 const emits = defineEmits(['success'])
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗是否展示
-const formLoading = ref(false) // 表单加载中
+const dialogVisible = ref(false) // 彈窗是否展示
+const formLoading = ref(false) // 表單載入中
 const uploadRef = ref()
-const uploadHeaders = ref<any>() // 上传 Header
-const fileList = ref<any[]>([]) // 文件列表
-const updateSupport = ref(0) // 是否更新已存在的数据
+const uploadHeaders = ref<any>() // 上傳 Header
+const fileList = ref<any[]>([]) // 檔案列表
+const updateSupport = ref(0) // 是否更新已存在的資料
 const uploadAction = computed(
   () => import.meta.env.VITE_BASE_URL + import.meta.env.VITE_API_URL + props.action + '/import'
 )
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = () => {
   dialogVisible.value = true
   updateSupport.value = 0
@@ -94,10 +94,10 @@ const open = () => {
 }
 defineExpose({ open })
 
-/** 提交表单 */
+/** 提交表單 */
 const submitForm = async () => {
   if (fileList.value.length === 0) {
-    message.error('请上传文件')
+    message.error('請上傳檔案')
     return
   }
   uploadHeaders.value = {
@@ -108,7 +108,7 @@ const submitForm = async () => {
   uploadRef.value!.submit()
 }
 
-/** 拼接失败原因，最多展示 10 条，避免弹窗过大 */
+/** 拼接失敗原因，最多展示 10 條，避免彈窗過大 */
 const buildFailureText = (failureNames: Record<string, string>): string => {
   const keys = Object.keys(failureNames || {})
   if (keys.length === 0) {
@@ -118,7 +118,7 @@ const buildFailureText = (failureNames: Record<string, string>): string => {
   return keys.length > 10 ? items.join('') + ' ...' : items.join('')
 }
 
-/** 文件上传成功 */
+/** 檔案上傳成功 */
 const submitFormSuccess = (response: any) => {
   if (response.code !== 0) {
     message.error(response.msg)
@@ -127,11 +127,11 @@ const submitFormSuccess = (response: any) => {
   }
   const data = response.data || {}
   if (props.mode === 'rows') {
-    // 单据明细导入：提示解析结果，并把明细行交给父组件回填
+    // 單據明細匯入：提示解析結果，並把明細行交給父元件回填
     const rows = data.rows || []
     const failureNames = data.failureNames || {}
-    let text = '成功解析明细：' + rows.length + ' 条；'
-    text += '失败数量：' + Object.keys(failureNames).length + ' 条;'
+    let text = '成功解析明細：' + rows.length + ' 條；'
+    text += '失敗數量：' + Object.keys(failureNames).length + ' 條;'
     text += buildFailureText(failureNames)
     message.alert(text)
     formLoading.value = false
@@ -141,15 +141,15 @@ const submitFormSuccess = (response: any) => {
     }
     return
   }
-  // 基础资料导入：创建 / 更新 / 失败
+  // 基礎資料匯入：建立 / 更新 / 失敗
   const createNames: string[] = data.createNames || []
   const updateNames: string[] = data.updateNames || []
   const failureNames: Record<string, string> = data.failureNames || {}
-  let text = '上传成功数量：' + createNames.length + ';'
+  let text = '上傳成功數量：' + createNames.length + ';'
   text += createNames.map((name) => `< ${name} >`).join('')
-  text += '更新成功数量：' + updateNames.length + ';'
+  text += '更新成功數量：' + updateNames.length + ';'
   text += updateNames.map((name) => `< ${name} >`).join('')
-  text += '更新失败数量：' + Object.keys(failureNames).length + ';'
+  text += '更新失敗數量：' + Object.keys(failureNames).length + ';'
   text += buildFailureText(failureNames)
   message.alert(text)
   formLoading.value = false
@@ -157,25 +157,25 @@ const submitFormSuccess = (response: any) => {
   emits('success', data)
 }
 
-/** 上传错误提示 */
+/** 上傳錯誤提示 */
 const submitFormError = (): void => {
-  message.error('上传失败，请您重新上传！')
+  message.error('上傳失敗，請您重新上傳！')
   formLoading.value = false
 }
 
-/** 重置表单 */
+/** 重設表單 */
 const resetForm = async (): Promise<void> => {
   formLoading.value = false
   await nextTick()
   uploadRef.value?.clearFiles()
 }
 
-/** 文件数超出提示 */
+/** 檔案數超出提示 */
 const handleExceed = (): void => {
-  message.error('最多只能上传一个文件！')
+  message.error('最多隻能上傳一個檔案！')
 }
 
-/** 下载模板 */
+/** 下載範本 */
 const importTemplate = async () => {
   const res = await request.download({ url: props.action + '/get-import-template' })
   download.excel(res, props.templateFileName)

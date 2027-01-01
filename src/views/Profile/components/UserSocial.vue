@@ -1,6 +1,6 @@
 <template>
   <el-table :data="socialUsers" :show-header="false">
-    <el-table-column fixed="left" title="序号" type="seq" width="60" />
+    <el-table-column fixed="left" title="序號" type="seq" width="60" />
     <el-table-column align="left" label="社交平台" width="120">
       <template #default="{ row }">
         <img :src="row.img" alt="" class="h-5 align-middle" />
@@ -10,12 +10,12 @@
     <el-table-column align="center" label="操作">
       <template #default="{ row }">
         <template v-if="row.openid">
-          已绑定
-          <el-button link class="mr-5" type="primary" @click="unbind(row)">(解绑)</el-button>
+          已繫結
+          <el-button link class="mr-5" type="primary" @click="unbind(row)">(解綁)</el-button>
         </template>
         <template v-else>
-          未绑定
-          <el-button link class="mr-5" type="primary" @click="bind(row)">(绑定)</el-button>
+          未繫結
+          <el-button link class="mr-5" type="primary" @click="bind(row)">(繫結)</el-button>
         </template>
       </template>
     </el-table-column>
@@ -36,10 +36,10 @@ const message = useMessage()
 const socialUsers = ref<any[]>([])
 
 const initSocial = async () => {
-  socialUsers.value = [] // 重置避免无限增长
-  // 获取已绑定的社交用户列表
+  socialUsers.value = [] // 重設避免無限增長
+  // 取得已繫結的社交使用者列表
   const bindSocialUserList = await getBindSocialUserList()
-  // 检查该社交平台是否已绑定
+  // 檢查該社交平台是否已繫結
   for (const i in SystemUserSocialTypeEnum) {
     const socialUser = { ...SystemUserSocialTypeEnum[i] }
     socialUsers.value.push(socialUser)
@@ -60,37 +60,37 @@ const emit = defineEmits<{
   (e: 'update:activeName', v: string): void
 }>()
 const bindSocial = async () => {
-  // 社交绑定
+  // 社交繫結
   const type = getUrlValue('type')
   const { code, state } = getSocialCallback()
   if (!code) {
     return
   }
-  // 清理 URL 参数，避免刷新重复触发
+  // 清理 URL 引數，避免重新整理重複觸發
   clearSocialCallback(options.history)
-  // 同步当前路由、标签页：history 路由时，它们仍带有 code 等参数，重新打开标签页会带回 code，所以替换为清理后的地址，并删除旧标签页
-  // 注意：Profile 路由的 viewKey 为 Profile，替换后不会重建页面
+  // 同步目前路由、頁籤：history 路由時，它們仍帶有 code 等引數，重新開啟頁籤會帶回 code，所以替換為清理後的地址，並刪除舊頁籤
+  // 注意：Profile 路由的 viewKey 為 Profile，替換後不會重建頁面
   const callbackRoute = { ...route }
   if (options.history.location !== callbackRoute.fullPath) {
     await replace(options.history.location)
     tagsViewStore.delVisitedView(callbackRoute)
   }
   socialBind(type, code, state).then(() => {
-    message.success('绑定成功')
+    message.success('繫結成功')
     emit('update:activeName', 'userSocial')
   })
 }
 
-// 双层 encode 需要在回调后进行 decode
+// 雙層 encode 需要在回撥後進行 decode
 function getUrlValue(key: string): string {
   const url = new URL(decodeURIComponent(location.href))
   return url.searchParams.get(key) ?? ''
 }
 
 const bind = (row) => {
-  // 双层 encode 解决钉钉回调 type 参数丢失的问题
+  // 雙層 encode 解決釘釘回撥 type 引數丟失的問題
   const redirectUri = buildSocialRedirectUri(resolve('/user/profile').href, { type: row.type })
-  // 进行跳转
+  // 進行跳轉
   socialAuthRedirect(row.type, encodeURIComponent(redirectUri)).then((res) => {
     window.location.href = res
   })
@@ -100,7 +100,7 @@ const unbind = async (row) => {
   if (res) {
     row.openid = undefined
   }
-  message.success('解绑成功')
+  message.success('解綁成功')
 }
 
 onMounted(async () => {

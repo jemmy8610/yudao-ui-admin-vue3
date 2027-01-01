@@ -12,7 +12,6 @@ import { LocaleDropdown } from '@/layout/components/LocaleDropdown'
 import { ThemeSwitch } from '@/layout/components/ThemeSwitch'
 import RouterSearch from '@/components/RouterSearch/index.vue'
 import TenantVisit from '@/layout/components/TenantVisit/index.vue'
-import FmsAccountSetSwitch from '@/views/fms/components/account-set/FmsAccountSetSwitch.vue'
 import { useSetting } from '@/layout/components/Setting'
 import { useAppStore } from '@/store/modules/app'
 import { useDesign } from '@/hooks/web/useDesign'
@@ -26,51 +25,40 @@ const prefixCls = getPrefixCls('tool-header')
 
 const appStore = useAppStore()
 
-// 面包屑
+// 麵包屑
 const breadcrumb = computed(() => appStore.getBreadcrumb)
 
-// 折叠图标
+// 摺疊圖示
 const hamburger = computed(() => appStore.getHamburger)
 
-// 全屏图标
+// 全屏圖示
 const screenfull = computed(() => appStore.getScreenfull)
 
-// 搜索图片
+// 搜尋圖片
 const search = computed(() => appStore.search)
 
-// 尺寸图标
+// 尺寸圖示
 const size = computed(() => appStore.getSize)
 
-// 布局
+// 佈局
 const layout = computed(() => appStore.getLayout)
 
-// 多语言图标
+// 多語言圖示
 const locale = computed(() => appStore.getLocale)
 
-// 消息图标
+// 訊息圖示
 const message = computed(() => appStore.getMessage)
 
-// IM即时通讯图标
-const im = computed(() => appStore.getIm)
-
-// 是否隐藏全局设置入口，仅 VITE_HIDE_GLOBAL_SETTING 为 'true' 时隐藏
+// 是否隱藏全域性設定入口，僅 VITE_HIDE_GLOBAL_SETTING 為 'true' 時隱藏
 const hideSetting = import.meta.env.VITE_HIDE_GLOBAL_SETTING === 'true'
 
-// 是否是移动端
+// 是否是移動端
 const mobile = computed(() => appStore.getMobile)
 
-// 租户切换权限
+// 租戶切換許可權
 const hasTenantVisitPermission = computed(
   () => import.meta.env.VITE_APP_TENANT_ENABLE === 'true' && checkPermi(['system:tenant:visit'])
 )
-
-// 顶部聊天入口：用路由 name resolve 出完整 URL，在新标签页打开 IM 主页
-// 场景考虑：IM 是全屏沉浸式壳，如果在当前页 push 会把原来在用的后台管理界面挤掉；开新 Tab 更符合用户预期
-const goToChat = () => {
-  // 用路由 name resolve 出完整 URL，在新标签页打开 IM 主页
-  const { href } = router.resolve({ name: 'ImHome' })
-  window.open(href, '_blank')
-}
 
 export default defineComponent({
   name: 'ToolHeader',
@@ -82,19 +70,19 @@ export default defineComponent({
     )
     const showBreadcrumb = computed(() => !isHorizontalMenuLayout(layout.value))
 
-    // 暗黑模式快捷入口与设置抽屉共用 ThemeSwitch；全局设置隐藏时或移动端不展示
+    // 暗黑模式快捷入口與設定抽屜共用 ThemeSwitch；全域性設定隱藏時或移動端不展示
     const showQuickActions = computed(() => !hideSetting && !mobile.value)
 
-    // 按工具栏实际可用宽度决定是否显示快捷入口：左右两组加上快捷入口放得下才显示，
-    // 否则快捷入口移出文档流并隐藏（仍走设置抽屉），不加重已有入口过多时的溢出
+    // 按工具列實際可用寬度決定是否顯示快捷入口：左右兩組加上快捷入口放得下才顯示，
+    // 否則快捷入口移出文件流並隱藏（仍走設定抽屜），不加重已有入口過多時的溢位
     const rootRef = ref<HTMLElement>()
     const leftRef = ref<HTMLElement>()
     const rightRef = ref<HTMLElement>()
     const quickRef = ref<HTMLElement>()
     const quickActionsFit = ref(false)
 
-    // 元素内容不换行、不收缩时的宽度：空间不足时左右两组会被 flex 压缩（如面包屑文字换行），实际宽度会低估所需空间；
-    // 临时设置后同步读取并立即恢复，不产生可见变化
+    // 元素內容不換行、不收縮時的寬度：空間不足時左右兩組會被 flex 壓縮（如麵包屑文字換行），實際寬度會低估所需空間；
+    // 臨時設定後同步讀取並立即恢復，不產生可見變化
     const getContentWidth = (el: HTMLElement) => {
       const { flex, width } = el.style
       el.style.flex = 'none'
@@ -105,11 +93,11 @@ export default defineComponent({
       return contentWidth
     }
 
-    // 横向菜单“更多”按钮宽度：Element Plus 默认左右 --el-menu-base-level-padding(20px) + 图标 --el-menu-icon-width(24px) = 64px；
-    // 实测到更宽时取较大值且只增不减，避免快捷入口显示前后“更多”出现 / 消失导致判断往复
+    // 橫向選單“更多”按鈕寬度：Element Plus 預設左右 --el-menu-base-level-padding(20px) + 圖示 --el-menu-icon-width(24px) = 64px；
+    // 實測到更寬時取較大值且只增不減，避免快捷入口顯示前後“更多”出現 / 消失導致判斷往復
     let moreReserve = 64
 
-    // 弹性兄弟元素需保留的宽度：横向菜单保留左右内边距 + 完整的“更多”按钮，确保菜单增强的“更多”入口始终完整可点；其它取 min-width
+    // 彈性兄弟元素需保留的寬度：橫向選單保留左右內邊距 + 完整的“更多”按鈕，確保選單增強的“更多”入口始終完整可點；其它取 min-width
     const getSiblingReserve = (sibling: Element, minWidth: number) => {
       const menu = sibling.querySelector('.el-menu--horizontal')
       if (!menu) return minWidth
@@ -119,10 +107,10 @@ export default defineComponent({
       return Math.max(minWidth, parseFloat(paddingLeft) + parseFloat(paddingRight) + moreReserve)
     }
 
-    // 工具栏按内容自适应宽度、与弹性横向菜单并排时（header-nav、mixed-nav、header-mixed-nav），自身宽度并非上限：
-    // 可再占用同一 flex 行中弹性兄弟元素超出保留宽度的部分（横向菜单 min-width 为 0，放不下的菜单项由 ellipsis 收入“更多”）。
-    // 快捷入口显示后工具栏变宽、弹性兄弟等量变窄，二者之和不变，判断不会来回切换；
-    // 工具栏自身弹性撑满（flex-1）或父元素非横向 flex（classic 等）时不借用，仍以自身宽度为上限
+    // 工具列按內容自適應寬度、與彈性橫向選單並排時（header-nav、mixed-nav、header-mixed-nav），自身寬度並非上限：
+    // 可再佔用同一 flex 行中彈性兄弟元素超出保留寬度的部分（橫向選單 min-width 為 0，放不下的選單項由 ellipsis 收入“更多”）。
+    // 快捷入口顯示後工具列變寬、彈性兄弟等量變窄，二者之和不變，判斷不會來回切換；
+    // 工具列自身彈性撐滿（flex-1）或父元素非橫向 flex（classic 等）時不借用，仍以自身寬度為上限
     const getBorrowableWidth = (root: HTMLElement) => {
       const parent = root.parentElement
       if (!parent) return 0
@@ -133,11 +121,11 @@ export default defineComponent({
       Array.from(parent.children).forEach((sibling) => {
         if (sibling === root) return
         const { flexGrow, minWidth } = getComputedStyle(sibling)
-        // min-width 为 auto 等非长度值时无法确定可让出的宽度，不借用
+        // min-width 為 auto 等非長度值時無法確定可讓出的寬度，不借用
         const min = parseFloat(minWidth)
         if (parseFloat(flexGrow) > 0 && !Number.isNaN(min)) {
-          // 有符号累加：弹性兄弟已低于保留宽度时（如快捷入口显示后窗口变窄），差额从可用宽度中扣除，
-          // 使快捷入口在“更多”不完整前隐藏；隐藏后工具栏让回的宽度与菜单增加的宽度等量，判断仍不往复
+          // 有符號累加：彈性兄弟已低於保留寬度時（如快捷入口顯示後視窗變窄），差額從可用寬度中扣除，
+          // 使快捷入口在“更多”不完整前隱藏；隱藏後工具列讓回的寬度與選單增加的寬度等量，判斷仍不往復
           const reserve = getSiblingReserve(sibling, min)
           borrowable += sibling.getBoundingClientRect().width - reserve
         }
@@ -157,15 +145,15 @@ export default defineComponent({
         parseFloat(paddingRight) +
         getBorrowableWidth(root)
       const leftWidth = leftRef.value ? getContentWidth(leftRef.value) : 0
-      // 隐藏时快捷入口已移出文档流（不计入右侧宽度），仍可测得自身宽度；显示时从右侧宽度中扣除，
-      // 判断结果与当前是否显示无关，不会来回切换
+      // 隱藏時快捷入口已移出文件流（不計入右側寬度），仍可測得自身寬度；顯示時從右側寬度中扣除，
+      // 判斷結果與目前是否顯示無關，不會來回切換
       const quickWidth = getContentWidth(quick)
       const otherRightWidth = getContentWidth(right) - (quickActionsFit.value ? quickWidth : 0)
-      // 0.5px 容差：显示前后布局取整的亚像素差异不致改变判断
+      // 0.5px 容差：顯示前後佈局取整的亞畫素差異不致改變判斷
       quickActionsFit.value = leftWidth + otherRightWidth + quickWidth <= available + 0.5
     }
 
-    // 在下一帧更新，避免在 ResizeObserver 回调中改变被观察元素尺寸导致循环告警
+    // 在下一幀更新，避免在 ResizeObserver 回撥中改變被觀察元素尺寸導致迴圈告警
     let frame = 0
     const scheduleUpdate = () => {
       cancelAnimationFrame(frame)
@@ -180,7 +168,7 @@ export default defineComponent({
         quickActionsFit.value = false
         return
       }
-      // 观察父元素：工具栏按内容自适应宽度时，窗口缩放只改变父元素与弹性兄弟宽度，工具栏自身尺寸不变
+      // 觀察父元素：工具列按內容自適應寬度時，視窗縮放只改變父元素與彈性兄弟寬度，工具列自身尺寸不變
       const targets = [
         rootRef.value?.parentElement ?? undefined,
         rootRef.value,
@@ -213,7 +201,7 @@ export default defineComponent({
         class={[
           prefixCls,
           'h-[var(--top-tool-height)] relative px-[var(--top-tool-p-x)] flex items-center justify-between',
-          // 暗色底色：默认主题跟随头部色，已保存自定义头部色时为 --el-bg-color（由 app store 内联）
+          // 暗色底色：預設主題跟隨頭部色，已儲存自定義頭部色時為 --el-bg-color（由 app store 內聯）
           'dark:bg-[var(--top-tool-dark-bg-color)]'
         ]}
       >
@@ -228,9 +216,8 @@ export default defineComponent({
           </div>
         ) : undefined}
         <div ref={rightRef} class="h-full flex items-center">
-          <FmsAccountSetSwitch />
           {hasTenantVisitPermission.value ? <TenantVisit /> : undefined}
-          {/* 项目配置、IM 入口为原生 button，可键盘聚焦并带可访问名称 */}
+          {/* 專案配置、IM 入口為原生 button，可鍵盤聚焦並帶可存取名稱 */}
           {hideSetting ? undefined : (
             <button
               type="button"
@@ -250,7 +237,7 @@ export default defineComponent({
                 { [`${prefixCls}__quick--hidden`]: !quickActionsFit.value }
               ]}
             >
-              {/* 布局切换统一从设置抽屉进入
+              {/* 佈局切換統一從設定抽屜進入
               <LayoutSwitcher
                 class="header-action"
                 color="var(--top-header-text-color)"
@@ -282,18 +269,6 @@ export default defineComponent({
           {message.value ? (
             <Message class="header-action" color="var(--top-header-text-color)"></Message>
           ) : undefined}
-          {/* IM 聊天入口 */}
-          {im.value ? (
-            <button
-              type="button"
-              class={['header-action', `${prefixCls}__action`]}
-              title={t('layout.openChat')}
-              aria-label={t('layout.openChat')}
-              onClick={goToChat}
-            >
-              <Icon color="var(--top-header-text-color)" size={18} icon="ep:chat-dot-round" />
-            </button>
-          ) : undefined}
           <UserInfo></UserInfo>
         </div>
       </div>
@@ -308,12 +283,12 @@ $prefix-cls: #{$namespace}-tool-header;
 .#{$prefix-cls} {
   transition: left var(--transition-time-02);
 
-  // ElSwitch 自带高度，撑满工具栏高度以与其它 header-action 操作项的悬停区域一致
+  // ElSwitch 自帶高度，撐滿工具列高度以與其它 header-action 操作項的懸停區域一致
   :deep(.#{$prefix-cls}__theme-switch.el-switch) {
     height: 100%;
   }
 
-  // 空间不足时快捷入口移出文档流并隐藏（不可见、不可聚焦、不响应点击），保留自身宽度供测量能否再次显示
+  // 空間不足時快捷入口移出文件流並隱藏（不可見、不可聚焦、不響應點選），保留自身寬度供測量能否再次顯示
   &__quick--hidden {
     position: absolute;
     top: 0;
@@ -323,7 +298,7 @@ $prefix-cls: #{$namespace}-tool-header;
   }
 }
 
-// :where 不增加优先级，只重置原生 button 默认样式；高度、内边距、hover 仍由 header-action 决定，保留 focus outline
+// :where 不增加優先順序，只重設原生 button 預設樣式；高度、內邊距、hover 仍由 header-action 決定，保留 focus outline
 :where(.#{$prefix-cls}__action) {
   padding: 0;
   font: inherit;

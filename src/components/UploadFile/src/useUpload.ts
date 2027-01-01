@@ -7,41 +7,41 @@ import {
 import axios, { AxiosProgressEvent } from 'axios'
 
 /**
- * 获得上传 URL
+ * 獲得上傳 URL
  */
 export const getUploadUrl = (): string => {
   return import.meta.env.VITE_BASE_URL + import.meta.env.VITE_API_URL + '/infra/file/upload'
 }
 
 /**
- * @param directory 上传目录
- * @param waitForFileRecord 前端直连上传时，等文件信息登记到后端（/infra/file/create）成功后才返回，登记失败按上传失败处理；
- *                          上传后马上查文件列表的调用方需要开启。默认不等待，后端上传模式不受影响
+ * @param directory 上傳目錄
+ * @param waitForFileRecord 前端直連上傳時，等檔案資訊登記到後端（/infra/file/create）成功後才返回，登記失敗按上傳失敗處理；
+ *                          上傳後馬上查檔案列表的呼叫方需要開啟。預設不等待，後端上傳模式不受影響
  */
 export const useUpload = (
   directory?: string,
   { waitForFileRecord = false }: { waitForFileRecord?: boolean } = {}
 ) => {
-  // 后端上传地址
+  // 後端上傳地址
   const uploadUrl = getUploadUrl()
-  // 是否使用前端直连上传
+  // 是否使用前端直連上傳
   const isClientUpload = UPLOAD_TYPE.CLIENT === import.meta.env.VITE_UPLOAD_TYPE
-  // 重写ElUpload上传方法
+  // 重寫ElUpload上傳方法
   const httpRequest = async (options: UploadRequestOptions) => {
-    // 文件上传进度监听
+    // 檔案上傳進度監聽
     const uploadProgressHandler = (evt: AxiosProgressEvent) => {
       const upEvt: UploadProgressEvent = Object.assign(evt.event)
       upEvt.percent = evt.progress ? evt.progress * 100 : 0
-      options.onProgress?.(upEvt) // 触发 el-upload 的 on-progress
+      options.onProgress?.(upEvt) // 觸發 el-upload 的 on-progress
     }
 
-    // 模式一：前端上传
+    // 模式一：前端上傳
     if (isClientUpload) {
-      // 1.1 生成文件名称
+      // 1.1 生成檔名稱
       const fileName = options.file.name || options.filename
-      // 1.2 获取文件预签名地址
+      // 1.2 取得檔案預簽名地址
       const presignedInfo = await FileApi.getFilePresignedUrl(fileName, directory)
-      // 1.3 上传文件（不能使用 ElUpload 的 ajaxUpload 方法的原因：其使用的是 FormData 上传，Minio 不支持）
+      // 1.3 上傳檔案（不能使用 ElUpload 的 ajaxUpload 方法的原因：其使用的是 FormData 上傳，Minio 不支援）
       return axios
         .put(presignedInfo.uploadUrl, options.file, {
           headers: {
@@ -50,17 +50,17 @@ export const useUpload = (
           onUploadProgress: uploadProgressHandler
         })
         .then(async () => {
-          // 1.4. 记录文件信息到后端（默认异步；waitForFileRecord 时等登记完成）
+          // 1.4. 記錄檔案資訊到後端（預設非同步；waitForFileRecord 時等登記完成）
           const record = createFile(presignedInfo, options.file, fileName)
           if (waitForFileRecord) {
             await record
           }
-          // 通知成功，数据格式保持与后端上传的返回结果一致
+          // 通知成功，資料格式保持與後端上傳的返回結果一致
           return { data: presignedInfo.url }
         })
     } else {
-      // 模式二：后端上传
-      // 重写 el-upload httpRequest 文件上传成功会走成功的钩子，失败走失败的钩子
+      // 模式二：後端上傳
+      // 重寫 el-upload httpRequest 檔案上傳成功會走成功的鉤子，失敗走失敗的鉤子
       return new Promise((resolve, reject) => {
         FileApi.updateFile({ file: options.file, directory }, uploadProgressHandler)
           .then((res) => {
@@ -84,9 +84,9 @@ export const useUpload = (
 }
 
 /**
- * 创建文件信息
- * @param vo 文件预签名信息
- * @param file 文件
+ * 建立檔案資訊
+ * @param vo 檔案預簽名資訊
+ * @param file 檔案
  * @param fileName
  */
 function createFile(vo: FileApi.FilePresignedUrlRespVO, file: UploadRawFile, fileName: string) {
@@ -102,11 +102,11 @@ function createFile(vo: FileApi.FilePresignedUrlRespVO, file: UploadRawFile, fil
 }
 
 /**
- * 上传类型
+ * 上傳型別
  */
 enum UPLOAD_TYPE {
-  // 客户端直接上传（只支持S3服务）
+  // 客戶端直接上傳（只支援S3服務）
   CLIENT = 'client',
-  // 客户端发送到后端上传
+  // 客戶端傳送到後端上傳
   SERVER = 'server'
 }

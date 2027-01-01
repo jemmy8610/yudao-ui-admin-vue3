@@ -19,7 +19,7 @@
       <div class="upload-empty">
         <slot name="empty">
           <Icon icon="ep:plus" />
-          <!-- <span>请上传图片</span> -->
+          <!-- <span>請上傳圖片</span> -->
         </slot>
       </div>
       <template #file="{ file }">
@@ -27,11 +27,11 @@
         <div class="upload-handle" @click.stop>
           <div class="handle-icon" @click="imagePreview(file.url!)">
             <Icon icon="ep:zoom-in" />
-            <span>查看</span>
+            <span>檢視</span>
           </div>
           <div v-if="!disabled" class="handle-icon" @click="handleRemove(file)">
             <Icon icon="ep:delete" />
-            <span>删除</span>
+            <span>刪除</span>
           </div>
         </div>
       </template>
@@ -51,8 +51,8 @@ import { useUpload } from '@/components/UploadFile/src/useUpload'
 
 defineOptions({ name: 'UploadImgs' })
 
-const message = useMessage() // 消息弹窗
-// 查看图片
+const message = useMessage() // 訊息彈窗
+// 檢視圖片
 const imagePreview = (imgUrl: string) => {
   createImageViewer({
     zIndex: 9999999,
@@ -74,15 +74,15 @@ type FileTypes =
 
 const props = defineProps({
   modelValue: { type: [String, Array] as PropType<string | string[]>, required: true },
-  drag: { type: Boolean, default: true }, // 是否支持拖拽上传 ==> 非必传（默认为 true）
-  disabled: { type: Boolean, default: false }, // 是否禁用上传组件 ==> 非必传（默认为 false）
-  limit: { type: Number, default: 5 }, // 最大图片上传数 ==> 非必传（默认为 5张）
-  fileSize: { type: Number, default: 5 }, // 图片大小限制 ==> 非必传（默认为 5M）
-  fileType: { type: Array, default: () => ['image/jpeg', 'image/png', 'image/gif'] }, // 图片类型限制 ==> 非必传（默认为 ["image/jpeg", "image/png", "image/gif"]）
-  height: { type: String, default: '150px' }, // 组件高度 ==> 非必传（默认为 150px）
-  width: { type: String, default: '150px' }, // 组件宽度 ==> 非必传（默认为 150px）
-  borderradius: { type: String, default: '8px' }, // 组件边框圆角 ==> 非必传（默认为 8px）
-  directory: { type: String } // 上传目录 ==> 非必传（默认为 undefined）
+  drag: { type: Boolean, default: true }, // 是否支援拖拽上傳 ==> 非必傳（預設為 true）
+  disabled: { type: Boolean, default: false }, // 是否禁用上傳元件 ==> 非必傳（預設為 false）
+  limit: { type: Number, default: 5 }, // 最大圖片上傳數 ==> 非必傳（預設為 5張）
+  fileSize: { type: Number, default: 5 }, // 圖片大小限制 ==> 非必傳（預設為 5M）
+  fileType: { type: Array, default: () => ['image/jpeg', 'image/png', 'image/gif'] }, // 圖片型別限制 ==> 非必傳（預設為 ["image/jpeg", "image/png", "image/gif"]）
+  height: { type: String, default: '150px' }, // 元件高度 ==> 非必傳（預設為 150px）
+  width: { type: String, default: '150px' }, // 元件寬度 ==> 非必傳（預設為 150px）
+  borderradius: { type: String, default: '8px' }, // 元件邊框圓角 ==> 非必傳（預設為 8px）
+  directory: { type: String } // 上傳目錄 ==> 非必傳（預設為 undefined）
 })
 
 const uploadStyle = computed(() => ({
@@ -94,10 +94,10 @@ const uploadStyle = computed(() => ({
 const { uploadUrl, httpRequest } = useUpload(props.directory)
 
 const fileList = ref<UploadUserFile[]>([])
-let emittedModelValue: string[] | undefined // 区分自身回写与切换表单后的外部重置
+let emittedModelValue: string[] | undefined // 區分自身回寫與切換表單後的外部重設
 /**
- * @description 文件上传之前判断
- * @param rawFile 上传的文件
+ * @description 檔案上傳之前判斷
+ * @param rawFile 上傳的檔案
  * */
 const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
   const imgSize = rawFile.size / 1024 / 1024 < props.fileSize
@@ -107,28 +107,28 @@ const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
 
   if (!isValidType)
     ElNotification({
-      title: '温馨提示',
-      message: '上传图片不符合所需的格式！',
+      title: '溫馨提示',
+      message: '上傳圖片不符合所需的格式！',
       type: 'warning'
     })
   if (!isValidSize)
     ElNotification({
-      title: '温馨提示',
-      message: `上传图片大小不能超过 ${props.fileSize}M！`,
+      title: '溫馨提示',
+      message: `上傳圖片大小不能超過 ${props.fileSize}M！`,
       type: 'warning'
     })
 
   return isValidType && isValidSize
 }
 
-// 图片上传成功
+// 圖片上傳成功
 interface UploadEmits {
   (e: 'update:modelValue', value: string[]): void
 }
 
 const emit = defineEmits<UploadEmits>()
 const uploadSuccess: UploadProps['onSuccess'] = (res: any, uploadFile): void => {
-  // 按上传文件定位；表单切换或文件删除后到达的旧回调不能写入新列表。
+  // 按上傳檔案定位；表單切換或檔案刪除後到達的舊回撥不能寫入新列表。
   const index = fileList.value.findIndex((item) => item.uid === uploadFile.uid)
   if (index < 0) {
     return
@@ -140,39 +140,39 @@ const uploadSuccess: UploadProps['onSuccess'] = (res: any, uploadFile): void => 
     url: response.data,
     status: 'success'
   }
-  message.success('上传成功')
+  message.success('上傳成功')
   emitUpdateModelValue()
 }
 
-// 监听模型绑定值变动
+// 監聽模型繫結值變動
 watch(
   () => props.modelValue,
   (val: string | string[]) => {
     if (toRaw(val) === emittedModelValue) {
       emittedModelValue = undefined
-      return // 保留同一批次尚未完成的上传文件
+      return // 保留同一批次尚未完成的上傳檔案
     }
     emittedModelValue = undefined
     if (!val) {
-      fileList.value = [] // fix：处理掉缓存，表单重置后上传组件的内容并没有重置
+      fileList.value = [] // fix：處理掉快取，表單重設後上傳元件的內容並沒有重設
       return
     }
 
-    fileList.value = [] // 保障数据为空
+    fileList.value = [] // 保障資料為空
     fileList.value.push(
       ...(val as string[]).map((url) => ({ name: url.substring(url.lastIndexOf('/') + 1), url }))
     )
   },
   { immediate: true, deep: true }
 )
-// 发送图片链接列表更新
+// 傳送圖片連結列表更新
 const emitUpdateModelValue = () => {
   emittedModelValue = fileList.value
     .filter((file) => !file.status || file.status === 'success')
     .map((file) => file.url!)
   emit('update:modelValue', emittedModelValue)
 }
-// 删除图片
+// 刪除圖片
 const handleRemove = (uploadFile: UploadFile) => {
   fileList.value = fileList.value.filter(
     (item) => item.url !== uploadFile.url || item.name !== uploadFile.name
@@ -180,20 +180,20 @@ const handleRemove = (uploadFile: UploadFile) => {
   emitUpdateModelValue()
 }
 
-// 图片上传错误提示
+// 圖片上傳錯誤提示
 const uploadError = () => {
   ElNotification({
-    title: '温馨提示',
-    message: '图片上传失败，请您重新上传！',
+    title: '溫馨提示',
+    message: '圖片上傳失敗，請您重新上傳！',
     type: 'error'
   })
 }
 
-// 文件数超出提示
+// 檔案數超出提示
 const handleExceed = () => {
   ElNotification({
-    title: '温馨提示',
-    message: `当前最多只能上传 ${props.limit} 张图片，请移除后上传！`,
+    title: '溫馨提示',
+    message: `目前最多隻能上傳 ${props.limit} 張圖片，請移除後上傳！`,
     type: 'warning'
   })
 }

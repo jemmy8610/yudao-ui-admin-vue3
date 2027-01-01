@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 直接引用组件文件，避免与 VideoPlayer/index.ts 形成循环导入
+// 直接引用元件檔案，避免與 VideoPlayer/index.ts 形成迴圈匯入
 import VideoPlayer from '@/components/VideoPlayer/src/VideoPlayer.vue'
 import { ElOverlay } from 'element-plus'
 import { ref, nextTick } from 'vue'
@@ -24,14 +24,14 @@ const props = defineProps({
   }
 })
 
-// 关闭后通知创建方卸载组件并移除容器，自身不直接操作 DOM
+// 關閉後通知建立方解除安裝元件並移除容器，自身不直接操作 DOM
 const emit = defineEmits<{
   close: []
 }>()
 
 const visible = ref(props.show)
 
-// 幂等：背景、内层容器、关闭按钮可能先后触发，只处理第一次
+// 冪等：背景、內層容器、關閉按鈕可能先後觸發，只處理第一次
 const close = async () => {
   if (!visible.value) return
   visible.value = false
@@ -45,8 +45,8 @@ const close = async () => {
       <div
         role="button"
         tabindex="0"
-        title="关闭"
-        aria-label="关闭"
+        title="關閉"
+        aria-label="關閉"
         class="w-44px h-44px color-[#fff] bg-[var(--el-text-color-regular)] rounded-full border-[#fff] flex justify-center items-center cursor-pointer absolute top-40px right-40px"
         @click.stop="close"
         @keydown.enter.prevent="close"
@@ -54,7 +54,7 @@ const close = async () => {
       >
         <Icon icon="ep:close" :size="24" />
       </div>
-      <!-- 点击视频区域（播放、进度条等）不关闭弹层 -->
+      <!-- 點選影片區域（播放、進度條等）不關閉彈層 -->
       <div @click.stop>
         <VideoPlayer :url="url" :poster="poster" />
       </div>

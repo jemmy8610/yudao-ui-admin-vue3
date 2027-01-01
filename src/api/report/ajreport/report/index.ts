@@ -1,71 +1,64 @@
 import request from '@/config/axios'
 
-/** 报表目录 VO */
-export interface AjReportVO {
-  id?: number
-  code: string // 未删除的报表中唯一，≤ 50 字符，创建后不可改
-  name: string
-  groupName?: string
-  type: string // 报表类型：screen 大屏；excel Excel 报表；创建后不可改
-  picUrl?: string // 缩略图完整地址
-  description?: string
-  author?: string
-  downloadCount?: number
-  status?: number // 状态，参见 CommonStatusEnum 枚举：0 开启；1 关闭
-  version?: number // 乐观锁版本号，修改时必须带回
-  createTime?: Date
-  updateTime?: Date
+/** 報表 Response VO（資料包表、大屏、列印模板列表共用） */
+export interface AjReportRespVO {
+  id: number // 編號
+  code: string // 未刪除的報表中唯一，≤ 50 字元，建立後不可改
+  name: string // 報表名稱
+  groupName?: string // 分組
+  type: string // 報表型別，見 AJ_REPORT_TYPE；建立後不可改
+  picUrl?: string // 縮圖完整地址
+  description?: string // 報表描述
+  author?: string // 報表作者
+  downloadCount?: number // 下載次數
+  status?: number // 狀態，參見 CommonStatusEnum 列舉
+  setCodes?: string[] // 關聯的資料集編碼；列印模板至多 1 個
+  version?: number // 樂觀鎖版本號：修改時帶回，0 是合法值；基本資訊與設計內容共用
+  createTime?: Date // 建立時間
+  updateTime?: Date // 更新時間
+  viewScope?: number // 可見範圍，見 AJ_VIEW_SCOPE；只在詳情返回
+  viewUserIds?: number[] // 可見使用者編號；只在詳情返回
+  viewRoleIds?: number[] // 可見角色編號；只在詳情返回
 }
 
-/** 报表分页查询条件 */
+/** 報表新增/修改 Request VO（資料包表、大屏共用） */
+export interface AjReportSaveReqVO {
+  id?: number // 編號
+  code: string // 未刪除的報表中唯一，≤ 50 字元，建立後不可改
+  name: string // 報表名稱
+  groupName?: string // 分組
+  type: string // 報表型別，見 AJ_REPORT_TYPE；建立後不可改
+  picUrl?: string // 縮圖完整地址
+  description?: string // 報表描述
+  author?: string // 報表作者
+  status?: number // 狀態，參見 CommonStatusEnum 列舉
+  version?: number // 樂觀鎖版本號：修改時帶回，0 是合法值
+  viewScope?: number // 可見範圍，見 AJ_VIEW_SCOPE；修改時與兩個名單都不傳表示不修改可見範圍
+  viewUserIds?: number[] // 可見使用者編號
+  viewRoleIds?: number[] // 可見角色編號
+}
+
+/** 報表分頁 Request VO */
 export interface AjReportPageReqVO extends PageParam {
-  name?: string
-  code?: string
-  author?: string
-  type?: string
+  name?: string // 報表名稱，模糊匹配
+  code?: string // 報表編碼，模糊匹配
+  author?: string // 報表作者，模糊匹配
+  type?: string // 報表型別，參見 AjReportTypeEnum 列舉
 }
 
-/** 复制报表请求 */
+/** 報表複製 Request VO */
 export interface AjReportCopyReqVO {
-  id: number
-  name: string
-  code: string
+  id: number // 被複制的報表編號
+  name: string // 新報表名稱
+  code: string // 新報表編碼
 }
 
-// 查询报表分页
-export const getReportPage = async (params: AjReportPageReqVO) => {
-  return await request.get<PageResult<AjReportVO[]>>({ url: '/report/aj/report/page', params })
-}
-
-// 查询报表详情
-export const getReport = async (id: number) => {
-  return await request.get<AjReportVO>({ url: '/report/aj/report/get?id=' + id })
-}
-
-// 新增报表，返回 id
-export const createReport = async (data: AjReportVO) => {
-  return await request.post<number>({ url: '/report/aj/report/create', data })
-}
-
-// 修改报表
-export const updateReport = async (data: AjReportVO) => {
-  return await request.put<boolean>({ url: '/report/aj/report/update', data })
-}
-
-// 删除报表
-export const deleteReport = async (id: number) => {
-  return await request.delete<boolean>({ url: '/report/aj/report/delete?id=' + id })
-}
-
-// 批量删除报表
-export const deleteReportList = async (ids: number[]) => {
-  return await request.delete<boolean>({
-    url: '/report/aj/report/delete-list',
-    params: { ids: ids.join(',') }
+/** 按編碼查詢報表：只返回 id、code、name、type、status */
+export const getReportByCode = async (code: string, silent = false) => {
+  // 列印模板、無許可權、不可見均按不存在拒絕；silent 為 true 時以 SilentRequestError 拒絕，由呼叫方提示
+  return await request.get<AjReportRespVO>({
+    url: '/report/aj/report/get-by-code',
+    params: { code },
+    silent
   })
-}
-
-// 复制报表
-export const copyReport = async (data: AjReportCopyReqVO) => {
-  return await request.post<number>({ url: '/report/aj/report/copy', data })
 }

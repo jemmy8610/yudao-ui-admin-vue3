@@ -2,15 +2,15 @@ import { useAppStore } from '@/store/modules/app'
 import { getCurrentScope, onScopeDispose, watch } from 'vue'
 
 const domSymbol = Symbol('watermark-dom')
-// 局部水印的实例序号，用于生成互不冲突的节点 id
+// 區域性水印的例項序號，用於生成互不衝突的節點 id
 let localWatermarkSeed = 0
 
 /**
  * 水印
  *
- * appendEl 默认为 document.body：全局水印，沿用固定的节点 id，尺寸铺满页面（项目配置中的水印即为此种）。
- * 传入其它容器时为局部水印：使用独立的节点 id，尺寸取容器大小，只增删该容器内本实例的节点，不影响全局水印；
- * 在组件内调用时，组件卸载会一并清除局部水印。容器需自行设置 position: relative 与 overflow: hidden。
+ * appendEl 預設為 document.body：全域性水印，沿用固定的節點 id，尺寸鋪滿頁面（專案配置中的水印即為此種）。
+ * 傳入其它容器時為區域性水印：使用獨立的節點 id，尺寸取容器大小，只增刪該容器內本例項的節點，不影響全域性水印；
+ * 在元件內呼叫時，元件解除安裝會一併清除區域性水印。容器需自行設定 position: relative 與 overflow: hidden。
  */
 export function useWatermark(appendEl: HTMLElement | null = document.body) {
   let func: Fn = () => {}
@@ -19,14 +19,14 @@ export function useWatermark(appendEl: HTMLElement | null = document.body) {
   const appStore = useAppStore()
   let watermarkStr = ''
 
-  // 移除水印节点：只移除 appendEl 下的节点，避免误删其它容器中的同 id 节点
+  // 移除水印節點：只移除 appendEl 下的節點，避免誤刪其它容器中的同 id 節點
   const removeWatermark = () => {
     const domId = document.getElementById(id)
     if (domId && appendEl && domId.parentNode === appendEl) {
       appendEl.removeChild(domId)
     }
   }
-  // 清除水印：同时清空水印文字，主题切换、窗口缩放后不再重新生成
+  // 清除水印：同時清空水印文字，主題切換、視窗縮放後不再重新生成
   const clear = () => {
     watermarkStr = ''
     removeWatermark()
@@ -69,7 +69,7 @@ export function useWatermark(appendEl: HTMLElement | null = document.body) {
   function setWatermark(str: string) {
     watermarkStr = str
     createWatermark(str)
-    // 替换上一次的监听，避免重复注册
+    // 替換上一次的監聽，避免重複註冊
     window.removeEventListener('resize', func)
     func = () => {
       createWatermark(str)
@@ -77,7 +77,7 @@ export function useWatermark(appendEl: HTMLElement | null = document.body) {
     window.addEventListener('resize', func)
   }
 
-  // 监听主题变化
+  // 監聽主題變化
   watch(
     () => appStore.getIsDark,
     () => {
@@ -87,7 +87,7 @@ export function useWatermark(appendEl: HTMLElement | null = document.body) {
     }
   )
 
-  // 局部水印随所在组件卸载清除；全局水印保持原有生命周期，不随调用组件卸载清除
+  // 區域性水印隨所在元件解除安裝清除；全域性水印保持原有生命週期，不隨呼叫元件解除安裝清除
   if (!isGlobal && getCurrentScope()) {
     onScopeDispose(clear)
   }

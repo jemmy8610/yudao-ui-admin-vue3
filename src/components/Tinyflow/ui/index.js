@@ -12646,7 +12646,7 @@ var xp = (e, t, n) => t(h(n)), bp = (e, t, n) => {
 const Pp = {
   hash: "svelte-1jfktzw",
   code: `\r
-    /* 定义旋转的 CSS 类 */.rotate-90.svelte-1jfktzw {transform:rotate(90deg);transition:transform 0.3s ease;}`
+    /* 定義旋轉的 CSS 類 */.rotate-90.svelte-1jfktzw {transform:rotate(90deg);transition:transform 0.3s ease;}`
 };
 function ad(e, t) {
   de(t, !0), Je(e, Pp);
@@ -13896,11 +13896,11 @@ const fm = {
       placement: r,
       middleware: [
         gm(o),
-        // 手动偏移配置
+        // 手動偏移配置
         vm(i),
-        //自动翻转
+        //自動翻轉
         hm(s),
-        //自动偏移（使得浮动元素能够进入视野）
+        //自動偏移（使得浮動元素能夠進入視野）
         ...l ? [pm({ element: c })] : []
       ]
     }).then(({ x: $, y: m, placement: _, middlewareData: v }) => {
@@ -14347,7 +14347,7 @@ const _d = [
     label: "固定值"
   }
 ];
-var Tm = /* @__PURE__ */ ne('<div class="input-more-setting svelte-laou7w"><div class="input-more-item svelte-laou7w">参数类型： <!></div> <div class="input-more-item svelte-laou7w">默认值： <!></div> <div class="input-more-item svelte-laou7w">参数描述： <!></div> <div class="input-more-item svelte-laou7w"><!></div></div>'), Hm = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 10.5C3.675 10.5 3 11.175 3 12C3 12.825 3.675 13.5 4.5 13.5C5.325 13.5 6 12.825 6 12C6 11.175 5.325 10.5 4.5 10.5ZM19.5 10.5C18.675 10.5 18 11.175 18 12C18 12.825 18.675 13.5 19.5 13.5C20.325 13.5 21 12.825 21 12C21 11.175 20.325 10.5 19.5 10.5ZM12 10.5C11.175 10.5 10.5 11.175 10.5 12C10.5 12.825 11.175 13.5 12 13.5C12.825 13.5 13.5 12.825 13.5 12C13.5 11.175 12.825 10.5 12 10.5Z"></path></svg>'), Vm = /* @__PURE__ */ ne('<div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div>', 1);
+var Tm = /* @__PURE__ */ ne('<div class="input-more-setting svelte-laou7w"><div class="input-more-item svelte-laou7w">引數型別： <!></div> <div class="input-more-item svelte-laou7w">預設值： <!></div> <div class="input-more-item svelte-laou7w">引數描述： <!></div> <div class="input-more-item svelte-laou7w"><!></div></div>'), Hm = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 10.5C3.675 10.5 3 11.175 3 12C3 12.825 3.675 13.5 4.5 13.5C5.325 13.5 6 12.825 6 12C6 11.175 5.325 10.5 4.5 10.5ZM19.5 10.5C18.675 10.5 18 11.175 18 12C18 12.825 18.675 13.5 19.5 13.5C20.325 13.5 21 12.825 21 12C21 11.175 20.325 10.5 19.5 10.5ZM12 10.5C11.175 10.5 10.5 11.175 10.5 12C10.5 12.825 11.175 13.5 12 13.5C12.825 13.5 13.5 12.825 13.5 12C13.5 11.175 12.825 10.5 12 10.5Z"></path></svg>'), Vm = /* @__PURE__ */ ne('<div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div>', 1);
 const Dm = {
   hash: "svelte-laou7w",
   code: ".input-item.svelte-laou7w {display:flex;align-items:center;}.input-more-setting.svelte-laou7w {display:flex;flex-direction:column;gap:10px;padding:10px;background:#fff;border:1px solid #ddd;border-radius:5px;width:200px;box-shadow:0 0 10px 2px rgba(0, 0, 0, 0.1);}.input-more-setting.svelte-laou7w .input-more-item:where(.svelte-laou7w) {display:flex;flex-direction:column;gap:3px;font-size:12px;color:#666;}"
@@ -14394,7 +14394,7 @@ function xd(e, t) {
     get value() {
       return h(u).name;
     },
-    placeholder: "请输入参数名称",
+    placeholder: "請輸入引數名稱",
     oninput: f
   }), Z($);
   var _ = z($, 2), v = X(_);
@@ -14428,7 +14428,7 @@ function xd(e, t) {
           onclick: x,
           children: (B, F) => {
             Se();
-            var K = Ie("删除");
+            var K = Ie("刪除");
             L(B, K);
           },
           $$slots: { default: !0 }
@@ -14466,11 +14466,11 @@ function xd(e, t) {
   return r(), E;
 }
 ae(xd, { parameter: {}, index: {} }, [], [], !0);
-var Am = /* @__PURE__ */ ne('<div class="input-header svelte-3n0wca">参数名称</div> <div class="input-header svelte-3n0wca">必填</div> <div class="input-header svelte-3n0wca"></div>', 1), Lm = /* @__PURE__ */ ne('<div class="none-params svelte-3n0wca">无输入参数</div>'), Om = /* @__PURE__ */ ne('<div class="input-container svelte-3n0wca"><!> <!></div>');
+var Am = /* @__PURE__ */ ne('<div class="input-header svelte-3n0wca">引數名稱</div> <div class="input-header svelte-3n0wca">必填</div> <div class="input-header svelte-3n0wca"></div>', 1), Lm = /* @__PURE__ */ ne('<div class="none-params svelte-3n0wca">無輸入引數</div>'), Om = /* @__PURE__ */ ne('<div class="input-container svelte-3n0wca"><!> <!></div>');
 const Im = {
   hash: "svelte-3n0wca",
   code: `.input-container.svelte-3n0wca {display:grid;grid-template-columns:80% 10% 10%;row-gap:5px;column-gap:3px;}.input-container.svelte-3n0wca .none-params:where(.svelte-3n0wca) {font-size:12px;background:#f8f8f8;height:40px;display:flex;justify-content:center;align-items:center;border-radius:5px;width:calc(100% - 5px);grid-column:1 / -1;
-  /* 从第一列开始到最后一列结束 */}.input-container.svelte-3n0wca .input-header:where(.svelte-3n0wca) {font-size:12px;color:#666;}`
+  /* 從第一列開始到最後一列結束 */}.input-container.svelte-3n0wca .input-header:where(.svelte-3n0wca) {font-size:12px;color:#666;}`
 };
 function bd(e, t) {
   de(t, !0), Je(e, Im);
@@ -14564,7 +14564,7 @@ function kd(e, t) {
         level: 3,
         children: (p, x) => {
           Se();
-          var C = Ie("输入参数");
+          var C = Ie("輸入引數");
           L(p, C);
         },
         $$slots: { default: !0 }
@@ -14668,7 +14668,7 @@ const $d = (e, t, n) => {
     return l;
   });
 };
-var Xm = /* @__PURE__ */ ne('<div class="input-more-setting svelte-laou7w"><div class="input-more-item svelte-laou7w">数据来源： <!></div> <div class="input-more-item svelte-laou7w">默认值： <!></div> <div class="input-more-item svelte-laou7w">参数描述： <!></div> <div class="input-more-item svelte-laou7w"><!></div></div>'), Fm = /* @__PURE__ */ ne('<div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div>', 1);
+var Xm = /* @__PURE__ */ ne('<div class="input-more-setting svelte-laou7w"><div class="input-more-item svelte-laou7w">資料來源： <!></div> <div class="input-more-item svelte-laou7w">預設值： <!></div> <div class="input-more-item svelte-laou7w">引數描述： <!></div> <div class="input-more-item svelte-laou7w"><!></div></div>'), Fm = /* @__PURE__ */ ne('<div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div> <div class="input-item svelte-laou7w"><!></div>', 1);
 const Wm = {
   hash: "svelte-laou7w",
   code: ".input-item.svelte-laou7w {display:flex;align-items:center;}.input-more-setting.svelte-laou7w {display:flex;flex-direction:column;gap:10px;padding:10px;background:#fff;border:1px solid #ddd;border-radius:5px;width:200px;box-shadow:0 0 10px 2px rgba(0, 0, 0, 0.1);}.input-more-setting.svelte-laou7w .input-more-item:where(.svelte-laou7w) {display:flex;flex-direction:column;gap:3px;font-size:12px;color:#666;}"
@@ -14714,7 +14714,7 @@ function Ed(e, t) {
     get value() {
       return h(f).name;
     },
-    placeholder: "请输入参数名称",
+    placeholder: "請輸入引數名稱",
     oninput: p
   }), Z(N);
   var M = z(N, 2), D = X(M);
@@ -14724,7 +14724,7 @@ function Ed(e, t) {
         get value() {
           return h(f).value;
         },
-        placeholder: "请输入参数值",
+        placeholder: "請輸入引數值",
         oninput: x
       });
     }, A = (T) => {
@@ -14786,7 +14786,7 @@ function Ed(e, t) {
           onclick: _,
           children: (me, Ce) => {
             Se();
-            var ge = Ie("删除");
+            var ge = Ie("刪除");
             L(me, ge);
           },
           $$slots: { default: !0 }
@@ -14823,15 +14823,15 @@ function Ed(e, t) {
   return r(), S;
 }
 ae(Ed, { parameter: {}, index: {}, dataKeyName: {} }, [], [], !0);
-var Km = /* @__PURE__ */ ne('<div class="input-header svelte-1sm1mgi">参数名称</div> <div class="input-header svelte-1sm1mgi">参数值</div> <div class="input-header svelte-1sm1mgi"></div>', 1), qm = /* @__PURE__ */ ne('<div class="none-params svelte-1sm1mgi"> </div>'), Gm = /* @__PURE__ */ ne('<div class="input-container svelte-1sm1mgi"><!> <!></div>');
+var Km = /* @__PURE__ */ ne('<div class="input-header svelte-1sm1mgi">引數名稱</div> <div class="input-header svelte-1sm1mgi">引數值</div> <div class="input-header svelte-1sm1mgi"></div>', 1), qm = /* @__PURE__ */ ne('<div class="none-params svelte-1sm1mgi"> </div>'), Gm = /* @__PURE__ */ ne('<div class="input-container svelte-1sm1mgi"><!> <!></div>');
 const Um = {
   hash: "svelte-1sm1mgi",
   code: `.input-container.svelte-1sm1mgi {display:grid;grid-template-columns:40% 50% 10%;row-gap:5px;column-gap:3px;}.input-container.svelte-1sm1mgi .none-params:where(.svelte-1sm1mgi) {font-size:12px;background:#f8f8f8;height:40px;display:flex;justify-content:center;align-items:center;border-radius:5px;width:calc(100% - 5px);grid-column:1 / -1;
-  /* 从第一列开始到最后一列结束 */}.input-container.svelte-1sm1mgi .input-header:where(.svelte-1sm1mgi) {font-size:12px;color:#666;}`
+  /* 從第一列開始到最後一列結束 */}.input-container.svelte-1sm1mgi .input-header:where(.svelte-1sm1mgi) {font-size:12px;color:#666;}`
 };
 function zt(e, t) {
   de(t, !0), Je(e, Um);
-  const [n, r] = tt(), o = () => Q(h(l), "$node", n), i = w(t, "noneParameterText", 7, "无输入参数"), s = w(t, "dataKeyName", 7, "parameters");
+  const [n, r] = tt(), o = () => Q(h(l), "$node", n), i = w(t, "noneParameterText", 7, "無輸入引數"), s = w(t, "dataKeyName", 7, "parameters");
   let a = ht(), l = /* @__PURE__ */ Me(() => pr(a)), u = /* @__PURE__ */ Me(() => {
     var x;
     return [...((x = o()) == null ? void 0 : x.data[s()]) || []];
@@ -14874,7 +14874,7 @@ function zt(e, t) {
     get noneParameterText() {
       return i();
     },
-    set noneParameterText(x = "无输入参数") {
+    set noneParameterText(x = "無輸入引數") {
       i(x), y();
     },
     get dataKeyName() {
@@ -14921,7 +14921,7 @@ function Sd(e, t) {
           level: 3,
           children: (p, x) => {
             Se();
-            var C = Ie("输出参数");
+            var C = Ie("輸出引數");
             L(p, C);
           },
           $$slots: { default: !0 }
@@ -14941,7 +14941,7 @@ function Sd(e, t) {
         }), Z(c);
         var g = z(c, 2);
         zt(g, {
-          noneParameterText: "无输出参数",
+          noneParameterText: "無輸出引數",
           dataKeyName: "outputDefs"
         }), L(a, u);
       },
@@ -14958,7 +14958,7 @@ function Sd(e, t) {
 }
 ae(Sd, { data: {} }, [], [], !0);
 const Oo = () => ar("tinyflow_options");
-var ty = /* @__PURE__ */ _e('<svg style="transform: scaleY(-1)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 8V16C13 17.6569 11.6569 19 10 19H7.82929C7.41746 20.1652 6.30622 21 5 21C3.34315 21 2 19.6569 2 18C2 16.3431 3.34315 15 5 15C6.30622 15 7.41746 15.8348 7.82929 17H10C10.5523 17 11 16.5523 11 16V8C11 6.34315 12.3431 5 14 5H17V2L22 6L17 10V7H14C13.4477 7 13 7.44772 13 8ZM5 19C5.55228 19 6 18.5523 6 18C6 17.4477 5.55228 17 5 17C4.44772 17 4 17.4477 4 18C4 18.5523 4.44772 19 5 19Z"></path></svg>'), ny = /* @__PURE__ */ ne('<div class="input-more-item svelte-1cfeest"><!></div>'), ry = /* @__PURE__ */ ne('<div class="input-more-setting svelte-1cfeest"><div class="input-more-item svelte-1cfeest">默认值： <!></div> <div class="input-more-item svelte-1cfeest">参数描述： <!></div> <!></div>'), oy = /* @__PURE__ */ ne('<div class="input-item svelte-1cfeest"><!> <!></div> <div class="input-item svelte-1cfeest"><!> <!></div> <div class="input-item svelte-1cfeest"><!></div>', 1);
+var ty = /* @__PURE__ */ _e('<svg style="transform: scaleY(-1)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 8V16C13 17.6569 11.6569 19 10 19H7.82929C7.41746 20.1652 6.30622 21 5 21C3.34315 21 2 19.6569 2 18C2 16.3431 3.34315 15 5 15C6.30622 15 7.41746 15.8348 7.82929 17H10C10.5523 17 11 16.5523 11 16V8C11 6.34315 12.3431 5 14 5H17V2L22 6L17 10V7H14C13.4477 7 13 7.44772 13 8ZM5 19C5.55228 19 6 18.5523 6 18C6 17.4477 5.55228 17 5 17C4.44772 17 4 17.4477 4 18C4 18.5523 4.44772 19 5 19Z"></path></svg>'), ny = /* @__PURE__ */ ne('<div class="input-more-item svelte-1cfeest"><!></div>'), ry = /* @__PURE__ */ ne('<div class="input-more-setting svelte-1cfeest"><div class="input-more-item svelte-1cfeest">預設值： <!></div> <div class="input-more-item svelte-1cfeest">引數描述： <!></div> <!></div>'), oy = /* @__PURE__ */ ne('<div class="input-item svelte-1cfeest"><!> <!></div> <div class="input-item svelte-1cfeest"><!> <!></div> <div class="input-item svelte-1cfeest"><!></div>', 1);
 const iy = {
   hash: "svelte-1cfeest",
   code: ".input-item.svelte-1cfeest {display:flex;align-items:center;gap:2px;}.input-more-setting.svelte-1cfeest {display:flex;flex-direction:column;gap:10px;padding:10px;background:#fff;border:1px solid #ddd;border-radius:5px;width:200px;box-shadow:0 0 10px 2px rgba(0, 0, 0, 0.1);}.input-more-setting.svelte-1cfeest .input-more-item:where(.svelte-1cfeest) {display:flex;flex-direction:column;gap:3px;font-size:12px;color:#666;}"
@@ -15054,7 +15054,7 @@ function Pd(e, t) {
     get value() {
       return h(c).name;
     },
-    placeholder: "请输入参数名称",
+    placeholder: "請輸入引數名稱",
     oninput: g,
     get disabled() {
       return h(E);
@@ -15124,7 +15124,7 @@ function Pd(e, t) {
               onclick: C,
               children: (ge, ze) => {
                 Se();
-                var G = Ie("删除");
+                var G = Ie("刪除");
                 L(ge, G);
               },
               $$slots: { default: !0 }
@@ -15167,11 +15167,11 @@ function Pd(e, t) {
   return r(), k;
 }
 ae(Pd, { parameter: {}, position: {}, dataKeyName: {} }, [], [], !0);
-var sy = /* @__PURE__ */ ne("<!> <!>", 1), ay = /* @__PURE__ */ ne('<div class="none-params svelte-1sm1mgi"> </div>'), ly = /* @__PURE__ */ ne('<div class="input-header svelte-1sm1mgi">参数名称</div> <div class="input-header svelte-1sm1mgi">参数类型</div> <div class="input-header svelte-1sm1mgi"></div>', 1), uy = /* @__PURE__ */ ne('<div class="input-container svelte-1sm1mgi"><!> <!></div>');
+var sy = /* @__PURE__ */ ne("<!> <!>", 1), ay = /* @__PURE__ */ ne('<div class="none-params svelte-1sm1mgi"> </div>'), ly = /* @__PURE__ */ ne('<div class="input-header svelte-1sm1mgi">引數名稱</div> <div class="input-header svelte-1sm1mgi">引數型別</div> <div class="input-header svelte-1sm1mgi"></div>', 1), uy = /* @__PURE__ */ ne('<div class="input-container svelte-1sm1mgi"><!> <!></div>');
 const cy = {
   hash: "svelte-1sm1mgi",
   code: `.input-container.svelte-1sm1mgi {display:grid;grid-template-columns:40% 50% 10%;row-gap:5px;column-gap:3px;}.input-container.svelte-1sm1mgi .none-params:where(.svelte-1sm1mgi) {font-size:12px;background:#f8f8f8;height:40px;display:flex;justify-content:center;align-items:center;border-radius:5px;width:calc(100% - 5px);grid-column:1 / -1;
-  /* 从第一列开始到最后一列结束 */}.input-container.svelte-1sm1mgi .input-header:where(.svelte-1sm1mgi) {font-size:12px;color:#666;}`
+  /* 從第一列開始到最後一列結束 */}.input-container.svelte-1sm1mgi .input-header:where(.svelte-1sm1mgi) {font-size:12px;color:#666;}`
 };
 function Rn(e, t) {
   de(t, !0), Je(e, cy);
@@ -15222,7 +15222,7 @@ function Rn(e, t) {
         L(b, N);
       }
     ), L(C, _);
-  }, s = w(t, "noneParameterText", 7, "无输出参数"), a = w(t, "dataKeyName", 7, "outputDefs");
+  }, s = w(t, "noneParameterText", 7, "無輸出引數"), a = w(t, "dataKeyName", 7, "outputDefs");
   let l = ht(), u = /* @__PURE__ */ Me(() => pr(l)), c = /* @__PURE__ */ Me(() => {
     var C;
     return [...((C = o()) == null ? void 0 : C.data[a()]) || []];
@@ -15243,7 +15243,7 @@ function Rn(e, t) {
     get noneParameterText() {
       return s();
     },
-    set noneParameterText(C = "无输出参数") {
+    set noneParameterText(C = "無輸出引數") {
       s(C), y();
     },
     get dataKeyName() {
@@ -15256,11 +15256,11 @@ function Rn(e, t) {
   return r(), x;
 }
 ae(Rn, { noneParameterText: {}, dataKeyName: {} }, [], [], !0);
-var dy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.7134 7.12811L20.4668 7.69379C20.2864 8.10792 19.7136 8.10792 19.5331 7.69379L19.2866 7.12811C18.8471 6.11947 18.0555 5.31641 17.0677 4.87708L16.308 4.53922C15.8973 4.35653 15.8973 3.75881 16.308 3.57612L17.0252 3.25714C18.0384 2.80651 18.8442 1.97373 19.2761 0.930828L19.5293 0.319534C19.7058 -0.106511 20.2942 -0.106511 20.4706 0.319534L20.7238 0.930828C21.1558 1.97373 21.9616 2.80651 22.9748 3.25714L23.6919 3.57612C24.1027 3.75881 24.1027 4.35653 23.6919 4.53922L22.9323 4.87708C21.9445 5.31641 21.1529 6.11947 20.7134 7.12811ZM9 2C13.0675 2 16.426 5.03562 16.9337 8.96494L19.1842 12.5037C19.3324 12.7367 19.3025 13.0847 18.9593 13.2317L17 14.071V17C17 18.1046 16.1046 19 15 19H13.001L13 22H4L4.00025 18.3061C4.00033 17.1252 3.56351 16.0087 2.7555 15.0011C1.65707 13.6313 1 11.8924 1 10C1 5.58172 4.58172 2 9 2ZM9 4C5.68629 4 3 6.68629 3 10C3 11.3849 3.46818 12.6929 4.31578 13.7499C5.40965 15.114 6.00036 16.6672 6.00025 18.3063L6.00013 20H11.0007L11.0017 17H15V12.7519L16.5497 12.0881L15.0072 9.66262L14.9501 9.22118C14.5665 6.25141 12.0243 4 9 4ZM19.4893 16.9929L21.1535 18.1024C22.32 16.3562 23 14.2576 23 12.0001C23 11.317 22.9378 10.6486 22.8186 10L20.8756 10.5C20.9574 10.9878 21 11.489 21 12.0001C21 13.8471 20.4436 15.5642 19.4893 16.9929Z"></path></svg>'), fy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), gy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), hy = /* @__PURE__ */ ne('<div class="heading svelte-wn2kra"><!> <!></div> <!> <!> <div class="setting-title svelte-wn2kra">模型</div> <div class="setting-item svelte-wn2kra"><!> <!></div> <div class="setting-title svelte-wn2kra">采样参数</div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="1" step="0.1" class="svelte-wn2kra"></div></div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="1" step="0.1" class="svelte-wn2kra"></div></div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="100" step="1" class="svelte-wn2kra"></div></div> <div class="setting-title svelte-wn2kra">系统提示词</div> <div class="setting-item svelte-wn2kra"><!></div> <div class="setting-title svelte-wn2kra">用户提示词</div> <div class="setting-item svelte-wn2kra"><!></div> <div class="heading svelte-wn2kra"><!> <!></div> <!>', 1);
+var dy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.7134 7.12811L20.4668 7.69379C20.2864 8.10792 19.7136 8.10792 19.5331 7.69379L19.2866 7.12811C18.8471 6.11947 18.0555 5.31641 17.0677 4.87708L16.308 4.53922C15.8973 4.35653 15.8973 3.75881 16.308 3.57612L17.0252 3.25714C18.0384 2.80651 18.8442 1.97373 19.2761 0.930828L19.5293 0.319534C19.7058 -0.106511 20.2942 -0.106511 20.4706 0.319534L20.7238 0.930828C21.1558 1.97373 21.9616 2.80651 22.9748 3.25714L23.6919 3.57612C24.1027 3.75881 24.1027 4.35653 23.6919 4.53922L22.9323 4.87708C21.9445 5.31641 21.1529 6.11947 20.7134 7.12811ZM9 2C13.0675 2 16.426 5.03562 16.9337 8.96494L19.1842 12.5037C19.3324 12.7367 19.3025 13.0847 18.9593 13.2317L17 14.071V17C17 18.1046 16.1046 19 15 19H13.001L13 22H4L4.00025 18.3061C4.00033 17.1252 3.56351 16.0087 2.7555 15.0011C1.65707 13.6313 1 11.8924 1 10C1 5.58172 4.58172 2 9 2ZM9 4C5.68629 4 3 6.68629 3 10C3 11.3849 3.46818 12.6929 4.31578 13.7499C5.40965 15.114 6.00036 16.6672 6.00025 18.3063L6.00013 20H11.0007L11.0017 17H15V12.7519L16.5497 12.0881L15.0072 9.66262L14.9501 9.22118C14.5665 6.25141 12.0243 4 9 4ZM19.4893 16.9929L21.1535 18.1024C22.32 16.3562 23 14.2576 23 12.0001C23 11.317 22.9378 10.6486 22.8186 10L20.8756 10.5C20.9574 10.9878 21 11.489 21 12.0001C21 13.8471 20.4436 15.5642 19.4893 16.9929Z"></path></svg>'), fy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), gy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), hy = /* @__PURE__ */ ne('<div class="heading svelte-wn2kra"><!> <!></div> <!> <!> <div class="setting-title svelte-wn2kra">模型</div> <div class="setting-item svelte-wn2kra"><!> <!></div> <div class="setting-title svelte-wn2kra">取樣引數</div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="1" step="0.1" class="svelte-wn2kra"></div></div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="1" step="0.1" class="svelte-wn2kra"></div></div> <div class="setting-item svelte-wn2kra"><div class="slider-container svelte-wn2kra"><label class="svelte-wn2kra"> </label> <input type="range" min="0" max="100" step="1" class="svelte-wn2kra"></div></div> <div class="setting-title svelte-wn2kra">系統提示詞</div> <div class="setting-item svelte-wn2kra"><!></div> <div class="setting-title svelte-wn2kra">使用者提示詞</div> <div class="setting-item svelte-wn2kra"><!></div> <div class="heading svelte-wn2kra"><!> <!></div> <!>', 1);
 const vy = {
   hash: "svelte-wn2kra",
   code: `.heading.svelte-wn2kra {display:flex;margin-bottom:10px;}.setting-title.svelte-wn2kra {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-wn2kra {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}\r
-    /* 新增样式 */.slider-container.svelte-wn2kra {width:100%;display:flex;flex-direction:column;gap:4px;}.slider-container.svelte-wn2kra label:where(.svelte-wn2kra) {font-size:12px;color:#666;display:flex;justify-content:space-between;align-items:center;}input[type="range"].svelte-wn2kra {width:100%;height:4px;background:#ddd;border-radius:2px;outline:none;-webkit-appearance:none;}input[type="range"].svelte-wn2kra::-webkit-slider-thumb {-webkit-appearance:none;width:14px;height:14px;background:#007bff;border-radius:50%;cursor:pointer;}`
+    /* 新增樣式 */.slider-container.svelte-wn2kra {width:100%;display:flex;flex-direction:column;gap:4px;}.slider-container.svelte-wn2kra label:where(.svelte-wn2kra) {font-size:12px;color:#666;display:flex;justify-content:space-between;align-items:center;}input[type="range"].svelte-wn2kra {width:100%;height:4px;background:#ddd;border-radius:2px;outline:none;-webkit-appearance:none;}input[type="range"].svelte-wn2kra::-webkit-slider-thumb {-webkit-appearance:none;width:14px;height:14px;background:#007bff;border-radius:50%;cursor:pointer;}`
 };
 function Nd(e, t) {
   de(t, !0), Je(e, vy);
@@ -15296,7 +15296,7 @@ function Nd(e, t) {
           level: 3,
           children: (G, se) => {
             Se();
-            var Te = Ie("输入参数");
+            var Te = Ie("輸入引數");
             L(G, Te);
           },
           $$slots: { default: !0 }
@@ -15322,7 +15322,7 @@ function Nd(e, t) {
           mt: "10px",
           children: (G, se) => {
             Se();
-            var Te = Ie("模型设置");
+            var Te = Ie("模型設定");
             L(G, Te);
           },
           $$slots: { default: !0 }
@@ -15334,7 +15334,7 @@ function Nd(e, t) {
             return h(a);
           },
           style: "width: 100%",
-          placeholder: "请选择模型",
+          placeholder: "請選擇模型",
           onSelect: (G) => {
             const se = G.value;
             l(o, () => ({ llmId: se }));
@@ -15361,7 +15361,7 @@ function Nd(e, t) {
         const ie = /* @__PURE__ */ Me(() => n().systemPrompt || "");
         $t(K, {
           rows: 5,
-          placeholder: "请输入系统提示词",
+          placeholder: "請輸入系統提示詞",
           style: "width: 100%",
           get value() {
             return h(ie);
@@ -15374,7 +15374,7 @@ function Nd(e, t) {
         const ue = /* @__PURE__ */ Me(() => n().userPrompt || "");
         $t(W, {
           rows: 5,
-          placeholder: "请输入用户提示词",
+          placeholder: "請輸入使用者提示詞",
           style: "width: 100%",
           get value() {
             return h(ue);
@@ -15389,7 +15389,7 @@ function Nd(e, t) {
           mt: "10px",
           children: (G, se) => {
             Se();
-            var Te = Ie("输出参数");
+            var Te = Ie("輸出引數");
             L(G, Te);
           },
           $$slots: { default: !0 }
@@ -15430,7 +15430,7 @@ function Nd(e, t) {
   });
 }
 ae(Nd, { data: {} }, [], [], !0);
-var py = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg>'), my = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), yy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), wy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">执行引擎</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">执行代码</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!> <!></div> <!>', 1);
+var py = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg>'), my = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), yy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), wy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">執行引擎</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">執行程式碼</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!> <!></div> <!>', 1);
 const _y = {
   hash: "svelte-15t2v24",
   code: ".heading.svelte-15t2v24 {display:flex;margin-bottom:10px;}.setting-title.svelte-15t2v24 {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-15t2v24 {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}"
@@ -15466,7 +15466,7 @@ function Md(e, t) {
           level: 3,
           children: (A, O) => {
             Se();
-            var R = Ie("输入参数");
+            var R = Ie("輸入引數");
             L(A, R);
           },
           $$slots: { default: !0 }
@@ -15492,7 +15492,7 @@ function Md(e, t) {
           mt: "10px",
           children: (A, O) => {
             Se();
-            var R = Ie("代码");
+            var R = Ie("程式碼");
             L(A, R);
           },
           $$slots: { default: !0 }
@@ -15502,7 +15502,7 @@ function Md(e, t) {
         sn(m, {
           items: a,
           style: "width: 100%",
-          placeholder: "请选择执行引擎",
+          placeholder: "請選擇執行引擎",
           onSelect: (A) => {
             const O = A.value;
             s(o, () => ({ engine: O }));
@@ -15515,7 +15515,7 @@ function Md(e, t) {
         const N = /* @__PURE__ */ Me(() => n().code || "");
         $t(b, {
           rows: 10,
-          placeholder: "请输入执行代码，注：输出内容需添加到_result中，如：_result.put(key, value)",
+          placeholder: "請輸入執行程式碼，注：輸出內容需新增到_result中，如：_result.put(key, value)",
           style: "width: 100%",
           onchange: (A) => {
             s(o, () => ({ code: A.target.value }));
@@ -15530,7 +15530,7 @@ function Md(e, t) {
           mt: "10px",
           children: (A, O) => {
             Se();
-            var R = Ie("输出参数");
+            var R = Ie("輸出引數");
             L(A, R);
           },
           $$slots: { default: !0 }
@@ -15563,7 +15563,7 @@ function Md(e, t) {
   });
 }
 ae(Md, { data: {} }, [], [], !0);
-var xy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4ZM4 5V19H20V5H4ZM7 8H17V11H15V10H13V14H14.5V16H9.5V14H11V10H9V11H7V8Z"></path></svg>'), by = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Cy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">执行代码</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
+var xy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4ZM4 5V19H20V5H4ZM7 8H17V11H15V10H13V14H14.5V16H9.5V14H11V10H9V11H7V8Z"></path></svg>'), by = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Cy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">執行程式碼</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
 const ky = {
   hash: "svelte-15t2v24",
   code: ".heading.svelte-15t2v24 {display:flex;margin-bottom:10px;}.setting-title.svelte-15t2v24 {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-15t2v24 {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}"
@@ -15602,7 +15602,7 @@ function Td(e, t) {
           level: 3,
           children: (N, E) => {
             Se();
-            var M = Ie("输入参数");
+            var M = Ie("輸入引數");
             L(N, M);
           },
           $$slots: { default: !0 }
@@ -15628,7 +15628,7 @@ function Td(e, t) {
           mt: "10px",
           children: (N, E) => {
             Se();
-            var M = Ie("代码");
+            var M = Ie("程式碼");
             L(N, M);
           },
           $$slots: { default: !0 }
@@ -15637,7 +15637,7 @@ function Td(e, t) {
         const m = /* @__PURE__ */ Me(() => n().template || "");
         $t($, {
           rows: 10,
-          placeholder: "请输入执行代码",
+          placeholder: "請輸入執行程式碼",
           style: "width: 100%",
           onchange: (N) => {
             s(o, () => ({ template: N.target.value }));
@@ -15652,7 +15652,7 @@ function Td(e, t) {
           mt: "10px",
           children: (N, E) => {
             Se();
-            var M = Ie("输出参数");
+            var M = Ie("輸出引數");
             L(N, M);
           },
           $$slots: { default: !0 }
@@ -15711,7 +15711,7 @@ function Hd(e, t) {
         sn(p, {
           items: o,
           style: "width: 100%",
-          placeholder: "请选择请求方式",
+          placeholder: "請選擇請求方式",
           onSelect: (oe) => {
             const ve = oe.value;
             a(i, () => ({ method: ve }));
@@ -15723,7 +15723,7 @@ function Hd(e, t) {
         var C = z(g, 2), $ = X(C);
         const m = /* @__PURE__ */ Me(() => n().url || "");
         xt($, {
-          placeholder: "请输入url",
+          placeholder: "請輸入url",
           style: "width: 100%",
           onchange: (oe) => {
             a(i, () => ({ url: oe.target.value }));
@@ -15737,7 +15737,7 @@ function Hd(e, t) {
           level: 3,
           children: (oe, ve) => {
             Se();
-            var xe = Ie("Http 头信息");
+            var xe = Ie("Http 頭資訊");
             L(oe, xe);
           },
           $$slots: { default: !0 }
@@ -15762,7 +15762,7 @@ function Hd(e, t) {
           level: 3,
           children: (oe, ve) => {
             Se();
-            var xe = Ie("参数");
+            var xe = Ie("引數");
             L(oe, xe);
           },
           $$slots: { default: !0 }
@@ -15871,7 +15871,7 @@ function Hd(e, t) {
               level: 3,
               children: (J, Re) => {
                 Se();
-                var le = Ie("参数");
+                var le = Ie("引數");
                 L(J, le);
               },
               $$slots: { default: !0 }
@@ -15904,7 +15904,7 @@ function Hd(e, t) {
               level: 3,
               children: (J, Re) => {
                 Se();
-                var le = Ie("参数");
+                var le = Ie("引數");
                 L(J, le);
               },
               $$slots: { default: !0 }
@@ -15936,7 +15936,7 @@ function Hd(e, t) {
             $t(xe, {
               rows: "5",
               style: "width: 100%",
-              placeholder: "请输入 json 信息",
+              placeholder: "請輸入 json 資訊",
               get value() {
                 return n().bodyJson;
               },
@@ -15956,7 +15956,7 @@ function Hd(e, t) {
             $t(xe, {
               rows: "5",
               style: "width: 100%",
-              placeholder: "请输入请求信息",
+              placeholder: "請輸入請求資訊",
               get value() {
                 return n().bodyRaw;
               },
@@ -15975,7 +15975,7 @@ function Hd(e, t) {
           mt: "10px",
           children: (oe, ve) => {
             Se();
-            var xe = Ie("输出参数");
+            var xe = Ie("輸出引數");
             L(oe, xe);
           },
           $$slots: { default: !0 }
@@ -16008,7 +16008,7 @@ function Hd(e, t) {
   });
 }
 ae(Hd, { data: {} }, [], [], !0);
-var Oy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5C13.567 5 12 6.567 12 8.5C12 10.433 13.567 12 15.5 12C17.433 12 19 10.433 19 8.5C19 6.567 17.433 5 15.5 5ZM10 8.5C10 5.46243 12.4624 3 15.5 3C18.5376 3 21 5.46243 21 8.5C21 9.6575 20.6424 10.7315 20.0317 11.6175L22.7071 14.2929L21.2929 15.7071L18.6175 13.0317C17.7315 13.6424 16.6575 14 15.5 14C12.4624 14 10 11.5376 10 8.5ZM3 4H8V6H3V4ZM3 11H8V13H3V11ZM21 18V20H3V18H21Z"></path></svg>'), Iy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), zy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">知识库</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">获取数据量</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
+var Oy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5C13.567 5 12 6.567 12 8.5C12 10.433 13.567 12 15.5 12C17.433 12 19 10.433 19 8.5C19 6.567 17.433 5 15.5 5ZM10 8.5C10 5.46243 12.4624 3 15.5 3C18.5376 3 21 5.46243 21 8.5C21 9.6575 20.6424 10.7315 20.0317 11.6175L22.7071 14.2929L21.2929 15.7071L18.6175 13.0317C17.7315 13.6424 16.6575 14 15.5 14C12.4624 14 10 11.5376 10 8.5ZM3 4H8V6H3V4ZM3 11H8V13H3V11ZM21 18V20H3V18H21Z"></path></svg>'), Iy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), zy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">知識庫</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">取得資料量</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
 const Ry = {
   hash: "svelte-15t2v24",
   code: ".heading.svelte-15t2v24 {display:flex;margin-bottom:10px;}.setting-title.svelte-15t2v24 {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-15t2v24 {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}"
@@ -16081,7 +16081,7 @@ function Vd(e, t) {
           level: 3,
           children: (V, A) => {
             Se();
-            var O = Ie("输入参数");
+            var O = Ie("輸入引數");
             L(V, O);
           },
           $$slots: { default: !0 }
@@ -16107,7 +16107,7 @@ function Vd(e, t) {
           mt: "10px",
           children: (V, A) => {
             Se();
-            var O = Ie("知识库设置");
+            var O = Ie("知識庫設定");
             L(V, O);
           },
           $$slots: { default: !0 }
@@ -16119,7 +16119,7 @@ function Vd(e, t) {
             return h(a);
           },
           style: "width: 100%",
-          placeholder: "请选择知识库",
+          placeholder: "請選擇知識庫",
           onSelect: (V) => {
             const A = V.value;
             l(o, () => ({ knowledgeId: A }));
@@ -16129,14 +16129,14 @@ function Vd(e, t) {
           }
         }), Z(m);
         var b = z(m, 4), N = X(b);
-        xt(N, { placeholder: "搜索的数据条数", style: "width: 100%" }), Z(b);
+        xt(N, { placeholder: "搜尋的資料條數", style: "width: 100%" }), Z(b);
         var E = z(b, 2), M = X(E);
         Ge(M, {
           level: 3,
           mt: "10px",
           children: (V, A) => {
             Se();
-            var O = Ie("输出参数");
+            var O = Ie("輸出引數");
             L(V, O);
           },
           $$slots: { default: !0 }
@@ -16156,7 +16156,7 @@ function Vd(e, t) {
   });
 }
 ae(Vd, { data: {} }, [], [], !0);
-var By = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg>'), Yy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Zy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">API 服务商</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">API Key</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">关键字</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">数据量</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">其他参数</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
+var By = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg>'), Yy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Zy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">API 服務商</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">API Key</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">關鍵字</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">資料量</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="setting-title svelte-15t2v24">其他引數</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!></div> <!>', 1);
 const Xy = {
   hash: "svelte-15t2v24",
   code: ".heading.svelte-15t2v24 {display:flex;margin-bottom:10px;}.setting-title.svelte-15t2v24 {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-15t2v24 {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}"
@@ -16229,7 +16229,7 @@ function Dd(e, t) {
           level: 3,
           children: (k, P) => {
             Se();
-            var H = Ie("输入参数");
+            var H = Ie("輸入引數");
             L(k, H);
           },
           $$slots: { default: !0 }
@@ -16255,7 +16255,7 @@ function Dd(e, t) {
           mt: "10px",
           children: (k, P) => {
             Se();
-            var H = Ie("搜索引擎设置");
+            var H = Ie("搜尋引擎設定");
             L(k, H);
           },
           $$slots: { default: !0 }
@@ -16267,7 +16267,7 @@ function Dd(e, t) {
             return h(a);
           },
           style: "width: 100%",
-          placeholder: "请选择 API 服务商",
+          placeholder: "請選擇 API 服務商",
           onSelect: (k) => {
             const P = k.value;
             l(o, () => ({ knowledgeId: P }));
@@ -16278,17 +16278,17 @@ function Dd(e, t) {
         }), Z(m);
         var b = z(m, 4), N = X(b);
         xt(N, {
-          placeholder: "请输入 API Key",
+          placeholder: "請輸入 API Key",
           style: "width: 100%"
         }), Z(b);
         var E = z(b, 4), M = X(E);
-        xt(M, { placeholder: "请输入关键字", style: "width: 100%" }), Z(E);
+        xt(M, { placeholder: "請輸入關鍵字", style: "width: 100%" }), Z(E);
         var D = z(E, 4), V = X(D);
-        xt(V, { placeholder: "搜索的数据条数", style: "width: 100%" }), Z(D);
+        xt(V, { placeholder: "搜尋的資料條數", style: "width: 100%" }), Z(D);
         var A = z(D, 4), O = X(A);
         $t(O, {
           rows: 3,
-          placeholder: "请输入其他参数（Property 格式）",
+          placeholder: "請輸入其他引數（Property 格式）",
           style: "width: 100%"
         }), Z(A);
         var R = z(A, 2), S = X(R);
@@ -16297,7 +16297,7 @@ function Dd(e, t) {
           mt: "10px",
           children: (k, P) => {
             Se();
-            var H = Ie("输出参数");
+            var H = Ie("輸出引數");
             L(k, H);
           },
           $$slots: { default: !0 }
@@ -16320,7 +16320,7 @@ ae(Dd, { data: {} }, [], [], !0);
 var Fy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z"></path></svg>'), Wy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Ky = /* @__PURE__ */ ne('<div class="heading svelte-md8tgj"><!> <!></div> <!> <div class="heading svelte-md8tgj"><!></div> <!>', 1);
 const qy = {
   hash: "svelte-md8tgj",
-  code: ".heading.svelte-md8tgj {display:flex;margin-bottom:10px;}.loop_handle_wrapper ::after {content:'循环体';width:100px;height:20px;background:#000;color:#fff;display:flex;justify-content:center;align-items:center;}"
+  code: ".heading.svelte-md8tgj {display:flex;margin-bottom:10px;}.loop_handle_wrapper ::after {content:'迴圈體';width:100px;height:20px;background:#000;color:#fff;display:flex;justify-content:center;align-items:center;}"
 };
 function Ad(e, t) {
   de(t, !0), Je(e, qy);
@@ -16365,7 +16365,7 @@ function Ad(e, t) {
           level: 3,
           children: (v, b) => {
             Se();
-            var N = Ie("循环变量");
+            var N = Ie("迴圈變數");
             L(v, N);
           },
           $$slots: { default: !0 }
@@ -16391,7 +16391,7 @@ function Ad(e, t) {
           mt: "10px",
           children: (v, b) => {
             Se();
-            var N = Ie("输出参数");
+            var N = Ie("輸出引數");
             L(v, N);
           },
           $$slots: { default: !0 }
@@ -16411,7 +16411,7 @@ function Ad(e, t) {
   });
 }
 ae(Ad, { data: {} }, [], [], !0);
-var Gy = /* @__PURE__ */ _e('<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" p-id="2577" width="200" height="200"><path d="M312.096 408.576l67.84 67.84 45.312-45.216a32 32 0 0 1 45.248 45.248l-45.28 45.248 90.496 90.496 45.28-45.216a32 32 0 0 1 45.248 45.248l-45.248 45.248 67.904 67.872-90.528 90.528a224.064 224.064 0 0 1-292.544 21.024L176.32 906.368a32 32 0 0 1-45.248-45.248l69.504-69.472a224.064 224.064 0 0 1 21.024-292.576l90.496-90.496z m0 90.496L266.848 544.32a160 160 0 0 0-4.8 221.28l4.8 4.992a160 160 0 0 0 221.248 4.8l5.024-4.8 45.248-45.248-226.272-226.24z m610.272-384a32 32 0 0 1 0 45.248l-69.44 69.504a224.064 224.064 0 0 1-21.056 292.544l-90.528 90.528-316.8-316.8 90.56-90.496a224.064 224.064 0 0 1 292.544-21.024l69.44-69.504a32 32 0 0 1 45.28 0zM565.344 246.08l-5.024 4.8-45.248 45.248 226.272 226.272 45.248-45.248a160 160 0 0 0 4.8-221.28l-4.8-4.992a160 160 0 0 0-221.248-4.8z" p-id="2578"></path></svg>'), Uy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), jy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Jy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">选择内部接口</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!> <!></div> <!>', 1);
+var Gy = /* @__PURE__ */ _e('<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" p-id="2577" width="200" height="200"><path d="M312.096 408.576l67.84 67.84 45.312-45.216a32 32 0 0 1 45.248 45.248l-45.28 45.248 90.496 90.496 45.28-45.216a32 32 0 0 1 45.248 45.248l-45.248 45.248 67.904 67.872-90.528 90.528a224.064 224.064 0 0 1-292.544 21.024L176.32 906.368a32 32 0 0 1-45.248-45.248l69.504-69.472a224.064 224.064 0 0 1 21.024-292.576l90.496-90.496z m0 90.496L266.848 544.32a160 160 0 0 0-4.8 221.28l4.8 4.992a160 160 0 0 0 221.248 4.8l5.024-4.8 45.248-45.248-226.272-226.24z m610.272-384a32 32 0 0 1 0 45.248l-69.44 69.504a224.064 224.064 0 0 1-21.056 292.544l-90.528 90.528-316.8-316.8 90.56-90.496a224.064 224.064 0 0 1 292.544-21.024l69.44-69.504a32 32 0 0 1 45.28 0zM565.344 246.08l-5.024 4.8-45.248 45.248 226.272 226.272 45.248-45.248a160 160 0 0 0 4.8-221.28l-4.8-4.992a160 160 0 0 0-221.248-4.8z" p-id="2578"></path></svg>'), Uy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), jy = /* @__PURE__ */ _e('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>'), Jy = /* @__PURE__ */ ne('<div class="heading svelte-15t2v24"><!> <!></div> <!> <!> <div class="setting-title svelte-15t2v24">選擇內部介面</div> <div class="setting-item svelte-15t2v24"><!></div> <div class="heading svelte-15t2v24"><!> <!></div> <!>', 1);
 const Qy = {
   hash: "svelte-15t2v24",
   code: ".heading.svelte-15t2v24 {display:flex;margin-bottom:10px;}.setting-title.svelte-15t2v24 {font-size:12px;color:#999;margin-bottom:4px;margin-top:10px;}.setting-item.svelte-15t2v24 {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}"
@@ -16448,7 +16448,7 @@ function Ld(e, t) {
           level: 3,
           children: (D, V) => {
             Se();
-            var A = Ie("输入参数");
+            var A = Ie("輸入引數");
             L(D, A);
           },
           $$slots: { default: !0 }
@@ -16474,7 +16474,7 @@ function Ld(e, t) {
           mt: "10px",
           children: (D, V) => {
             Se();
-            var A = Ie("接口");
+            var A = Ie("介面");
             L(D, A);
           },
           $$slots: { default: !0 }
@@ -16486,7 +16486,7 @@ function Ld(e, t) {
             return h(l);
           },
           style: "width: 100%",
-          placeholder: "请选择内部接口",
+          placeholder: "請選擇內部介面",
           onSelect: (D) => {
             const V = D.value;
             s(o, () => ({ method: V }));
@@ -16501,7 +16501,7 @@ function Ld(e, t) {
           mt: "10px",
           children: (D, V) => {
             Se();
-            var A = Ie("输出参数");
+            var A = Ie("輸出引數");
             L(D, A);
           },
           $$slots: { default: !0 }
@@ -16626,72 +16626,72 @@ function Id(e) {
   const r = [
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12C15 13.6569 13.6569 15 12 15Z"></path></svg>',
-      title: "开始节点",
+      title: "開始節點",
       type: "startNode",
-      description: "开始定义输入参数"
+      description: "開始定義輸入引數"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z"></path></svg>',
-      title: "循环",
+      title: "迴圈",
       type: "loopNode",
-      description: "用于循环执行任务"
+      description: "用於迴圈執行任務"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.7134 7.12811L20.4668 7.69379C20.2864 8.10792 19.7136 8.10792 19.5331 7.69379L19.2866 7.12811C18.8471 6.11947 18.0555 5.31641 17.0677 4.87708L16.308 4.53922C15.8973 4.35653 15.8973 3.75881 16.308 3.57612L17.0252 3.25714C18.0384 2.80651 18.8442 1.97373 19.2761 0.930828L19.5293 0.319534C19.7058 -0.106511 20.2942 -0.106511 20.4706 0.319534L20.7238 0.930828C21.1558 1.97373 21.9616 2.80651 22.9748 3.25714L23.6919 3.57612C24.1027 3.75881 24.1027 4.35653 23.6919 4.53922L22.9323 4.87708C21.9445 5.31641 21.1529 6.11947 20.7134 7.12811ZM9 2C13.0675 2 16.426 5.03562 16.9337 8.96494L19.1842 12.5037C19.3324 12.7367 19.3025 13.0847 18.9593 13.2317L17 14.071V17C17 18.1046 16.1046 19 15 19H13.001L13 22H4L4.00025 18.3061C4.00033 17.1252 3.56351 16.0087 2.7555 15.0011C1.65707 13.6313 1 11.8924 1 10C1 5.58172 4.58172 2 9 2ZM9 4C5.68629 4 3 6.68629 3 10C3 11.3849 3.46818 12.6929 4.31578 13.7499C5.40965 15.114 6.00036 16.6672 6.00025 18.3063L6.00013 20H11.0007L11.0017 17H15V12.7519L16.5497 12.0881L15.0072 9.66262L14.9501 9.22118C14.5665 6.25141 12.0243 4 9 4ZM19.4893 16.9929L21.1535 18.1024C22.32 16.3562 23 14.2576 23 12.0001C23 11.317 22.9378 10.6486 22.8186 10L20.8756 10.5C20.9574 10.9878 21 11.489 21 12.0001C21 13.8471 20.4436 15.5642 19.4893 16.9929Z"></path></svg>',
       title: "大模型",
       type: "llmNode",
-      description: "使用大模型处理问题"
+      description: "使用大模型處理問題"
     },
     {
       // icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.7134 7.12811L4.46682 7.69379C4.28637 8.10792 3.71357 8.10792 3.53312 7.69379L3.28656 7.12811C2.84706 6.11947 2.05545 5.31641 1.06767 4.87708L0.308047 4.53922C-0.102682 4.35653 -0.102682 3.75881 0.308047 3.57612L1.0252 3.25714C2.03838 2.80651 2.84417 1.97373 3.27612 0.930828L3.52932 0.319534C3.70578 -0.106511 4.29417 -0.106511 4.47063 0.319534L4.72382 0.930828C5.15577 1.97373 5.96158 2.80651 6.9748 3.25714L7.69188 3.57612C8.10271 3.75881 8.10271 4.35653 7.69188 4.53922L6.93228 4.87708C5.94451 5.31641 5.15288 6.11947 4.7134 7.12811ZM6.33421 15.8154C6.51032 15.233 6.7072 14.6562 6.93912 14.0327C8.99484 8.50636 12.4197 5.08172 18.0129 4.21479C17.5 5.35838 17.0151 6.15301 16.5858 6.58237C16.2521 6.91603 15.9185 7.24993 15.5848 7.58407L14.1721 8.99878L15.6279 10.4535C14.4976 12.5384 12.2652 14.1979 9.75193 14.512C8.43544 14.6766 7.29345 15.1188 6.33421 15.8154ZM18 9.99658L17 8.99728C17.3331 8.66372 17.6662 8.33039 18.0027 7.99391C19.0018 6.99303 20.0009 4.99392 21 1.99658C6.31105 1.99658 4.08854 15.422 3.06361 21.6132C3.0419 21.7443 3.02074 21.8722 3 21.9966H4.99824C5.66421 18.6635 7.33146 16.8301 10 16.4966C14 15.9966 17 12.9966 18 9.99658Z"></path></svg>',
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5C13.567 5 12 6.567 12 8.5C12 10.433 13.567 12 15.5 12C17.433 12 19 10.433 19 8.5C19 6.567 17.433 5 15.5 5ZM10 8.5C10 5.46243 12.4624 3 15.5 3C18.5376 3 21 5.46243 21 8.5C21 9.6575 20.6424 10.7315 20.0317 11.6175L22.7071 14.2929L21.2929 15.7071L18.6175 13.0317C17.7315 13.6424 16.6575 14 15.5 14C12.4624 14 10 11.5376 10 8.5ZM3 4H8V6H3V4ZM3 11H8V13H3V11ZM21 18V20H3V18H21Z"></path></svg>',
-      title: "知识库",
+      title: "知識庫",
       type: "knowledgeNode",
-      description: "通过知识库获取内容"
+      description: "透過知識庫取得內容"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg>',
-      title: "搜索引擎",
+      title: "搜尋引擎",
       type: "searchEngineNode",
-      description: "通过搜索引擎搜索内容"
+      description: "透過搜尋引擎搜尋內容"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.23509 6.45329C4.85101 7.89148 4 9.84636 4 12C4 16.4183 7.58172 20 12 20C13.0808 20 14.1116 19.7857 15.0521 19.3972C15.1671 18.6467 14.9148 17.9266 14.8116 17.6746C14.582 17.115 13.8241 16.1582 12.5589 14.8308C12.2212 14.4758 12.2429 14.2035 12.3636 13.3943L12.3775 13.3029C12.4595 12.7486 12.5971 12.4209 14.4622 12.1248C15.4097 11.9746 15.6589 12.3533 16.0043 12.8777C16.0425 12.9358 16.0807 12.9928 16.1198 13.0499C16.4479 13.5297 16.691 13.6394 17.0582 13.8064C17.2227 13.881 17.428 13.9751 17.7031 14.1314C18.3551 14.504 18.3551 14.9247 18.3551 15.8472V15.9518C18.3551 16.3434 18.3168 16.6872 18.2566 16.9859C19.3478 15.6185 20 13.8854 20 12C20 8.70089 18.003 5.8682 15.1519 4.64482C14.5987 5.01813 13.8398 5.54726 13.575 5.91C13.4396 6.09538 13.2482 7.04166 12.6257 7.11976C12.4626 7.14023 12.2438 7.12589 12.012 7.11097C11.3905 7.07058 10.5402 7.01606 10.268 7.75495C10.0952 8.2232 10.0648 9.49445 10.6239 10.1543C10.7134 10.2597 10.7307 10.4547 10.6699 10.6735C10.59 10.9608 10.4286 11.1356 10.3783 11.1717C10.2819 11.1163 10.0896 10.8931 9.95938 10.7412C9.64554 10.3765 9.25405 9.92233 8.74797 9.78176C8.56395 9.73083 8.36166 9.68867 8.16548 9.64736C7.6164 9.53227 6.99443 9.40134 6.84992 9.09302C6.74442 8.8672 6.74488 8.55621 6.74529 8.22764C6.74529 7.8112 6.74529 7.34029 6.54129 6.88256C6.46246 6.70541 6.35689 6.56446 6.23509 6.45329ZM12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22Z"></path></svg>',
-      title: "Http 请求",
+      title: "Http 請求",
       type: "httpNode",
-      description: "通过 HTTP 请求获取数据"
+      description: "透過 HTTP 請求取得資料"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg>',
-      title: "动态代码",
+      title: "動態程式碼",
       type: "codeNode",
-      description: "动态执行代码"
+      description: "動態執行程式碼"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4ZM4 5V19H20V5H4ZM7 8H17V11H15V10H13V14H14.5V16H9.5V14H11V10H9V11H7V8Z"></path></svg>',
-      title: "内容模板",
+      title: "內容範本",
       type: "templateNode",
-      description: "通过模板引擎生成内容"
+      description: "透過範本引擎生成內容"
     },
     {
       icon: '<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" p-id="2577" width="200" height="200"><path d="M312.096 408.576l67.84 67.84 45.312-45.216a32 32 0 0 1 45.248 45.248l-45.28 45.248 90.496 90.496 45.28-45.216a32 32 0 0 1 45.248 45.248l-45.248 45.248 67.904 67.872-90.528 90.528a224.064 224.064 0 0 1-292.544 21.024L176.32 906.368a32 32 0 0 1-45.248-45.248l69.504-69.472a224.064 224.064 0 0 1 21.024-292.576l90.496-90.496z m0 90.496L266.848 544.32a160 160 0 0 0-4.8 221.28l4.8 4.992a160 160 0 0 0 221.248 4.8l5.024-4.8 45.248-45.248-226.272-226.24z m610.272-384a32 32 0 0 1 0 45.248l-69.44 69.504a224.064 224.064 0 0 1-21.056 292.544l-90.528 90.528-316.8-316.8 90.56-90.496a224.064 224.064 0 0 1 292.544-21.024l69.44-69.504a32 32 0 0 1 45.28 0zM565.344 246.08l-5.024 4.8-45.248 45.248 226.272 226.272 45.248-45.248a160 160 0 0 0 4.8-221.28l-4.8-4.992a160 160 0 0 0-221.248-4.8z" p-id="2578"></path></svg>',
-      title: "内部接口",
+      title: "內部介面",
       type: "internalNode",
-      description: "执行内部提供接口"
+      description: "執行內部提供介面"
     },
     {
       icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.1438V16.0002H18.3391L6 5.1438ZM4 2.932C4 2.07155 5.01456 1.61285 5.66056 2.18123L21.6501 16.2494C22.3423 16.8584 21.9116 18.0002 20.9896 18.0002H6V22H4V2.932Z"></path></svg>',
-      title: "结束节点",
+      title: "結束節點",
       type: "endNode",
-      description: "结束定义输出参数"
+      description: "結束定義輸出引數"
     }
   ], o = [
     {
-      label: "基础节点",
+      label: "基礎節點",
       value: "base"
     },
     {
-      label: "业务工具",
+      label: "業務工具",
       value: "tools"
     }
   ];
@@ -16711,7 +16711,7 @@ function Id(e) {
   Ke(d, {
     children: (p, x) => {
       Se();
-      var C = Ie("测试业务按钮");
+      var C = Ie("測試業務按鈕");
       L(p, C);
     },
     $$slots: { default: !0 }
@@ -16785,7 +16785,7 @@ const iw = () => {
     getEdgesByTarget: (n) => q(e).filter((o) => o.target === n)
   };
 };
-var lw = /* @__PURE__ */ ne('<div class="panel-content svelte-1oe15vw"><div>边属性设置</div> <div class="setting-title svelte-1oe15vw">边条件设置</div> <div class="setting-item"><!></div></div>'), uw = /* @__PURE__ */ ne("<!> <!> <!> <!>", 1), cw = /* @__PURE__ */ ne('<div style="position: relative; height: 100%; width: 100%"><!> <!></div>');
+var lw = /* @__PURE__ */ ne('<div class="panel-content svelte-1oe15vw"><div>邊屬性設定</div> <div class="setting-title svelte-1oe15vw">邊條件設定</div> <div class="setting-item"><!></div></div>'), uw = /* @__PURE__ */ ne("<!> <!> <!> <!>", 1), cw = /* @__PURE__ */ ne('<div style="position: relative; height: 100%; width: 100%"><!> <!></div>');
 const dw = {
   hash: "svelte-1oe15vw",
   code: ".panel-content.svelte-1oe15vw {padding:10px;background-color:#fff;border-radius:5px;box-shadow:0 2px 4px rgba(0, 0, 0, 0.1);width:200px;border:1px solid #efefef;}.setting-title.svelte-1oe15vw {margin:10px 0;font-size:12px;color:#999;}"
@@ -16923,7 +16923,7 @@ function zd(e, t) {
               var S = lw(), T = z(X(S), 4), k = X(T);
               $t(k, {
                 rows: 3,
-                placeholder: "请输入边条件",
+                placeholder: "請輸入邊條件",
                 style: "width: 100%",
                 oninput: (P) => {
                 }

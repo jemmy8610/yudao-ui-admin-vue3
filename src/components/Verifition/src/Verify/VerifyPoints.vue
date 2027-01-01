@@ -60,7 +60,7 @@
 <script setup type="text/babel">
 /**
  * VerifyPoints
- * @description 点选
+ * @description 點選
  * */
 import { resetSize } from './../utils/util'
 import { aesEncrypt } from './../utils/ase'
@@ -68,7 +68,7 @@ import { getCode, reqCheck } from '@/api/login'
 import { getCurrentInstance, nextTick, onMounted, reactive, ref, toRefs } from 'vue'
 
 const props = defineProps({
-  //弹出式pop，固定fixed
+  //彈出式pop，固定fixed
   mode: {
     type: String,
     default: 'fixed'
@@ -76,7 +76,7 @@ const props = defineProps({
   captchaType: {
     type: String
   },
-  //间隔
+  //間隔
   vSpace: {
     type: Number,
     default: 5
@@ -104,14 +104,14 @@ const props = defineProps({
 const { t } = useI18n()
 const { mode, captchaType } = toRefs(props)
 const { proxy } = getCurrentInstance()
-let secretKey = ref(''), //后端返回的ase加密秘钥
-  checkNum = ref(3), //默认需要点击的字数
-  fontPos = reactive([]), //选中的坐标信息
-  checkPosArr = reactive([]), //用户点击的坐标
-  num = ref(1), //点击的记数
-  pointBackImgBase = ref(''), //后端获取到的背景图片
-  poinTextList = reactive([]), //后端返回的点击字体顺序
-  backToken = ref(''), //后端返回的token值
+let secretKey = ref(''), //後端返回的ase加密金鑰
+  checkNum = ref(3), //預設需要點選的字數
+  fontPos = reactive([]), //選中的座標資訊
+  checkPosArr = reactive([]), //使用者點選的座標
+  num = ref(1), //點選的記數
+  pointBackImgBase = ref(''), //後端取得到的背景圖片
+  poinTextList = reactive([]), //後端返回的點選字型順序
+  backToken = ref(''), //後端返回的token值
   setSize = reactive({
     imgHeight: 0,
     imgWidth: 0,
@@ -126,7 +126,7 @@ let secretKey = ref(''), //后端返回的ase加密秘钥
   bindingClick = ref(true)
 
 const init = () => {
-  //加载页面
+  //載入頁面
   fontPos.splice(0, fontPos.length)
   checkPosArr.splice(0, checkPosArr.length)
   num.value = 1
@@ -152,14 +152,14 @@ const canvasClick = (e) => {
   checkPosArr.push(getMousePos(canvas, e))
   if (num.value == checkNum.value) {
     num.value = createPoint(getMousePos(canvas, e))
-    //按比例转换坐标值
+    //按比例轉換座標值
     let arr = pointTransfrom(checkPosArr, setSize)
     checkPosArr.length = 0
     checkPosArr.push(...arr)
-    //等创建坐标执行完
+    //等建立座標執行完
     setTimeout(() => {
       // var flag = this.comparePos(this.fontPos, this.checkPosArr);
-      //发送后端请求
+      //傳送後端請求
       var captchaVerification = secretKey.value
         ? aesEncrypt(backToken.value + '---' + JSON.stringify(checkPosArr), secretKey.value)
         : backToken.value + '---' + JSON.stringify(checkPosArr)
@@ -199,13 +199,13 @@ const canvasClick = (e) => {
     num.value = createPoint(getMousePos(canvas, e))
   }
 }
-//获取坐标
+//取得座標
 const getMousePos = function (obj, e) {
   var x = e.offsetX
   var y = e.offsetY
   return { x, y }
 }
-//创建坐标点
+//建立座標點
 const createPoint = function (pos) {
   tempPoints.push(Object.assign({}, pos))
   return num.value + 1
@@ -222,7 +222,7 @@ const refresh = async function () {
   showRefresh.value = true
 }
 
-// 请求背景图片和验证图片
+// 請求背景圖片和驗證圖片
 const getPictrue = async () => {
   let data = {
     captchaType: captchaType.value
@@ -238,7 +238,7 @@ const getPictrue = async () => {
     text.value = res.repMsg
   }
 }
-//坐标转换函数
+//座標轉換函式
 const pointTransfrom = function (pointArr, imgSize) {
   var newPointArr = pointArr.map((p) => {
     let x = Math.round((310 * p.x) / parseInt(imgSize.imgWidth))

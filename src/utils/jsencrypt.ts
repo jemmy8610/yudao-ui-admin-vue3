@@ -1,6 +1,6 @@
 import { JSEncrypt } from 'jsencrypt'
 
-// 密钥对生成 http://web.chacuo.net/netrsakeypair
+// 金鑰對生成 http://web.chacuo.net/netrsakeypair
 
 const publicKey =
   'MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAKoR8mX0rGKLqzcWmOzbfj64K8ZIgOdH\n' +
@@ -19,13 +19,13 @@ const privateKey =
 // 加密
 export const encrypt = (txt: string) => {
   const encryptor = new JSEncrypt()
-  encryptor.setPublicKey(publicKey) // 设置公钥
-  return encryptor.encrypt(txt) // 对数据进行加密
+  encryptor.setPublicKey(publicKey) // 設定公鑰
+  return encryptor.encrypt(txt) // 對資料進行加密
 }
 
 // 解密
 export const decrypt = (txt: string) => {
   const encryptor = new JSEncrypt()
-  encryptor.setPrivateKey(privateKey) // 设置私钥
-  return encryptor.decrypt(txt) // 对数据进行解密
+  encryptor.setPrivateKey(privateKey) // 設定私鑰
+  return encryptor.decrypt(txt) // 對資料進行解密
 }

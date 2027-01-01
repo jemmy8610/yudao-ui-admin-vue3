@@ -1,6 +1,6 @@
 <template>
-  <doc-alert title="上传下载" url="https://doc.iocoder.cn/file/" />
-  <!-- 搜索 -->
+  <doc-alert title="上傳下載" url="https://doc.iocoder.cn/file/" />
+  <!-- 搜尋 -->
   <ContentWrap>
     <el-form
       class="-mb-15px"
@@ -9,40 +9,40 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="文件路径" prop="path">
+      <el-form-item label="檔案路徑" prop="path">
         <el-input
           v-model="queryParams.path"
-          placeholder="请输入文件路径"
+          placeholder="請輸入檔案路徑"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="文件类型" prop="type" width="80">
+      <el-form-item label="檔案型別" prop="type" width="80">
         <el-input
           v-model="queryParams.type"
-          placeholder="请输入文件类型"
+          placeholder="請輸入檔案型別"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-placeholder="開始日期"
+          end-placeholder="結束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button type="primary" plain @click="openForm">
-          <Icon icon="ep:upload" class="mr-5px" /> 上传文件
+          <Icon icon="ep:upload" class="mr-5px" /> 上傳檔案
         </el-button>
         <el-button
           type="danger"
@@ -51,7 +51,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['infra:file:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> 批次刪除
         </el-button>
       </el-form-item>
     </el-form>
@@ -61,20 +61,20 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="文件名" align="center" prop="name" :show-overflow-tooltip="true" />
-      <el-table-column label="文件路径" align="center" prop="path" :show-overflow-tooltip="true" />
+      <el-table-column label="檔名" align="center" prop="name" :show-overflow-tooltip="true" />
+      <el-table-column label="檔案路徑" align="center" prop="path" :show-overflow-tooltip="true" />
       <el-table-column label="URL" align="center" prop="url" :show-overflow-tooltip="true" />
       <el-table-column
-        label="文件大小"
+        label="檔案大小"
         align="center"
         prop="size"
         width="120"
         :formatter="fileSizeFormatter"
       />
-      <el-table-column label="文件类型" align="center" prop="type" width="180px" />
-      <el-table-column label="文件内容" align="center" prop="url" width="130px">
+      <el-table-column label="檔案型別" align="center" prop="type" width="180px" />
+      <el-table-column label="檔案內容" align="center" prop="url" width="130px">
         <template #default="{ row }">
-          <!-- 图片保留缩略图，点击与其他文件一样在统一弹窗中预览 -->
+          <!-- 圖片保留縮圖，點選與其他檔案一樣在統一彈窗中預覽 -->
           <el-image
             v-if="row.type?.includes('image')"
             class="h-80px w-80px cursor-pointer"
@@ -84,7 +84,7 @@
             @click="openPreview(row)"
           />
           <template v-else>
-            <el-link type="primary" :underline="false" @click="openPreview(row)">预览</el-link>
+            <el-link type="primary" :underline="false" @click="openPreview(row)">預覽</el-link>
             <el-link
               class="ml-12px"
               type="primary"
@@ -93,13 +93,13 @@
               :underline="false"
               target="_blank"
             >
-              下载
+              下載
             </el-link>
           </template>
         </template>
       </el-table-column>
       <el-table-column
-        label="上传时间"
+        label="上傳時間"
         align="center"
         prop="createTime"
         width="180"
@@ -108,7 +108,7 @@
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button link type="primary" @click="copyToClipboard(scope.row.url)">
-            复制链接
+            複製連結
           </el-button>
           <el-button
             link
@@ -116,12 +116,12 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['infra:file:delete']"
           >
-            删除
+            刪除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -130,9 +130,9 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <FileForm ref="formRef" @success="getList" />
-  <!-- 文件预览弹窗 -->
+  <!-- 檔案預覽彈窗 -->
   <FilePreviewDialog ref="previewRef" />
 </template>
 <script lang="ts" setup>
@@ -145,12 +145,12 @@ import { useClipboard } from '@vueuse/core'
 
 defineOptions({ name: 'InfraFile' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -159,9 +159,9 @@ const queryParams = reactive({
   path: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
+const queryFormRef = ref() // 搜尋的表單
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -173,25 +173,25 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = () => {
   formRef.value.open()
 }
 
-/** 预览操作：文件名用于识别类型，type 为 MIME，由预览组件转换为扩展名 */
+/** 預覽操作：檔名用於識別型別，type 為 MIME，由預覽元件轉換為副檔名 */
 const previewRef = ref<InstanceType<typeof FilePreviewDialog>>()
 const openPreview = (row: { url: string; name: string; type?: string }) => {
   previewRef.value?.open({
@@ -202,7 +202,7 @@ const openPreview = (row: { url: string; name: string; type?: string }) => {
   })
 }
 
-/** 复制到剪贴板方法 */
+/** 複製到剪貼簿方法 */
 const copyToClipboard = async (text: string) => {
   const { copy, copied, isSupported } = useClipboard({ legacy: true, source: text })
   if (!isSupported) {
@@ -215,20 +215,20 @@ const copyToClipboard = async (text: string) => {
   }
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await FileApi.deleteFile(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除按钮操作 */
+/** 批次刪除按鈕操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows) => {
   checkedIds.value = rows.map((row) => row.id)
@@ -236,13 +236,13 @@ const handleRowCheckboxChange = (rows) => {
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await FileApi.deleteFileList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }

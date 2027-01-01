@@ -1,35 +1,36 @@
 /*
- * @Descripttion: 轮播图
+ * @Descripttion: 輪播圖
  * @version:
  * @Author: qianlishi
  * @Date: 2021-08-29 07:08:53
  * @LastEditors: qianlishi qianlishi@anji-plus.com
  * @LastEditTime: 2023-01-11 13:18:15
  *
- * 迁移说明：源里这个组件被注释掉（半成品）：图片写死两张外链、轮播方向/选择器/轮播时间没有选项也没有接到组件上。
- * 这里按源组件的外观和意图补齐：
- *  - 图片列表：6 个图片槽位（image1~image6，可填地址，也可用「文件上传」走宿主文件服务），
- *    默认前两个槽位是随前端发布的本地图片，不依赖外链；全部清空时组件回退到这两张本地默认图
- *  - 轮播方向（tabDirection）、选择器（tabSelector）、轮播时间（tabTime，毫秒）都有 selectOptions 和默认值，并在组件里生效
+ * 遷移說明：源裡這個元件被註釋掉（半成品）：圖片寫死兩張外鏈、輪播方向/選擇器/輪播時間沒有選項也沒有接到元件上。
+ * 這裡按源元件的外觀和意圖補齊：
+ *  - 圖片列表：6 個圖片槽位（image1~image6，可填地址，也可用「檔案上傳」走宿主檔案服務），
+ *    預設前兩個槽位是隨前端釋出的本地圖片，不依賴外鏈；全部清空時元件回退到這兩張本地預設圖
+ *  - 輪播方向（tabDirection）、選擇器（tabSelector）、輪播時間（tabTime，毫秒）都有 selectOptions 和預設值，並在元件裡生效
  */
 
-// 图片槽位个数、本地默认图片、默认轮播时间是渲染组件也要用的常量，放在 components/widgets/texts/sliderDefaults.ts，
-// 这样预览和分享页不加载组件配置
-import {
-  SLIDER_IMAGE_COUNT,
-  SLIDER_DEFAULT_IMAGES,
-  SLIDER_DEFAULT_INTERVAL
-} from '@/views/report/ajreport/dashboard/components/widgets/texts/sliderDefaults'
+// 圖片槽位個數、本地預設圖片、預設輪播時間是渲染元件也要用的常量，放在 components/widgets/texts/sliderDefaults.ts，
+// 這樣預覽和分享頁不載入元件配置
 import type {
   WidgetOptionItem,
   WidgetTool
 } from '@/views/report/ajreport/dashboard/designer/tools/types'
 
+import {
+  SLIDER_IMAGE_COUNT,
+  SLIDER_DEFAULT_IMAGES,
+  SLIDER_DEFAULT_INTERVAL
+} from '@/views/report/ajreport/dashboard/components/widgets/texts/slider-defaults'
+
 const imageSlots: WidgetOptionItem[] = []
 for (let i = 1; i <= SLIDER_IMAGE_COUNT; i++) {
   imageSlots.push({
     type: 'image-select',
-    label: `图片${i}`,
+    label: `圖片${i}`,
     name: `image${i}`,
     required: false,
     placeholder: '',
@@ -40,23 +41,23 @@ for (let i = 1; i <= SLIDER_IMAGE_COUNT; i++) {
 export const widgetSliders = {
   code: 'widget-slider',
   type: 'text',
-  tabName: '文本栏',
-  label: '轮播图片',
+  tabName: '文字欄',
+  label: '輪播圖片',
   icon: 'icontupian1',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '轮播图片'
+        value: '輪播圖片'
       },
       {
         type: 'el-switch',
-        label: '隐藏图层',
+        label: '隱藏圖層',
         name: 'hideLayer',
         required: false,
         placeholder: '',
@@ -64,7 +65,7 @@ export const widgetSliders = {
       },
       {
         type: 'el-select',
-        label: '轮播方向',
+        label: '輪播方向',
         name: 'tabDirection',
         required: false,
         placeholder: '',
@@ -76,20 +77,20 @@ export const widgetSliders = {
       },
       {
         type: 'el-select',
-        label: '选择器',
+        label: '選擇器',
         name: 'tabSelector',
         required: false,
         placeholder: '',
         selectOptions: [
-          { code: 'number', name: '数字' },
-          { code: 'dot', name: '圆点' },
-          { code: 'none', name: '不显示' }
+          { code: 'number', name: '數字' },
+          { code: 'dot', name: '圓點' },
+          { code: 'none', name: '不顯示' }
         ],
         value: 'number'
       },
       {
         type: 'el-input-number',
-        label: '轮播时间(毫秒)',
+        label: '輪播時間(毫秒)',
         name: 'tabTime',
         required: false,
         placeholder: '',
@@ -97,12 +98,12 @@ export const widgetSliders = {
       },
       ...imageSlots
     ],
-    // 数据：静态数据用上面的图片槽位；动态数据每行一张，取映射字段的图片地址（规则同图片组件，见 imageUrl.ts），
-    // 没有可用地址时回退到图片槽位。旧大屏没有数据配置，按静态数据
+    // 資料：靜態資料用上面的圖片槽位；動態資料每行一張，取對映欄位的圖片地址（規則同圖片元件，見 imageUrl.ts），
+    // 沒有可用地址時回退到圖片槽位。舊大屏沒有資料配置，按靜態資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -110,18 +111,18 @@ export const widgetSliders = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -140,11 +141,11 @@ export const widgetSliders = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: true,
         placeholder: '',
@@ -152,7 +153,7 @@ export const widgetSliders = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: true,
         placeholder: '',
@@ -160,10 +161,10 @@ export const widgetSliders = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: true,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 450
       },
       {
@@ -171,7 +172,7 @@ export const widgetSliders = {
         label: '高度',
         name: 'height',
         required: true,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 230
       }
     ]

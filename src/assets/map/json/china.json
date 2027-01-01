@@ -7,7 +7,7 @@
       "properties": {
         "id": "710000",
         "cp": [121.509062, 24.044332],
-        "name": "台湾",
+        "name": "臺灣",
         "childNum": 6
       },
       "geometry": {
@@ -80,7 +80,7 @@
       "properties": {
         "id": "150000",
         "cp": [111.670801, 41.818311],
-        "name": "内蒙古",
+        "name": "內蒙古",
         "childNum": 2
       },
       "geometry": {
@@ -99,7 +99,7 @@
       "properties": {
         "id": "210000",
         "cp": [123.429096, 41.796767],
-        "name": "辽宁",
+        "name": "遼寧",
         "childNum": 16
       },
       "geometry": {
@@ -162,7 +162,7 @@
       "properties": {
         "id": "230000",
         "cp": [128.642464, 46.756967],
-        "name": "黑龙江",
+        "name": "黑龍江",
         "childNum": 2
       },
       "geometry": {
@@ -181,7 +181,7 @@
       "properties": {
         "id": "320000",
         "cp": [119.767413, 33.041544],
-        "name": "江苏",
+        "name": "江蘇",
         "childNum": 1
       },
       "geometry": {
@@ -395,7 +395,7 @@
       "properties": {
         "id": "370000",
         "cp": [118.000923, 36.275807],
-        "name": "山东",
+        "name": "山東",
         "childNum": 13
       },
       "geometry": {
@@ -494,7 +494,7 @@
       "properties": {
         "id": "440000",
         "cp": [113.280637, 23.125178],
-        "name": "广东",
+        "name": "廣東",
         "childNum": 24
       },
       "geometry": {
@@ -558,7 +558,7 @@
     {
       "type": "Feature",
       "id": "450000",
-      "properties": { "id": "450000", "cp": [108.320004, 22.82402], "name": "广西", "childNum": 2 },
+      "properties": { "id": "450000", "cp": [108.320004, 22.82402], "name": "廣西", "childNum": 2 },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -608,7 +608,7 @@
       "properties": {
         "id": "520000",
         "cp": [106.713478, 26.578343],
-        "name": "贵州",
+        "name": "貴州",
         "childNum": 3
       },
       "geometry": {
@@ -629,7 +629,7 @@
       "properties": {
         "id": "530000",
         "cp": [101.512251, 24.740609],
-        "name": "云南",
+        "name": "雲南",
         "childNum": 1
       },
       "geometry": {
@@ -658,7 +658,7 @@
       "properties": {
         "id": "610000",
         "cp": [108.948024, 34.263161],
-        "name": "陕西",
+        "name": "陝西",
         "childNum": 1
       },
       "geometry": {
@@ -675,7 +675,7 @@
       "properties": {
         "id": "620000",
         "cp": [103.823557, 36.058039],
-        "name": "甘肃",
+        "name": "甘肅",
         "childNum": 2
       },
       "geometry": {
@@ -707,7 +707,7 @@
     {
       "type": "Feature",
       "id": "640000",
-      "properties": { "id": "640000", "cp": [106.278179, 37.26637], "name": "宁夏", "childNum": 2 },
+      "properties": { "id": "640000", "cp": [106.278179, 37.26637], "name": "寧夏", "childNum": 2 },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -800,7 +800,7 @@
       "properties": {
         "id": "500000",
         "cp": [107.304962, 29.533155],
-        "name": "重庆",
+        "name": "重慶",
         "childNum": 2
       },
       "geometry": {
@@ -844,7 +844,7 @@
     {
       "type": "Feature",
       "id": "820000",
-      "properties": { "id": "820000", "cp": [113.54909, 22.198951], "name": "澳门", "childNum": 1 },
+      "properties": { "id": "820000", "cp": [113.54909, 22.198951], "name": "澳門", "childNum": 1 },
       "geometry": {
         "type": "Polygon",
         "coordinates": ["@@kÊd°å§s"],

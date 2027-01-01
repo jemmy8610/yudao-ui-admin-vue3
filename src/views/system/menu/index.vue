@@ -2,7 +2,7 @@
   <doc-alert title="功能許可權" url="https://doc.iocoder.cn/resource-permission" />
   <doc-alert title="選單路由" url="https://doc.iocoder.cn/vue3/route/" />
 
-  <!-- 搜尋工作欄 -->
+  <!-- 搜尋工作列 -->
   <ContentWrap>
     <el-form
       ref="queryFormRef"
@@ -42,7 +42,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
         <el-button
           v-hasPermi="['system:menu:create']"
@@ -252,7 +252,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

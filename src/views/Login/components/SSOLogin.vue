@@ -1,14 +1,14 @@
 <template>
   <div v-show="ssoVisible" class="form-cont">
-    <!-- 应用名 -->
+    <!-- 應用名 -->
     <LoginFormTitle class="w-full" />
     <el-tabs class="form" style="float: none" value="uname">
       <el-tab-pane :label="client.name" name="uname" />
     </el-tabs>
     <div>
       <el-form :model="formData" class="login-form">
-        <!-- 授权范围的选择 -->
-        此第三方应用请求获得以下权限：
+        <!-- 授權範圍的選擇 -->
+        此第三方應用請求獲得以下許可權：
         <el-form-item prop="scopes">
           <el-checkbox-group v-model="formData.scopes">
             <el-checkbox
@@ -21,7 +21,7 @@
             </el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-        <!-- 下方的登录按钮 -->
+        <!-- 下方的登入按鈕 -->
         <el-form-item class="w-full">
           <el-button
             :loading="formLoading"
@@ -29,10 +29,10 @@
             type="primary"
             @click.prevent="handleAuthorize(true)"
           >
-            <span v-if="!formLoading">同意授权</span>
-            <span v-else>授 权 中...</span>
+            <span v-if="!formLoading">同意授權</span>
+            <span v-else>授 權 中...</span>
           </el-button>
-          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">拒绝</el-button>
+          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">拒絕</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -51,7 +51,7 @@ const { currentRoute } = useRouter() // 路由
 const { getLoginState, setLoginState } = useLoginState()
 
 const client = ref({
-  // 客户端信息
+  // 客戶端資訊
   name: '',
   logo: ''
 })
@@ -63,29 +63,29 @@ interface queryType {
   scopes: string[]
 }
 const queryParams = reactive<queryType>({
-  // URL 上的 client_id、scope 等参数
+  // URL 上的 client_id、scope 等引數
   responseType: '',
   clientId: '',
   redirectUri: '',
   state: '',
-  scopes: [] // 优先从 query 参数获取；如果未传递，从后端获取
+  scopes: [] // 優先從 query 引數取得；如果未傳遞，從後端取得
 })
-const ssoVisible = computed(() => unref(getLoginState) === LoginStateEnum.SSO) // 是否展示 SSO 登录的表单
+const ssoVisible = computed(() => unref(getLoginState) === LoginStateEnum.SSO) // 是否展示 SSO 登入的表單
 interface formType {
   scopes: string[]
 }
 const formData = reactive<formType>({
-  scopes: [] // 已选中的 scope 数组
+  scopes: [] // 已選中的 scope 陣列
 })
-const formLoading = ref(false) // 表单是否提交中
+const formLoading = ref(false) // 表單是否提交中
 
-/** 初始化授权信息 */
+/** 初始化授權資訊 */
 const init = async () => {
-  // 防止在没有登录的情况下循环弹窗
+  // 防止在沒有登入的情況下迴圈彈窗
   if (typeof route.query.client_id === 'undefined') return
-  // 解析参数
-  // 例如说【自动授权不通过】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read%20user.write
-  // 例如说【自动授权通过】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read
+  // 解析引數
+  // 例如說【自動授權不透過】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read%20user.write
+  // 例如說【自動授權透過】：client_id=default&redirect_uri=https%3A%2F%2Fwww.iocoder.cn&response_type=code&scope=user.read
   queryParams.responseType = route.query.response_type as string
   queryParams.clientId = route.query.client_id as string
   queryParams.redirectUri = route.query.redirect_uri as string
@@ -94,7 +94,7 @@ const init = async () => {
     queryParams.scopes = (route.query.scope as string).split(' ')
   }
 
-  // 如果有 scope 参数，先执行一次自动授权，看看是否之前都授权过了。
+  // 如果有 scope 引數，先執行一次自動授權，看看是否之前都授權過了。
   if (queryParams.scopes.length > 0) {
     const data = await doAuthorize(true, queryParams.scopes, [])
     if (data) {
@@ -103,12 +103,12 @@ const init = async () => {
     }
   }
 
-  // 获取授权页的基本信息
+  // 取得授權頁的基本資訊
   const data = await OAuth2Api.getAuthorize(queryParams.clientId)
   client.value = data.client
   // 解析 scope
   let scopes
-  // 1.1 如果 params.scope 非空，则过滤下返回的 scopes
+  // 1.1 如果 params.scope 非空，則過濾下返回的 scopes
   if (queryParams.scopes.length > 0) {
     scopes = []
     for (const scope of data.scopes) {
@@ -116,14 +116,14 @@ const init = async () => {
         scopes.push(scope)
       }
     }
-    // 1.2 如果 params.scope 为空，则使用返回的 scopes 设置它
+    // 1.2 如果 params.scope 為空，則使用返回的 scopes 設定它
   } else {
     scopes = data.scopes
     for (const scope of scopes) {
       queryParams.scopes.push(scope.key)
     }
   }
-  // 生成已选中的 checkedScopes
+  // 生成已選中的 checkedScopes
   for (const scope of scopes) {
     if (scope.value) {
       formData.scopes.push(scope.key)
@@ -131,21 +131,21 @@ const init = async () => {
   }
 }
 
-/** 处理授权的提交 */
+/** 處理授權的提交 */
 const handleAuthorize = async (approved) => {
-  // 计算 checkedScopes + uncheckedScopes
+  // 計算 checkedScopes + uncheckedScopes
   let checkedScopes
   let uncheckedScopes
   if (approved) {
-    // 同意授权，按照用户的选择
+    // 同意授權，按照使用者的選擇
     checkedScopes = formData.scopes
     uncheckedScopes = queryParams.scopes.filter((item) => checkedScopes.indexOf(item) === -1)
   } else {
-    // 拒绝，则都是取消
+    // 拒絕，則都是取消
     checkedScopes = []
     uncheckedScopes = queryParams.scopes
   }
-  // 提交授权的请求
+  // 提交授權的請求
   formLoading.value = true
   try {
     const data = await doAuthorize(false, checkedScopes, uncheckedScopes)
@@ -158,7 +158,7 @@ const handleAuthorize = async (approved) => {
   }
 }
 
-/** 调用授权 API 接口 */
+/** 呼叫授權 API 介面 */
 const doAuthorize = (autoApprove, checkedScopes, uncheckedScopes) => {
   return OAuth2Api.authorize(
     queryParams.responseType,
@@ -171,21 +171,21 @@ const doAuthorize = (autoApprove, checkedScopes, uncheckedScopes) => {
   )
 }
 
-/** 格式化 scope 文本 */
+/** 格式化 scope 文字 */
 const formatScope = (scope) => {
-  // 格式化 scope 授权范围，方便用户理解。
-  // 这里仅仅是一个 demo，可以考虑录入到字典数据中，例如说字典类型 "system_oauth2_scope"，它的每个 scope 都是一条字典数据。
+  // 格式化 scope 授權範圍，方便使用者理解。
+  // 這裡僅僅是一個 demo，可以考慮錄入到字典資料中，例如說字典型別 "system_oauth2_scope"，它的每個 scope 都是一條字典資料。
   switch (scope) {
     case 'user.read':
-      return '访问你的个人信息'
+      return '訪問你的個人資訊'
     case 'user.write':
-      return '修改你的个人信息'
+      return '修改你的個人資訊'
     default:
       return scope
   }
 }
 
-/** 监听当前路由为 SSOLogin 时，进行数据的初始化 */
+/** 監聽目前路由為 SSOLogin 時，進行資料的初始化 */
 watch(
   () => currentRoute.value,
   (route: RouteLocationNormalizedLoaded) => {

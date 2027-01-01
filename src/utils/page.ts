@@ -1,6 +1,6 @@
 const MAX_PAGE_SIZE = 200
 
-/** 自动翻页加载完整列表 */
+/** 自動翻頁載入完整列表 */
 export async function getAllPageItems<T>(
   requestPage: (pageNo: number, pageSize: number) => Promise<PageResult<T[]>>
 ) {

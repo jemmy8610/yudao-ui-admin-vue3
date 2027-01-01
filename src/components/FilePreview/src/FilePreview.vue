@@ -3,9 +3,9 @@
     class="relative box-border w-full min-w-0 max-w-full overflow-hidden border border-solid border-[var(--el-border-color-lighter)] rounded-[var(--el-border-radius-base)] bg-[var(--el-fill-color-lighter)]"
     :style="{ height }"
   >
-    <!-- viewer 挂载点：mountViewer 会在其上创建 Shadow DOM 并接管内容，不能放 Vue 子节点 -->
+    <!-- viewer 掛載點：mountViewer 會在其上建立 Shadow DOM 並接管內容，不能放 Vue 子節點 -->
     <div ref="viewerRef" class="h-full w-full"></div>
-    <!-- 引擎加载、出错、无地址时覆盖在挂载点上方；文档下载与解析进度由 viewer 自身展示 -->
+    <!-- 引擎載入、出錯、無地址時覆蓋在掛載點上方；文件下載與解析進度由 viewer 自身展示 -->
     <div
       v-if="status !== 'loading' && status !== 'ready'"
       v-loading="status === 'engine'"
@@ -64,7 +64,7 @@ const props = withDefaults(
     fileName?: string
     fileType?: string
     downloadable?: boolean
-    /** 自定义下载：downloadable 为 true 时接管 viewer 的下载按钮，如 OA 下载前重新校验权限 */
+    /** 自定義下載：downloadable 為 true 時接管 viewer 的下載按鈕，如 OA 下載前重新驗證許可權 */
     downloadHandler?: FilePreviewDownloadHandler
     height?: string
   }>(),
@@ -78,37 +78,37 @@ const props = withDefaults(
 )
 
 /**
- * 预览状态
- * empty：没有文件地址；engine：加载预览引擎；loading：viewer 加载文档；ready：文档已加载；
- * engine-error：引擎加载或初始化失败；load-error：文件下载或解析失败；unsupported：受限场景下不提供在线预览
+ * 預覽狀態
+ * empty：沒有檔案地址；engine：載入預覽引擎；loading：viewer 載入文件；ready：文件已載入；
+ * engine-error：引擎載入或初始化失敗；load-error：檔案下載或解析失敗；unsupported：受限場景下不提供線上預覽
  */
 type PreviewStatus =
   'empty' | 'engine' | 'loading' | 'ready' | 'engine-error' | 'load-error' | 'unsupported'
 
-/** 引擎失败原因：入口脚本加载失败，或 mountViewer 初始化失败 */
+/** 引擎失敗原因：入口指令碼載入失敗，或 mountViewer 初始化失敗 */
 type EngineErrorReason = FileViewerLoadErrorReason | 'init'
 
-/** 受 downloadable 控制的操作：下载、打印、导出 HTML 都会产生文件副本 */
+/** 受 downloadable 控制的操作：下載、列印、匯出 HTML 都會產生檔案副本 */
 const RESTRICTED_OPERATIONS = new Set(['download', 'print', 'export-html'])
 
 /**
- * 邮件（eml、msg、mbox）预览内的附件下载不受下载权限控制，
- * 受限预览（不可下载，或下载需由调用方重新校验）时不渲染，与原组件一样展示不支持在线预览；
- * 可直接下载的场景（如文件管理）仍可预览邮件
+ * 郵件（eml、msg、mbox）預覽內的附件下載不受下載許可權控制，
+ * 受限預覽（不可下載，或下載需由呼叫方重新驗證）時不渲染，與原元件一樣展示不支援線上預覽；
+ * 可直接下載的場景（如檔案管理）仍可預覽郵件
  */
 const RESTRICTED_UNSUPPORTED_EXTENSIONS = new Set(['eml', 'msg', 'mbox'])
 
 const appStore = useAppStore()
 const localeStore = useLocaleStore()
 
-const viewerRef = ref<HTMLDivElement>() // viewer 挂载点
-const status = ref<PreviewStatus>(props.url ? 'engine' : 'empty') // 预览状态
-const engineErrorReason = ref<EngineErrorReason>('network') // 引擎失败原因
+const viewerRef = ref<HTMLDivElement>() // viewer 掛載點
+const status = ref<PreviewStatus>(props.url ? 'engine' : 'empty') // 預覽狀態
+const engineErrorReason = ref<EngineErrorReason>('network') // 引擎失敗原因
 
 const messages = computed(() => getFilePreviewMessages(localeStore.getCurrentLocale.lang))
 const extension = computed(() => resolveFileExtension(props.fileName, props.fileType, props.url))
 const fileName = computed(() => resolveFileName(extension.value, props.fileName, props.url))
-/** 当前文件是否因受限预览而不渲染 */
+/** 目前檔案是否因受限預覽而不渲染 */
 const restrictedUnsupported = computed(
   () =>
     RESTRICTED_UNSUPPORTED_EXTENSIONS.has(extension.value) &&
@@ -128,15 +128,15 @@ const errorMessage = computed(() => {
   return messages.value.engineErrorNetwork
 })
 
-/** 失败细节只写入开发控制台，并去掉其中的地址，页面上只展示友好提示 */
+/** 失敗細節只寫入開發控制檯，並去掉其中的地址，頁面上只展示友好提示 */
 const logError = (title: string, error: unknown) => {
   console.error(`[FilePreview] ${title}`, describeErrorSafely(error))
 }
 
 /**
- * 操作前置校验：与 toolbar.permissions 一起兜底，始终读取最新的 downloadable 与 downloadHandler
+ * 操作前置驗證：與 toolbar.permissions 一起兜底，始終讀取最新的 downloadable 與 downloadHandler
  *
- * 有 downloadHandler 时由调用方完成下载（如重新查询权限后获取新地址），返回 false 阻止 viewer 下载内存中的副本
+ * 有 downloadHandler 時由呼叫方完成下載（如重新查詢許可權後取得新地址），返回 false 阻止 viewer 下載記憶體中的副本
  */
 const guardOperation: FileViewerBeforeOperation = async ({ operation }) => {
   if (!RESTRICTED_OPERATIONS.has(operation)) return true
@@ -146,13 +146,13 @@ const guardOperation: FileViewerBeforeOperation = async ({ operation }) => {
   try {
     await downloadHandler()
   } catch (error) {
-    // 接口异常由调用方的请求拦截器提示，这里只记录并取消 viewer 下载
-    logError('自定义下载失败', error)
+    // 介面異常由呼叫方的請求攔截器提示，這裡只記錄並取消 viewer 下載
+    logError('自定義下載失敗', error)
   }
   return false
 }
 
-/** viewer 配置：主题、语言跟随项目设置；下载、打印、导出由 downloadable 显式控制 */
+/** viewer 配置：主題、語言跟隨專案設定；下載、列印、匯出由 downloadable 顯式控制 */
 const viewerOptions = computed<FileViewerOptions>(() => {
   const allowed = props.downloadable
   return {
@@ -162,36 +162,36 @@ const viewerOptions = computed<FileViewerOptions>(() => {
       download: allowed,
       print: allowed,
       exportHtml: allowed,
-      // 主题由项目设置决定，不在 viewer 内单独切换
+      // 主題由專案設定決定，不在 viewer 內單獨切換
       theme: false,
-      // permissions 是硬性开关，同时拦截内置按钮和 controller API
+      // permissions 是硬性開關，同時攔截內建按鈕和 controller API
       permissions: { download: allowed, print: allowed, 'export-html': allowed }
     },
-    // 有自定义下载时，所有下载都要经过调用方校验，以下两个不经过或无法区分 download 钩子的入口一并关闭：
-    // 压缩包条目下载只看 entryActions，不走 beforeOperation；CAD 图片导出以 download 操作走钩子，与原文件下载无法区分
+    // 有自定義下載時，所有下載都要經過呼叫方驗證，以下兩個不經過或無法區分 download 鉤子的入口一併關閉：
+    // 壓縮包條目下載只看 entryActions，不走 beforeOperation；CAD 圖片匯出以 download 操作走鉤子，與原檔案下載無法區分
     archive: { entryActions: { download: allowed && !props.downloadHandler } },
     cad: { showImageExport: allowed && !props.downloadHandler },
-    // 只在顶层注册：viewer 会依次执行顶层与 toolbar 上的钩子，重复注册会导致自定义下载执行两次
+    // 只在頂層註冊：viewer 會依次執行頂層與 toolbar 上的鉤子，重複註冊會導致自定義下載執行兩次
     beforeOperation: guardOperation
   }
 })
 
-let controller: FileViewerController | null = null // 当前组件独占的 viewer 控制器
-let requestId = 0 // 每次加载递增，用于丢弃过期的异步结果
-let unmounted = false // 组件是否已卸载
+let controller: FileViewerController | null = null // 目前元件獨佔的 viewer 控制器
+let requestId = 0 // 每次載入遞增，用於丟棄過期的非同步結果
+let unmounted = false // 元件是否已解除安裝
 
-/** 销毁 viewer：取消进行中的请求，卸载当前文档并释放 worker */
+/** 銷燬 viewer：取消進行中的請求，解除安裝目前文件並釋放 worker */
 const destroyViewer = () => {
   const current = controller
   controller = null
   try {
     current?.destroy()
   } catch (error) {
-    logError('销毁预览失败', error)
+    logError('銷燬預覽失敗', error)
   }
 }
 
-/** 加载预览：首次调用时注入引擎脚本，之后复用；切换文件或卸载时丢弃旧结果 */
+/** 載入預覽：首次呼叫時注入引擎指令碼，之後複用；切換檔案或解除安裝時丟棄舊結果 */
 const loadPreview = async () => {
   const currentId = ++requestId
   const isStale = () => unmounted || currentId !== requestId
@@ -200,7 +200,7 @@ const loadPreview = async () => {
     status.value = 'empty'
     return
   }
-  // 受限预览不加载引擎；已加载的文档（如权限由允许变为受限）一并销毁，不只隐藏工具栏
+  // 受限預覽不載入引擎；已載入的文件（如許可權由允許變為受限）一併銷燬，不只隱藏工具列
   if (restrictedUnsupported.value) {
     destroyViewer()
     status.value = 'unsupported'
@@ -215,7 +215,7 @@ const loadPreview = async () => {
     engine = await loadFileViewerEngine()
   } catch (error) {
     if (isStale()) return
-    logError('预览组件加载失败', error)
+    logError('預覽元件載入失敗', error)
     engineErrorReason.value = error instanceof FileViewerLoadError ? error.reason : 'network'
     status.value = 'engine-error'
     return
@@ -226,7 +226,7 @@ const loadPreview = async () => {
     try {
       controller = engine.mountViewer(viewerRef.value, { options: viewerOptions.value })
     } catch (error) {
-      logError('预览组件初始化失败', error)
+      logError('預覽元件初始化失敗', error)
       engineErrorReason.value = 'init'
       status.value = 'engine-error'
       return
@@ -234,7 +234,7 @@ const loadPreview = async () => {
   }
   status.value = 'loading'
   try {
-    // 同一个 controller 内部也会取消上一次未完成的加载
+    // 同一個 controller 內部也會取消上一次未完成的載入
     await controller.load({
       url: props.url,
       filename: fileName.value,
@@ -245,18 +245,18 @@ const loadPreview = async () => {
     status.value = 'ready'
   } catch (error) {
     if (isStale()) return
-    logError('文件加载失败', error)
+    logError('檔案載入失敗', error)
     status.value = 'load-error'
   }
 }
 
 /**
- * 切换文件或受限状态变化时重新加载：变为受限时同步销毁已加载的文档
- * 须定义在下方配置 watch 之前，保证先于 controller.update 执行
+ * 切換檔案或受限狀態變化時重新載入：變為受限時同步銷燬已載入的文件
+ * 須定義在下方配置 watch 之前，保證先於 controller.update 執行
  */
 watch([() => props.url, fileName, extension, restrictedUnsupported], () => loadPreview())
 
-/** 权限、主题、语言变化时更新 viewer 配置；同一文件只在渲染相关配置变化时由 viewer 重新渲染 */
+/** 許可權、主題、語言變化時更新 viewer 配置；同一檔案只在渲染相關配置變化時由 viewer 重新渲染 */
 watch(viewerOptions, async (options) => {
   if (!controller || (status.value !== 'loading' && status.value !== 'ready')) return
   const currentId = requestId
@@ -264,14 +264,14 @@ watch(viewerOptions, async (options) => {
     await controller.update({ options })
   } catch (error) {
     if (unmounted || currentId !== requestId) return
-    logError('文件加载失败', error)
+    logError('檔案載入失敗', error)
     status.value = 'load-error'
   }
 })
 
 onMounted(() => loadPreview())
 
-/** 卸载时销毁 viewer，不保留文档 */
+/** 解除安裝時銷燬 viewer，不保留文件 */
 onBeforeUnmount(() => {
   unmounted = true
   requestId++

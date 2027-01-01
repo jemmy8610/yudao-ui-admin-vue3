@@ -13,7 +13,7 @@ declare global {
 
   type ComponentRef<T extends abstract new (...args: any) => any> = InstanceType<T>
 
-  // 支持的语言由 src/config/locale.ts 语言注册表推导
+  // 支援的語言由 src/config/locale.ts 語言登入檔推導
   type LocaleType = import('@/config/locale').LocaleCode
 
   declare type TimeoutHandle = ReturnType<typeof setTimeout>
@@ -62,9 +62,9 @@ declare global {
     name: string
     children?: Tree[] | any[]
   }
-  // 分页数据公共返回
+  // 分頁資料公共返回
   interface PageResult<T> {
-    list: T // 数据
-    total: number // 总量
+    list: T // 資料
+    total: number // 總量
   }
 }

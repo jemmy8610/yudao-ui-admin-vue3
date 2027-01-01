@@ -6,14 +6,14 @@ import { DEFAULT_LOCALE, isLocale, localeOptions, localeRegistry } from '@/confi
 
 const { wsCache } = useCache()
 
-// 默认语言，也是 i18n 缺失文案时的回退语言；这里再导出以兼容既有导入
+// 預設語言，也是 i18n 缺失文案時的回退語言；這裡再匯出以相容既有匯入
 export { DEFAULT_LOCALE }
 
-// Element Plus 语言对象取自语言注册表；不支持的语言返回 undefined
+// Element Plus 語言物件取自語言登入檔；不支援的語言返回 undefined
 const getElementLocale = (lang: unknown) =>
   isLocale(lang) ? localeRegistry[lang].elementLocale : undefined
 
-// 缓存的语言不在支持列表内（如旧版本或同域其它应用写入的值）时回退到默认语言
+// 快取的語言不在支援列表內（如舊版本或同域其它應用寫入的值）時回退到預設語言
 const getCachedLocale = (): LocaleType => {
   const lang = wsCache.get(CACHE_KEY.LANG)
   return isLocale(lang) ? lang : DEFAULT_LOCALE
@@ -32,7 +32,7 @@ export const useLocaleStore = defineStore('locales', {
         lang,
         elLocale: getElementLocale(lang)
       },
-      // 多语言：名称与顺序取自语言注册表
+      // 多語言：名稱與順序取自語言登入檔
       localeMap: localeOptions.map(({ value, label }) => ({ lang: value, name: label }))
     }
   },

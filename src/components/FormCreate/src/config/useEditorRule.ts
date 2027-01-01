@@ -2,7 +2,7 @@ import { generateUUID } from '@/utils'
 import { localeProps, makeRequiredRule } from '@/components/FormCreate/src/utils'
 
 export const useEditorRule = () => {
-  const label = '富文本'
+  const label = '富文字'
   const name = 'Editor'
   return {
     icon: 'icon-editor',
@@ -25,7 +25,7 @@ export const useEditorRule = () => {
           field: 'height',
           title: '高度'
         },
-        { type: 'switch', field: 'readonly', title: '是否只读' }
+        { type: 'switch', field: 'readonly', title: '是否只讀' }
       ])
     }
   }

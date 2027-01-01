@@ -28,12 +28,12 @@ export function useScrollTo({
   callback
 }: ScrollToParams) {
   const isActiveRef = ref(false)
-  // 每帧推进 20ms，节奏与缓动不变
+  // 每幀推進 20ms，節奏與緩動不變
   const increment = 20
   let start = 0
   let change = 0
   let currentTime = 0
-  // 同一时刻只保留一个待执行的动画帧
+  // 同一時刻只保留一個待執行的動畫幀
   let frameId: number | undefined
 
   function cancelFrame() {
@@ -43,7 +43,7 @@ export function useScrollTo({
     }
   }
 
-  // 完成：精确落在 to，先结束状态再回调，回调内可再次 start
+  // 完成：精確落在 to，先結束狀態再回撥，回撥內可再次 start
   function finish() {
     move(el, position, to)
     isActiveRef.value = false
@@ -66,7 +66,7 @@ export function useScrollTo({
     frameId = requestAnimationFrame(animateScroll)
   }
 
-  // 开始：取消上一轮动画，从当前位置重新计算并重置进度；duration <= 0 时直接完成
+  // 開始：取消上一輪動畫，從目前位置重新計算並重設進度；duration <= 0 時直接完成
   function run() {
     cancelFrame()
     start = el[position]
@@ -85,7 +85,7 @@ export function useScrollTo({
     isActiveRef.value = false
   }
 
-  // 在组件 / effectScope 内使用时，销毁时停止动画；作用域外调用不受影响
+  // 在元件 / effectScope 內使用時，銷燬時停止動畫；作用域外呼叫不受影響
   if (getCurrentScope()) {
     onScopeDispose(stop)
   }

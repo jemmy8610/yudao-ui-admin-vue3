@@ -1,14 +1,14 @@
 import type { Plugin } from 'vite'
 
-// Element Plus 全量样式：
-// 仅 VITE_USE_ALL_ELEMENT_PLUS_STYLE=true 时，virtual:element-plus-style 引入 element-plus/dist/index.css，
-// 并由 createVitePlugins 关闭组件/API 自动导入的按需样式及 unplugin-element-plus；其它取值输出空模块，保持原有按需样式。
-// src/main.ts 首行静态引入该模块，使全量样式早于项目样式插入，项目对 Element Plus 的覆盖样式照常生效
+// Element Plus 全量樣式：
+// 僅 VITE_USE_ALL_ELEMENT_PLUS_STYLE=true 時，virtual:element-plus-style 引入 element-plus/dist/index.css，
+// 並由 createVitePlugins 關閉元件/API 自動匯入的按需樣式及 unplugin-element-plus；其它取值輸出空模組，保持原有按需樣式。
+// src/main.ts 首行靜態引入該模組，使全量樣式早於專案樣式插入，專案對 Element Plus 的覆蓋樣式照常生效
 
 const VIRTUAL_ID = 'virtual:element-plus-style'
 const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID
 
-/** 是否启用 Element Plus 全量样式，仅取值严格为 'true' 时启用 */
+/** 是否啟用 Element Plus 全量樣式，僅取值嚴格為 'true' 時啟用 */
 export const isAllElementPlusStyle = (env: Record<string, string> = {}) =>
   env.VITE_USE_ALL_ELEMENT_PLUS_STYLE === 'true'
 

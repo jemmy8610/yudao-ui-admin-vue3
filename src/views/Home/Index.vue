@@ -215,7 +215,7 @@ const loading = ref(true)
 const avatar = userStore.getUser.avatar
 const username = userStore.getUser.nickname
 const pieOptionsData = reactive<EChartsOption>(pieOptions) as EChartsOption
-// 获取统计数
+// 取得統計數
 let totalSate = reactive<WorkplaceTotal>({
   project: 0,
   access: 0,
@@ -231,7 +231,7 @@ const getCount = async () => {
   totalSate = Object.assign(totalSate, data)
 }
 
-// 获取项目数
+// 取得專案數
 let projects = reactive<Project[]>([])
 const getProject = async () => {
   const data = [
@@ -239,7 +239,7 @@ const getProject = async () => {
       name: 'ruoyi-vue-pro',
       icon: 'simple-icons:springboot',
       message: 'github.com/YunaiV/ruoyi-vue-pro',
-      personal: 'Spring Boot 单体架构',
+      personal: 'Spring Boot 單體架構',
       time: new Date('2025-01-02'),
       color: '#6DB33F'
     },
@@ -247,7 +247,7 @@ const getProject = async () => {
       name: 'yudao-ui-admin-vue3',
       icon: 'ep:element-plus',
       message: 'github.com/yudaocode/yudao-ui-admin-vue3',
-      personal: 'Vue3 + element-plus 管理后台',
+      personal: 'Vue3 + element-plus 管理後台',
       time: new Date('2025-02-03'),
       color: '#409EFF'
     },
@@ -255,7 +255,7 @@ const getProject = async () => {
       name: 'yudao-mall-uniapp',
       icon: 'icon-park-outline:mall-bag',
       message: 'github.com/yudaocode/yudao-mall-uniapp',
-      personal: 'Vue3 + uniapp 商城手机端',
+      personal: 'Vue3 + uniapp 商城手機端',
       time: new Date('2025-03-04'),
       color: '#ff4d4f'
     },
@@ -263,7 +263,7 @@ const getProject = async () => {
       name: 'yudao-cloud',
       icon: 'material-symbols:cloud-outline',
       message: 'github.com/YunaiV/yudao-cloud',
-      personal: 'Spring Cloud 微服务架构',
+      personal: 'Spring Cloud 微服務架構',
       time: new Date('2025-04-05'),
       color: '#1890ff'
     },
@@ -271,7 +271,7 @@ const getProject = async () => {
       name: 'yudao-ui-admin-vben',
       icon: 'devicon:antdesign',
       message: 'github.com/yudaocode/yudao-ui-admin-vben',
-      personal: 'Vue3 + vben5(antd) 管理后台',
+      personal: 'Vue3 + vben5(antd) 管理後台',
       time: new Date('2025-05-06'),
       color: '#e18525'
     },
@@ -279,7 +279,7 @@ const getProject = async () => {
       name: 'yudao-ui-admin-uniapp',
       icon: 'ant-design:mobile',
       message: 'github.com/yudaocode/yudao-ui-admin-uniapp',
-      personal: 'Vue3 + uniapp 管理手机端',
+      personal: 'Vue3 + uniapp 管理手機端',
       time: new Date('2025-06-01'),
       color: '#2979ff'
     }
@@ -287,84 +287,84 @@ const getProject = async () => {
   projects = Object.assign(projects, data)
 }
 
-// 获取通知公告
+// 取得通知公告
 let notice = reactive<Notice[]>([])
 const getNotice = async () => {
   const data = [
     {
-      title: '系统支持 JDK 8/17/21，Vue 2/3',
-      type: '技术兼容性',
+      title: '系統支援 JDK 8/17/21，Vue 2/3',
+      type: '技術相容性',
       keys: ['JDK', 'Vue'],
       date: new Date()
     },
     {
-      title: '后端提供 Spring Boot 2.7/3.2 + Cloud 双架构',
-      type: '架构灵活性',
+      title: '後端提供 Spring Boot 2.7/3.2 + Cloud 雙架構',
+      type: '架構靈活性',
       keys: ['Boot', 'Cloud'],
       date: new Date()
     },
     {
-      title: '全部开源，个人与企业可 100% 直接使用，无需授权',
-      type: '开源免授权',
-      keys: ['无需授权'],
+      title: '全部開源，個人與企業可 100% 直接使用，無需授權',
+      type: '開源免授權',
+      keys: ['無需授權'],
       date: new Date()
     },
     {
-      title: '国内使用最广泛的快速开发平台，远超 10w+ 企业使用',
-      type: '广泛企业认可',
-      keys: ['最广泛', '10w+'],
+      title: '國內使用最廣泛的快速開發平台，遠超 10w+ 企業使用',
+      type: '廣泛企業認可',
+      keys: ['最廣泛', '10w+'],
       date: new Date()
     }
   ]
   notice = Object.assign(notice, data)
 }
 
-// 获取快捷入口
+// 取得快捷入口
 let shortcut = reactive<Shortcut[]>([])
 
 const getShortcut = async () => {
   const data = [
     {
-      name: '首页',
+      name: '首頁',
       icon: 'ion:home-outline',
       url: '/',
       color: '#1fdaca'
     },
     {
-      name: '商城中心',
-      icon: 'ep:shop',
-      url: '/mall/home',
+      name: '使用者管理',
+      icon: 'ep:user',
+      url: '/system/user',
       color: '#ff6b6b'
     },
     {
-      name: 'AI 大模型',
-      icon: 'tabler:ai',
-      url: '/ai1/session',
+      name: '角色管理',
+      icon: 'ep:avatar',
+      url: '/system/role',
       color: '#7c3aed'
     },
     {
-      name: 'ERP 系统',
-      icon: 'simple-icons:erpnext',
-      url: '/erp/home',
+      name: '會員管理',
+      icon: 'ep:user-filled',
+      url: '/member/user',
       color: '#3fb27f'
     },
     {
-      name: 'CRM 系统',
-      icon: 'simple-icons:civicrm',
-      url: '/crm/backlog',
+      name: '程式碼產生',
+      icon: 'ep:document',
+      url: '/infra/codegen',
       color: '#4daf1bc9'
     },
     {
-      name: 'IoT 物联网',
-      icon: 'fa-solid:hdd',
-      url: '/iot/home',
+      name: 'GoView 大屏',
+      icon: 'ep:data-analysis',
+      url: '/report/go-view',
       color: '#1a73e8'
     }
   ]
   shortcut = Object.assign(shortcut, data)
 }
 
-// 用户来源
+// 使用者來源
 const getUserAccessSource = async () => {
   const data = [
     { value: 335, name: 'analysis.directAccess' },
@@ -373,7 +373,7 @@ const getUserAccessSource = async () => {
     { value: 135, name: 'analysis.videoAdvertising' },
     { value: 1548, name: 'analysis.searchEngines' }
   ]
-  // 标题与系列名也按当前语言设置（echarts-data 中的取值在模块加载时已固定）
+  // 標題與系列名也按目前語言設定（echarts-data 中的取值在模組載入時已固定）
   set(pieOptionsData, 'title.text', t('analysis.userAccessSource'))
   set(pieOptionsData, 'series[0].name', t('analysis.userAccessSource'))
   set(
@@ -390,7 +390,7 @@ const getUserAccessSource = async () => {
 }
 const barOptionsData = reactive<EChartsOption>(barOptions) as EChartsOption
 
-// 周活跃量
+// 周活躍量
 const getWeeklyUserActivity = async () => {
   const data = [
     { value: 13253, name: 'analysis.monday' },
@@ -428,7 +428,7 @@ const getAllApi = async () => {
   loading.value = false
 }
 
-// 不刷新页面切换语言后，重新生成图表中的翻译文案
+// 不重新整理頁面切換語言後，重新生成圖表中的翻譯文案
 const localeStore = useLocaleStore()
 watch(
   () => localeStore.getCurrentLocale.lang,

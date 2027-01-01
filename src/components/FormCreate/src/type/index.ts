@@ -1,31 +1,31 @@
-// 左侧拖拽按钮
+// 左側拖拽按鈕
 export interface MenuItem {
   label: string
   name: string
   icon: string
 }
 
-// 左侧拖拽按钮分类
+// 左側拖拽按鈕分類
 export interface Menu {
   title: string
   name: string
   list: MenuItem[]
 }
 
-// 通用下拉组件 Props 类型
+// 通用下拉元件 Props 型別
 export interface ApiSelectProps {
-  name: string // 组件名称
-  labelField?: string // 选项标签
-  valueField?: string // 选项的值
-  url?: string // url 接口
-  isDict?: boolean // 是否字典选择器
+  name: string // 元件名稱
+  labelField?: string // 選項標籤
+  valueField?: string // 選項的值
+  url?: string // url 介面
+  isDict?: boolean // 是否字典選擇器
 }
 
-// 选择组件规则配置类型
+// 選擇元件規則配置型別
 export interface SelectRuleOption {
-  label: string // label 名称
-  name: string // 组件名称
-  icon: string // 组件图标
-  props?: any[] // 组件规则
+  label: string // label 名稱
+  name: string // 元件名稱
+  icon: string // 元件圖示
+  props?: any[] // 元件規則
   event?: any[] // 事件配置
 }

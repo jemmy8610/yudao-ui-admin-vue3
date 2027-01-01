@@ -38,12 +38,12 @@ export interface UserPointUpdateReqVO {
   point: number
 }
 
-// 查询会员用户列表
+// 查詢會員使用者列表
 export const getUserPage = async (params) => {
   return await request.get<PageResult<UserVO[]>>({ url: `/member/user/page`, params })
 }
 
-// 查询可选择的会员分页
+// 查詢可選擇的會員分頁
 export const getUserSelectPage = async (params: {
   pageNo: number
   pageSize: number
@@ -56,7 +56,7 @@ export const getUserSelectPage = async (params: {
   })
 }
 
-// 根据编号查询已选会员
+// 根據編號查詢已選會員
 export const getUserSelectList = async (ids: number[]) => {
   return await request.get<UserVO[]>({
     url: '/member/user/select-list',
@@ -64,22 +64,22 @@ export const getUserSelectList = async (ids: number[]) => {
   })
 }
 
-// 查询会员用户详情
+// 查詢會員使用者詳情
 export const getUser = async (id: number) => {
   return await request.get<UserVO>({ url: `/member/user/get?id=` + id })
 }
 
-// 修改会员用户
+// 修改會員使用者
 export const updateUser = async (data: UserVO) => {
   return await request.put({ url: `/member/user/update`, data })
 }
 
-// 修改会员用户等级
+// 修改會員使用者等級
 export const updateUserLevel = async (data: UserLevelUpdateReqVO) => {
   return await request.put({ url: `/member/user/update-level`, data })
 }
 
-// 修改会员用户积分
+// 修改會員使用者積分
 export const updateUserPoint = async (data: UserPointUpdateReqVO) => {
   return await request.put({ url: `/member/user/update-point`, data })
 }

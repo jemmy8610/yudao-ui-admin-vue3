@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 视频json
+ * @Descripttion: 影片json
  * @version:
  * @Author: qianlishi
  * @Date: 2021-08-29 07:10:22
@@ -10,15 +10,15 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetVideo = {
   code: 'widget-video',
   type: 'text',
-  tabName: '文本栏',
-  label: '视频',
+  tabName: '文字欄',
+  label: '影片',
   icon: 'iconshipin',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
@@ -29,13 +29,13 @@ export const widgetVideo = {
         label: '地址',
         name: 'videoAdress',
         required: false,
-        // .m3u8 按 HLS 直播流播放（见 hlsPlayer.ts）；RTSP 需先由流媒体服务转成 HLS 等浏览器可播放的地址
+        // .m3u8 按 HLS 直播流播放（見 hlsPlayer.ts）；RTSP 需先由流媒體服務轉成 HLS 等瀏覽器可播放的地址
         placeholder: 'mp4、webm 或 HLS 直播 .m3u8 地址',
         value: 'https://www.w3school.com.cn//i/movie.ogg'
       },
       {
         type: 'el-switch',
-        label: '循环播放',
+        label: '迴圈播放',
         name: 'isLoop',
         required: false,
         placeholder: '',
@@ -43,20 +43,20 @@ export const widgetVideo = {
       },
       {
         type: 'el-switch',
-        label: '自动播放(静音)',
+        label: '自動播放(靜音)',
         name: 'autoplay',
         required: false,
         placeholder: '',
         value: false
       }
     ],
-    // 数据
+    // 資料
     data: [],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -64,7 +64,7 @@ export const widgetVideo = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -72,10 +72,10 @@ export const widgetVideo = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 300
       },
       {
@@ -83,7 +83,7 @@ export const widgetVideo = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 200
       }
     ]

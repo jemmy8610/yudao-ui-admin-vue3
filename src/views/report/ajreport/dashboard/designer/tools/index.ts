@@ -1,16 +1,17 @@
 /*
- * @Descripttion: 大屏设置项
+ * @Descripttion: 大屏設定項
  * @version:
  * @Author: Devli
  * @Date: 2021-3-23 13:01:07
  * @LastEditors: qianlishi
  * @LastEditTime: 2023-3-9 15:00:35
  */
-import { screenConfig } from './configure/screen'
 import type { ScreenConfig, WidgetTool } from './types'
-import { widgetDefinitions } from './widgetDefinitions'
 
-/** 工具栏的一个分组 */
+import { screenConfig } from './configure/screen'
+import { widgetDefinitions } from './widget-definitions'
+
+/** 工具欄的一個分組 */
 interface WidgetToolGroup {
   name: string
   type: string
@@ -18,8 +19,8 @@ interface WidgetToolGroup {
 }
 
 /**
- * 按 type 分组，组的顺序和组内顺序都按定义清单里第一次出现的先后；
- * 同时把每个组件定义的 widgetId 置为空串（有副作用）
+ * 按 type 分組，組的順序和組內順序都按定義清單裡第一次出現的先後；
+ * 同時把每個元件定義的 widgetId 置為空串（有副作用）
  */
 const groupToolsByType = (tools: WidgetTool[]): WidgetToolGroup[] => {
   const groups: WidgetToolGroup[] = []
@@ -35,10 +36,9 @@ const groupToolsByType = (tools: WidgetTool[]): WidgetToolGroup[] => {
   return groups
 }
 
-/** 工具栏分组 */
-const widgetTools = groupToolsByType(widgetDefinitions)
+const widgetTools = groupToolsByType(widgetDefinitions) // 工具欄分組
 
-/** 按 code 取配置：'screen' 是大屏根配置，其余是组件定义；找不到返回 undefined */
+/** 按 code 取配置：'screen' 是大屏根配置，其餘是元件定義；找不到返回 undefined */
 const getToolByCode = (code: string): ScreenConfig | WidgetTool | undefined => {
   if (code === 'screen') {
     return screenConfig

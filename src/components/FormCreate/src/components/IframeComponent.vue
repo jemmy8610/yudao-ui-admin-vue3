@@ -1,7 +1,7 @@
-<!-- 网页 iframe 组件 (Element Plus 版本 - Vue3) -->
+<!-- 網頁 iframe 元件 (Element Plus 版本 - Vue3) -->
 <template>
   <div class="iframe-component">
-    <!-- iframe 预览 -->
+    <!-- iframe 預覽 -->
     <div v-if="showPreview" class="iframe-preview">
       <iframe
         :src="displayUrl"
@@ -15,9 +15,9 @@
       ></iframe>
     </div>
 
-    <!-- 无 URL 或无效 URL 提示 -->
+    <!-- 無 URL 或無效 URL 提示 -->
     <div v-else class="iframe-placeholder">
-      <el-empty description="请在右侧属性面板配置 URL 地址" />
+      <el-empty description="請在右側屬性面板配置 URL 地址" />
     </div>
   </div>
 </template>
@@ -51,10 +51,10 @@ const props = withDefaults(defineProps<Props>(), {
   sandbox: ''
 })
 
-const displayUrl = computed(() => props.url || props.modelValue || '') // 显示的 URL（优先使用 url prop，其次使用 modelValue）
+const displayUrl = computed(() => props.url || props.modelValue || '') // 顯示的 URL（優先使用 url prop，其次使用 modelValue）
 const showPreview = computed(() => {
   return displayUrl.value && isUrl(displayUrl.value)
-}) // 是否显示预览
+}) // 是否顯示預覽
 </script>
 
 <style scoped>

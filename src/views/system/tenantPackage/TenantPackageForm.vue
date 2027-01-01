@@ -125,7 +125,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -134,7 +134,7 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as TenantPackageApi.TenantPackageVO
     data.menuIds = [
-      ...(treeRef.value!.getCheckedKeys(false) as unknown as Array<number>), // 獲得當前選中節點
+      ...(treeRef.value!.getCheckedKeys(false) as unknown as Array<number>), // 獲得目前選中節點
       ...(treeRef.value!.getHalfCheckedKeys() as unknown as Array<number>) // 獲得半選中的父節點
     ]
     if (formType.value === 'create') {
@@ -152,12 +152,12 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
-  // 重置選項
+  // 重設選項
   treeNodeAll.value = false
   menuExpand.value = false
-  // 重置表單
+  // 重設表單
   formData.value = {
     id: null,
     name: null,

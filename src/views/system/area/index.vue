@@ -41,9 +41,9 @@ defineOptions({ name: 'SystemArea' })
 // 表格的 column 欄位
 const columns: Column[] = [
   {
-    dataKey: 'id', // 需要渲染當前列的資料欄位
+    dataKey: 'id', // 需要渲染目前列的資料欄位
     title: '編號', // 顯示在單元格表頭的文字
-    width: 400, // 當前列的寬度，必須設定
+    width: 400, // 目前列的寬度，必須設定
     fixed: true, // 是否固定列
     key: 'id' // 樹形展開對應的 key
   },

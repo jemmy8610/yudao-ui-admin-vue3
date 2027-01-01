@@ -98,8 +98,8 @@ export const isServer = typeof window === 'undefined'
 export const isClient = !isServer
 
 export const isUrl = (path: string): boolean => {
-  // 使用 URL 解析，兼容 query、hash 中的中文、空格、嵌套链接等
-  // 只认 http、https 外链，避免 javascript:、mailto: 等协议进入 window.open 或 iframe
+  // 使用 URL 解析，相容 query、hash 中的中文、空格、巢狀連結等
+  // 只認 http、https 外鏈，避免 javascript:、mailto: 等協議進入 window.open 或 iframe
   try {
     const { protocol } = new URL(path)
     return protocol === 'http:' || protocol === 'https:'
@@ -112,7 +112,7 @@ export const isDark = (): boolean => {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
-// 是否是图片链接
+// 是否是圖片連結
 export const isImgPath = (path: string): boolean => {
   return /(https?:\/\/|data:image\/).*?\.(png|jpg|jpeg|gif|svg|webp|ico)/gi.test(path)
 }
@@ -121,7 +121,7 @@ export const isEmptyVal = (val: any): boolean => {
   return val === '' || val === null || val === undefined
 }
 
-/** 校验服务器主机名或 IP，不包含协议、路径和端口 */
+/** 驗證伺服器主機名或 IP，不包含協議、路徑和埠 */
 export function isServerHost(value?: null | string): boolean {
   if (!value || value.length > 253) return false
   const ipv4 = /^(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}$/
@@ -147,7 +147,7 @@ export function isServerHost(value?: null | string): boolean {
   )
 }
 
-/**  判断字符串是否包含中文  */
+/**  判斷字串是否包含中文  */
 export const hasChinese = (str: string) => {
   return /[\u4e00-\u9fa5]/.test(str)
 }

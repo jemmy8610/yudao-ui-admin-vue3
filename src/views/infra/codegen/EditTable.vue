@@ -1,13 +1,13 @@
 <template>
   <ContentWrap v-loading="formLoading">
     <el-tabs v-model="activeName">
-      <el-tab-pane label="基本信息" name="basicInfo">
+      <el-tab-pane label="基本資訊" name="basicInfo">
         <basic-info-form ref="basicInfoRef" :table="formData.table" />
       </el-tab-pane>
-      <el-tab-pane label="字段信息" name="colum">
+      <el-tab-pane label="欄位資訊" name="colum">
         <colum-info-form ref="columInfoRef" :columns="formData.columns" />
       </el-tab-pane>
-      <el-tab-pane label="生成信息" name="generateInfo">
+      <el-tab-pane label="生成資訊" name="generateInfo">
         <generate-info-form
           ref="generateInfoRef"
           :table="formData.table"
@@ -17,7 +17,7 @@
     </el-tabs>
     <el-form>
       <el-form-item style="float: right">
-        <el-button :loading="formLoading" type="primary" @click="submitForm">保存</el-button>
+        <el-button :loading="formLoading" type="primary" @click="submitForm">儲存</el-button>
         <el-button @click="close">返回</el-button>
       </el-form-item>
     </el-form>
@@ -30,14 +30,14 @@ import * as CodegenApi from '@/api/infra/codegen'
 
 defineOptions({ name: 'InfraCodegenEditTable' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 const { push, currentRoute } = useRouter() // 路由
-const { query } = useRoute() // 查询参数
-const { delView } = useTagsViewStore() // 视图操作
+const { query } = useRoute() // 查詢引數
+const { delView } = useTagsViewStore() // 檢視操作
 
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const activeName = ref('colum') // Tag 激活的窗口
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const activeName = ref('colum') // Tag 啟用的視窗
 const basicInfoRef = ref<ComponentRef<typeof BasicInfoForm>>()
 const generateInfoRef = ref<ComponentRef<typeof GenerateInfoForm>>()
 const formData = ref<CodegenApi.CodegenUpdateReqVO>({
@@ -45,7 +45,7 @@ const formData = ref<CodegenApi.CodegenUpdateReqVO>({
   columns: []
 })
 
-/** 获得详情 */
+/** 獲得詳情 */
 const getDetail = async () => {
   const id = query.id as unknown as number
   if (!id) {
@@ -59,21 +59,21 @@ const getDetail = async () => {
   }
 }
 
-/** 提交按钮 */
+/** 提交按鈕 */
 const submitForm = async () => {
-  // 参数校验
+  // 引數驗證
   if (!unref(formData)) return
   await unref(basicInfoRef)?.validate()
   await unref(generateInfoRef)?.validate()
   try {
-    // 提交请求
+    // 提交請求
     await CodegenApi.updateCodegenTable(formData.value)
     message.success(t('common.updateSuccess'))
     close()
   } catch {}
 }
 
-/** 关闭按钮 */
+/** 關閉按鈕 */
 const close = () => {
   delView(unref(currentRoute))
   push('/infra/codegen')

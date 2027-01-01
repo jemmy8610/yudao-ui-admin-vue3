@@ -15,7 +15,7 @@ import { Icon } from '@/components/Icon'
 import type { ColumnFixed, ColumnPreference, TableColumn } from '../types'
 import { DEFAULT_FILTER_COLUMN, getColumnKey, normalizeColumnFixed } from '../helper'
 
-// 列设置的一项草稿：只保存设置需要的字段，不引用、不修改调用方的列对象
+// 列設定的一項草稿：只儲存設定需要的欄位，不引用、不修改呼叫方的列物件
 interface SettingItem {
   key: string
   label: string
@@ -26,12 +26,12 @@ interface SettingItem {
 const modelValue = defineModel<boolean>()
 
 const props = defineProps({
-  // 当前列（Table 传入已叠加用户偏好的渲染列）
+  // 目前列（Table 傳入已疊加使用者偏好的渲染列）
   columns: {
     type: Array as PropType<TableColumn[]>,
     default: () => []
   },
-  // “还原”使用的默认列；未传或为空时，使用第一份非空 columns 的备份
+  // “還原”使用的預設列；未傳或為空時，使用第一份非空 columns 的備份
   defaultColumns: {
     type: Array as PropType<TableColumn[]>,
     default: undefined
@@ -42,7 +42,7 @@ const emit = defineEmits<{
   confirm: [preferences: ColumnPreference[]]
 }>()
 
-// 列转换为设置项：跳过 selection / expand 等特殊列；key 为空或重复时只取第一项
+// 列轉換為設定項：跳過 selection / expand 等特殊列；key 為空或重複時只取第一項
 const toSettingItems = (columns: TableColumn[] = []): SettingItem[] => {
   const used = new Set<string>()
   const items: SettingItem[] = []
@@ -61,7 +61,7 @@ const toSettingItems = (columns: TableColumn[] = []): SettingItem[] => {
   return items
 }
 
-// 当前抽屉中的草稿（顺序 / 固定）与勾选的显示列
+// 目前抽屜中的草稿（順序 / 固定）與勾選的顯示列
 const draftItems = ref<SettingItem[]>([])
 const checkedKeys = ref<(string | number)[]>([])
 
@@ -70,7 +70,7 @@ const loadDraft = (items: SettingItem[]) => {
   checkedKeys.value = items.filter((item) => !item.hidden).map((item) => item.key)
 }
 
-// 未传 defaultColumns 时的默认备份：第一份非空列建立（支持列异步到达），之后只吸收列的新增和删除
+// 未傳 defaultColumns 時的預設備份：第一份非空列建立（支援列非同步到達），之後只吸收列的新增和刪除
 const backupItems = ref<SettingItem[]>([])
 
 watch(
@@ -78,7 +78,7 @@ watch(
   (columns) => {
     const items = toSettingItems(columns)
     if (!items.length) return
-    // 抽屉打开时列还为空，列到达后才初始化草稿；已有草稿时不覆盖
+    // 抽屜開啟時列還為空，列到達後才初始化草稿；已有草稿時不覆蓋
     if (modelValue.value && !draftItems.value.length) {
       loadDraft(items)
     }
@@ -100,7 +100,7 @@ watch(
   { immediate: true, deep: true }
 )
 
-// 每次打开都从当前列重建草稿；打开期间外部列变化不覆盖草稿，关闭或取消即丢弃
+// 每次開啟都從目前列重建草稿；開啟期間外部列變化不覆蓋草稿，關閉或取消即丟棄
 watch(
   modelValue,
   (visible) => {
@@ -124,7 +124,7 @@ const handleFixedChange = (item: SettingItem, value: unknown) => {
   item.fixed = normalizeColumnFixed(value)
 }
 
-// 还原只改草稿：按默认列的顺序、显隐和固定重建，点击“确定”后才生效
+// 還原只改草稿：按預設列的順序、顯隱和固定重建，點選“確定”後才生效
 const restore = () => {
   const currentItems = toSettingItems(props.columns)
   const currentMap = new Map(currentItems.map((item) => [item.key, item]))
@@ -135,12 +135,12 @@ const restore = () => {
   const items: SettingItem[] = []
   for (const item of defaultItems) {
     const current = currentMap.get(item.key)
-    // 默认列中已被删除的列不再出现
+    // 預設列中已被刪除的列不再出現
     if (!current || used.has(item.key)) continue
     used.add(item.key)
     items.push({ ...item, label: current.label })
   }
-  // 默认列之外新增的列，按当前定义追加在末尾
+  // 預設列之外新增的列，按目前定義追加在末尾
   for (const item of currentItems) {
     if (!used.has(item.key)) {
       used.add(item.key)
@@ -150,7 +150,7 @@ const restore = () => {
   loadDraft(items)
 }
 
-// 只发出偏好（按草稿顺序），不发出列对象
+// 只發出偏好（按草稿順序），不發出列物件
 const confirm = () => {
   const checked = new Set(checkedKeys.value)
   emit(
@@ -170,15 +170,15 @@ const cancel = () => {
 </script>
 
 <template>
-  <ElDrawer v-model="modelValue" title="列设置" size="350px">
+  <ElDrawer v-model="modelValue" title="列設定" size="350px">
     <div>
       <div class="flex items-center justify-between">
         <div class="flex items-center justify-between">
           <ElCheckbox
             :model-value="checkAll"
             :indeterminate="isIndeterminate"
-            title="全选"
-            aria-label="全选"
+            title="全選"
+            aria-label="全選"
             @change="handleCheckAllChange"
           />
           <ElText class="ml-8px!">{{ checkedKeys.length }} / {{ draftItems.length }}</ElText>
@@ -208,21 +208,21 @@ const cancel = () => {
                   :aria-label="`${item.label} 固定方式`"
                   @update:model-value="(value) => handleFixedChange(item, value)"
                 >
-                  <ElRadioButton value="left" title="固定在左侧" aria-label="固定在左侧">
+                  <ElRadioButton value="left" title="固定在左側" aria-label="固定在左側">
                     <Icon icon="ep:arrow-left" />
                   </ElRadioButton>
                   <ElRadioButton :value="false" title="不固定" aria-label="不固定">
                     <Icon icon="ep:close" />
                   </ElRadioButton>
-                  <ElRadioButton value="right" title="固定在右侧" aria-label="固定在右侧">
+                  <ElRadioButton value="right" title="固定在右側" aria-label="固定在右側">
                     <Icon icon="ep:arrow-right" />
                   </ElRadioButton>
                 </ElRadioGroup>
 
                 <div
                   class="ml-12px cursor-move handle"
-                  :title="`拖动排序：${item.label}`"
-                  :aria-label="`拖动排序：${item.label}`"
+                  :title="`拖動排序：${item.label}`"
+                  :aria-label="`拖動排序：${item.label}`"
                 >
                   <Icon icon="ep:rank" />
                 </div>
@@ -235,8 +235,8 @@ const cancel = () => {
     <template #footer>
       <div>
         <ElButton @click="cancel">取消</ElButton>
-        <ElButton @click="restore">还原</ElButton>
-        <ElButton type="primary" @click="confirm">确定</ElButton>
+        <ElButton @click="restore">還原</ElButton>
+        <ElButton type="primary" @click="confirm">確定</ElButton>
       </div>
     </template>
   </ElDrawer>

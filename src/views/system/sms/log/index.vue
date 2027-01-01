@@ -2,7 +2,7 @@
   <doc-alert title="簡訊配置" url="https://doc.iocoder.cn/sms/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -10,10 +10,10 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="手機號" prop="mobile">
+      <el-form-item label="手機號碼" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
-          placeholder="請輸入手機號"
+          placeholder="請輸入手機號碼"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -37,10 +37,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板編號" prop="templateId">
+      <el-form-item label="範本編號" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
-          placeholder="請輸入模板編號"
+          placeholder="請輸入範本編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -98,7 +98,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="success"
           plain
@@ -123,7 +123,7 @@
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="手機號" align="center" prop="mobile" width="120">
+      <el-table-column label="手機號碼" align="center" prop="mobile" width="120">
         <template #default="scope">
           <div>{{ scope.row.mobile }}</div>
           <div v-if="scope.row.userType && scope.row.userId">
@@ -153,7 +153,7 @@
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE" :value="scope.row.channelCode" />
         </template>
       </el-table-column>
-      <el-table-column label="模板編號" align="center" prop="templateId" />
+      <el-table-column label="範本編號" align="center" prop="templateId" />
       <el-table-column label="簡訊型別" align="center" prop="templateType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE" :value="scope.row.templateType" />
@@ -232,7 +232,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

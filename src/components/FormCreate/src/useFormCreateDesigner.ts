@@ -14,15 +14,15 @@ import { apiSelectRule } from '@/components/FormCreate/src/config/selectRule'
 import { generateUUID } from '@/utils'
 
 /**
- * 表单设计器增强 hook
+ * 表單設計器增強 hook
  * 新增
- * - 文件上传
- * - 单图上传
- * - 多图上传
- * - 字典选择器
- * - 用户选择器
- * - 部门选择器
- * - 富文本
+ * - 檔案上傳
+ * - 單圖上傳
+ * - 多圖上傳
+ * - 字典選擇器
+ * - 使用者選擇器
+ * - 部門選擇器
+ * - 富文字
  */
 export const useFormCreateDesigner = async (designer: Ref) => {
   const editorRule = useEditorRule()
@@ -31,12 +31,12 @@ export const useFormCreateDesigner = async (designer: Ref) => {
   const uploadImgsRule = useUploadImgsRule()
 
   /**
-   * 构建表单组件
+   * 構建表單元件
    */
   const buildFormComponents = () => {
-    // 移除自带的上传组件规则，使用 uploadFileRule、uploadImgRule、uploadImgsRule 替代
+    // 移除自帶的上傳元件規則，使用 uploadFileRule、uploadImgRule、uploadImgsRule 替代
     designer.value?.removeMenuItem('upload')
-    // 移除自带的富文本组件规则，使用 editorRule 替代
+    // 移除自帶的富文字元件規則，使用 editorRule 替代
     designer.value?.removeMenuItem('fcEditor')
     const iframeRule = useIframeRule()
     const areaSelectRule = useAreaSelectRule()
@@ -49,9 +49,9 @@ export const useFormCreateDesigner = async (designer: Ref) => {
       areaSelectRule
     ]
     components.forEach((component) => {
-      // 插入组件规则
+      // 插入元件規則
       designer.value?.addComponent(component)
-      // 插入拖拽按钮到 `main` 分类下
+      // 插入拖拽按鈕到 `main` 分類下
       designer.value?.appendMenuItem('main', {
         icon: component.icon,
         name: component.name,
@@ -62,36 +62,36 @@ export const useFormCreateDesigner = async (designer: Ref) => {
 
   const userSelectRule = useSelectRule({
     name: 'UserSelect',
-    label: '用户选择器',
+    label: '使用者選擇器',
     icon: 'icon-user-o',
     props: [
       {
         type: 'switch',
         field: 'defaultCurrentUser',
-        title: '默认选中当前用户',
+        title: '預設選中目前使用者',
         value: false
       }
     ]
   })
   const deptSelectRule = useSelectRule({
     name: 'DeptSelect',
-    label: '部门选择器',
+    label: '部門選擇器',
     icon: 'icon-address-card-o',
     props: [
       {
         type: 'select',
         field: 'returnType',
-        title: '返回值类型',
+        title: '返回值型別',
         value: 'id',
         options: [
-          { label: '部门编号', value: 'id' },
-          { label: '部门名称', value: 'name' }
+          { label: '部門編號', value: 'id' },
+          { label: '部門名稱', value: 'name' }
         ]
       },
       {
         type: 'switch',
         field: 'defaultCurrentDept',
-        title: '默认选中当前部门',
+        title: '預設選中目前部門',
         value: false
       }
     ]
@@ -99,28 +99,28 @@ export const useFormCreateDesigner = async (designer: Ref) => {
   const dictSelectRule = useDictSelectRule()
   const apiSelectRule0 = useSelectRule({
     name: 'ApiSelect',
-    label: '接口选择器',
+    label: '介面選擇器',
     icon: 'icon-server',
     props: [...apiSelectRule],
     event: ['click', 'change', 'visibleChange', 'clear', 'blur', 'focus']
   })
 
   /**
-   * 构建系统字段菜单
+   * 構建系統欄位選單
    */
   const buildSystemMenu = () => {
-    // 移除自带的下拉选择器组件，使用 currencySelectRule 替代
+    // 移除自帶的下拉選擇器元件，使用 currencySelectRule 替代
     // designer.value?.removeMenuItem('select')
     // designer.value?.removeMenuItem('radio')
     // designer.value?.removeMenuItem('checkbox')
     const components = [userSelectRule, deptSelectRule, dictSelectRule, apiSelectRule0]
     const menu: Menu = {
       name: 'system',
-      title: '系统字段',
+      title: '系統欄位',
       list: components.map((component) => {
-        // 插入组件规则
+        // 插入元件規則
         designer.value?.addComponent(component)
-        // 插入拖拽按钮到 `system` 分类下
+        // 插入拖拽按鈕到 `system` 分類下
         return {
           icon: component.icon,
           name: component.name,
@@ -132,25 +132,25 @@ export const useFormCreateDesigner = async (designer: Ref) => {
   }
 
   /**
-   * 修复重复的字段 ID 问题
-   * 当复制组件时，自动为新组件生成新的字段 ID
+   * 修復重複的欄位 ID 問題
+   * 當複製元件時，自動為新元件生成新的欄位 ID
    *
-   * 对应 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ICM22X
+   * 對應 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ICM22X
    */
   const fixDuplicateFields = () => {
-    // 获取当前所有规则
+    // 取得目前所有規則
     const rules = designer.value?.getRule() || []
     const fieldIds = new Set<string>()
     let hasChanges = false
 
-    // 遍历所有规则，检测并修复重复的字段 ID
+    // 遍歷所有規則，檢測並修復重複的欄位 ID
     rules.forEach((rule: any) => {
       if (rule.field) {
         if (fieldIds.has(rule.field)) {
-          // 发现重复，生成新的ID
+          // 發現重複，生成新的ID
           const oldField = rule.field
           const newField = generateUUID()
-          console.log(`[FormCreate] 检测到重复字段ID: ${oldField}, 已自动更新为: ${newField}`)
+          console.log(`[FormCreate] 檢測到重複欄位ID: ${oldField}, 已自動更新為: ${newField}`)
           rule.field = newField
           hasChanges = true
         } else {
@@ -159,7 +159,7 @@ export const useFormCreateDesigner = async (designer: Ref) => {
       }
     })
 
-    // 如果有重复字段被修复，更新设计器
+    // 如果有重複欄位被修復，更新設計器
     if (hasChanges) {
       designer.value?.setRule(rules)
     }
@@ -172,8 +172,8 @@ export const useFormCreateDesigner = async (designer: Ref) => {
     buildFormComponents()
     buildSystemMenu()
 
-    // 监听设计器内容变化，自动修复重复字段ID
-    let isFixing = false // 防止无限循环
+    // 監聽設計器內容變化，自動修復重複欄位ID
+    let isFixing = false // 防止無限迴圈
     watch(
       () => designer.value?.getRule(),
       async () => {

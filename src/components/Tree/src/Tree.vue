@@ -28,15 +28,15 @@ const menuStyle = ref<CSSProperties>({})
 const defaultWidth = '300px'
 const defaultHeight = '400px'
 
-// 关闭菜单，同时移除本组件注册在 document 上的监听
+// 關閉選單，同時移除本元件註冊在 document 上的監聽
 const closeTreeMenu = () => {
   showTreeMenu.value = false
   document.removeEventListener('click', closeTreeMenu)
   document.removeEventListener('contextmenu', closeTreeMenu)
 }
 
-// 右键菜单事件处理函数
-// ElTree 存在 node-contextmenu 监听时会阻止该次右键事件冒泡，因此打开菜单的这次右键不会触发 document 上的关闭监听
+// 右鍵選單事件處理函式
+// ElTree 存在 node-contextmenu 監聽時會阻止該次右鍵事件冒泡，因此開啟選單的這次右鍵不會觸發 document 上的關閉監聽
 const openTreeMenu = (event: MouseEvent, data: any) => {
   contextNode.value = data
   const container = treeContainer.value
@@ -45,7 +45,7 @@ const openTreeMenu = (event: MouseEvent, data: any) => {
   const containerRect = container.getBoundingClientRect()
   const nodeRect = (event.target as HTMLElement).getBoundingClientRect()
 
-  // 计算菜单相对于父容器定位的坐标（加上容器滚动距离）
+  // 計算選單相對於父容器定位的座標（加上容器滾動距離）
   const top = nodeRect.top - containerRect.top + container.scrollTop
   const left = nodeRect.left - containerRect.left + container.scrollLeft
 
@@ -57,30 +57,30 @@ const openTreeMenu = (event: MouseEvent, data: any) => {
 
   showTreeMenu.value = true
 
-  // 点击其他地方或再次右键关闭菜单
+  // 點選其他地方或再次右鍵關閉選單
   document.addEventListener('click', closeTreeMenu)
   document.addEventListener('contextmenu', closeTreeMenu)
 }
 
-// 节点点击事件
+// 節點點選事件
 const handleNodeClick = (data: any) => {
   emit('node-click', data)
   closeTreeMenu()
 }
 
-// 节点展开事件
+// 節點展開事件
 const handleNodeExpand = (data: any) => {
   emit('node-expand', data)
   closeTreeMenu()
 }
 
-// 节点关闭事件
+// 節點關閉事件
 const handleNodeCollapse = (data: any) => {
   emit('node-collapse', data)
   closeTreeMenu()
 }
 
-// 计算容器样式，宽高随 props 变化
+// 計算容器樣式，寬高隨 props 變化
 const containerStyle = computed<CSSProperties>(() => ({
   position: 'relative',
   overflow: 'auto',
@@ -88,7 +88,7 @@ const containerStyle = computed<CSSProperties>(() => ({
   height: props.height ?? defaultHeight
 }))
 
-// 菜单打开期间卸载时，移除 document 上的监听
+// 選單開啟期間解除安裝時，移除 document 上的監聽
 onBeforeUnmount(() => {
   document.removeEventListener('click', closeTreeMenu)
   document.removeEventListener('contextmenu', closeTreeMenu)
@@ -106,20 +106,20 @@ onBeforeUnmount(() => {
       @node-contextmenu="openTreeMenu"
     >
       <template #default="{ node }">
-        <!-- 如果使用者提供了 render-node slot，则渲染使用者的内容 -->
+        <!-- 如果使用者提供了 render-node slot，則渲染使用者的內容 -->
         <template v-if="$slots['render-node']">
           <slot :node="node" name="render-node"></slot>
         </template>
-        <!-- 否则使用默认节点显示（node.label） -->
+        <!-- 否則使用預設節點顯示（node.label） -->
         <template v-else>
           <span>{{ node.label }}</span>
         </template>
       </template>
     </ElTree>
     <div v-show="showTreeMenu" :style="menuStyle" class="treeMenu">
-      <!-- 用户通过 context-menu slot 来自定义菜单内容 -->
+      <!-- 使用者透過 context-menu slot 來自定義選單內容 -->
       <slot :data="contextNode" :node="contextNode" name="context-menu">
-        <div style="padding: 8px">未定义菜单</div>
+        <div style="padding: 8px">未定義選單</div>
       </slot>
     </div>
     <slot></slot>
@@ -140,13 +140,13 @@ onBeforeUnmount(() => {
   &::after {
     position: absolute;
 
-    /* 将箭头向上移动到菜单外部 */
+    /* 將箭頭向上移動到選單外部 */
     top: -6px;
     left: 50%;
     border-right: 6px solid transparent;
     border-bottom: 6px solid var(--el-border-color-light);
 
-    /* 创建一个向上的箭头 */
+    /* 建立一個向上的箭頭 */
     border-left: 6px solid transparent;
     content: '';
     transform: translateX(-50%);

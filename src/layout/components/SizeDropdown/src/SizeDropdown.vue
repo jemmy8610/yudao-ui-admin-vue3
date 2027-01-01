@@ -25,7 +25,7 @@ const setCurrentSize = (size: ElementPlusSize) => {
 
 <template>
   <ElDropdown :class="prefixCls" trigger="click" @command="setCurrentSize">
-    <!-- 原生 button 作为触发器，可键盘聚焦并带可访问名称（与 LocaleDropdown 一致）；外部 class 继续落在触发器上 -->
+    <!-- 原生 button 作為觸發器，可鍵盤聚焦並帶可存取名稱（與 LocaleDropdown 一致）；外部 class 繼續落在觸發器上 -->
     <button
       :aria-label="t('layout.switchSize')"
       :class="$attrs.class"

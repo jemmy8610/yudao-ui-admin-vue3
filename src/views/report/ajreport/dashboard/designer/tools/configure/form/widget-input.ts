@@ -2,30 +2,30 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetInput = {
   code: 'widget-input',
   type: 'form',
-  tabName: '表单',
-  label: '输入框',
+  tabName: '表單',
+  label: '輸入框',
   icon: 'icondanhangshurukuang',
   options: {
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '输入框'
+        value: '輸入框'
       },
       {
         type: 'el-input-text',
-        label: '提示内容',
+        label: '提示內容',
         name: 'placeholder',
         required: false,
         placeholder: '',
-        value: '请输入内容'
+        value: '請輸入內容'
       },
       {
         type: 'el-input-text',
-        label: '默认值',
+        label: '預設值',
         name: 'defaultValue',
         required: false,
         placeholder: '',
@@ -33,7 +33,7 @@ export const widgetInput = {
       },
       {
         type: 'el-input-number',
-        label: '字体大小',
+        label: '字型大小',
         name: 'fontSize',
         required: false,
         placeholder: '',
@@ -41,7 +41,7 @@ export const widgetInput = {
       },
       {
         type: 'vue-color',
-        label: '字体颜色',
+        label: '字型顏色',
         name: 'select_color',
         required: false,
         placeholder: '',
@@ -49,17 +49,17 @@ export const widgetInput = {
       },
       {
         type: 'vue-color',
-        label: '字体背景',
+        label: '字型背景',
         name: 'select_background',
         required: false,
         placeholder: '',
         value: 'rgba(115,170,229,.5)'
       },
-      // 触发事件固定为 change（输入后回车或失去焦点触发），不再提供选项
-      // 组件联动：与下拉框一致，输入后向目标组件发送 {value: 输入内容}，目标按参数映射重新取数
+      // 觸發事件固定為 change（輸入後回車或失去焦點觸發），不再提供選項
+      // 元件聯動：與下拉框一致，輸入後向目標元件傳送 {value: 輸入內容}，目標按引數對映重新取數
       [
         {
-          name: '组件联动',
+          name: '元件聯動',
           list: [
             {
               type: 'componentLinkage',
@@ -75,7 +75,7 @@ export const widgetInput = {
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -83,7 +83,7 @@ export const widgetInput = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -91,10 +91,10 @@ export const widgetInput = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 200
       },
       {
@@ -102,7 +102,7 @@ export const widgetInput = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 40
       }
     ]

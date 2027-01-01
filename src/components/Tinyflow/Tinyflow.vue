@@ -20,7 +20,7 @@ const props = defineProps<{
 
 const divRef = ref<HTMLDivElement | null>(null)
 let tinyflow: TinyflowNative | null = null
-// 定义默认的 provider 方法
+// 定義預設的 provider 方法
 const defaultProvider = {
   llm: () => [] as Item[],
   knowledge: () => [] as Item[],
@@ -29,7 +29,7 @@ const defaultProvider = {
 
 onMounted(() => {
   if (divRef.value) {
-    // 合并默认 provider 和传入的 props.provider
+    // 合併預設 provider 和傳入的 props.provider
     const mergedProvider = {
       ...defaultProvider,
       ...props.provider

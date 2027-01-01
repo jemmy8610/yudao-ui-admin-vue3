@@ -2,7 +2,7 @@
   <doc-alert title="三方登入" url="https://doc.iocoder.cn/social-user/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -10,12 +10,12 @@
       class="-mb-15px"
       label-width="120px"
     >
-      <el-form-item label="社交平臺" prop="type">
+      <el-form-item label="社交平台" prop="type">
         <el-select
           v-model="queryParams.type"
           class="!w-240px"
           clearable
-          placeholder="請選擇社交平臺"
+          placeholder="請選擇社交平台"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -61,7 +61,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
       </el-form-item>
     </el-form>
@@ -70,7 +70,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="社交平臺" prop="type">
+      <el-table-column align="center" label="社交平台" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="scope.row.type" />
         </template>
@@ -162,7 +162,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

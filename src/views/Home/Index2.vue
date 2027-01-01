@@ -155,7 +155,7 @@ const { t } = useI18n()
 const loading = ref(true)
 const { getPrefixCls } = useDesign()
 const prefixCls = getPrefixCls('panel')
-// 使用页面内深拷贝，避免数据与明暗颜色写回 echarts-data 中与其它首页共享的配置对象
+// 使用頁面內深複製，避免資料與明暗顏色寫回 echarts-data 中與其它首頁共享的配置物件
 const pieOptionsData = reactive<EChartsOption>(cloneDeep(pieOptions)) as EChartsOption
 
 let totalState = reactive<AnalysisTotalTypes>({
@@ -175,7 +175,7 @@ const getCount = async () => {
   totalState = Object.assign(totalState, data)
 }
 
-// 用户来源
+// 使用者來源
 const getUserAccessSource = async () => {
   const data = [
     { value: 335, name: 'analysis.directAccess' },
@@ -189,7 +189,7 @@ const getUserAccessSource = async () => {
     'legend.data',
     data.map((v) => t(v.name))
   )
-  // series 为数组，需更新第一个饼图的 data；名称与图例一致使用翻译后的文本
+  // series 為陣列，需更新第一個餅圖的 data；名稱與圖例一致使用翻譯後的文字
   set(
     pieOptionsData,
     'series[0].data',
@@ -198,7 +198,7 @@ const getUserAccessSource = async () => {
 }
 const barOptionsData = reactive<EChartsOption>(cloneDeep(barOptions)) as EChartsOption
 
-// 周活跃量
+// 周活躍量
 const getWeeklyUserActivity = async () => {
   const data = [
     { value: 13253, name: 'analysis.monday' },
@@ -225,7 +225,7 @@ const getWeeklyUserActivity = async () => {
 
 const lineOptionsData = reactive<EChartsOption>(cloneDeep(lineOptions)) as EChartsOption
 
-// 每月销售总额
+// 每月銷售總額
 const getMonthlySales = async () => {
   const data = [
     { estimate: 100, actual: 120, name: 'analysis.january' },
@@ -277,7 +277,7 @@ getAllApi()
 const appStore = useAppStore()
 const isDark = computed(() => appStore.getIsDark)
 
-// 标题、图例文字及空饼圈颜色随明暗切换：只设置 color 叶子，保留其它文字样式与图例选中状态
+// 標題、圖例文字及空餅圈顏色隨明暗切換：只設定 color 葉子，保留其它文字樣式與圖例選中狀態
 const updateTextColor = (dark: boolean) => {
   const color = dark ? '#ccc' : '#333'
   const inactiveColor = dark ? '#abacac' : '#ccc'

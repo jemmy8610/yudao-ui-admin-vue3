@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { getSimpleSmsTemplateList, type SmsTemplateSimpleVO } from '@/api/system/sms/smsTemplate'
 
-/** 簡訊模板下拉選擇器 */
+/** 簡訊範本下拉選擇器 */
 defineOptions({ name: 'SmsTemplateSelect' })
 
 withDefaults(
@@ -33,7 +33,7 @@ withDefaults(
   {
     disabled: false,
     modelValue: undefined,
-    placeholder: '請選擇簡訊模板'
+    placeholder: '請選擇簡訊範本'
   }
 )
 

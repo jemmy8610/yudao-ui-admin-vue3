@@ -27,41 +27,41 @@ export interface SmsTemplateSimpleVO {
   code: string
 }
 
-// 查詢簡訊模板精簡列表
+// 查詢簡訊範本精簡列表
 export const getSimpleSmsTemplateList = () => {
   return request.get({ url: '/system/sms-template/simple-list' })
 }
-// 查詢簡訊模板列表
+// 查詢簡訊範本列表
 export const getSmsTemplatePage = (params: PageParam) => {
   return request.get({ url: '/system/sms-template/page', params })
 }
 
-// 查詢簡訊模板詳情
+// 查詢簡訊範本詳情
 export const getSmsTemplate = (id: number) => {
   return request.get({ url: '/system/sms-template/get?id=' + id })
 }
 
-// 新增簡訊模板
+// 新增簡訊範本
 export const createSmsTemplate = (data: SmsTemplateVO) => {
   return request.post({ url: '/system/sms-template/create', data })
 }
 
-// 修改簡訊模板
+// 修改簡訊範本
 export const updateSmsTemplate = (data: SmsTemplateVO) => {
   return request.put({ url: '/system/sms-template/update', data })
 }
 
-// 刪除簡訊模板
+// 刪除簡訊範本
 export const deleteSmsTemplate = (id: number) => {
   return request.delete({ url: '/system/sms-template/delete?id=' + id })
 }
 
-// 批次刪除簡訊模板
+// 批次刪除簡訊範本
 export const deleteSmsTemplateList = (ids: number[]) => {
   return request.delete({ url: '/system/sms-template/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 匯出簡訊模板
+// 匯出簡訊範本
 export const exportSmsTemplate = (params) => {
   return request.download({
     url: '/system/sms-template/export-excel',

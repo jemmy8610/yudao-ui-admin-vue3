@@ -24,7 +24,7 @@ import {
   type NotifyTemplateSimpleVO
 } from '@/api/system/notify/template'
 
-/** 站內信模板下拉選擇器 */
+/** 站內信範本下拉選擇器 */
 defineOptions({ name: 'NotifyTemplateSelect' })
 
 withDefaults(
@@ -36,7 +36,7 @@ withDefaults(
   {
     disabled: false,
     modelValue: undefined,
-    placeholder: '請選擇站內信模板'
+    placeholder: '請選擇站內信範本'
   }
 )
 

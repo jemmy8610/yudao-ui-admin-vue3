@@ -1,17 +1,17 @@
 <template>
   <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-    <el-table-column label="地址编号" align="center" prop="id" width="150px" />
-    <el-table-column label="收件人名称" align="center" prop="name" width="150px" />
-    <el-table-column label="手机号" align="center" prop="mobile" width="150px" />
-    <el-table-column label="所在地区" align="center" prop="areaName" width="150px" />
-    <el-table-column label="收件详细地址" align="center" prop="detailAddress" />
-    <el-table-column label="是否默认" align="center" prop="defaultStatus" width="150px">
+    <el-table-column label="地址編號" align="center" prop="id" width="150px" />
+    <el-table-column label="收件人名稱" align="center" prop="name" width="150px" />
+    <el-table-column label="手機號碼" align="center" prop="mobile" width="150px" />
+    <el-table-column label="所在地區" align="center" prop="areaName" width="150px" />
+    <el-table-column label="收件詳細地址" align="center" prop="detailAddress" />
+    <el-table-column label="是否預設" align="center" prop="defaultStatus" width="150px">
       <template #default="scope">
         <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="Number(scope.row.defaultStatus)" />
       </template>
     </el-table-column>
     <el-table-column
-      label="创建时间"
+      label="建立時間"
       align="center"
       prop="createTime"
       :formatter="dateFormatter"
@@ -31,10 +31,10 @@ const { userId }: { userId: number } = defineProps({
   }
 })
 
-const loading = ref(true) // 列表的加载中
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const list = ref([]) // 列表的資料
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {

@@ -25,36 +25,36 @@ export interface MailTemplateSimpleVO {
   code: string
 }
 
-// 查詢郵件模版精簡列表
+// 查詢郵件範本精簡列表
 export const getSimpleMailTemplateList = async () => {
   return await request.get({ url: '/system/mail-template/simple-list' })
 }
-// 查詢郵件模版列表
+// 查詢郵件範本列表
 export const getMailTemplatePage = async (params: PageParam) => {
   return await request.get({ url: '/system/mail-template/page', params })
 }
 
-// 查詢郵件模版詳情
+// 查詢郵件範本詳情
 export const getMailTemplate = async (id: number) => {
   return await request.get({ url: '/system/mail-template/get?id=' + id })
 }
 
-// 新增郵件模版
+// 新增郵件範本
 export const createMailTemplate = async (data: MailTemplateVO) => {
   return await request.post({ url: '/system/mail-template/create', data })
 }
 
-// 修改郵件模版
+// 修改郵件範本
 export const updateMailTemplate = async (data: MailTemplateVO) => {
   return await request.put({ url: '/system/mail-template/update', data })
 }
 
-// 刪除郵件模版
+// 刪除郵件範本
 export const deleteMailTemplate = async (id: number) => {
   return await request.delete({ url: '/system/mail-template/delete?id=' + id })
 }
 
-// 批次刪除郵件模版
+// 批次刪除郵件範本
 export const deleteMailTemplateList = async (ids: number[]) => {
   return await request.delete({
     url: '/system/mail-template/delete-list',

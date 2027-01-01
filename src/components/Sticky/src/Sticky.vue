@@ -5,13 +5,13 @@ import type { CSSProperties } from 'vue'
 defineOptions({ name: 'Sticky' })
 
 const props = defineProps({
-  // 距离顶部或者底部的距离(单位px)
+  // 距離頂部或者底部的距離(單位px)
   offset: { type: Number, default: 0 },
-  // 设置元素的堆叠顺序
+  // 設定元素的堆疊順序
   zIndex: { type: Number, default: 999 },
-  // 设置指定的class
+  // 設定指定的class
   className: { type: String, default: '' },
-  // 定位方式，默认为(top)，表示距离顶部位置，可以设置为top或者bottom
+  // 定位方式，預設為(top)，表示距離頂部位置，可以設定為top或者bottom
   position: {
     type: String,
     validator: function (value: string) {

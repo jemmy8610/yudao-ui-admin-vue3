@@ -12,42 +12,42 @@ export interface ConfigVO {
   createTime: Date
 }
 
-// 查询参数列表
+// 查詢引數列表
 export const getConfigPage = (params: PageParam) => {
   return request.get({ url: '/infra/config/page', params })
 }
 
-// 查询参数详情
+// 查詢引數詳情
 export const getConfig = (id: number) => {
   return request.get({ url: '/infra/config/get?id=' + id })
 }
 
-// 根据参数键名查询参数值
+// 根據引數鍵名查詢引數值
 export const getConfigKey = (configKey: string) => {
   return request.get({ url: '/infra/config/get-value-by-key?key=' + configKey })
 }
 
-// 新增参数
+// 新增引數
 export const createConfig = (data: ConfigVO) => {
   return request.post({ url: '/infra/config/create', data })
 }
 
-// 修改参数
+// 修改引數
 export const updateConfig = (data: ConfigVO) => {
   return request.put({ url: '/infra/config/update', data })
 }
 
-// 删除参数
+// 刪除引數
 export const deleteConfig = (id: number) => {
   return request.delete({ url: '/infra/config/delete?id=' + id })
 }
 
-// 批量删除参数
+// 批次刪除引數
 export const deleteConfigList = (ids: number[]) => {
   return request.delete({ url: '/infra/config/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 导出参数
+// 匯出引數
 export const exportConfig = (params) => {
   return request.download({ url: '/infra/config/export-excel', params })
 }

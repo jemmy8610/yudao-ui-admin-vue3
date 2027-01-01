@@ -7,8 +7,8 @@
       :rules="formRules"
       label-width="150px"
     >
-      <el-form-item label="郵箱" prop="mail">
-        <el-input v-model="formData.mail" placeholder="請輸入郵箱" />
+      <el-form-item label="信箱" prop="mail">
+        <el-input v-model="formData.mail" placeholder="請輸入信箱" />
       </el-form-item>
       <el-form-item label="使用者名稱" prop="username">
         <el-input v-model="formData.username" placeholder="請輸入使用者名稱" />
@@ -91,8 +91,8 @@ const formData = ref<MailAccountApi.MailAccountVO>({
 })
 const formRules = reactive({
   mail: [
-    { required: true, message: '郵箱不能為空', trigger: 'blur' },
-    { type: 'email', message: '請輸入正確的郵箱格式', trigger: ['blur', 'change'] }
+    { required: true, message: '信箱不能為空', trigger: 'blur' },
+    { type: 'email', message: '請輸入正確的信箱格式', trigger: ['blur', 'change'] }
   ],
   username: [{ required: true, message: '使用者名稱不能為空', trigger: 'blur' }],
   password: [{ required: true, message: '密碼不能為空', trigger: 'blur' }],
@@ -125,7 +125,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -148,7 +148,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

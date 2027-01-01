@@ -2,8 +2,8 @@ import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
 import { hasPermission } from '@/directives/permission/hasPermi'
 
 /**
- * 字符权限校验
- * @param {Array} value 校验值
+ * 字元許可權驗證
+ * @param {Array} value 驗證值
  * @returns {Boolean}
  */
 export function checkPermi(permission: string[]) {
@@ -11,8 +11,8 @@ export function checkPermi(permission: string[]) {
 }
 
 /**
- * 角色权限校验
- * @param {string[]} value 校验值
+ * 角色許可權驗證
+ * @param {string[]} value 驗證值
  * @returns {Boolean}
  */
 export function checkRole(value: string[]) {
@@ -27,7 +27,7 @@ export function checkRole(value: string[]) {
     })
     return !!hasRole
   } else {
-    // 翻译在报错时再取：模块顶层获取可能早于 setupI18n，只能拿到原样返回 key 的函数（与 hasPermi / hasRole 指令一致）
+    // 翻譯在報錯時再取：模組頂層取得可能早於 setupI18n，只能拿到原樣返回 key 的函式（與 hasPermi / hasRole 指令一致）
     const { t } = useI18n()
     console.error(t('permission.hasRole'))
     return false

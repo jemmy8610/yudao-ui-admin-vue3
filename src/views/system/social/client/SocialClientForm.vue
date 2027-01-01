@@ -10,7 +10,7 @@
       <el-form-item label="應用名" prop="name">
         <el-input v-model="formData.name" placeholder="請輸入應用名" />
       </el-form-item>
-      <el-form-item label="社交平臺" prop="socialType">
+      <el-form-item label="社交平台" prop="socialType">
         <el-radio-group v-model="formData.socialType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -33,12 +33,12 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="客戶端編號" prop="clientId">
-        <el-input v-model="formData.clientId" placeholder="請輸入客戶端編號,對應各平臺的appKey" />
+        <el-input v-model="formData.clientId" placeholder="請輸入客戶端編號,對應各平台的appKey" />
       </el-form-item>
       <el-form-item label="客戶端金鑰" prop="clientSecret">
         <el-input
           v-model="formData.clientSecret"
-          placeholder="請輸入客戶端金鑰,對應各平臺的appSecret"
+          placeholder="請輸入客戶端金鑰,對應各平台的appSecret"
         />
       </el-form-item>
       <el-form-item label="agentId" prop="agentId" v-if="formData!.socialType === 30">
@@ -89,7 +89,7 @@ const formData = ref({
 })
 const formRules = reactive({
   name: [{ required: true, message: '應用名不能為空', trigger: 'blur' }],
-  socialType: [{ required: true, message: '社交平臺不能為空', trigger: 'blur' }],
+  socialType: [{ required: true, message: '社交平台不能為空', trigger: 'blur' }],
   userType: [{ required: true, message: '使用者型別不能為空', trigger: 'blur' }],
   clientId: [{ required: true, message: '客戶端編號不能為空', trigger: 'blur' }],
   clientSecret: [{ required: true, message: '客戶端金鑰不能為空', trigger: 'blur' }],
@@ -118,7 +118,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -141,7 +141,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

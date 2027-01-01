@@ -50,7 +50,7 @@ echarts.use([
   RadarChart,
   GaugeChart,
   FunnelChart,
-  // AJ 大屏用到：散点、涟漪散点、路线（地图组件）、热力图
+  // AJ 大屏用到：散點、漣漪散點、路線（地圖元件）、熱力圖
   ScatterChart,
   EffectScatterChart,
   LinesChart,

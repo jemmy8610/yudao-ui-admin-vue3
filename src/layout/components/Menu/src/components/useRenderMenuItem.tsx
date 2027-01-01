@@ -29,10 +29,10 @@ export const useRenderMenuItem = () => {
               (onlyOneChild?.meta?.params || meta.params) as Record<string, any>
             )
 
-        // 收为单项时以子级 meta 为准，新建对象，不修改路由：
-        // 子级未配置图标（空串/null/undefined）则回退父级图标；
-        // 子级未设置标题（undefined）时，标题与 titleSource 一起取父级，避免标题与其来源错配
-        // （如父级后端原文标记套到子级的语言 key 上）；子级显式空标题保持为空
+        // 收為單項時以子級 meta 為準，新建物件，不修改路由：
+        // 子級未配置圖示（空串/null/undefined）則回退父級圖示；
+        // 子級未設定標題（undefined）時，標題與 titleSource 一起取父級，避免標題與其來源錯配
+        // （如父級後端原文標記套到子級的語言 key 上）；子級顯式空標題保持為空
         const childMeta = onlyOneChild?.meta ?? {}
         const onlyOneChildMeta = onlyOneChild
           ? {
@@ -58,7 +58,7 @@ export const useRenderMenuItem = () => {
             </ElMenuItem>
           )
         } else {
-          // teleported：各级子菜单弹层都挂载到 body，避免多级弹层被上级弹层的滚动区域裁切
+          // teleported：各級子選單彈層都掛載到 body，避免多級彈層被上級彈層的滾動區域裁切
           return (
             <ElSubMenu index={resolvedFullPath} teleported>
               {{

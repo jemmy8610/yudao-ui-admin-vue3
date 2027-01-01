@@ -1,5 +1,5 @@
 <template>
-  <!-- 搜尋工作欄 -->
+  <!-- 搜尋工作列 -->
   <ContentWrap>
     <el-form
       class="-mb-15px"
@@ -34,7 +34,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="primary"
           plain
@@ -166,7 +166,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryParams.pageNo = 1
   queryFormRef.value.resetFields()
@@ -214,7 +214,7 @@ const handleDeleteBatch = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 獲取使用者列表
+  // 取得使用者列表
   userList.value = await UserApi.getSimpleUserList()
 })
 </script>

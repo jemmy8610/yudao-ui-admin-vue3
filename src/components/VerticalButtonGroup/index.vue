@@ -6,8 +6,8 @@
 
 <script setup lang="ts">
 /**
- * 垂直按钮组
- * Element官方的按钮组只支持水平显示，通过重写样式实现垂直布局
+ * 垂直按鈕組
+ * Element官方的按鈕組只支援水平顯示，透過重寫樣式實現垂直佈局
  */
 defineOptions({ name: 'VerticalButtonGroup' })
 </script>

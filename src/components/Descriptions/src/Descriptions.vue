@@ -20,7 +20,7 @@ const props = defineProps({
   title: { type: String, default: '' },
   message: { type: String, default: '' },
   collapse: { type: Boolean, default: true },
-  // 默认两列；传 1 可恢复单列
+  // 預設兩列；傳 1 可恢復單列
   columns: { type: Number, default: 2 },
   schema: {
     type: Array as PropType<DescriptionsSchema[]>,
@@ -30,9 +30,9 @@ const props = defineProps({
     type: Object as PropType<any>,
     default: () => ({})
   },
-  // 普通字段值为 null / undefined 时显示的占位文字，默认 '-'；传 '' 可恢复空白显示
+  // 普通欄位值為 null / undefined 時顯示的佔位文字，預設 '-'；傳 '' 可恢復空白顯示
   emptyText: { type: String, default: '-' },
-  // 内容区内边距：按需传入实现紧凑显示。0 表示无内边距，数字按 px，字符串原样；未传保持默认 p-20px
+  // 內容區內邊距：按需傳入實現緊湊顯示。0 表示無內邊距，數字按 px，字串原樣；未傳保持預設 p-20px
   contentPadding: {
     type: [Number, String] as PropType<number | string>,
     default: undefined
@@ -53,7 +53,7 @@ const getBindValue = computed(() => {
     'class',
     'emptyText',
     'contentPadding',
-    // 已通过 :column 传入，不再作为未声明属性落到 DOM 上；调用方显式传 column 仍可覆盖
+    // 已透過 :column 傳入，不再作為未宣告屬性落到 DOM 上；呼叫方顯式傳 column 仍可覆蓋
     'columns'
   ]
   const obj = { ...attrs, ...props }
@@ -65,7 +65,7 @@ const getBindValue = computed(() => {
   return obj
 })
 
-// 仅显式传入 contentPadding 时设置内联内边距，否则沿用 p-20px 类
+// 僅顯式傳入 contentPadding 時設定內聯內邊距，否則沿用 p-20px 類
 const hasContentPadding = computed(() => props.contentPadding != null)
 const contentStyle = computed(() => {
   if (!unref(hasContentPadding)) return undefined
@@ -73,7 +73,7 @@ const contentStyle = computed(() => {
   return { padding: typeof padding === 'number' ? `${padding}px` : padding }
 })
 
-// 渲染 schema 中的 slots 渲染函数（返回 VNode / 文本 / null）
+// 渲染 schema 中的 slots 渲染函式（返回 VNode / 文字 / null）
 const SchemaSlotRender: FunctionalComponent<{
   render: (...args: any[]) => VNodeChild
   params?: any
@@ -81,7 +81,7 @@ const SchemaSlotRender: FunctionalComponent<{
 SchemaSlotRender.props = ['render', 'params']
 
 const getBindItemValue = (item: DescriptionsSchema) => {
-  // slots 是渲染函数，不作为属性传给 ElDescriptionsItem
+  // slots 是渲染函式，不作為屬性傳給 ElDescriptionsItem
   const delArr: string[] = ['field', 'slots']
   const obj = { ...item }
   for (const key in obj) {
@@ -92,14 +92,14 @@ const getBindItemValue = (item: DescriptionsSchema) => {
   return { labelClassName: `${prefixCls}-label`, ...obj }
 }
 
-// 按 field 读取数据，支持 a.b / a[0].b 嵌套路径；存在同名字面量键时与原来一样直接取该键
-// field 为 '' 时也按普通键读取（与原 data[field] 一致）
+// 按 field 讀取資料，支援 a.b / a[0].b 巢狀路徑；存在同名字面量鍵時與原來一樣直接取該鍵
+// field 為 '' 時也按普通鍵讀取（與原 data[field] 一致）
 const getFieldValue = (field: string) => {
   return get(props.data, field)
 }
 
-// 日期格式化：null 返回空串（原有约定）；嵌套路径缺失时也返回空串，避免 dayjs(undefined) 显示当前时间
-// 普通字段为 undefined 时保持原有行为
+// 日期格式化：null 返回空串（原有約定）；巢狀路徑缺失時也返回空串，避免 dayjs(undefined) 顯示目前時間
+// 普通欄位為 undefined 時保持原有行為
 const formatDate = (item: DescriptionsSchema) => {
   const value = getFieldValue(item.field)
   if (value === null) return ''
@@ -108,7 +108,7 @@ const formatDate = (item: DescriptionsSchema) => {
   return dayjs(value).format(item.dateFormat)
 }
 
-// 折叠
+// 摺疊
 const show = ref(true)
 
 const toggleClick = () => {
@@ -117,7 +117,7 @@ const toggleClick = () => {
   }
 }
 
-// 可折叠时标题支持键盘 Enter / 空格切换（空格阻止页面滚动）
+// 可摺疊時標題支援鍵盤 Enter / 空格切換（空格阻止頁面滾動）
 const onHeaderKeydown = (event: KeyboardEvent) => {
   if (!props.collapse || event.target !== event.currentTarget) return
   if (event.key === 'Enter' || event.key === ' ') {
@@ -185,7 +185,7 @@ const onHeaderKeydown = (event: KeyboardEvent) => {
                   label: item.label
                 }"
               >
-                <!-- 优先级：模板 #字段-label 插槽 > schema.slots.label(item) > label 文字 -->
+                <!-- 優先順序：範本 #欄位-label 插槽 > schema.slots.label(item) > label 文字 -->
                 <SchemaSlotRender
                   v-if="item.slots?.label"
                   :params="item"
@@ -196,8 +196,8 @@ const onHeaderKeydown = (event: KeyboardEvent) => {
             </template>
 
             <template #default>
-              <!-- 优先级：模板 #字段 插槽 > schema.slots.default(data) > 原有日期/字典/字段映射/嵌套取值 -->
-              <!-- 普通取值为 null / undefined 时显示 emptyText；0、false、'' 原样显示 -->
+              <!-- 優先順序：範本 #欄位 插槽 > schema.slots.default(data) > 原有日期/字典/欄位對映/巢狀取值 -->
+              <!-- 普通取值為 null / undefined 時顯示 emptyText；0、false、'' 原樣顯示 -->
               <slot v-if="slots[item.field]" :name="item.field" :row="data"></slot>
               <SchemaSlotRender
                 v-else-if="item.slots?.default"

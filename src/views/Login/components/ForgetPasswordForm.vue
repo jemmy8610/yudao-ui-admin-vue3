@@ -10,7 +10,7 @@
     size="large"
   >
     <el-row class="mx-[-10px]">
-      <!-- 租户名 -->
+      <!-- 租戶名 -->
       <el-col :span="24" class="px-10px">
         <el-form-item>
           <LoginFormTitle class="w-full" />
@@ -27,7 +27,7 @@
           />
         </el-form-item>
       </el-col>
-      <!-- 手机号 -->
+      <!-- 手機號碼 -->
       <el-col :span="24" class="px-10px">
         <el-form-item prop="mobile">
           <el-input
@@ -45,7 +45,7 @@
         mode="pop"
         @success="getSmsCode"
       />
-      <!-- 验证码 -->
+      <!-- 驗證碼 -->
       <el-col :span="24" class="px-10px">
         <el-form-item prop="code">
           <el-row :gutter="5" justify="space-between" style="width: 100%">
@@ -65,7 +65,7 @@
                     {{ t('login.getSmsCode') }}
                   </span>
                   <span v-if="mobileCodeTimer > 0" class="getMobileCode" style="cursor: pointer">
-                    {{ mobileCodeTimer }}秒后可重新获取
+                    {{ mobileCodeTimer }}秒後可重新取得
                   </span>
                 </template>
               </el-input>
@@ -94,7 +94,7 @@
           />
         </el-form-item>
       </el-col>
-      <!-- 登录按钮 / 返回按钮 -->
+      <!-- 登入按鈕 / 返回按鈕 -->
       <el-col :span="24" class="px-10px">
         <el-form-item>
           <el-button :loading="loginLoading" class="w-full" type="primary" @click="resetPassword()">
@@ -137,28 +137,28 @@ const iconCircleCheck = useIcon({ icon: 'ep:circle-check' })
 const { validForm } = useFormValid(formSmsResetPassword)
 const { handleBackLogin, getLoginState, setLoginState } = useLoginState()
 const getShow = computed(() => unref(getLoginState) === LoginStateEnum.RESET_PASSWORD)
-const captchaType = ref('blockPuzzle') // blockPuzzle 滑块 clickWord 点击文字 pictureWord 文字验证码
+const captchaType = ref('blockPuzzle') // blockPuzzle 滑塊 clickWord 點選文字 pictureWord 文字驗證碼
 
 const validatePass2 = (_rule, value) => {
   if (value === '') {
-    return Promise.reject(new Error('请再次输入密码'))
+    return Promise.reject(new Error('請再次輸入密碼'))
   }
   if (value !== resetPasswordData.password) {
-    return Promise.reject(new Error('两次输入密码不一致!'))
+    return Promise.reject(new Error('兩次輸入密碼不一致!'))
   }
   return Promise.resolve()
 }
 
 const rules = {
-  tenantName: [{ required: true, min: 2, max: 20, trigger: 'blur', message: '长度为4到16位' }],
-  mobile: [{ required: true, min: 11, max: 11, trigger: 'blur', message: '手机号长度为11位' }],
+  tenantName: [{ required: true, min: 2, max: 20, trigger: 'blur', message: '長度為4到16位' }],
+  mobile: [{ required: true, min: 11, max: 11, trigger: 'blur', message: '手機號碼長度為11位' }],
   password: [
     {
       required: true,
       min: 4,
       max: 16,
       trigger: 'blur',
-      message: '密码长度为4到16位'
+      message: '密碼長度為4到16位'
     }
   ],
   check_password: [{ required: true, validator: validatePass2, trigger: 'blur' }],
@@ -185,14 +185,14 @@ const smsVO = reactive({
 const mobileCodeTimer = ref(0)
 const redirect = ref<string>('')
 
-// 获取验证码
+// 取得驗證碼
 const getCode = async () => {
-  // 情况一，未开启：则直接发送验证码
+  // 情況一，未開啟：則直接傳送驗證碼
   if (resetPasswordData.captchaEnable === 'false') {
     await getSmsCode({})
   } else {
-    // 情况二，已开启：则展示验证码；只有完成验证码的情况，才进行发送验证码
-    // 弹出验证码
+    // 情況二，已開啟：則展示驗證碼；只有完成驗證碼的情況，才進行傳送驗證碼
+    // 彈出驗證碼
     verify.value.show()
   }
 }
@@ -205,7 +205,7 @@ const getSmsCode = async (params) => {
   smsVO.mobile = resetPasswordData.mobile
   await sendSmsCode(smsVO).then(async () => {
     message.success(t('login.SmsSendMsg'))
-    // 设置倒计时
+    // 設定倒計時
     mobileCodeTimer.value = 60
     let msgTimer = setInterval(() => {
       mobileCodeTimer.value = mobileCodeTimer.value - 1
@@ -236,7 +236,7 @@ const getTenantId = async () => {
   }
 }
 
-// 重置密码
+// 重設密碼
 const resetPassword = async () => {
   const data = await validForm()
   if (!data) return

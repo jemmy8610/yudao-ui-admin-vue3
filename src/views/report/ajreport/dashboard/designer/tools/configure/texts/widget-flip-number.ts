@@ -1,28 +1,28 @@
 /*
- * 数字翻牌器：显示一个数值，数值变化时变化的位做翻牌动画；支持小数位数、千分位、前后缀、字号颜色。
- * 静态数据为一个数值；动态数据沿用文本组件的取数约定（chartType widget-text、字段用途 TEXT_PROPERTIES），取第一行
+ * 數字翻牌器：顯示一個數值，數值變化時變化的位做翻牌動畫；支援小數位數、千分位、前字尾、字號顏色。
+ * 靜態資料為一個數值；動態資料沿用文字元件的取數約定（chartType widget-text、欄位用途 TEXT_PROPERTIES），取第一行
  */
 import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tools/types'
 export const widgetFlipNumber = {
   code: 'widget-flip-number',
   type: 'text',
-  tabName: '文本栏',
-  label: '数字翻牌器',
+  tabName: '文字欄',
+  label: '數字翻牌器',
   icon: 'iconziyuan',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '数字翻牌器'
+        value: '數字翻牌器'
       },
       {
         type: 'el-input-text',
-        label: '前缀',
+        label: '字首',
         name: 'prefix',
         required: false,
         placeholder: '如 ¥',
@@ -30,7 +30,7 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-input-text',
-        label: '后缀',
+        label: '字尾',
         name: 'suffix',
         required: false,
         placeholder: '如 元、%',
@@ -38,10 +38,10 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-input-number',
-        label: '小数位数',
+        label: '小數位數',
         name: 'decimals',
         required: false,
-        placeholder: '清空表示按原值显示',
+        placeholder: '清空表示按原值顯示',
         options: { min: 0, max: 10 },
         value: 2
       },
@@ -55,7 +55,7 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-input-number',
-        label: '字体字号',
+        label: '字型字號',
         name: 'fontSize',
         required: false,
         placeholder: '',
@@ -63,7 +63,7 @@ export const widgetFlipNumber = {
       },
       {
         type: 'vue-color',
-        label: '字体颜色',
+        label: '字型顏色',
         name: 'color',
         required: false,
         placeholder: '',
@@ -71,26 +71,26 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-select',
-        label: '文字粗细',
+        label: '文字粗細',
         name: 'fontWeight',
         required: false,
         placeholder: '',
         selectOptions: [
           { code: 'normal', name: '正常' },
-          { code: 'bold', name: '粗体' }
+          { code: 'bold', name: '粗體' }
         ],
         value: 'bold'
       },
       {
         type: 'el-select',
-        label: '对齐方式',
+        label: '對齊方式',
         name: 'textAlign',
         required: false,
         placeholder: '',
         selectOptions: [
           { code: 'center', name: '居中' },
-          { code: 'left', name: '左对齐' },
-          { code: 'right', name: '右对齐' }
+          { code: 'left', name: '左對齊' },
+          { code: 'right', name: '右對齊' }
         ],
         value: 'center'
       },
@@ -104,18 +104,18 @@ export const widgetFlipNumber = {
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'background',
         required: false,
         placeholder: '',
         value: 'rgba(0,0,0,0)'
       }
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -123,18 +123,18 @@ export const widgetFlipNumber = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -142,7 +142,7 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
@@ -163,11 +163,11 @@ export const widgetFlipNumber = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -175,7 +175,7 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -183,10 +183,10 @@ export const widgetFlipNumber = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 520
       },
       {
@@ -194,7 +194,7 @@ export const widgetFlipNumber = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 80
       }
     ]

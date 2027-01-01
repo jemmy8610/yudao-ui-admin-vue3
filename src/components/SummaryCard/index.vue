@@ -34,7 +34,7 @@
 <script lang="ts" setup>
 import { toNumber } from 'lodash-es'
 
-/** 统计卡片 */
+/** 統計卡片 */
 defineOptions({ name: 'SummaryCard' })
 
 defineProps({
@@ -46,7 +46,7 @@ defineProps({
   prefix: { type: String, default: '' },
   value: { type: Number, default: 0 },
   decimals: { type: Number, default: 0 },
-  // 未传时不设默认值（原 .def(undefined) 即无默认值）
+  // 未傳時不設預設值（原 .def(undefined) 即無預設值）
   percent: { type: [Number, String] }
 })
 </script>

@@ -5,14 +5,14 @@ import { BACKEND_TITLE_SOURCE, getRouteTitle } from '@/utils/routeTitle'
 import { useAppStoreWithOut } from '@/store/modules/app'
 import { useLocaleStoreWithOut } from '@/store/modules/locale'
 
-// 当前页面标题（路由 meta.title，可为语言 key 或后端菜单原文）及其来源标记，每次导航由 useTitle 更新
+// 目前頁面標題（路由 meta.title，可為語言 key 或後端選單原文）及其來源標記，每次導航由 useTitle 更新
 const titleMeta = ref<RouteMeta>({})
 
-// 全局唯一的页面标题：随导航、系统标题及不刷新的语言切换响应式更新
+// 全域性唯一的頁面標題：隨導航、系統標題及不重新整理的語言切換響應式更新
 const title = computed(() => {
-  // 每次求值时获取 store，避免持有已 $dispose 的旧实例
+  // 每次求值時取得 store，避免持有已 $dispose 的舊例項
   const appStore = useAppStoreWithOut()
-  // 显式依赖当前语言，切换语言后重新翻译
+  // 顯式依賴目前語言，切換語言後重新翻譯
   void useLocaleStoreWithOut().getCurrentLocale.lang
   const newTitle = getRouteTitle(titleMeta.value)
   return newTitle ? `${appStore.getTitle} - ${newTitle}` : appStore.getTitle
@@ -20,13 +20,13 @@ const title = computed(() => {
 
 let titleWatching = false
 
-// backendTitle 为 true 时 newTitle 是后端菜单原文，原样展示不翻译（见 isBackendTitle）
+// backendTitle 為 true 時 newTitle 是後端選單原文，原樣展示不翻譯（見 isBackendTitle）
 export const useTitle = (newTitle?: string, backendTitle = false) => {
   titleMeta.value = {
     title: newTitle,
     titleSource: backendTitle ? BACKEND_TITLE_SOURCE : undefined
   }
-  // 只注册一次监听（独立作用域，不随调用方销毁），避免每次导航累积 watcher
+  // 只註冊一次監聽（獨立作用域，不隨呼叫方銷燬），避免每次導航累積 watcher
   if (!titleWatching) {
     titleWatching = true
     effectScope(true).run(() => {

@@ -2,12 +2,12 @@
 @use './FormCreate/index.scss';
 @use 'element-plus/theme-chalk/dark/css-vars.css';
 
-// 解决抽屉弹出时，body宽度变化的问题
+// 解決抽屜彈出時，body寬度變化的問題
 .el-popup-parent--hidden {
   width: 100% !important;
 }
 
-/* nprogress 适配 element-plus 的主题色 */
+/* nprogress 適配 element-plus 的主題色 */
 #nprogress {
   & .bar {
     background-color: var(--el-color-primary) !important;

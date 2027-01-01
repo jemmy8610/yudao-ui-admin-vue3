@@ -7,27 +7,27 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="模板內容" prop="content">
+      <el-form-item label="範本內容" prop="content">
         <Editor :model-value="formData.content" height="150px" readonly />
       </el-form-item>
-      <el-form-item label="收件郵箱" prop="toMails">
+      <el-form-item label="收件信箱" prop="toMails">
         <el-input-tag
           v-model="formData.toMails"
-          placeholder="請輸入收件郵箱，多個郵箱用回車分隔"
+          placeholder="請輸入收件信箱，多個信箱用回車分隔"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item label="抄送郵箱" prop="ccMails">
+      <el-form-item label="抄送信箱" prop="ccMails">
         <el-input-tag
           v-model="formData.ccMails"
-          placeholder="請輸入抄送郵箱，多個郵箱用回車分隔"
+          placeholder="請輸入抄送信箱，多個信箱用回車分隔"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item label="密送郵箱" prop="bccMails">
+      <el-form-item label="密送信箱" prop="bccMails">
         <el-input-tag
           v-model="formData.bccMails"
-          placeholder="請輸入密送郵箱，多個郵箱用回車分隔"
+          placeholder="請輸入密送信箱，多個信箱用回車分隔"
           class="!w-full"
         />
       </el-form-item>
@@ -68,7 +68,7 @@ const formData = ref({
   templateParams: new Map()
 })
 const formRules = reactive({
-  templateCode: [{ required: true, message: '模版編號不能為空', trigger: 'blur' }],
+  templateCode: [{ required: true, message: '範本編號不能為空', trigger: 'blur' }],
   templateParams: {}
 })
 const formRef = ref() // 表單 Ref
@@ -101,7 +101,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
 /** 提交表單 */
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -119,7 +119,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     content: '',

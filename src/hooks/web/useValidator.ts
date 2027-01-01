@@ -8,7 +8,7 @@ interface LengthRange {
 }
 
 export const useValidator = () => {
-  // 在调用时获取 t：模块顶层获取会早于 setupI18n，导致只能返回原始 key
+  // 在呼叫時取得 t：模組頂層取得會早於 setupI18n，導致只能返回原始 key
   const { t } = useI18n()
 
   const required = (message?: string): FormItemRule => {
@@ -50,10 +50,10 @@ export const useValidator = () => {
     }
   }
 
-  // 空值（''、null、undefined）不校验格式，是否必填交给 required
+  // 空值（''、null、undefined）不驗證格式，是否必填交給 required
   const isEmptyValue = (val: unknown) => val === '' || val === null || val === undefined
 
-  // 手机号：空值通过
+  // 手機號碼：空值透過
   const phone = (message?: string): FormItemRule => {
     return {
       validator: ((_, val) => {
@@ -65,7 +65,7 @@ export const useValidator = () => {
     }
   }
 
-  // 邮箱：空值通过
+  // 信箱：空值透過
   const email = (message?: string): FormItemRule => {
     return {
       validator: ((_, val) => {
@@ -77,7 +77,7 @@ export const useValidator = () => {
     }
   }
 
-  // 最大长度
+  // 最大長度
   const maxlength = (max: number, message?: string): FormItemRule => {
     return {
       max,
@@ -85,7 +85,7 @@ export const useValidator = () => {
     }
   }
 
-  // 勾选类校验（如 IAgree 协议勾选）：只有值为 true 才通过
+  // 勾選類驗證（如 IAgree 協議勾選）：只有值為 true 才透過
   const check = (message?: string): FormItemRule => {
     return {
       validator: ((_, val) => {

@@ -1,37 +1,37 @@
 /**
- * 文件预览纯工具：预览参数类型、文件类型与文件名解析、错误脱敏、提示文案
+ * 檔案預覽純工具：預覽引數型別、檔案型別與檔名解析、錯誤脫敏、提示文案
  *
- * 引擎加载（注入脚本、超时重试、Promise 缓存）有副作用，单独放在 fileViewer.ts
+ * 引擎載入（注入指令碼、超時重試、Promise 快取）有副作用，單獨放在 fileViewer.ts
  */
 
-// ========== 错误脱敏 ==========
+// ========== 錯誤脫敏 ==========
 
-/** 生成可写入控制台的错误描述：去掉其中的地址，避免泄露带签名或 token 的文件链接 */
+/** 生成可寫入控制檯的錯誤描述：去掉其中的地址，避免洩露帶簽名或 token 的檔案連結 */
 export const describeErrorSafely = (error: unknown) => {
   const text = error instanceof Error ? `${error.name}: ${error.message}` : String(error)
   return text.replace(/\b(?:https?|blob|data):[^\s"'()<>]+/gi, '[url]').slice(0, 300)
 }
 
-// ========== 预览参数与文件类型 ==========
+// ========== 預覽引數與檔案型別 ==========
 
-/** 自定义下载：由调用方重新校验权限并发起下载，viewer 不再下载内存中的副本 */
+/** 自定義下載：由呼叫方重新驗證許可權併發起下載，viewer 不再下載記憶體中的副本 */
 export type FilePreviewDownloadHandler = () => void | Promise<void>
 
-/** 文件预览公共参数，供 FilePreviewDialog.open 使用 */
+/** 檔案預覽公共引數，供 FilePreviewDialog.open 使用 */
 export interface FilePreviewOptions {
-  /** 文件地址，需可被浏览器直接 fetch（公开地址或后端签发的临时地址） */
+  /** 檔案地址，需可被瀏覽器直接 fetch（公開地址或後端簽發的臨時地址） */
   url: string
-  /** 文件名称，用于弹窗标题、类型识别和下载文件名 */
+  /** 檔名稱，用於彈窗標題、型別識別和下載檔名 */
   fileName?: string
-  /** 文件类型，支持扩展名（如 docx）或 MIME（如 application/pdf） */
+  /** 檔案型別，支援副檔名（如 docx）或 MIME（如 application/pdf） */
   fileType?: string
-  /** 是否允许下载、打印、导出 HTML，缺省不允许 */
+  /** 是否允許下載、列印、匯出 HTML，預設不允許 */
   downloadable?: boolean
-  /** 自定义下载，仅在 downloadable 为 true 时生效；缺省使用 viewer 内置下载 */
+  /** 自定義下載，僅在 downloadable 為 true 時生效；預設使用 viewer 內建下載 */
   downloadHandler?: FilePreviewDownloadHandler
 }
 
-/** 常见 MIME 与扩展名的对应关系；viewer 的 type 只接受扩展名 */
+/** 常見 MIME 與副檔名的對應關係；viewer 的 type 只接受副檔名 */
 const MIME_EXTENSIONS: Record<string, string> = {
   'application/pdf': 'pdf',
   'application/msword': 'doc',
@@ -81,7 +81,7 @@ const MIME_EXTENSIONS: Record<string, string> = {
   'audio/mp4': 'm4a'
 }
 
-/** 从文件名或地址中截取扩展名，忽略查询参数和锚点 */
+/** 從檔名或地址中擷取副檔名，忽略查詢引數和錨點 */
 const getExtension = (value?: string) => {
   const path = (value || '').split(/[?#]/)[0]
   const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1)
@@ -95,10 +95,10 @@ const getExtension = (value?: string) => {
 }
 
 /**
- * 解析文件扩展名
+ * 解析副檔名
  *
- * 优先级：扩展名形式的 fileType > 文件名 > MIME 映射 > 地址。
- * 都无法识别时返回空字符串，交给 viewer 自行识别并展示不支持提示。
+ * 優先順序：副檔名形式的 fileType > 檔名 > MIME 對映 > 地址。
+ * 都無法識別時返回空字串，交給 viewer 自行識別並展示不支援提示。
  */
 export const resolveFileExtension = (fileName?: string, fileType?: string, url?: string) => {
   const declaredType = (fileType || '').trim().toLowerCase().replace(/^\./, '')
@@ -109,7 +109,7 @@ export const resolveFileExtension = (fileName?: string, fileType?: string, url?:
   return getExtension(fileName) || MIME_EXTENSIONS[mimeType] || getExtension(url)
 }
 
-/** 解析展示和下载使用的文件名：缺少扩展名时补齐，避免下载文件无法打开 */
+/** 解析展示和下載使用的檔名：缺少副檔名時補齊，避免下載檔案無法開啟 */
 export const resolveFileName = (extension: string, fileName?: string, url?: string) => {
   const urlPath = (url || '').split(/[?#]/)[0]
   let name = (fileName || '').trim()
@@ -129,23 +129,23 @@ export const resolveFileName = (extension: string, fileName?: string, url?: stri
 
 // ========== 提示文案 ==========
 
-/** 预览组件自身的提示文案，跟随项目语言（zh-CN / en） */
+/** 預覽元件自身的提示文案，跟隨專案語言（zh-CN / en） */
 export const FILE_PREVIEW_MESSAGES = {
   'zh-CN': {
-    dialogTitle: '文件预览',
-    empty: '暂无可预览的文件',
-    engineLoading: '正在加载预览组件…',
-    engineErrorTitle: '预览组件加载失败',
-    engineErrorTimeout: '预览组件加载超时，请检查网络后重试',
-    engineErrorNetwork: '无法获取预览组件，请检查网络或静态资源配置后重试',
-    engineErrorInvalid: '预览组件资源不完整，请检查静态资源配置后重试',
-    engineErrorInit: '预览组件初始化失败，请重试；仍失败时请刷新页面',
-    loadErrorTitle: '文件加载失败',
-    loadErrorMessage: '文件地址可能已失效或网络异常，请重试',
-    unsupportedTitle: '当前文件格式暂不支持在线预览',
-    unsupportedDownloadable: '可使用页面提供的下载功能查看',
-    unsupportedNoPermission: '当前账号没有下载权限',
-    retry: '重试'
+    dialogTitle: '檔案預覽',
+    empty: '暫無可預覽的檔案',
+    engineLoading: '正在載入預覽元件…',
+    engineErrorTitle: '預覽元件載入失敗',
+    engineErrorTimeout: '預覽元件載入超時，請檢查網路後重試',
+    engineErrorNetwork: '無法取得預覽元件，請檢查網路或靜態資源配置後重試',
+    engineErrorInvalid: '預覽元件資源不完整，請檢查靜態資源配置後重試',
+    engineErrorInit: '預覽元件初始化失敗，請重試；仍失敗時請重新整理頁面',
+    loadErrorTitle: '檔案載入失敗',
+    loadErrorMessage: '檔案地址可能已失效或網路異常，請重試',
+    unsupportedTitle: '目前檔案格式暫不支援線上預覽',
+    unsupportedDownloadable: '可使用頁面提供的下載功能檢視',
+    unsupportedNoPermission: '目前帳號沒有下載許可權',
+    retry: '重試'
   },
   en: {
     dialogTitle: 'File Preview',
@@ -170,6 +170,6 @@ export const FILE_PREVIEW_MESSAGES = {
 
 export type FilePreviewMessages = (typeof FILE_PREVIEW_MESSAGES)['zh-CN']
 
-/** 按项目语言获取提示文案 */
+/** 按專案語言取得提示文案 */
 export const getFilePreviewMessages = (lang?: string): FilePreviewMessages =>
   lang === 'en' ? FILE_PREVIEW_MESSAGES.en : FILE_PREVIEW_MESSAGES['zh-CN']

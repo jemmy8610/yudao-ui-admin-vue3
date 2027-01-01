@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 热力图
+ * @Descripttion: 熱力圖
  * @version:
  * @Author: whw
  * @Date: 2021-11-3
@@ -10,23 +10,23 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetHeatmap = {
   code: 'widget-heatmap',
   type: 'heatmap',
-  tabName: '热力图',
-  label: '热力图',
+  tabName: '熱力圖',
+  label: '熱力圖',
   icon: 'iconrelitu',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '热力图'
+        value: '熱力圖'
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'background',
         required: false,
         placeholder: '',
@@ -34,11 +34,11 @@ export const widgetHeatmap = {
       },
       [
         {
-          name: '标题设置',
+          name: '標題設定',
           list: [
             {
               type: 'el-switch',
-              label: '标题显示',
+              label: '標題顯示',
               name: 'isShowTitle',
               required: false,
               placeholder: '',
@@ -46,7 +46,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-text',
-              label: '标题名',
+              label: '標題名',
               name: 'text',
               required: false,
               placeholder: '',
@@ -54,7 +54,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '字体颜色',
+              label: '字型顏色',
               name: 'textColor',
               required: false,
               placeholder: '',
@@ -62,7 +62,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '字体字号',
+              label: '字型字號',
               name: 'textFontSize',
               required: false,
               placeholder: '',
@@ -70,34 +70,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'textFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'textFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'textFontFamily',
               required: false,
               placeholder: '',
@@ -111,7 +111,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-text',
-              label: '副标题名',
+              label: '副標題名',
               name: 'subtext',
               required: false,
               placeholder: '',
@@ -119,7 +119,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '字体颜色',
+              label: '字型顏色',
               name: 'subtextColor',
               required: false,
               placeholder: '',
@@ -127,7 +127,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '字体字号',
+              label: '字型字號',
               name: 'subtextFontSize',
               required: false,
               placeholder: '',
@@ -135,34 +135,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'subtextFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'subtextFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'subtextFontFamily',
               required: false,
               placeholder: '',
@@ -182,14 +182,14 @@ export const widgetHeatmap = {
               placeholder: '',
               selectOptions: [
                 { code: 'center', name: '居中' },
-                { code: 'left', name: '左对齐' },
-                { code: 'right', name: '右对齐' }
+                { code: 'left', name: '左對齊' },
+                { code: 'right', name: '右對齊' }
               ],
               value: 'center'
             },
             {
               type: 'el-slider',
-              label: '上下间距',
+              label: '上下間距',
               name: 'titleTop',
               required: false,
               placeholder: '',
@@ -197,7 +197,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '主副标题间距',
+              label: '主副標題間距',
               name: 'titleItemGap',
               required: false,
               placeholder: '',
@@ -206,7 +206,7 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: '热力图设置',
+          name: '熱力圖設定',
           list: [
             {
               type: 'el-input-number',
@@ -227,11 +227,11 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: 'X轴设置',
+          name: 'X軸設定',
           list: [
             {
               type: 'el-switch',
-              label: 'X轴显示',
+              label: 'X軸顯示',
               name: 'isShowX',
               required: false,
               placeholder: '',
@@ -239,7 +239,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '数值显示',
+              label: '數值顯示',
               name: 'isShowAxisLabelX',
               require: false,
               placeholder: '',
@@ -263,19 +263,19 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '数值位置',
+              label: '數值位置',
               name: 'positionX',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'top', name: '顶' },
+                { code: 'top', name: '頂' },
                 { code: 'bottom', name: '底' }
               ],
               value: 'bottom'
             },
             {
               type: 'el-input-number',
-              label: '数值距离',
+              label: '數值距離',
               name: 'offsetX',
               required: false,
               placeholder: '',
@@ -283,7 +283,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '数值颜色',
+              label: '數值顏色',
               name: 'textColorX',
               required: false,
               placeholder: '',
@@ -291,7 +291,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值字号',
+              label: '數值字號',
               name: 'textFontSizeX',
               required: false,
               placeholder: '',
@@ -299,34 +299,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '数值粗细',
+              label: '數值粗細',
               name: 'textFontWeightX',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值风格',
+              label: '數值風格',
               name: 'textFontStyleX',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值字体',
+              label: '數值字型',
               name: 'textFontFamilyX',
               required: false,
               placeholder: '',
@@ -340,7 +340,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '数值自动换行',
+              label: '數值自動換行',
               name: 'textRowsBreakAuto',
               required: false,
               placeholder: '',
@@ -348,7 +348,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-text',
-              label: '数值行数',
+              label: '數值行數',
               name: 'textRowsNum',
               required: false,
               placeholder: '',
@@ -356,7 +356,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值间隔',
+              label: '數值間隔',
               name: 'textIntervalX',
               required: false,
               placeholder: '',
@@ -364,7 +364,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值角度',
+              label: '數值角度',
               name: 'textAngleX',
               required: false,
               placeholder: '',
@@ -372,7 +372,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '坐标轴显示',
+              label: '座標軸顯示',
               name: 'isShowAxisLineX',
               require: false,
               placeholder: '',
@@ -380,7 +380,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '坐标轴反转',
+              label: '座標軸反轉',
               name: 'reversalX',
               required: false,
               placeholder: '',
@@ -388,7 +388,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '坐标轴颜色',
+              label: '座標軸顏色',
               name: 'lineColorX',
               required: false,
               placeholder: '',
@@ -396,7 +396,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '坐标轴宽度',
+              label: '座標軸寬度',
               name: 'lineWidthX',
               required: false,
               placeholder: '',
@@ -404,7 +404,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-text',
-              label: '坐标名',
+              label: '座標名',
               name: 'nameX',
               required: false,
               placeholder: '',
@@ -412,20 +412,20 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '坐标名位置',
+              label: '座標名位置',
               name: 'nameLocationX',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'start', name: '起点' },
-                { code: 'center', name: '中间' },
-                { code: 'end', name: '终点' }
+                { code: 'start', name: '起點' },
+                { code: 'center', name: '中間' },
+                { code: 'end', name: '終點' }
               ],
               value: 'end'
             },
             {
               type: 'vue-color',
-              label: '坐标名颜色',
+              label: '座標名顏色',
               name: 'nameColorX',
               required: false,
               placeholder: '',
@@ -433,7 +433,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '坐标名字号',
+              label: '座標名字號',
               name: 'nameFontSizeX',
               required: false,
               placeholder: '',
@@ -441,34 +441,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '坐标名粗细',
+              label: '座標名粗細',
               name: 'nameFontWeightX',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '坐标名风格',
+              label: '座標名風格',
               name: 'nameFontStyleX',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '坐标名字体',
+              label: '座標名字型',
               name: 'nameFontFamilyX',
               required: false,
               placeholder: '',
@@ -482,7 +482,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '分割线显示',
+              label: '分割線顯示',
               name: 'isShowSplitLineX',
               require: false,
               placeholder: '',
@@ -490,7 +490,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '分割线颜色',
+              label: '分割線顏色',
               name: 'splitLineColorX',
               required: false,
               placeholder: '',
@@ -498,7 +498,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '分割线宽度',
+              label: '分割線寬度',
               name: 'splitLineWidthX',
               required: false,
               placeholder: '',
@@ -507,11 +507,11 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: 'Y轴设置',
+          name: 'Y軸設定',
           list: [
             {
               type: 'el-switch',
-              label: 'Y轴显示',
+              label: 'Y軸顯示',
               name: 'isShowY',
               require: false,
               placeholder: '',
@@ -519,7 +519,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '数值显示',
+              label: '數值顯示',
               name: 'isShowAxisLabelY',
               require: false,
               placeholder: '',
@@ -543,7 +543,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '数值位置',
+              label: '數值位置',
               name: 'positionY',
               required: false,
               placeholder: '',
@@ -555,7 +555,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值距离',
+              label: '數值距離',
               name: 'offsetY',
               required: false,
               placeholder: '',
@@ -563,7 +563,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '数值颜色',
+              label: '數值顏色',
               name: 'textColorY',
               required: false,
               placeholder: '',
@@ -571,7 +571,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值字号',
+              label: '數值字號',
               name: 'textFontSizeY',
               required: false,
               placeholder: '',
@@ -579,34 +579,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '数值粗细',
+              label: '數值粗細',
               name: 'textFontWeightY',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值风格',
+              label: '數值風格',
               name: 'textFontStyleY',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值字体',
+              label: '數值字型',
               name: 'textFontFamilyY',
               required: false,
               placeholder: '',
@@ -620,7 +620,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '缩放',
+              label: '縮放',
               name: 'scale',
               require: false,
               placeholder: '',
@@ -636,7 +636,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '数值角度',
+              label: '數值角度',
               name: 'textAngleY',
               required: false,
               placeholder: '',
@@ -644,7 +644,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '坐标轴显示',
+              label: '座標軸顯示',
               name: 'isShowAxisLineY',
               require: false,
               placeholder: '',
@@ -652,7 +652,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '坐标轴反转',
+              label: '座標軸反轉',
               name: 'reversalY',
               required: false,
               placeholder: '',
@@ -660,7 +660,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '坐标轴颜色',
+              label: '座標軸顏色',
               name: 'lineColorY',
               required: false,
               placeholder: '',
@@ -668,7 +668,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '坐标轴宽度',
+              label: '座標軸寬度',
               name: 'lineWidthY',
               required: false,
               placeholder: '',
@@ -676,7 +676,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-text',
-              label: '坐标名',
+              label: '座標名',
               name: 'textNameY',
               require: false,
               placeholder: '',
@@ -684,20 +684,20 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '坐标名位置',
+              label: '座標名位置',
               name: 'nameLocationY',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'start', name: '起点' },
-                { code: 'center', name: '中间' },
-                { code: 'end', name: '终点' }
+                { code: 'start', name: '起點' },
+                { code: 'center', name: '中間' },
+                { code: 'end', name: '終點' }
               ],
               value: 'end'
             },
             {
               type: 'vue-color',
-              label: '坐标名颜色',
+              label: '座標名顏色',
               name: 'nameColorY',
               required: false,
               placeholder: '',
@@ -705,7 +705,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '坐标名字号',
+              label: '座標名字號',
               name: 'nameFontSizeY',
               required: false,
               placeholder: '',
@@ -713,34 +713,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '坐标名粗细',
+              label: '座標名粗細',
               name: 'nameFontWeightY',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '坐标名风格',
+              label: '座標名風格',
               name: 'nameFontStyleY',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '坐标名字体',
+              label: '座標名字型',
               name: 'nameFontFamilyY',
               required: false,
               placeholder: '',
@@ -754,7 +754,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-switch',
-              label: '分割线显示',
+              label: '分割線顯示',
               name: 'isShowSplitLineY',
               require: false,
               placeholder: '',
@@ -762,7 +762,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '分割线颜色',
+              label: '分割線顏色',
               name: 'splitLineColorY',
               required: false,
               placeholder: '',
@@ -770,7 +770,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '分割线宽度',
+              label: '分割線寬度',
               name: 'splitLineWidthY',
               required: false,
               placeholder: '',
@@ -779,11 +779,11 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: '图例操作',
+          name: '圖例操作',
           list: [
             {
               type: 'el-switch',
-              label: '图例显示',
+              label: '圖例顯示',
               name: 'isShowLegend',
               required: false,
               placeholder: '',
@@ -791,19 +791,19 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '图例类型',
+              label: '圖例型別',
               name: 'visualMapType',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'continuous', name: '连续型' },
+                { code: 'continuous', name: '連續型' },
                 { code: 'piecewise', name: '分段型' }
               ],
               value: 'continuous'
             },
             {
               type: 'vue-color',
-              label: '字体颜色',
+              label: '字型顏色',
               name: 'legendColor',
               required: false,
               placeholder: '',
@@ -811,7 +811,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '字体字号',
+              label: '字型字號',
               name: 'legendFontSize',
               required: false,
               placeholder: '',
@@ -819,34 +819,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'legendFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'legendFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'legendFontFamily',
               required: false,
               placeholder: '',
@@ -860,7 +860,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '图例宽度',
+              label: '圖例寬度',
               name: 'legendWidth',
               required: false,
               placeholder: '',
@@ -868,7 +868,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '图例高度',
+              label: '圖例高度',
               name: 'legendHeight',
               required: false,
               placeholder: '',
@@ -876,49 +876,49 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '横向位置',
+              label: '橫向位置',
               name: 'lateralPosition',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'center', name: '居中' },
-                { code: 'left', name: '左对齐' },
-                { code: 'right', name: '右对齐' }
+                { code: 'left', name: '左對齊' },
+                { code: 'right', name: '右對齊' }
               ],
               value: 'center'
             },
             {
               type: 'el-select',
-              label: '纵向位置',
+              label: '縱向位置',
               name: 'longitudinalPosition',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'top', name: '顶部' },
+                { code: 'top', name: '頂部' },
                 { code: 'bottom', name: '底部' }
               ],
               value: 'top'
             },
             {
               type: 'el-select',
-              label: '布局前置',
+              label: '佈局前置',
               name: 'layoutFront',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'vertical', name: '竖排' },
-                { code: 'horizontal', name: '横排' }
+                { code: 'vertical', name: '豎排' },
+                { code: 'horizontal', name: '橫排' }
               ],
               value: 'horizontal'
             }
           ]
         },
         {
-          name: '数值设定',
+          name: '數值設定',
           list: [
             {
               type: 'el-switch',
-              label: '显示',
+              label: '顯示',
               name: 'isShow',
               required: false,
               placeholder: '',
@@ -931,17 +931,17 @@ export const widgetHeatmap = {
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'inside', name: '里' },
-                { code: 'insideTop', name: '里顶' },
-                { code: 'insideLeft', name: '里左' },
-                { code: 'insideRight', name: '里右' },
-                { code: 'insideBottom', name: '里底' }
+                { code: 'inside', name: '裡' },
+                { code: 'insideTop', name: '裡頂' },
+                { code: 'insideLeft', name: '裡左' },
+                { code: 'insideRight', name: '裡右' },
+                { code: 'insideBottom', name: '裡底' }
               ],
               value: 'inside'
             },
             {
               type: 'el-input-number',
-              label: '距离',
+              label: '距離',
               name: 'fontDistance',
               required: false,
               placeholder: '',
@@ -949,7 +949,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '字体颜色',
+              label: '字型顏色',
               name: 'fontColor',
               required: false,
               placeholder: '',
@@ -957,7 +957,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '字体字号',
+              label: '字型字號',
               name: 'fontSize',
               required: false,
               placeholder: '',
@@ -965,34 +965,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'fontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值风格',
+              label: '數值風格',
               name: 'fontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '数值字体',
+              label: '數值字型',
               name: 'fontFamily',
               required: false,
               placeholder: '',
@@ -1007,11 +1007,11 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: '提示语设置',
+          name: '提示語設定',
           list: [
             {
               type: 'el-switch',
-              label: '显示',
+              label: '顯示',
               name: 'isShowTooltip',
               required: false,
               placeholder: '',
@@ -1019,7 +1019,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '背景颜色',
+              label: '背景顏色',
               name: 'tooltipBackgroundColor',
               required: false,
               placeholder: '',
@@ -1027,7 +1027,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '字体字号',
+              label: '字型字號',
               name: 'tooltipFontSize',
               required: false,
               placeholder: '',
@@ -1035,7 +1035,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '字体颜色',
+              label: '字型顏色',
               name: 'tooltipColor',
               required: false,
               placeholder: '',
@@ -1043,34 +1043,34 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'tooltipFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'tooltipFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'tooltipFontFamily',
               required: false,
               placeholder: '',
@@ -1084,7 +1084,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'vue-color',
-              label: '边框颜色',
+              label: '邊框顏色',
               name: 'tooltipBorderColor',
               required: false,
               placeholder: '',
@@ -1092,7 +1092,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-input-number',
-              label: '边框宽度',
+              label: '邊框寬度',
               name: 'tooltipBorderWidth',
               required: false,
               placeholder: '',
@@ -1101,11 +1101,11 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: '坐标轴边距设置',
+          name: '座標軸邊距設定',
           list: [
             {
               type: 'el-slider',
-              label: '左边距(像素)',
+              label: '左邊距(畫素)',
               name: 'marginLeft',
               required: false,
               placeholder: '',
@@ -1113,7 +1113,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-slider',
-              label: '顶边距(像素)',
+              label: '頂邊距(畫素)',
               name: 'marginTop',
               required: false,
               placeholder: '',
@@ -1121,7 +1121,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-slider',
-              label: '右边距(像素)',
+              label: '右邊距(畫素)',
               name: 'marginRight',
               required: false,
               placeholder: '',
@@ -1129,7 +1129,7 @@ export const widgetHeatmap = {
             },
             {
               type: 'el-slider',
-              label: '底边距(像素)',
+              label: '底邊距(畫素)',
               name: 'marginBottom',
               required: false,
               placeholder: '',
@@ -1138,7 +1138,7 @@ export const widgetHeatmap = {
           ]
         },
         {
-          name: '自定义配色',
+          name: '自定義配色',
           list: [
             {
               type: 'customColor',
@@ -1156,11 +1156,11 @@ export const widgetHeatmap = {
         }
       ]
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -1168,18 +1168,18 @@ export const widgetHeatmap = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -1187,7 +1187,7 @@ export const widgetHeatmap = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
@@ -1309,11 +1309,11 @@ export const widgetHeatmap = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -1321,7 +1321,7 @@ export const widgetHeatmap = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -1329,10 +1329,10 @@ export const widgetHeatmap = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 700
       },
       {
@@ -1340,7 +1340,7 @@ export const widgetHeatmap = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 300
       }
     ]

@@ -63,7 +63,7 @@ export default tseslint.config(
       'vue/attributes-order': 'off',
       'vue/one-component-per-file': 'off',
       'vue/html-closing-bracket-newline': 'off',
-      'vue/html-indent': 'off', // Vue 模板缩进交给 Prettier，避免格式化规则互相拉扯。
+      'vue/html-indent': 'off', // Vue 範本縮排交給 Prettier，避免格式化規則互相拉扯。
       'vue/max-attributes-per-line': 'off',
       'vue/multiline-html-element-content-newline': 'off',
       'vue/singleline-html-element-content-newline': 'off',
@@ -108,7 +108,7 @@ export default tseslint.config(
       'no-unused-vars': 'off',
       'space-before-function-paren': 'off',
 
-      // UnoCSS rules - 芋艿：禁用 unocss 顺序提示
+      // UnoCSS rules - 芋艿：禁用 unocss 順序提示
       '@unocss/order': 'off',
       '@unocss/order-attributify': 'off',
       'unocss/order': 'off',

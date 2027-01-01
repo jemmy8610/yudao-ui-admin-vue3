@@ -65,7 +65,7 @@
           </el-form-item>
           <el-form-item>
             <el-button @click="handleQuery"><Icon icon="ep:search" />搜尋</el-button>
-            <el-button @click="resetQuery"><Icon icon="ep:refresh" />重置</el-button>
+            <el-button @click="resetQuery"><Icon icon="ep:refresh" />重設</el-button>
             <el-button
               type="primary"
               plain
@@ -177,7 +177,7 @@
                         command="handleResetPwd"
                         v-if="checkPermi(['system:user:update-password'])"
                       >
-                        <Icon icon="ep:key" />重置密碼
+                        <Icon icon="ep:key" />重設密碼
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleRole"
@@ -259,7 +259,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields()
   handleQuery()
@@ -367,10 +367,10 @@ const handleDeleteBatch = async () => {
   } catch {}
 }
 
-/** 重置密碼 */
+/** 重設密碼 */
 const handleResetPwd = async (row: UserApi.UserVO) => {
   try {
-    // 重置的二次確認
+    // 重設的二次確認
     const result = await ElMessageBox.prompt(
       '請輸入"' + row.username + '"的新密碼',
       t('common.reminder'),
@@ -382,7 +382,7 @@ const handleResetPwd = async (row: UserApi.UserVO) => {
       }
     )
     const password = result.value
-    // 發起重置
+    // 發起重設
     await UserApi.resetUserPassword(row.id, password)
     message.success('修改成功，新密碼是：' + password)
   } catch {}

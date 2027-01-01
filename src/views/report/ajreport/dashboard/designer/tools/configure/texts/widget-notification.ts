@@ -1,12 +1,12 @@
 /*
- * 通知：预览、分享时按数据弹出宿主的通知（element-plus 的 ElNotification），设计器里显示配置预览。
- * 参考上游 AJ-Report PR !31（通知，开发中）：数据为 [{ title, message, type }]，静态数据或数据集字段映射
+ * 通知：預覽、分享時按資料彈出宿主的通知（element-plus 的 ElNotification），設計器裡顯示配置預覽。
+ * 參考上游 AJ-Report PR !31（通知，開發中）：資料為 [{ title, message, type }]，靜態資料或資料集欄位對映
  */
 import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tools/types'
 export const widgetNotification = {
   code: 'widget-notification',
   type: 'text',
-  tabName: '文本栏',
+  tabName: '文字欄',
   label: '通知',
   icon: 'iconziyuan',
   options: {
@@ -14,7 +14,7 @@ export const widgetNotification = {
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
@@ -22,29 +22,29 @@ export const widgetNotification = {
       },
       {
         type: 'el-select',
-        label: '默认类型',
+        label: '預設型別',
         name: 'notifyType',
         required: false,
-        placeholder: '数据没有类型、或类型不合法时使用',
+        placeholder: '資料沒有型別、或型別不合法時使用',
         selectOptions: [
-          { code: 'info', name: '消息' },
+          { code: 'info', name: '訊息' },
           { code: 'success', name: '成功' },
           { code: 'warning', name: '警告' },
-          { code: 'error', name: '错误' }
+          { code: 'error', name: '錯誤' }
         ],
         value: 'info'
       },
       {
         type: 'el-input-number',
-        label: '停留时间(毫秒)',
+        label: '停留時間(毫秒)',
         name: 'duration',
         required: false,
-        placeholder: '0 表示不自动关闭',
+        placeholder: '0 表示不自動關閉',
         value: 4500
       },
       {
         type: 'el-select',
-        label: '弹出位置',
+        label: '彈出位置',
         name: 'position',
         required: false,
         placeholder: '',
@@ -58,18 +58,18 @@ export const widgetNotification = {
       },
       {
         type: 'el-input-number',
-        label: '每轮最多弹出',
+        label: '每輪最多彈出',
         name: 'maxCount',
         required: false,
-        placeholder: '每次取数最多弹出的条数',
+        placeholder: '每次取數最多彈出的條數',
         value: 5
       }
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -77,18 +77,18 @@ export const widgetNotification = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -96,13 +96,13 @@ export const widgetNotification = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
-        value: [{ title: '通知', message: '这是一条通知', type: 'info' }]
+        value: [{ title: '通知', message: '這是一條通知', type: 'info' }]
       },
       {
         type: 'dycustComponents',
@@ -117,11 +117,11 @@ export const widgetNotification = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -129,7 +129,7 @@ export const widgetNotification = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -137,10 +137,10 @@ export const widgetNotification = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 300
       },
       {
@@ -148,7 +148,7 @@ export const widgetNotification = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 120
       }
     ]

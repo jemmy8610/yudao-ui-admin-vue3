@@ -1,41 +1,41 @@
 /**
- * 百度地图 SDK 加载工具
+ * 百度地圖 SDK 載入工具
  */
 
-// 扩展 Window 接口以包含百度地图 GL API
+// 擴充套件 Window 介面以包含百度地圖 GL API
 declare global {
   interface Window {
     BMapGL: any
   }
 }
 
-// 全局回调名称
+// 全域性回撥名稱
 const CALLBACK_NAME = '__BAIDU_MAP_LOAD_CALLBACK__'
 
-// SDK 加载状态
+// SDK 載入狀態
 let loadPromise: Promise<void> | null = null
 
 /**
- * 加载百度地图 GL SDK
- * @param timeout 超时时间（毫秒），默认 10000
+ * 載入百度地圖 GL SDK
+ * @param timeout 超時時間（毫秒），預設 10000
  * @returns Promise<void>
  */
 export const loadBaiduMapSdk = (timeout = 10000): Promise<void> => {
-  // 已加载完成
+  // 已載入完成
   if (window.BMapGL) {
     return Promise.resolve()
   }
 
-  // 正在加载中，返回同一个 Promise
+  // 正在載入中，返回同一個 Promise
   if (loadPromise) {
     return loadPromise
   }
 
   loadPromise = new Promise((resolve, reject) => {
-    // 创建 script 标签
+    // 建立 script 標籤
     const script = document.createElement('script')
 
-    // 只清理本次加载的监听和回调，避免旧 script 的回调或错误干扰后续重试
+    // 只清理本次載入的監聽和回撥，避免舊 script 的回撥或錯誤干擾後續重試
     const cleanup = () => {
       clearTimeout(timeoutId)
       script.onerror = null
@@ -54,33 +54,33 @@ export const loadBaiduMapSdk = (timeout = 10000): Promise<void> => {
       resolve()
     }
 
-    const timeoutId = setTimeout(() => fail('百度地图 SDK 加载超时'), timeout)
+    const timeoutId = setTimeout(() => fail('百度地圖 SDK 載入超時'), timeout)
 
-    // 全局回调
+    // 全域性回撥
     ;(window as any)[CALLBACK_NAME] = handleLoad
 
     script.src = `https://api.map.baidu.com/api?v=1.0&type=webgl&ak=${
       import.meta.env.VITE_BAIDU_MAP_KEY
     }&callback=${CALLBACK_NAME}`
-    script.onerror = () => fail('百度地图 SDK 加载失败')
+    script.onerror = () => fail('百度地圖 SDK 載入失敗')
     document.body.appendChild(script)
   })
 
   return loadPromise
 }
 
-/** 地图预览页面加载失败时发给父页面的消息类型 */
+/** 地圖預覽頁面載入失敗時發給父頁面的訊息型別 */
 export const BAIDU_MAP_PREVIEW_ERROR = 'baidu-map-preview-error'
 
 /**
- * 生成单点地图只读预览页面，作为 iframe 的 srcdoc 使用
+ * 生成單點地圖只讀預覽頁面，作為 iframe 的 srcdoc 使用
  *
- * 页面独立加载 SDK 且从不调用 destroy；iframe 移除或重新导航时，由浏览器回收其中的脚本、定时器、Worker 与 WebGL 上下文
- * @param longitude BD09 经度
- * @param latitude BD09 纬度
- * @param zoom 缩放级别
- * @param timeout SDK 加载超时时间（毫秒），默认 10000
- * @returns 页面 HTML；Key 未配置或参数无效时返回空字符串
+ * 頁面獨立載入 SDK 且從不呼叫 destroy；iframe 移除或重新導航時，由瀏覽器回收其中的指令碼、定時器、Worker 與 WebGL 上下文
+ * @param longitude BD09 經度
+ * @param latitude BD09 緯度
+ * @param zoom 縮放層級
+ * @param timeout SDK 載入超時時間（毫秒），預設 10000
+ * @returns 頁面 HTML；Key 未配置或引數無效時返回空字串
  */
 export const buildBaiduMapPreviewHtml = (
   longitude: number,
@@ -115,14 +115,14 @@ export const buildBaiduMapPreviewHtml = (
   ].join('\n')
 }
 
-/** 地图 iframe 中 SDK 加载完成时发给父页面的消息类型 */
+/** 地圖 iframe 中 SDK 載入完成時發給父頁面的訊息型別 */
 export const BAIDU_MAP_FRAME_READY = 'baidu-map-frame-ready'
 
 /**
- * 生成只加载 SDK 的地图页面，作为 iframe 的 srcdoc 使用
+ * 生成只載入 SDK 的地圖頁面，作為 iframe 的 srcdoc 使用
  *
- * 父页面通过 iframe.contentWindow.BMapGL 在页面内的 #map 容器创建地图；SDK 实例、定时器与 Worker 都属于 iframe，移除 iframe 时由浏览器回收
- * @returns 页面 HTML；Key 未配置时返回空字符串
+ * 父頁面透過 iframe.contentWindow.BMapGL 在頁面內的 #map 容器建立地圖；SDK 例項、定時器與 Worker 都屬於 iframe，移除 iframe 時由瀏覽器回收
+ * @returns 頁面 HTML；Key 未配置時返回空字串
  */
 export const buildBaiduMapFrameHtml = (): string => {
   const key = import.meta.env.VITE_BAIDU_MAP_KEY

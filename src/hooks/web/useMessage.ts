@@ -3,27 +3,27 @@ import { useI18n } from './useI18n'
 export const useMessage = () => {
   const { t } = useI18n()
   return {
-    // 消息提示
+    // 訊息提示
     info(content: string) {
       ElMessage.info(content)
     },
-    // 错误消息
+    // 錯誤訊息
     error(content: string) {
       ElMessage.error(content)
     },
-    // 成功消息
+    // 成功訊息
     success(content: string) {
       ElMessage.success(content)
     },
-    // 警告消息
+    // 警告訊息
     warning(content: string) {
       ElMessage.warning(content)
     },
-    // 弹出提示
+    // 彈出提示
     alert(content: string) {
       ElMessageBox.alert(content, t('common.confirmTitle'))
     },
-    // 错误提示
+    // 錯誤提示
     alertError(content: string) {
       ElMessageBox.alert(content, t('common.confirmTitle'), { type: 'error' })
     },
@@ -39,7 +39,7 @@ export const useMessage = () => {
     notify(content: string) {
       ElNotification.info(content)
     },
-    // 错误通知
+    // 錯誤通知
     notifyError(content: string) {
       ElNotification.error(content)
     },
@@ -51,7 +51,7 @@ export const useMessage = () => {
     notifyWarning(content: string) {
       ElNotification.warning(content)
     },
-    // 确认窗体
+    // 確認窗體
     confirm(content: string, tip?: string) {
       return ElMessageBox.confirm(content, tip ? tip : t('common.confirmTitle'), {
         confirmButtonText: t('common.ok'),
@@ -59,7 +59,7 @@ export const useMessage = () => {
         type: 'warning'
       })
     },
-    // 删除窗体
+    // 刪除窗體
     delConfirm(content?: string, tip?: string) {
       return ElMessageBox.confirm(
         content ? content : t('common.delMessage'),
@@ -71,7 +71,7 @@ export const useMessage = () => {
         }
       )
     },
-    // 导出窗体
+    // 匯出窗體
     exportConfirm(content?: string, tip?: string) {
       return ElMessageBox.confirm(
         content ? content : t('common.exportMessage'),
@@ -83,7 +83,7 @@ export const useMessage = () => {
         }
       )
     },
-    // 提交内容
+    // 提交內容
     prompt(content: string, tip: string) {
       return ElMessageBox.prompt(content, tip, {
         confirmButtonText: t('common.ok'),

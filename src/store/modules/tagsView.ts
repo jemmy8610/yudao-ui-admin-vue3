@@ -30,7 +30,7 @@ export const useTagsViewStore = defineStore('tagsView', {
     }
   },
   actions: {
-    // 新增缓存和tag
+    // 新增快取和tag
     addView(view: RouteLocationNormalizedLoaded): void {
       this.addVisitedView(view)
       this.addCachedView()
@@ -59,12 +59,12 @@ export const useTagsViewStore = defineStore('tagsView', {
 
       this.visitedViews.push(visitedView)
     },
-    // 新增缓存
+    // 新增快取
     addCachedView() {
       const cacheMap: Set<string> = new Set()
       for (const v of this.visitedViews) {
         const item = getRawRoute(v)
-        // 空路由项（null / undefined）直接跳过，避免读取 meta、name 时报错
+        // 空路由項（null / undefined）直接跳過，避免讀取 meta、name 時報錯
         if (!item) {
           continue
         }
@@ -72,7 +72,7 @@ export const useTagsViewStore = defineStore('tagsView', {
         if (!needCache) {
           continue
         }
-        // 无名称（undefined / 空字符串，如兜底 404 路由）的路由无法被 KeepAlive 按名称匹配，不加入缓存列表
+        // 無名稱（undefined / 空字串，如兜底 404 路由）的路由無法被 KeepAlive 按名稱匹配，不加入快取列表
         const name = item.name
         if (typeof name !== 'string' || !name) {
           continue
@@ -83,12 +83,12 @@ export const useTagsViewStore = defineStore('tagsView', {
         return
       this.cachedViews = cacheMap
     },
-    // 删除某个
+    // 刪除某個
     delView(view: RouteLocationNormalizedLoaded) {
       this.delVisitedView(view)
       this.addCachedView()
     },
-    // 删除tag
+    // 刪除tag
     delVisitedView(view: RouteLocationNormalizedLoaded) {
       for (const [i, v] of this.visitedViews.entries()) {
         if (v.fullPath === view.fullPath) {
@@ -97,11 +97,11 @@ export const useTagsViewStore = defineStore('tagsView', {
         }
       }
     },
-    // 删除缓存（按路由名）：传入 view 时删除该页的缓存，未传入时删除当前路由的缓存
+    // 刪除快取（按路由名）：傳入 view 時刪除該頁的快取，未傳入時刪除目前路由的快取
     delCachedView(view?: RouteLocationNormalizedLoaded) {
       const route = view || router.currentRoute.value
       const index = findIndex<string>(this.getCachedViews, (v) => v === route.name)
-      // 需要注释，解决“标签页刷新无效”。相关案例：https://github.com/yudaocode/yudao-ui-admin-vue3/issues/180
+      // 需要註解，解決“頁籤重新整理無效”。相關案例：https://github.com/yudaocode/yudao-ui-admin-vue3/issues/180
       // for (const v of this.visitedViews) {
       //   if (v.name === route.name) {
       //     return
@@ -111,8 +111,8 @@ export const useTagsViewStore = defineStore('tagsView', {
         this.cachedViews.delete(this.getCachedViews[index])
       }
     },
-    // view 的路由名是否只对应一个缓存实例：AppView 的 KeepAlive 以 meta.viewKey || fullPath 为 key、
-    // 按路由名 include，同名多个实例（如同一路径不同 query）时按名删除缓存会一并清掉其它实例
+    // view 的路由名是否只對應一個快取例項：AppView 的 KeepAlive 以 meta.viewKey || fullPath 為 key、
+    // 按路由名 include，同名多個例項（如同一路徑不同 query）時按名刪除快取會一併清掉其它例項
     isSingleCachedInstance(view: RouteLocationNormalizedLoaded): boolean {
       const keys = new Set<string>([view.meta?.viewKey || view.fullPath])
       for (const v of this.visitedViews) {
@@ -124,33 +124,33 @@ export const useTagsViewStore = defineStore('tagsView', {
       }
       return keys.size === 1
     },
-    // 删除所有缓存和tag
+    // 刪除所有快取和tag
     delAllViews() {
       this.delAllVisitedViews()
       this.addCachedView()
     },
-    // 删除所有tag
+    // 刪除所有tag
     delAllVisitedViews() {
       const userStore = useUserStoreWithOut()
 
       // const affixTags = this.visitedViews.filter((tag) => tag.meta.affix)
-      // 使用 isSetUser 判断登录态：resetState 后 user 仍是非空对象，不能用 getUser 判断
+      // 使用 isSetUser 判斷登入態：resetState 後 user 仍是非空物件，不能用 getUser 判斷
       this.visitedViews = userStore.getIsSetUser
         ? this.visitedViews.filter((tag) => tag?.meta?.affix)
         : []
     },
-    // 删除其他
+    // 刪除其他
     delOthersViews(view: RouteLocationNormalizedLoaded) {
       this.delOthersVisitedViews(view)
       this.addCachedView()
     },
-    // 删除其他tag
+    // 刪除其他tag
     delOthersVisitedViews(view: RouteLocationNormalizedLoaded) {
       this.visitedViews = this.visitedViews.filter((v) => {
         return v?.meta?.affix || v.fullPath === view.fullPath
       })
     },
-    // 删除左侧
+    // 刪除左側
     delLeftViews(view: RouteLocationNormalizedLoaded) {
       const index = findIndex<RouteLocationNormalizedLoaded>(
         this.visitedViews,
@@ -163,7 +163,7 @@ export const useTagsViewStore = defineStore('tagsView', {
         this.addCachedView()
       }
     },
-    // 删除右侧
+    // 刪除右側
     delRightViews(view: RouteLocationNormalizedLoaded) {
       const index = findIndex<RouteLocationNormalizedLoaded>(
         this.visitedViews,
@@ -176,18 +176,18 @@ export const useTagsViewStore = defineStore('tagsView', {
         this.addCachedView()
       }
     },
-    // 设置当前选中的 tag
+    // 設定目前選中的 tag
     setSelectedTag(tag: RouteLocationNormalizedLoaded) {
       this.selectedTag = tag
     },
-    // 设置 tag 标题：显式传入 path（含空字符串）时修改该 path 的第一个 tag；
-    // 未传入（undefined / null）时修改当前选中的 tag，没有选中的 tag 则不修改
+    // 設定 tag 標題：顯式傳入 path（含空字串）時修改該 path 的第一個 tag；
+    // 未傳入（undefined / null）時修改目前選中的 tag，沒有選中的 tag 則不修改
     setTitle(title: string, path?: string) {
       const selectedTag = this.selectedTag
       if (path == null && !selectedTag) return
       const isTarget = (v: RouteLocationNormalizedLoaded) => {
         if (path != null) return v.path === path
-        // 芋道同一路径、不同 query 的页面各自成 tag，当前 tag 按 fullPath 定位；没有 fullPath 的自建 tag 回退按 path
+        // 芋道同一路徑、不同 query 的頁面各自成 tag，目前 tag 按 fullPath 定位；沒有 fullPath 的自建 tag 回退按 path
         return selectedTag?.fullPath
           ? v.fullPath === selectedTag.fullPath
           : v.path === selectedTag?.path
@@ -195,7 +195,7 @@ export const useTagsViewStore = defineStore('tagsView', {
       for (const v of this.visitedViews) {
         if (isTarget(v)) {
           v.meta.title = title
-          // 沿用历史契约：setTitle 的标题与静态路由一样经 t 展示，不再沿用后端菜单原文标记
+          // 沿用歷史契約：setTitle 的標題與靜態路由一樣經 t 展示，不再沿用後端選單原文標記
           v.meta.titleSource = undefined
           break
         }

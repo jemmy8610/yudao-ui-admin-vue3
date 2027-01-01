@@ -7,19 +7,15 @@ import { ElMessage } from 'element-plus'
 import { useLocaleStore } from '@/store/modules/locale'
 import { useUpload } from '@/components/UploadFile/src/useUpload'
 import merge from 'lodash-es/merge'
-import { setupWangEditorPlugin } from '@/views/bpm/model/form/PrintTemplate'
 
 defineOptions({ name: 'Editor' })
 
-// wangEditor 插件注册：需在创建编辑器之前完成
-setupWangEditorPlugin()
-
 type InsertFnType = (url: string, alt: string, href: string) => void
-type InsertVideoFnType = (src: string, poster: string) => void // 视频插入回调：视频地址、封面地址
+type InsertVideoFnType = (src: string, poster: string) => void // 影片插入回撥：影片地址、封面地址
 
 const localeStore = useLocaleStore()
 
-// wangEditor 界面语言跟随无刷新语言切换：immediate 保持初始化时设置一次
+// wangEditor 介面語言跟隨無重新整理語言切換：immediate 保持初始化時設定一次
 watch(
   () => localeStore.getCurrentLocale.lang,
   (lang) => i18nChangeLanguage(lang),
@@ -42,11 +38,11 @@ const props = defineProps({
 
 const emit = defineEmits(['change', 'update:modelValue'])
 
-// 使用项目的上传方法，实现逐个文件上传
+// 使用專案的上傳方法，實現逐個檔案上傳
 const { httpRequest: imageHttpRequest } = useUpload(`${props.directory}-image`)
 const { httpRequest: videoHttpRequest } = useUpload(`${props.directory}-video`)
 
-// 编辑器实例，必须用 shallowRef
+// 編輯器例項，必須用 shallowRef
 const editorRef = shallowRef<IDomEditor>()
 
 const valueHtml = ref('')
@@ -65,9 +61,9 @@ watch(
   }
 )
 
-// 外部清空兜底：内层 Editor 仅在 modelValue 与其 onChange 记录的值不同时才 setHtml，而初值经 createEditor 渲染、
-// 不触发 onChange，导致初值后的首次外部清空被内层跳过。post 回调在本组件及内层 Editor（含其 watch）更新后执行，
-// 此时编辑器仍非空才补一次清空；内层已正常清空时 isEmpty() 为 true，不会重复操作
+// 外部清空兜底：內層 Editor 僅在 modelValue 與其 onChange 記錄的值不同時才 setHtml，而初值經 createEditor 渲染、
+// 不觸發 onChange，導致初值後的首次外部清空被內層跳過。post 回撥在本元件及內層 Editor（含其 watch）更新後執行，
+// 此時編輯器仍非空才補一次清空；內層已正常清空時 isEmpty() 為 true，不會重複操作
 watch(
   () => props.modelValue,
   (val) => {
@@ -79,7 +75,7 @@ watch(
   { flush: 'post' }
 )
 
-// 监听
+// 監聽
 watch(
   () => valueHtml.value,
   (val: string) => {
@@ -101,7 +97,7 @@ watch(
   }
 )
 
-// 内层 Editor 在其 onMounted 中按当时的 modelValue 同步 createEditor，本组件 onMounted 紧随其后，记录创建所用内容
+// 內層 Editor 在其 onMounted 中按當時的 modelValue 同步 createEditor，本元件 onMounted 緊隨其後，記錄建立所用內容
 let createdHtml: string | undefined
 onMounted(() => {
   createdHtml = valueHtml.value
@@ -109,18 +105,18 @@ onMounted(() => {
 
 const handleCreated = (editor: IDomEditor) => {
   editorRef.value = editor
-  // onCreated 为异步触发：期间 modelValue 若已变化，内层 watch 因实例未就绪丢弃了 setHtml，这里补同步一次；
-  // 初值未变化时不调用 setHtml，避免写入撤销栈、抢占焦点和多余的 change
+  // onCreated 為非同步觸發：期間 modelValue 若已變化，內層 watch 因例項未就緒丟棄了 setHtml，這裡補同步一次；
+  // 初值未變化時不呼叫 setHtml，避免寫入撤銷棧、搶佔焦點和多餘的 change
   if (createdHtml !== undefined && valueHtml.value !== createdHtml) {
     editor.setHtml(valueHtml.value)
   }
 }
 
-// 编辑器配置
+// 編輯器配置
 const editorConfig = computed((): IEditorConfig => {
   return merge(
     {
-      placeholder: '请输入内容...',
+      placeholder: '請輸入內容...',
       readOnly: props.readonly,
       customAlert: (s: string, t: string) => {
         switch (t) {
@@ -151,14 +147,14 @@ const editorConfig = computed((): IEditorConfig => {
       },
       MENU_CONF: {
         ['uploadImage']: {
-          // 单个文件的最大体积限制，默认为 2M
+          // 單個檔案的最大體積限制，預設為 2M
           maxFileSize: 10 * 1024 * 1024,
-          // 最多可上传几个文件，默认为 100
+          // 最多可上傳幾個檔案，預設為 100
           maxNumberOfFiles: 100,
-          // 选择文件时的类型限制，默认为 ['image/*'] 。如不想限制，则设置为 []
+          // 選擇檔案時的型別限制，預設為 ['image/*'] 。如不想限制，則設定為 []
           allowedFileTypes: ['image/*'],
 
-          // 使用 customUpload 实现逐个文件上传，复用项目的 httpRequest
+          // 使用 customUpload 實現逐個檔案上傳，複用專案的 httpRequest
           async customUpload(file: File, insertFn: InsertFnType) {
             try {
               const url = props.uploadImage
@@ -169,23 +165,23 @@ const editorConfig = computed((): IEditorConfig => {
                     onSuccess: () => {},
                     onError: () => {}
                   } as any).then((res: any) => res.data?.data || res.data)
-              // 兼容前端直连上传和后端上传两种模式的返回格式（res.data?.data || res.data）
+              // 相容前端直連上傳和後端上傳兩種模式的返回格式（res.data?.data || res.data）
               insertFn(url, 'image', url)
             } catch (error: any) {
-              ElMessage.error(error.msg || '图片上传失败')
+              ElMessage.error(error.msg || '圖片上傳失敗')
               console.error('Upload error:', error)
             }
           }
         },
         ['uploadVideo']: {
-          // 单个文件的最大体积限制，默认为 10M
+          // 單個檔案的最大體積限制，預設為 10M
           maxFileSize: 1024 * 1024 * 1024,
-          // 最多可上传几个文件，默认为 100
+          // 最多可上傳幾個檔案，預設為 100
           maxNumberOfFiles: 10,
-          // 选择文件时的类型限制，默认为 ['video/*'] 。如不想限制，则设置为 []
+          // 選擇檔案時的型別限制，預設為 ['video/*'] 。如不想限制，則設定為 []
           allowedFileTypes: ['video/*'],
 
-          // 使用 customUpload 实现逐个文件上传，复用项目的 httpRequest
+          // 使用 customUpload 實現逐個檔案上傳，複用專案的 httpRequest
           async customUpload(file: File, insertFn: InsertVideoFnType) {
             try {
               const url = props.uploadVideo
@@ -196,11 +192,11 @@ const editorConfig = computed((): IEditorConfig => {
                     onSuccess: () => {},
                     onError: () => {}
                   } as any).then((res: any) => res.data?.data || res.data)
-              // 兼容前端直连上传和后端上传两种模式的返回格式（res.data?.data || res.data）
-              // 上传的视频没有封面，封面地址传空
+              // 相容前端直連上傳和後端上傳兩種模式的返回格式（res.data?.data || res.data）
+              // 上傳的影片沒有封面，封面地址傳空
               insertFn(url, '')
             } catch (error: any) {
-              ElMessage.error(error.msg || '视频上传失败')
+              ElMessage.error(error.msg || '影片上傳失敗')
               console.error('Upload error:', error)
             }
           }
@@ -219,16 +215,16 @@ const editorStyle = computed(() => {
   }
 })
 
-// 回调函数
+// 回撥函式
 const handleChange = (editor: IDomEditor) => {
   emit('change', editor)
 }
 
-// 组件销毁时，及时销毁编辑器
+// 元件銷燬時，及時銷燬編輯器
 onBeforeUnmount(() => {
   const editor = unref(editorRef.value)
 
-  // 销毁，并移除 editor
+  // 銷燬，並移除 editor
   editor?.destroy()
 })
 
@@ -244,13 +240,13 @@ defineExpose({
 
 <template>
   <div class="w-full min-w-0 border-1 border-solid border-[var(--el-border-color)] z-10">
-    <!-- 工具栏 -->
+    <!-- 工具列 -->
     <Toolbar
       :editor="editorRef"
       :editorId="editorId"
       class="border-0 b-b-1 border-solid border-[var(--el-border-color)]"
     />
-    <!-- 编辑器 -->
+    <!-- 編輯器 -->
     <Editor
       v-model="valueHtml"
       :defaultConfig="editorConfig"

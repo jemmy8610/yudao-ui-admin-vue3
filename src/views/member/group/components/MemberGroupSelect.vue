@@ -1,5 +1,5 @@
 <template>
-  <el-select v-model="groupId" placeholder="请选择用户分组" clearable class="!w-240px">
+  <el-select v-model="groupId" placeholder="請選擇使用者分組" clearable class="!w-240px">
     <el-option
       v-for="group in groupOptions"
       :key="group.id"
@@ -11,11 +11,11 @@
 <script lang="ts" setup>
 import * as GroupApi from '@/api/member/group'
 
-/** 会员分组选择框 **/
+/** 會員分組選擇框 **/
 defineOptions({ name: 'MemberGroupSelect' })
 
 const props = defineProps({
-  /** 下拉框选中值 **/
+  /** 下拉框選中值 **/
   modelValue: {
     type: Number,
     default: undefined

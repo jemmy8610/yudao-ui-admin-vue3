@@ -9,7 +9,7 @@ export interface AddressVO {
   defaultStatus: boolean
 }
 
-// 查询用户收件地址列表
+// 查詢使用者收件地址列表
 export const getAddressList = async (params) => {
   return await request.get({ url: `/member/address/list`, params })
 }

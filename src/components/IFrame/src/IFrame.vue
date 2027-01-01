@@ -6,7 +6,7 @@ const props = defineProps({
 })
 const loading = ref(true)
 const frameRef = ref<HTMLIFrameElement | null>(null)
-/** 加载完成：通过模板的 @load 绑定，在 iframe 创建时就注册，不会错过加载事件 */
+/** 載入完成：透過範本的 @load 繫結，在 iframe 建立時就註冊，不會錯過載入事件 */
 const handleLoad = () => {
   loading.value = false
 }

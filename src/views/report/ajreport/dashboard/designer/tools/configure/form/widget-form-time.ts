@@ -1,27 +1,27 @@
 /*
- * @Descripttion: 时间筛选器
+ * @Descripttion: 時間篩選器
  * @Author: qianlishi qianlishi@anji-plus.com
  */
 import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tools/types'
 export const widgetFormTime = {
   code: 'widget-form-time',
   type: 'form',
-  tabName: '表单',
-  label: '时间筛选器',
+  tabName: '表單',
+  label: '時間篩選器',
   icon: 'iconshijianshaixuan',
   options: {
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '时间筛选器'
+        value: '時間篩選器'
       },
       {
         type: 'el-select',
-        label: '日期类型',
+        label: '日期型別',
         name: 'dateType',
         required: false,
         placeholder: '',
@@ -36,7 +36,7 @@ export const widgetFormTime = {
       },
       {
         type: 'el-switch',
-        label: '启用快捷选择',
+        label: '啟用快捷選擇',
         name: 'shortcuts',
         required: false,
         placeholder: '',
@@ -52,20 +52,20 @@ export const widgetFormTime = {
       },
       [
         {
-          // 以今天为基准：早于「今天往前 N 个单位」、晚于「今天往后 N 个单位」的日期不可选；数量为空不限制
-          name: '可选范围',
+          // 以今天為基準：早於「今天往前 N 個單位」、晚於「今天往後 N 個單位」的日期不可選；數量為空不限制
+          name: '可選範圍',
           list: [
             {
               type: 'el-input-number',
-              label: '往前数量',
+              label: '往前數量',
               name: 'beforeNumber',
               required: false,
-              placeholder: '为空不限制',
+              placeholder: '為空不限制',
               value: undefined
             },
             {
               type: 'el-select',
-              label: '往前单位',
+              label: '往前單位',
               name: 'beforeType',
               required: false,
               placeholder: '',
@@ -78,15 +78,15 @@ export const widgetFormTime = {
             },
             {
               type: 'el-input-number',
-              label: '往后数量',
+              label: '往後數量',
               name: 'afterNumber',
               required: false,
-              placeholder: '为空不限制',
+              placeholder: '為空不限制',
               value: undefined
             },
             {
               type: 'el-select',
-              label: '往后单位',
+              label: '往後單位',
               name: 'afterType',
               required: false,
               placeholder: '',
@@ -102,7 +102,7 @@ export const widgetFormTime = {
       ],
       [
         {
-          name: '组件联动',
+          name: '元件聯動',
           list: [
             {
               type: 'componentLinkage',
@@ -119,7 +119,7 @@ export const widgetFormTime = {
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -127,7 +127,7 @@ export const widgetFormTime = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -135,10 +135,10 @@ export const widgetFormTime = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 400
       },
       {
@@ -146,7 +146,7 @@ export const widgetFormTime = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 40
       }
     ]

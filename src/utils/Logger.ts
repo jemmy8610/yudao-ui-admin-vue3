@@ -31,12 +31,12 @@ Logger.typeColor = function (type: string) {
 
 Logger.print = function (type = 'default', text: any, back = false) {
   if (typeof text === 'object') {
-    // 如果是對象則調用打印對象方式
+    // 如果是物件則呼叫列印物件方式
     isArray(text) ? console.table(text) : console.dir(text)
     return
   }
   if (back) {
-    // 如果是打印帶背景圖的
+    // 如果是列印帶背景圖的
     console.log(
       `%c ${text} `,
       `background:${Logger.typeColor(type)}; padding: 2px; border-radius: 4px; color: #fff;`

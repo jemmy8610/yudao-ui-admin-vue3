@@ -1,4 +1,4 @@
-<!-- 数据字典 Select 选择器 -->
+<!-- 資料字典 Select 選擇器 -->
 <template>
   <el-select
     v-if="selectType === 'select'"
@@ -48,12 +48,12 @@ defineOptions({ name: 'DictSelect' })
 
 const attrs = useAttrs()
 
-// 接受父组件参数
+// 接受父元件引數
 interface Props {
-  dictType: string // 字典类型
-  modelValue?: any // 选中值，由 form-create 默认 modelValue 绑定
-  valueType?: 'str' | 'int' | 'bool' // 字典值类型
-  selectType?: 'select' | 'radio' | 'checkbox' // 选择器类型，下拉框 select、多选框 checkbox、单选框 radio
+  dictType: string // 字典型別
+  modelValue?: any // 選中值，由 form-create 預設 modelValue 繫結
+  valueType?: 'str' | 'int' | 'bool' // 字典值型別
+  selectType?: 'select' | 'radio' | 'checkbox' // 選擇器型別，下拉框 select、多選框 checkbox、單選框 radio
   formCreateInject?: any
 }
 
@@ -76,7 +76,7 @@ watch(
   { immediate: true }
 )
 
-// 获得字典配置
+// 獲得字典配置
 const getDictOptions = computed(() => {
   switch (props.valueType) {
     case 'str':

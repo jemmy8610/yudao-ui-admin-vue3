@@ -8,13 +8,13 @@ export type UserLoginVO = {
 }
 
 export type TokenType = {
-  id: number // 编号
-  accessToken: string // 访问令牌
-  refreshToken: string // 刷新令牌
-  userId: number // 用户编号
-  userType: number //用户类型
-  clientId: string //客户端编号
-  expiresTime: number //过期时间
+  id: number // 編號
+  accessToken: string // 訪問權杖
+  refreshToken: string // 重新整理權杖
+  userId: number // 使用者編號
+  userType: number //使用者型別
+  clientId: string //客戶端編號
+  expiresTime: number //過期時間
 }
 
 export type UserVO = {

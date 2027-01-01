@@ -5,6 +5,7 @@
     :placeholder="placeholder"
     :disabled="disabled"
     :clearable="clearable"
+    :multiple="multiple"
     filterable
     :filter-method="handleFilter"
     class="!w-1/1"
@@ -28,21 +29,23 @@ defineOptions({ name: 'RoleSelect' })
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: number
+    modelValue?: number | number[]
     disabled?: boolean
     clearable?: boolean
+    multiple?: boolean
     placeholder?: string
   }>(),
   {
     disabled: false,
     clearable: true,
+    multiple: false,
     placeholder: '請選擇角色'
   }
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: number | undefined]
-  change: [item: RoleVO | undefined]
+  'update:modelValue': [value: number | number[] | undefined]
+  change: [item: RoleVO | RoleVO[] | undefined]
 }>()
 
 const allList = ref<RoleVO[]>([])
@@ -67,7 +70,11 @@ const handleFilter = (query: string) => {
 }
 
 /** 選中變化 */
-const handleChange = (val: number | undefined) => {
+const handleChange = (val: number | number[] | undefined) => {
+  if (Array.isArray(val)) {
+    emit('change', allList.value.filter((o) => val.includes(o.id!)))
+    return
+  }
   const item = allList.value.find((o) => o.id === val)
   emit('change', item)
 }

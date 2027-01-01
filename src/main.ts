@@ -1,25 +1,25 @@
-// Element Plus 全量样式：仅 VITE_USE_ALL_ELEMENT_PLUS_STYLE=true 时引入，否则为空模块；需早于项目样式
+// Element Plus 全量樣式：僅 VITE_USE_ALL_ELEMENT_PLUS_STYLE=true 時引入，否則為空模組；需早於專案樣式
 import 'virtual:element-plus-style'
 
 // 引入unocss css
 import 'virtual:uno.css'
 
-// 导入全局的svg图标
+// 匯入全域性的svg圖示
 import '@/plugins/svgIcon'
 
-// 初始化多语言
+// 初始化多語言
 import { setupI18n } from '@/plugins/vueI18n'
 
-// 引入状态管理
+// 引入狀態管理
 import { setupStore } from '@/store'
 
-// 全局组件
+// 全域性元件
 import { setupGlobCom } from '@/components'
 
 // 引入 element-plus
 import { setupElementPlus } from '@/plugins/elementPlus'
 
-// 引入全局样式
+// 引入全域性樣式
 import '@/styles/index.scss'
 
 // 路由
@@ -34,20 +34,20 @@ import App from './App.vue'
 
 import './permission'
 
-import '@/plugins/tongji' // 百度统计
+import '@/plugins/tongji' // 百度統計
 import Logger from '@/utils/Logger'
 
-import VueDOMPurifyHTML from 'vue-dompurify-html' // 解决v-html 的安全隐患
+import VueDOMPurifyHTML from 'vue-dompurify-html' // 解決v-html 的安全隱患
 
-import print from 'vue3-print-nb' // 打印插件
+import print from 'vue3-print-nb' // 列印外掛
 
-// 处理 Vite 预加载模块失败（如重新构建后 chunk 哈希变化），自动刷新页面
+// 處理 Vite 預載入模組失敗（如重新構建後 chunk 雜湊變化），自動重新整理頁面
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault()
   window.location.reload()
 })
 
-// 创建实例
+// 建立例項
 const setupAll = async () => {
   const app = createApp(App)
 
@@ -59,9 +59,9 @@ const setupAll = async () => {
 
   setupElementPlus(app)
 
-  // form-create 改为在使用表单的页面按需安装（见 @/plugins/formCreate 的 useFormCreate），
-  // 这里提前声明它全局 mixin 中的 formCreateInject 属性，避免已渲染过的组件将其透传为 DOM 属性
-  // type: null、default: undefined 与原插件 props: ['formCreateInject'] 一致，接受任意类型
+  // form-create 改為在使用表單的頁面按需安裝（見 @/plugins/formCreate 的 useFormCreate），
+  // 這裡提前宣告它全域性 mixin 中的 formCreateInject 屬性，避免已渲染過的元件將其透傳為 DOM 屬性
+  // type: null、default: undefined 與原外掛 props: ['formCreateInject'] 一致，接受任意型別
   app.mixin({ props: { formCreateInject: { type: null, default: undefined } } })
 
   setupRouter(app)
@@ -74,7 +74,7 @@ const setupAll = async () => {
 
   app.use(VueDOMPurifyHTML)
 
-  // 打印
+  // 列印
   app.use(print)
 
   app.mount('#app')
@@ -82,4 +82,4 @@ const setupAll = async () => {
 
 setupAll()
 
-Logger.prettyPrimary(`欢迎使用`, import.meta.env.VITE_APP_TITLE)
+Logger.prettyPrimary(`歡迎使用`, import.meta.env.VITE_APP_TITLE)

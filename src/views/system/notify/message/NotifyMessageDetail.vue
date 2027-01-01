@@ -10,22 +10,22 @@
       <el-descriptions-item label="使用者編號">
         {{ detailData.userId }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版編號">
+      <el-descriptions-item label="範本編號">
         {{ detailData.templateId }}
       </el-descriptions-item>
-      <el-descriptions-item label="模板編碼">
+      <el-descriptions-item label="範本編碼">
         {{ detailData.templateCode }}
       </el-descriptions-item>
       <el-descriptions-item label="傳送人名稱">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版內容">
+      <el-descriptions-item label="範本內容">
         {{ detailData.templateContent }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版引數">
+      <el-descriptions-item label="範本引數">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版型別">
+      <el-descriptions-item label="範本型別">
         <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="detailData.templateType" />
       </el-descriptions-item>
       <el-descriptions-item label="是否已讀">

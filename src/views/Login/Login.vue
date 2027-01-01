@@ -3,7 +3,7 @@
     <div class="ambient ambient--cyan" aria-hidden="true"></div>
     <div class="ambient ambient--pink" aria-hidden="true"></div>
 
-    <!-- 左上角的 logo + 系统标题，右上角的主题、语言选择 -->
+    <!-- 左上角的 logo + 系統標題，右上角的主題、語言選擇 -->
     <header class="login-header">
       <div class="brand">
         <span class="brand-mark">
@@ -21,7 +21,7 @@
       </div>
     </header>
 
-    <!-- 左边的欢迎语 + 装饰场景（装饰节点不进入读屏） -->
+    <!-- 左邊的歡迎語 + 裝飾場景（裝飾節點不進入讀屏） -->
     <section class="login-visual">
       <div class="visual-copy">
         <div class="visual-kicker" aria-hidden="true"><span></span>WORKSPACE</div>
@@ -61,20 +61,20 @@
       </div>
     </section>
 
-    <!-- 右边的登录界面 -->
+    <!-- 右邊的登入介面 -->
     <section class="form-stage">
       <div class="form-card">
-        <!-- 账号登录 -->
+        <!-- 帳號登入 -->
         <LoginForm class="w-full" />
-        <!-- 手机登录 -->
+        <!-- 手機登入 -->
         <MobileForm class="w-full" />
-        <!-- 二维码登录 -->
+        <!-- QR Code登入 -->
         <QrCodeForm class="w-full" />
-        <!-- 注册 -->
+        <!-- 註冊 -->
         <RegisterForm class="w-full" />
-        <!-- 三方登录 -->
+        <!-- 三方登入 -->
         <SSOLoginVue class="w-full" />
-        <!-- 忘记密码 -->
+        <!-- 忘記密碼 -->
         <ForgetPasswordForm class="w-full" />
       </div>
     </section>
@@ -100,8 +100,8 @@ import { LoginStateEnum, useLoginState } from './components/useLogin'
 
 defineOptions({ name: 'Login' })
 
-// 登录状态为模块级共享：每次进入登录页先回到账号登录，避免登出后仍停留在上次的注册、找回密码等表单。
-// SSO 授权页由 SSOLogin 子组件在其后切换为 SSO 状态
+// 登入狀態為模組級共享：每次進入登入頁先回到帳號登入，避免登出後仍停留在上次的註冊、找回密碼等表單。
+// SSO 授權頁由 SSOLogin 子元件在其後切換為 SSO 狀態
 useLoginState().setLoginState(LoginStateEnum.LOGIN)
 
 const { t } = useI18n()
@@ -129,14 +129,14 @@ $prefix-cls: #{$namespace}-login;
   width: 100%;
   height: 100%;
 
-  // 页面自身纵向滚动：长表单（注册、找回密码等）在桌面、窄高窗口与手机上都能完整显示
+  // 頁面自身縱向滾動：長表單（註冊、找回密碼等）在桌面、窄高視窗與手機上都能完整顯示
   overflow: hidden auto;
   color: var(--login-ink);
   background: var(--login-panel);
   isolation: isolate;
   grid-template-columns: minmax(0, 56%) minmax(420px, 44%);
 
-  // 左侧深色斜切面板与网格纹理固定在视口，表单区滚动时背景不移位
+  // 左側深色斜切面板與網格紋理固定在視口，表單區滾動時背景不移位
   &::before {
     position: fixed;
     z-index: -3;
@@ -461,7 +461,7 @@ $prefix-cls: #{$namespace}-login;
   }
 }
 
-// 信号卡片只保留抽象线条，不展示任何文字指标
+// 訊號卡片只保留抽象線條，不展示任何文字指標
 .scene-window--signal {
   right: 0;
   bottom: 4%;
@@ -559,7 +559,7 @@ $prefix-cls: #{$namespace}-login;
   }
 }
 
-// 表单区随内容增高，由页面滚动承载，不固定卡片高度
+// 表單區隨內容增高，由頁面滾動承載，不固定卡片高度
 .form-stage {
   position: relative;
   display: grid;
@@ -608,8 +608,8 @@ $prefix-cls: #{$namespace}-login;
   }
 }
 
-// 六类表单的控件外观：只在外壳内调整输入框、按钮、复选框外观与 46px 高度，
-// 表单组件、校验与认证逻辑不变；禁用、校验失败状态与带后缀按钮的输入组圆角沿用 Element Plus
+// 六類表單的控制元件外觀：只在外殼內調整輸入框、按鈕、核取方塊外觀與 46px 高度，
+// 表單元件、驗證與認證邏輯不變；禁用、驗證失敗狀態與帶字尾按鈕的輸入組圓角沿用 Element Plus
 .form-card {
   :deep(.el-input__wrapper) {
     min-height: 46px;
@@ -741,7 +741,7 @@ $prefix-cls: #{$namespace}-login;
   }
 }
 
-// 窄高窗口：装饰场景让位，欢迎语仍可见
+// 窄高視窗：裝飾場景讓位，歡迎語仍可見
 @media (height <= 720px) and (width > 860px) {
   .workspace-scene {
     display: none;
@@ -887,7 +887,7 @@ $prefix-cls: #{$namespace}-login;
 </style>
 
 <style lang="scss">
-// 暗色下表单内分隔线文字与卡片的底色跟随登录卡片色
+// 暗色下表單內分隔線文字與卡片的底色跟隨登入卡片色
 .dark .login-form {
   .el-divider__text {
     background-color: var(--login-card, var(--login-bg-color));

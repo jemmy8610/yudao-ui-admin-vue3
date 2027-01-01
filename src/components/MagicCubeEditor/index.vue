@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <table class="cube-table">
-      <!-- 底层：魔方矩阵 -->
+      <!-- 底層：魔方矩陣 -->
       <tbody>
         <tr v-for="(rowCubes, row) in cubes" :key="row">
           <td
@@ -19,7 +19,7 @@
           </td>
         </tr>
       </tbody>
-      <!-- 顶层：热区 -->
+      <!-- 頂層：熱區 -->
       <div
         v-for="(hotArea, index) in hotAreas"
         :key="index"
@@ -33,7 +33,7 @@
         @click="handleHotAreaSelected(hotArea, index)"
         @mouseover="exitHotAreaSelectMode"
       >
-        <!-- 右上角热区删除按钮 -->
+        <!-- 右上角熱區刪除按鈕 -->
         <div
           v-if="selectedHotAreaIndex === index && hotArea.width && hotArea.height"
           class="btn-delete"
@@ -50,38 +50,38 @@
 import type { PropType } from 'vue'
 import { Point, Rect, isContains, isOverlap, createRect } from './util'
 
-// 魔方编辑器
-// 有两部分组成：
-// 1. 魔方矩阵：位于底层，由方块组件的二维表格，用于创建热区
+// 魔方編輯器
+// 有兩部分組成：
+// 1. 魔方矩陣：位於底層，由方塊元件的二維表格，用於建立熱區
 //    操作方法：
-//    1.1 点击其中一个方块就会进入热区选择模式
-//    1.2 再次点击另外一个方块时，结束热区选择模式
-//    1.3 在两个方块中间的区域创建热区
-//    如果两次点击的都是同一方块，就只创建一个格子的热区
-// 2. 热区：位于顶层，采用绝对定位，覆盖在魔方矩阵上面。
+//    1.1 點選其中一個方塊就會進入熱區選擇模式
+//    1.2 再次點選另外一個方塊時，結束熱區選擇模式
+//    1.3 在兩個方塊中間的區域建立熱區
+//    如果兩次點選的都是同一方塊，就只建立一個格子的熱區
+// 2. 熱區：位於頂層，採用絕對定位，覆蓋在魔方矩陣上面。
 defineOptions({ name: 'MagicCubeEditor' })
 
 /**
- * 方块
- * @property active 是否激活
+ * 方塊
+ * @property active 是否啟用
  */
 type Cube = Point & { active: boolean }
 
-// 定义属性
+// 定義屬性
 const props = defineProps({
-  // 热区列表
+  // 熱區列表
   modelValue: { type: Array as PropType<any[]>, required: true },
-  // 行数，默认 4 行
+  // 行數，預設 4 行
   rows: { type: Number, default: 4 },
-  // 列数，默认 4 列
+  // 列數，預設 4 列
   cols: { type: Number, default: 4 },
-  // 方块大小，单位px，默认75px
+  // 方塊大小，單位px，預設75px
   cubeSize: { type: Number, default: 75 }
 })
 
-// 魔方矩阵：所有的方块
+// 魔方矩陣：所有的方塊
 const cubes = ref<Cube[][]>([])
-// 监听行数、列数变化
+// 監聽行數、列數變化
 watch(
   () => [props.rows, props.cols],
   () => {
@@ -100,94 +100,94 @@ watch(
   { immediate: true }
 )
 
-// 热区列表
+// 熱區列表
 const hotAreas = ref<Rect[]>([])
-// 初始化热区
+// 初始化熱區
 watch(
   () => props.modelValue,
   () => (hotAreas.value = props.modelValue || []),
   { immediate: true }
 )
 
-// 热区起始方块
+// 熱區起始方塊
 const hotAreaBeginCube = ref<Cube>()
-// 是否开启了热区选择模式
+// 是否開啟了熱區選擇模式
 const isHotAreaSelectMode = () => !!hotAreaBeginCube.value
 /**
- * 处理鼠标点击方块
+ * 處理滑鼠點選方塊
  *
- * @param currentRow 当前行号
- * @param currentCol 当前列号
+ * @param currentRow 目前行號
+ * @param currentCol 目前列號
  */
 const handleCubeClick = (currentRow: number, currentCol: number) => {
   const currentCube = cubes.value[currentRow][currentCol]
-  // 情况1：进入热区选择模式
+  // 情況1：進入熱區選擇模式
   if (!isHotAreaSelectMode()) {
     hotAreaBeginCube.value = currentCube
     hotAreaBeginCube.value.active = true
     return
   }
 
-  // 情况2：结束热区选择模式
+  // 情況2：結束熱區選擇模式
   hotAreas.value.push(createRect(hotAreaBeginCube.value!, currentCube))
-  // 结束热区选择模式
+  // 結束熱區選擇模式
   exitHotAreaSelectMode()
-  // 创建后就选中热区
+  // 建立後就選中熱區
   let hotAreaIndex = hotAreas.value.length - 1
   handleHotAreaSelected(hotAreas.value[hotAreaIndex], hotAreaIndex)
-  // 发送热区变动通知
+  // 傳送熱區變動通知
   emitUpdateModelValue()
 }
 /**
- * 处理鼠标经过方块
+ * 處理滑鼠經過方塊
  *
- * @param currentRow 当前行号
- * @param currentCol 当前列号
+ * @param currentRow 目前行號
+ * @param currentCol 目前列號
  */
 const handleCellHover = (currentRow: number, currentCol: number) => {
-  // 当前没有进入热区选择模式
+  // 目前沒有進入熱區選擇模式
   if (!isHotAreaSelectMode()) return
 
-  // 当前已选的区域
+  // 目前已選的區域
   const currentSelectedArea = createRect(
     hotAreaBeginCube.value!,
     cubes.value[currentRow][currentCol]
   )
-  // 热区不允许重叠
+  // 熱區不允許重疊
   for (const hotArea of hotAreas.value) {
-    // 检查是否重叠
+    // 檢查是否重疊
     if (isOverlap(hotArea, currentSelectedArea)) {
-      // 结束热区选择模式
+      // 結束熱區選擇模式
       exitHotAreaSelectMode()
 
       return
     }
   }
 
-  // 激活选中区域内部的方块
+  // 啟用選中區域內部的方塊
   eachCube((_, __, cube) => {
     cube.active = isContains(currentSelectedArea, cube)
   })
 }
 /**
- * 处理热区删除
+ * 處理熱區刪除
  *
- * @param index 热区索引
+ * @param index 熱區索引
  */
 const handleDeleteHotArea = (index: number) => {
   hotAreas.value.splice(index, 1)
-  // 结束热区选择模式
+  // 結束熱區選擇模式
   exitHotAreaSelectMode()
-  // 发送热区变动通知
+  // 傳送熱區變動通知
   emitUpdateModelValue()
 }
 
-// 发送模型更新
+// 傳送模型更新
 const emit = defineEmits(['update:modelValue', 'hotAreaSelected'])
-// 发送热区变动通知
+// 傳送熱區變動通知
 const emitUpdateModelValue = () => emit('update:modelValue', hotAreas)
 
-// 热区选中
+// 熱區選中
 const selectedHotAreaIndex = ref(0)
 const handleHotAreaSelected = (hotArea: Rect, index: number) => {
   selectedHotAreaIndex.value = index
@@ -195,23 +195,23 @@ const handleHotAreaSelected = (hotArea: Rect, index: number) => {
 }
 
 /**
- * 结束热区选择模式
+ * 結束熱區選擇模式
  */
 function exitHotAreaSelectMode() {
-  // 移除方块激活标记
+  // 移除方塊啟用標記
   eachCube((_, __, cube) => {
     if (cube.active) {
       cube.active = false
     }
   })
 
-  // 清除起点
+  // 清除起點
   hotAreaBeginCube.value = undefined
 }
 
 /**
- * 迭代魔方矩阵
- * @param callback 回调
+ * 迭代魔方矩陣
+ * @param callback 回撥
  */
 const eachCube = (callback: (x: number, y: number, cube: Cube) => void) => {
   for (let x = 0; x < cubes.value.length; x++) {

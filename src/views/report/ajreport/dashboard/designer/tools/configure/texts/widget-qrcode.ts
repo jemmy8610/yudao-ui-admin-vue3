@@ -1,24 +1,24 @@
 /*
- * 二维码：把一段文本或链接画成二维码，可设前景色、底色、留白、容错级别。
- * 静态数据为一段文本；动态数据沿用文本组件的取数约定（chartType widget-text、字段用途 TEXT_PROPERTIES），取第一行
+ * 二維碼：把一段文字或連結畫成二維碼，可設前景色、底色、留白、容錯級別。
+ * 靜態資料為一段文字；動態資料沿用文字元件的取數約定（chartType widget-text、欄位用途 TEXT_PROPERTIES），取第一行
  */
 import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tools/types'
 export const widgetQrcode = {
   code: 'widget-qrcode',
   type: 'text',
-  tabName: '文本栏',
-  label: '二维码',
+  tabName: '文字欄',
+  label: '二維碼',
   icon: 'iconshouji',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '二维码'
+        value: '二維碼'
       },
       {
         type: 'vue-color',
@@ -30,7 +30,7 @@ export const widgetQrcode = {
       },
       {
         type: 'vue-color',
-        label: '二维码底色',
+        label: '二維碼底色',
         name: 'qrBackground',
         required: false,
         placeholder: '',
@@ -41,39 +41,39 @@ export const widgetQrcode = {
         label: '留白',
         name: 'margin',
         required: false,
-        placeholder: '四周空白的格数',
+        placeholder: '四周空白的格數',
         options: { min: 0, max: 10 },
         value: 1
       },
       {
         type: 'el-select',
-        label: '容错级别',
+        label: '容錯級別',
         name: 'errorLevel',
         required: false,
         placeholder: '',
         selectOptions: [
-          { code: 'auto', name: '自动' },
+          { code: 'auto', name: '自動' },
           { code: 'L', name: '低（7%）' },
           { code: 'M', name: '中（15%）' },
-          { code: 'Q', name: '较高（25%）' },
+          { code: 'Q', name: '較高（25%）' },
           { code: 'H', name: '高（30%）' }
         ],
         value: 'auto'
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'background',
         required: false,
         placeholder: '',
         value: 'rgba(0,0,0,0)'
       }
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -81,18 +81,18 @@ export const widgetQrcode = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -100,10 +100,10 @@ export const widgetQrcode = {
       },
       {
         type: 'el-input-textarea',
-        label: '二维码内容',
+        label: '二維碼內容',
         name: 'staticData',
         required: false,
-        placeholder: '文本或链接',
+        placeholder: '文字或連結',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
         value: 'https://example.com'
@@ -121,11 +121,11 @@ export const widgetQrcode = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -133,7 +133,7 @@ export const widgetQrcode = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -141,10 +141,10 @@ export const widgetQrcode = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 200
       },
       {
@@ -152,7 +152,7 @@ export const widgetQrcode = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 200
       }
     ]

@@ -46,15 +46,15 @@ import { useUserStore } from '@/store/modules/user'
 defineOptions({ name: 'BasicInfo' })
 
 const { t } = useI18n()
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 const userStore = useUserStore()
 
-// 定义事件
+// 定義事件
 const emit = defineEmits<{
   (e: 'success'): void
 }>()
 
-// 表单校验（提示文案在校验时按当前语言取值，不刷新切换语言后同样生效）
+// 表單驗證（提示文案在驗證時按目前語言取值，不重新整理切換語言後同樣生效）
 const rules = reactive<FormRules>({
   nickname: [{ required: true, message: () => t('profile.rules.nickname'), trigger: 'blur' }],
   email: [
@@ -74,16 +74,16 @@ const rules = reactive<FormRules>({
     }
   ]
 })
-// 表单数据：除可编辑字段外，保留接口返回的其它字段（如 avatar），提交时一并传回
+// 表單資料：除可編輯欄位外，保留介面返回的其它欄位（如 avatar），提交時一併傳回
 const formData = ref<Recordable>({
   nickname: '',
   mobile: '',
   email: '',
   sex: 0
 })
-const formRef = ref<FormInstance>() // 表单 Ref
+const formRef = ref<FormInstance>() // 表單 Ref
 
-// 监听 userStore 中头像的变化，同步更新表单数据
+// 監聽 userStore 中頭像的變化，同步更新表單資料
 watch(
   () => userStore.getUser.avatar,
   (newAvatar) => {
@@ -103,7 +103,7 @@ const submit = () => {
       message.success(t('common.updateSuccess'))
       const profile = await init()
       await userStore.setUserNicknameAction(profile.nickname)
-      // 发送成功事件
+      // 傳送成功事件
       emit('success')
     }
   })
@@ -111,7 +111,7 @@ const submit = () => {
 
 const init = async () => {
   const res = await getUserProfile()
-  // 合并接口返回的全部字段（隔离接口对象，避免编辑时改动原数据）
+  // 合併介面返回的全部欄位（隔離介面物件，避免編輯時改動原資料）
   Object.assign(formData.value, cloneDeep(res))
   return res
 }

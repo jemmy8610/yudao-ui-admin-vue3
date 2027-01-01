@@ -23,7 +23,7 @@ const prefixCls = getPrefixCls('user-info')
 const avatar = computed(() => userStore.user.avatar || avatarImg)
 const userName = computed(() => userStore.user.nickname ?? 'Admin')
 
-// 锁定屏幕
+// 鎖定螢幕
 const lockStore = useLockStore()
 const getIsLock = computed(() => lockStore.getLockInfo?.isLock ?? false)
 const dialogVisible = ref<boolean>(false)
@@ -41,7 +41,7 @@ const loginOut = async () => {
   } catch {
     return
   }
-  // 登出接口失败时本地登录态（含标签页）已清理，同样回到登录页
+  // 登出介面失敗時本地登入態（含頁籤）已清理，同樣回到登入頁
   await userStore.loginOut().catch(() => {})
   replace('/login?redirect=/index')
 }
@@ -62,7 +62,7 @@ const toDocument = () => {
       </span>
     </div>
     <template #dropdown>
-      <!-- 点击整项（含图标、空白）及键盘 Enter 均触发，与退出项一致 -->
+      <!-- 點選整項（含圖示、空白）及鍵盤 Enter 均觸發，與退出項一致 -->
       <ElDropdownMenu>
         <ElDropdownItem @click="toProfile">
           <Icon icon="ep:tools" />

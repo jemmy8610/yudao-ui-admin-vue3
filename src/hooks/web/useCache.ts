@@ -1,5 +1,5 @@
 /**
- * 配置浏览器本地存储的方式，可直接存储对象数组。
+ * 配置瀏覽器本地儲存的方式，可直接儲存物件陣列。
  */
 
 import WebStorageCache from 'web-storage-cache'
@@ -7,23 +7,23 @@ import WebStorageCache from 'web-storage-cache'
 type CacheType = 'localStorage' | 'sessionStorage'
 
 export const CACHE_KEY = {
-  // 用户相关
+  // 使用者相關
   ROLE_ROUTERS: 'roleRouters',
   USER: 'user',
   VisitTenantId: 'visitTenantId',
-  // 系统设置
+  // 系統設定
   IS_DARK: 'isDark',
   LANG: 'lang',
   THEME: 'theme',
-  // 主题中用户显式自定义过的部分（primary / menu / header），与 THEME 一起写入
+  // 主題中使用者顯式自定義過的部分（primary / menu / header），與 THEME 一起寫入
   THEME_CUSTOM_PARTS: 'themeCustomParts',
   LAYOUT: 'layout',
   CURRENT_SIZE: 'currentSize',
   FIXED_MENU: 'fixedMenu',
-  // 侧栏折叠状态（仅桌面端写入）
+  // 側欄摺疊狀態（僅桌面端寫入）
   COLLAPSE: 'collapse',
   DICT_CACHE: 'dictCache',
-  // 登录表单
+  // 登入表單
   LoginForm: 'loginForm',
   TenantId: 'tenantId'
 }
@@ -43,5 +43,5 @@ export const deleteUserCache = () => {
   wsCache.delete(CACHE_KEY.USER)
   wsCache.delete(CACHE_KEY.ROLE_ROUTERS)
   wsCache.delete(CACHE_KEY.VisitTenantId)
-  // 注意，不要清理 LoginForm 登录表单
+  // 注意，不要清理 LoginForm 登入表單
 }
