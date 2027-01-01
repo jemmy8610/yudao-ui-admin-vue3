@@ -31,42 +31,42 @@ export default defineComponent({
   props: {
     pageSize: { type: Number, default: 10 },
     currentPage: { type: Number, default: 1 },
-    // 是否多选（芋道原有能力，源列中已有 selection 列时不重复生成）
+    // 是否多選（芋道原有能力，源列中已有 selection 列時不重複生成）
     selection: { type: Boolean, default: false },
-    // 是否展开行（芋道原有能力，使用 expand 插槽；源列中已有 expand 列时不重复生成）
+    // 是否展開行（芋道原有能力，使用 expand 插槽；源列中已有 expand 列時不重複生成）
     expand: { type: Boolean, default: false },
-    // 是否展示表格的工具栏
+    // 是否展示表格的工具列
     showAction: { type: Boolean, default: false },
-    // 是否所有的超出隐藏，优先级低于schema中的showOverflowTooltip,
+    // 是否所有的超出隱藏，優先順序低於schema中的showOverflowTooltip,
     showOverflowTooltip: { type: Boolean, default: true },
-    // 表头
+    // 表頭
     columns: {
       type: Array as PropType<TableColumn[]>,
       default: () => []
     },
-    // 列设置“还原”使用的默认列；未传时使用源列定义
+    // 列設定“還原”使用的預設列；未傳時使用源列定義
     defaultColumns: {
       type: Array as PropType<TableColumn[]>,
       default: undefined
     },
-    // 是否展示分页
+    // 是否展示分頁
     pagination: {
       type: Object as PropType<Pagination>,
       default: (): Pagination | undefined => undefined
     },
-    // 仅对 type=selection 的列有效，类型为 Boolean，为 true 则会在数据更新之后保留之前选中的数据（需指定 row-key）
+    // 僅對 type=selection 的列有效，型別為 Boolean，為 true 則會在資料更新之後保留之前選中的資料（需指定 row-key）
     reserveSelection: { type: Boolean, default: false },
-    // 加载状态
+    // 載入狀態
     loading: { type: Boolean, default: false },
-    // 是否叠加索引
+    // 是否疊加索引
     reserveIndex: { type: Boolean, default: false },
-    // 对齐方式（芋道默认 center）
+    // 對齊方式（芋道預設 center）
     align: {
       type: String,
       default: 'center',
       validator: (v: string) => ['left', 'center', 'right'].includes(v)
     },
-    // 表头对齐方式（芋道默认 center）
+    // 表頭對齊方式（芋道預設 center）
     headerAlign: {
       type: String,
       default: 'center',
@@ -76,12 +76,12 @@ export default defineComponent({
       type: Array as PropType<Recordable[]>,
       default: () => []
     },
-    // 图片自动预览字段数组
+    // 圖片自動預覽欄位陣列
     imagePreview: {
       type: Array as PropType<string[]>,
       default: () => []
     },
-    // 视频自动预览字段数组
+    // 影片自動預覽欄位陣列
     videoPreview: {
       type: Array as PropType<string[]>,
       default: () => []
@@ -98,7 +98,7 @@ export default defineComponent({
     showHeader: { type: Boolean, default: true },
     highlightCurrentRow: { type: Boolean, default: false },
     currentRowKey: { type: [Number, String] },
-    // row-class-name, 类型为 (row: Recordable, rowIndex: number) => string | string
+    // row-class-name, 型別為 (row: Recordable, rowIndex: number) => string | string
     rowClassName: {
       type: [Function, String] as PropType<(row: Recordable, rowIndex: number) => string | string>,
       default: ''
@@ -143,12 +143,12 @@ export default defineComponent({
       >,
       default: undefined
     },
-    // 与 ElTable 一致，支持字符串和函数（函数返回 string / number）
+    // 與 ElTable 一致，支援字串和函式（函式返回 string / number）
     rowKey: {
       type: [String, Function] as PropType<string | ((row: Recordable) => string | number)>,
       default: 'id'
     },
-    // 未传时交给 ElementPlus 的国际化默认文案
+    // 未傳時交給 ElementPlus 的國際化預設文案
     emptyText: { type: String },
     defaultExpandAll: { type: Boolean, default: false },
     expandRowKeys: {
@@ -187,7 +187,7 @@ export default defineComponent({
       })
     },
     showSummary: { type: Boolean, default: false },
-    // 未传时交给 ElementPlus 的国际化默认文案
+    // 未傳時交給 ElementPlus 的國際化預設文案
     sumText: { type: String },
     summaryMethod: {
       type: Function as PropType<(param: { columns: any[]; data: any[] }) => any[]>,
@@ -216,7 +216,7 @@ export default defineComponent({
     },
     scrollbarAlwaysOn: { type: Boolean, default: false },
     flexible: { type: Boolean, default: false },
-    // 自定义内容
+    // 自定義內容
     customContent: { type: Boolean, default: false },
     cardBodyStyle: {
       type: Object as PropType<CSSProperties>,
@@ -239,7 +239,7 @@ export default defineComponent({
   setup(props, { attrs, emit, slots, expose }) {
     const elTableRef = ref<TableInstance>()
 
-    // 注册：第二个参数为实际的 ElTable 实例，与芋道 useTable 的 register 一致
+    // 註冊：第二個引數為實際的 ElTable 例項，與芋道 useTable 的 register 一致
     onMounted(() => {
       const tableRef = unref(elTableRef)
       emit('register', tableRef?.$parent, elTableRef.value)
@@ -249,7 +249,7 @@ export default defineComponent({
 
     const currentPageRef = ref(props.currentPage)
 
-    // useTable传入的props
+    // useTable傳入的props
     const outsideProps = ref<TableProps>({})
 
     const mergeProps = ref<TableProps>({})
@@ -271,7 +271,7 @@ export default defineComponent({
         for (const item of columnProps) {
           if (v.field === item.field) {
             set(v, item.path, item.value)
-            // 偏好只属于顶层列：递归子列时不同步，避免同 key 的子列误改顶层列偏好
+            // 偏好只屬於頂層列：遞迴子列時不同步，避免同 key 的子列誤改頂層列偏好
             if (!columnsChildren) syncColumnPreference(v, item)
           } else if (v.children?.length) {
             setColumn(columnProps, v.children)
@@ -305,15 +305,15 @@ export default defineComponent({
       setProps({ size })
     }
 
-    // 列设置中用户确认的偏好（按顺序），只叠加在渲染列上，不写回源列
+    // 列設定中使用者確認的偏好（按順序），只疊加在渲染列上，不寫回源列
     const columnPreferences = ref<ColumnPreference[]>([])
 
     const confirmSetColumn = (preferences: ColumnPreference[]) => {
       columnPreferences.value = preferences
     }
 
-    // setColumn 显式修改 hidden / fixed 时，同步该列已有的偏好，避免被偏好值压住；
-    // 没有偏好时不创建，其他属性、其他列的偏好和排序都保持不变
+    // setColumn 顯式修改 hidden / fixed 時，同步該列已有的偏好，避免被偏好值壓住；
+    // 沒有偏好時不建立，其他屬性、其他列的偏好和排序都保持不變
     const syncColumnPreference = (column: TableColumn, item: TableSetProps) => {
       if (item.path !== 'hidden' && item.path !== 'fixed') return
       const key = getColumnKey(column)
@@ -327,24 +327,24 @@ export default defineComponent({
       })
     }
 
-    // 源列：setColumn / addColumn / delColumn 修改的就是这份列（既有可变 API）
+    // 源列：setColumn / addColumn / delColumn 修改的就是這份列（既有可變 API）
     const sourceColumns = computed<TableColumn[]>(() => unref(getProps).columns || [])
 
-    // 列设置“还原”的默认值：优先 defaultColumns，否则使用源列定义（不是叠加偏好后的渲染列）
+    // 列設定“還原”的預設值：優先 defaultColumns，否則使用源列定義（不是疊加偏好後的渲染列）
     const restoreColumns = computed<TableColumn[]>(() => {
       const { defaultColumns } = unref(getProps)
       return defaultColumns?.length ? defaultColumns : unref(sourceColumns)
     })
 
-    // selection / expand 等特殊列不参与列设置
+    // selection / expand 等特殊列不參與列設定
     const isSettingColumn = (column: TableColumn) =>
       !(column.type && DEFAULT_FILTER_COLUMN.includes(column.type))
 
-    // 渲染列 = 源列 + 用户偏好：
-    // 1. 未设置偏好时完全按源顺序
-    // 2. 有偏好的普通列按偏好顺序排列，并套用 hidden / fixed（浅拷贝，不修改源列）
-    // 3. 特殊列和尚未设置偏好的新列，按源列中的下标插回，例如 addColumn(column, 0) 仍在最前
-    // 4. 已删除列的偏好直接忽略
+    // 渲染列 = 源列 + 使用者偏好：
+    // 1. 未設定偏好時完全按源順序
+    // 2. 有偏好的普通列按偏好順序排列，並套用 hidden / fixed（淺複製，不修改源列）
+    // 3. 特殊列和尚未設定偏好的新列，按源列中的下標插回，例如 addColumn(column, 0) 仍在最前
+    // 4. 已刪除列的偏好直接忽略
     const renderedColumns = computed<TableColumn[]>(() => {
       const columns = unref(sourceColumns)
       const preferences = unref(columnPreferences)
@@ -380,10 +380,10 @@ export default defineComponent({
       return result
     })
 
-    // 多选：内部先更新 selections，再执行 setProps 配置的回调，最后向模板监听 emit 一次
+    // 多選：內部先更新 selections，再執行 setProps 配置的回撥，最後向範本監聽 emit 一次
     const selections = ref<Recordable[]>([])
 
-    // 支持单个函数或函数数组
+    // 支援單個函式或函式陣列
     const callHandlers = (handler: unknown, ...args: unknown[]) => {
       const list = Array.isArray(handler) ? handler : [handler]
       list.forEach((fn) => {
@@ -411,9 +411,9 @@ export default defineComponent({
     })
 
     const pagination = computed(() => {
-      // 默认分页外观：无背景、含 40 条/页，桌面总数在右侧；
-      // 窗口小于 992 时仍收窄页码数并保留总数在前的布局，避免当前页被挤出右浮动容器左侧
-      // 调用方传入的 pagination 优先
+      // 預設分頁外觀：無背景、含 40 條/頁，桌面總數在右側；
+      // 視窗小於 992 時仍收窄頁碼數並保留總數在前的佈局，避免目前頁被擠出右浮動容器左側
+      // 呼叫方傳入的 pagination 優先
       const isSmallScreen = document.body.clientWidth < 992
       return Object.assign(
         {
@@ -460,7 +460,7 @@ export default defineComponent({
       }
     )
 
-    // 组件自用、不能透传给 ElTable 的属性
+    // 元件自用、不能透傳給 ElTable 的屬性
     const OMIT_BIND_KEYS = [
       'columns',
       'data',
@@ -483,28 +483,28 @@ export default defineComponent({
       'cardBodyClass',
       'cardWrapStyle',
       'cardWrapClass',
-      // 由内部 selectionChange 统一调用，不能透传给 ElTable，否则会被内部监听覆盖或重复触发
+      // 由內部 selectionChange 統一呼叫，不能透傳給 ElTable，否則會被內部監聽覆蓋或重複觸發
       'onSelectionChange',
       'onSelection-change'
     ]
 
-    // attrs 不是响应式对象，因此在 render 中调用；setProps 合并的属性同样生效
+    // attrs 不是響應式物件，因此在 render 中呼叫；setProps 合併的屬性同樣生效
     const getBindValue = () => {
       const bindValue: Recordable = { ...attrs, ...unref(getProps) }
       OMIT_BIND_KEYS.forEach((key) => delete bindValue[key])
       return bindValue
     }
 
-    // 字段是否配置了图片 / 视频预览
+    // 欄位是否配置了圖片 / 影片預覽
     const isPreviewField = (field: string) => {
       const { imagePreview = [], videoPreview = [] } = unref(getProps)
       return imagePreview.includes(field) || videoPreview.includes(field)
     }
 
-    // 普通列（含嵌套子列）的插槽。判断插槽 / 函数是否存在，不用结果做 || 回退，formatter 返回 0、false、'' 也原样显示：
-    // 内容：column.slots.default > 旧 slots[field] > formatter > dictType 字典标签 > 图片/视频预览 > get(row, field)
-    // dictType：交给现有 DictTag 渲染，0 / false / 数组 / 逗号分隔字符串均可；null / undefined / '' 不渲染标签
-    // 表头：column.slots.header > 旧 slots[`${field}-header`]，都没有时由 ElTableColumn 显示 label
+    // 普通列（含巢狀子列）的插槽。判斷插槽 / 函式是否存在，不用結果做 || 回退，formatter 返回 0、false、'' 也原樣顯示：
+    // 內容：column.slots.default > 舊 slots[field] > formatter > dictType 字典標籤 > 圖片/影片預覽 > get(row, field)
+    // dictType：交給現有 DictTag 渲染，0 / false / 陣列 / 逗號分隔字串均可；null / undefined / '' 不渲染標籤
+    // 表頭：column.slots.header > 舊 slots[`${field}-header`]，都沒有時由 ElTableColumn 顯示 label
     const getColumnSlots = (v: TableColumn) => {
       const children = v.children
       const columnSlots: Recordable = {
@@ -535,7 +535,7 @@ export default defineComponent({
       return columnSlots
     }
 
-    // 普通列：children / slots / dictType / dictClass 不作为 ElTableColumn 属性透传
+    // 普通列：children / slots / dictType / dictClass 不作為 ElTableColumn 屬性透傳
     const renderNormalColumn = (v: TableColumn) => {
       const { align, headerAlign, showOverflowTooltip } = unref(getProps)
       const columnProps: Recordable = { ...v }
@@ -560,7 +560,7 @@ export default defineComponent({
     const renderTreeTableColumn = (columnsChildren: TableColumn[]): (VNode | null)[] =>
       columnsChildren.map((v) => (!v || v.hidden ? null : renderNormalColumn(v)))
 
-    // 视频播放器在点击预览时才动态加载，不增加普通表格的初始负担
+    // 影片播放器在點選預覽時才動態載入，不增加普通表格的初始負擔
     const openVideoViewer = async (url: string) => {
       const { createVideoViewer } = await import('@/components/VideoPlayer')
       createVideoViewer({ url })
@@ -583,7 +583,7 @@ export default defineComponent({
             <ElButton type="primary" onClick={() => openVideoViewer(url)}>
               {{
                 icon: () => <Icon icon="ep:video-play" />,
-                default: () => '预览'
+                default: () => '預覽'
               }}
             </ElButton>
           ) : null}
@@ -591,7 +591,7 @@ export default defineComponent({
       )
     }
 
-    // 多选列：布尔 selection 属性和源列中的 type=selection 共用
+    // 多選列：布林 selection 屬性和源列中的 type=selection 共用
     const renderSelectionColumn = (v: TableColumn = { field: '', type: 'selection' }) => {
       const { reserveSelection, align, headerAlign } = unref(getProps)
       return (
@@ -608,7 +608,7 @@ export default defineComponent({
       )
     }
 
-    // 展开列：内容优先 column.slots.default，其次芋道原有的 expand 插槽
+    // 展開列：內容優先 column.slots.default，其次芋道原有的 expand 插槽
     const renderExpandColumn = (v: TableColumn = { field: '', type: 'expand' }) => {
       const { align, headerAlign } = unref(getProps)
       return (
@@ -628,7 +628,7 @@ export default defineComponent({
       )
     }
 
-    // 序号列：index 为 0 也视为显式配置
+    // 序號列：index 為 0 也視為顯式配置
     const renderIndexColumn = (v: TableColumn) => {
       const { reserveIndex, pageSize, currentPage, align, headerAlign } = unref(getProps)
       return (
@@ -653,7 +653,7 @@ export default defineComponent({
       const { selection, expand } = unref(getProps)
       const columns = columnsChildren || unref(renderedColumns)
 
-      // 布尔 selection / expand 只在源列中没有同类型列时生成，避免重复
+      // 布林 selection / expand 只在源列中沒有同型別列時生成，避免重複
       const prefix: VNode[] = []
       if (!columnsChildren) {
         if (expand && !columns.some((v) => v?.type === 'expand')) {
@@ -675,7 +675,7 @@ export default defineComponent({
     }
 
     return () => {
-      // 只按插槽是否存在决定是否创建，避免为了判断而提前调用插槽
+      // 只按插槽是否存在決定是否建立，避免為了判斷而提前呼叫插槽
       const tableSlots: Recordable = {}
       if (slots.empty) {
         tableSlots['empty'] = (...args: any[]) => getSlot(slots, 'empty', args[0])
@@ -719,7 +719,7 @@ export default defineComponent({
                 })
               ) : (
                 <div class="flex flex-1 justify-center">
-                  <ElEmpty description="暂无数据" />
+                  <ElEmpty description="暫無資料" />
                 </div>
               )}
             </div>
@@ -748,7 +748,7 @@ export default defineComponent({
             </>
           )}
           {unref(getProps).pagination ? (
-            // update by 芋艿：保持和 Pagination 组件一致
+            // update by 芋艿：保持和 Pagination 元件一致
             <ElPagination
               v-model:pageSize={pageSizeRef.value}
               v-model:currentPage={currentPageRef.value}

@@ -179,31 +179,31 @@ const data = reactive({
   week: [
     {
       value: '1',
-      label: '周日'
+      label: '週日'
     },
     {
       value: '2',
-      label: '周一'
+      label: '週一'
     },
     {
       value: '3',
-      label: '周二'
+      label: '週二'
     },
     {
       value: '4',
-      label: '周三'
+      label: '週三'
     },
     {
       value: '5',
-      label: '周四'
+      label: '週四'
     },
     {
       value: '6',
-      label: '周五'
+      label: '週五'
     },
     {
       value: '7',
-      label: '周六'
+      label: '週六'
     }
   ],
   year: getYear()
@@ -362,9 +362,9 @@ const open = () => {
 const set = () => {
   defaultValue.value = props.modelValue
   let arr = (props.modelValue || '* * * * * ?').split(' ')
-  //简单检查
+  //簡單檢查
   if (arr.length < 6) {
-    ElMessage.warning('cron表达式错误，已转换为默认表达式')
+    ElMessage.warning('cron表示式錯誤，已轉換為預設表示式')
     arr = '* * * * * ?'.split(' ')
   }
 
@@ -398,7 +398,7 @@ const set = () => {
     cronValue.minute.type = '3'
     cronValue.minute.appoint = arr[1].split(',')
   }
-  //小时
+  //小時
   if (arr[2] == '*') {
     cronValue.hour.type = '0'
   } else if (arr[2].includes('-')) {
@@ -512,19 +512,19 @@ const inputChange = () => {
   <el-input v-model="defaultValue" class="input-with-select" v-bind="$attrs" @input="inputChange">
     <template #append>
       <el-select v-model="select" placeholder="生成器" style="width: 115px">
-        <el-option label="每分钟" value="0 * * * * ?" />
-        <el-option label="每小时" value="0 0 * * * ?" />
-        <el-option label="每天零点" value="0 0 0 * * ?" />
-        <el-option label="每月一号零点" value="0 0 0 1 * ?" />
-        <el-option label="每月最后一天零点" value="0 0 0 L * ?" />
-        <el-option label="每周星期日零点" value="0 0 0 ? * 1" />
+        <el-option label="每分鐘" value="0 * * * * ?" />
+        <el-option label="每小時" value="0 0 * * * ?" />
+        <el-option label="每天零點" value="0 0 0 * * ?" />
+        <el-option label="每月一號零點" value="0 0 0 1 * ?" />
+        <el-option label="每月最後一天零點" value="0 0 0 L * ?" />
+        <el-option label="每週星期日零點" value="0 0 0 ? * 1" />
         <el-option
           v-for="(item, index) in shortcuts"
           :key="index"
           :label="item.text"
           :value="item.value"
         />
-        <el-option label="自定义" value="custom" />
+        <el-option label="自定義" value="custom" />
       </el-select>
     </template>
   </el-input>
@@ -534,7 +534,7 @@ const inputChange = () => {
     :width="580"
     append-to-body
     destroy-on-close
-    title="cron规则生成器"
+    title="cron規則生成器"
   >
     <div class="sc-cron">
       <el-tabs>
@@ -546,15 +546,15 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.second.type">
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.second.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.second.type == '1'" label="範圍">
               <el-input-number
                 v-model="cronValue.second.range.start"
                 :max="59"
@@ -569,21 +569,21 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.second.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.second.type == '2'" label="間隔">
               <el-input-number
                 v-model="cronValue.second.loop.start"
                 :max="59"
                 :min="0"
                 controls-position="right"
               />
-              秒开始，每
+              秒開始，每
               <el-input-number
                 v-model="cronValue.second.loop.end"
                 :max="59"
                 :min="0"
                 controls-position="right"
               />
-              秒执行一次
+              秒執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.second.type == '3'" label="指定">
               <el-select v-model="cronValue.second.appoint" multiple style="width: 100%">
@@ -600,20 +600,20 @@ const inputChange = () => {
         <el-tab-pane>
           <template #label>
             <div class="sc-cron-num">
-              <h2>分钟</h2>
+              <h2>分鐘</h2>
               <h4>{{ value_minute }}</h4>
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.minute.type">
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.minute.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.minute.type == '1'" label="範圍">
               <el-input-number
                 v-model="cronValue.minute.range.start"
                 :max="59"
@@ -628,21 +628,21 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.minute.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.minute.type == '2'" label="間隔">
               <el-input-number
                 v-model="cronValue.minute.loop.start"
                 :max="59"
                 :min="0"
                 controls-position="right"
               />
-              分钟开始，每
+              分鐘開始，每
               <el-input-number
                 v-model="cronValue.minute.loop.end"
                 :max="59"
                 :min="0"
                 controls-position="right"
               />
-              分钟执行一次
+              分鐘執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.minute.type == '3'" label="指定">
               <el-select v-model="cronValue.minute.appoint" multiple style="width: 100%">
@@ -659,20 +659,20 @@ const inputChange = () => {
         <el-tab-pane>
           <template #label>
             <div class="sc-cron-num">
-              <h2>小时</h2>
+              <h2>小時</h2>
               <h4>{{ value_hour }}</h4>
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.hour.type">
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.hour.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.hour.type == '1'" label="範圍">
               <el-input-number
                 v-model="cronValue.hour.range.start"
                 :max="23"
@@ -687,21 +687,21 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.hour.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.hour.type == '2'" label="間隔">
               <el-input-number
                 v-model="cronValue.hour.loop.start"
                 :max="23"
                 :min="0"
                 controls-position="right"
               />
-              小时开始，每
+              小時開始，每
               <el-input-number
                 v-model="cronValue.hour.loop.end"
                 :max="23"
                 :min="0"
                 controls-position="right"
               />
-              小时执行一次
+              小時執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.hour.type == '3'" label="指定">
               <el-select v-model="cronValue.hour.appoint" multiple style="width: 100%">
@@ -723,17 +723,17 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.day.type">
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
-                <el-radio-button value="4">本月最后一天</el-radio-button>
+                <el-radio-button value="4">本月最後一天</el-radio-button>
                 <el-radio-button value="5">不指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.day.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.day.type == '1'" label="範圍">
               <el-input-number
                 v-model="cronValue.day.range.start"
                 :max="31"
@@ -748,21 +748,21 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.day.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.day.type == '2'" label="間隔">
               <el-input-number
                 v-model="cronValue.day.loop.start"
                 :max="31"
                 :min="1"
                 controls-position="right"
               />
-              号开始，每
+              號開始，每
               <el-input-number
                 v-model="cronValue.day.loop.end"
                 :max="31"
                 :min="1"
                 controls-position="right"
               />
-              天执行一次
+              天執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.day.type == '3'" label="指定">
               <el-select v-model="cronValue.day.appoint" multiple style="width: 100%">
@@ -784,15 +784,15 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.month.type">
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.month.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.month.type == '1'" label="範圍">
               <el-input-number
                 v-model="cronValue.month.range.start"
                 :max="12"
@@ -807,21 +807,21 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.month.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.month.type == '2'" label="間隔">
               <el-input-number
                 v-model="cronValue.month.loop.start"
                 :max="12"
                 :min="1"
                 controls-position="right"
               />
-              月开始，每
+              月開始，每
               <el-input-number
                 v-model="cronValue.month.loop.end"
                 :max="12"
                 :min="1"
                 controls-position="right"
               />
-              月执行一次
+              月執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.month.type == '3'" label="指定">
               <el-select v-model="cronValue.month.appoint" multiple style="width: 100%">
@@ -844,17 +844,17 @@ const inputChange = () => {
           </template>
           <el-form>
             <el-form>
-              <el-form-item label="类型">
+              <el-form-item label="型別">
                 <el-radio-group v-model="cronValue.week.type">
                   <el-radio-button value="0">任意值</el-radio-button>
-                  <el-radio-button value="1">范围</el-radio-button>
-                  <el-radio-button value="2">间隔</el-radio-button>
+                  <el-radio-button value="1">範圍</el-radio-button>
+                  <el-radio-button value="2">間隔</el-radio-button>
                   <el-radio-button value="3">指定</el-radio-button>
-                  <el-radio-button value="4">本月最后一周</el-radio-button>
+                  <el-radio-button value="4">本月最後一週</el-radio-button>
                   <el-radio-button value="5">不指定</el-radio-button>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '1'" label="范围">
+              <el-form-item v-if="cronValue.week.type == '1'" label="範圍">
                 <el-select v-model="cronValue.week.range.start">
                   <el-option
                     v-for="(item, index) in data.week"
@@ -873,7 +873,7 @@ const inputChange = () => {
                   />
                 </el-select>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '2'" label="间隔">
+              <el-form-item v-if="cronValue.week.type == '2'" label="間隔">
                 第
                 <el-input-number
                   v-model="cronValue.week.loop.start"
@@ -890,7 +890,7 @@ const inputChange = () => {
                     :value="item.value"
                   />
                 </el-select>
-                执行一次
+                執行一次
               </el-form-item>
               <el-form-item v-if="cronValue.week.type == '3'" label="指定">
                 <el-select v-model="cronValue.week.appoint" multiple style="width: 100%">
@@ -902,7 +902,7 @@ const inputChange = () => {
                   />
                 </el-select>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '4'" label="最后一周">
+              <el-form-item v-if="cronValue.week.type == '4'" label="最後一週">
                 <el-select v-model="cronValue.week.last">
                   <el-option
                     v-for="(item, index) in data.week"
@@ -923,29 +923,29 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item label="类型">
+            <el-form-item label="型別">
               <el-radio-group v-model="cronValue.year.type">
                 <el-radio-button value="-1">忽略</el-radio-button>
                 <el-radio-button value="0">任意值</el-radio-button>
-                <el-radio-button value="1">范围</el-radio-button>
-                <el-radio-button value="2">间隔</el-radio-button>
+                <el-radio-button value="1">範圍</el-radio-button>
+                <el-radio-button value="2">間隔</el-radio-button>
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.year.type == '1'" label="范围">
+            <el-form-item v-if="cronValue.year.type == '1'" label="範圍">
               <el-input-number v-model="cronValue.year.range.start" controls-position="right" />
               <span style="padding: 0 15px">-</span>
               <el-input-number v-model="cronValue.year.range.end" controls-position="right" />
             </el-form-item>
-            <el-form-item v-if="cronValue.year.type == '2'" label="间隔">
+            <el-form-item v-if="cronValue.year.type == '2'" label="間隔">
               <el-input-number v-model="cronValue.year.loop.start" controls-position="right" />
-              年开始，每
+              年開始，每
               <el-input-number
                 v-model="cronValue.year.loop.end"
                 :min="1"
                 controls-position="right"
               />
-              年执行一次
+              年執行一次
             </el-form-item>
             <el-form-item v-if="cronValue.year.type == '3'" label="指定">
               <el-select v-model="cronValue.year.appoint" multiple style="width: 100%">
@@ -964,7 +964,7 @@ const inputChange = () => {
 
     <template #footer>
       <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submit()">确 认</el-button>
+      <el-button type="primary" @click="submit()">確 認</el-button>
     </template>
   </el-dialog>
 </template>

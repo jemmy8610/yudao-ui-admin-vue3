@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 import { getCurrentInstance } from 'vue'
-// 👇使用 form-create 需额外全局引入 element plus 组件
+// 👇使用 form-create 需額外全域性引入 element plus 元件
 import {
   // ElAutocomplete,
   // ElButton,
@@ -30,7 +30,7 @@ import {
   // ElUpload,
   // ElIcon,
   // ElProgress,
-  // 以上会由 @form-create/element-ui/auto-import 自动引入
+  // 以上會由 @form-create/element-ui/auto-import 自動引入
   ElAlert,
   ElTransfer,
   ElAside,
@@ -62,10 +62,10 @@ import {
 } from 'element-plus'
 import formCreate from '@form-create/element-ui'
 import install from '@form-create/element-ui/auto-import'
-// 设计器提供的签名、表格表单等组件（FcEditor、FcTitle、SignaturePad、TableForm、FcTable），渲染设计器生成的表单需要，无需加载整个设计器
+// 設計器提供的簽名、表格表單等元件（FcEditor、FcTitle、SignaturePad、TableForm、FcTable），渲染設計器生成的表單需要，無需載入整個設計器
 import '@form-create/designer/dist/components.es.js'
 
-//======================= 自定义组件 =======================
+//======================= 自定義元件 =======================
 import { UploadFile, UploadImg, UploadImgs } from '@/components/UploadFile'
 import { useApiSelect } from '@/components/FormCreate'
 import { Editor } from '@/components/Editor'
@@ -127,9 +127,9 @@ const components = [
 
 formCreate.use(install)
 
-const installedApps = new WeakSet<App>() // 已安装 form-create 的应用
+const installedApps = new WeakSet<App>() // 已安裝 form-create 的應用
 
-// 参考 http://www.form-create.com/v3/element-ui/auto-import.html 文档
+// 參考 http://www.form-create.com/v3/element-ui/auto-import.html 文件
 export const setupFormCreate = (app: App) => {
   if (installedApps.has(app)) {
     return
@@ -142,9 +142,9 @@ export const setupFormCreate = (app: App) => {
 }
 
 /**
- * 按需安装 form-create：在使用 <form-create /> 的组件 setup 中同步调用，保证渲染表单前已注册
+ * 按需安裝 form-create：在使用 <form-create /> 的元件 setup 中同步呼叫，保證渲染表單前已註冊
  *
- * 注意：不在 main.ts 启动时安装，避免 form-create 进入登录、普通列表等首屏
+ * 注意：不在 main.ts 啟動時安裝，避免 form-create 進入登入、普通列表等首屏
  */
 export const useFormCreate = () => {
   const instance = getCurrentInstance()

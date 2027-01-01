@@ -15,7 +15,7 @@ export const getPostPage = async (params: PageParam) => {
   return await request.get({ url: '/system/post/page', params })
 }
 
-// 獲取崗位精簡資訊列表
+// 取得崗位精簡資訊列表
 export const getSimplePostList = async (): Promise<PostVO[]> => {
   return await request.get({ url: '/system/post/simple-list' })
 }

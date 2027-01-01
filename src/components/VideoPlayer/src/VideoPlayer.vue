@@ -31,7 +31,7 @@ onMounted(() => {
   intiPlayer()
 })
 
-// setConfig 只更新配置，不会切换实际视频源 / 封面，所以变化时再显式设置 player.src / player.poster
+// setConfig 只更新配置，不會切換實際影片源 / 封面，所以變化時再顯式設定 player.src / player.poster
 watch(
   () => props.url,
   (url) => {
@@ -52,7 +52,7 @@ watch(
   }
 )
 
-// 销毁后清空引用，之后的回调不会再访问已销毁的播放器
+// 銷燬後清空引用，之後的回撥不會再訪問已銷燬的播放器
 onBeforeUnmount(() => {
   unref(playerRef)?.destroy()
   playerRef.value = undefined

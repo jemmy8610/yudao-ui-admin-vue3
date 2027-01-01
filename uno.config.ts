@@ -4,8 +4,8 @@ import transformerVariantGroup from '@unocss/transformer-variant-group'
 export default defineConfig({
   // ...UnoCSS options
   rules: [
-    // 顶栏操作项悬停区域。
-    // 过渡时长用 --transition-time-02（系统“减少动态效果”时为 0s），不加 pt-1px（本地已修正 1px 偏移）
+    // 頂欄操作項懸停區域。
+    // 過渡時長用 --transition-time-02（系統“減少動態效果”時為 0s），不加 pt-1px（本地已修正 1px 偏移）
     [
       /^header-action$/,
       ([], { rawSelector }) => {
@@ -103,12 +103,12 @@ ${selector}:after {
     ]
   ],
   presets: [presetUno({ dark: 'class', attributify: false })],
-  // 变体分组：展开 hover:(a b)、lt-xl:(a b) 等写法，如 Login.vue、MessageFiles.vue 中的分组类
+  // 變體分組：展開 hover:(a b)、lt-xl:(a b) 等寫法，如 Login.vue、MessageFiles.vue 中的分組類
   transformers: [transformerVariantGroup()],
   shortcuts: {
     'wh-full': 'w-full h-full'
   },
-  // 额外扫描 .ts 文件中的原子类
+  // 額外掃描 .ts 檔案中的原子類
   content: {
     pipeline: {
       include: [/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|html|ts)($|\?)/]

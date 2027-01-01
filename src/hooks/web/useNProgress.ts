@@ -5,8 +5,8 @@ import 'nprogress/nprogress.css'
 export const useNProgress = () => {
   NProgress.configure({ showSpinner: false } as NProgressOptions)
 
-  // 进度条主题色只由 styles/index.scss 的 #nprogress 规则（var(--el-color-primary) !important）负责，
-  // 随主题色切换自动生效，这里不再写内联颜色
+  // 進度條主題色只由 styles/index.scss 的 #nprogress 規則（var(--el-color-primary) !important）負責，
+  // 隨主題色切換自動生效，這裡不再寫內聯顏色
   const start = () => {
     NProgress.start()
   }

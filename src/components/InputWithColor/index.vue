@@ -11,7 +11,7 @@ import { PREDEFINE_COLORS } from '@/utils/color'
 import { useVModels } from '@vueuse/core'
 
 /**
- * 带颜色选择器输入框
+ * 帶顏色選擇器輸入框
  */
 defineOptions({ name: 'InputWithColor' })
 

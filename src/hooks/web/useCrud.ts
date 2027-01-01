@@ -10,14 +10,14 @@ import {
 } from 'vue'
 
 /**
- * 可选的通用 CRUD 状态 hook
+ * 可選的通用 CRUD 狀態 hook
  *
- * - 与现有 useTable 相互独立，不替换业务中直接使用的 el-table
- * - service 的分页参数为 pageIndex / pageSize，芋道接口的 pageNo 由 service 自行适配，例如：
+ * - 與現有 useTable 相互獨立，不替換業務中直接使用的 el-table
+ * - service 的分頁引數為 pageIndex / pageSize，芋道介面的 pageNo 由 service 自行適配，例如：
  *   list: ({ pageIndex, ...params }) => XxxApi.getXxxPage({ ...params, pageNo: pageIndex })
- * - 取消是协作式的：通过 context.signal 通知 service；service 忽略 signal 时 Promise 不必立即结束，
- *   但取消、reset 或作用域销毁后，晚到的结果与错误不再写入当前状态，也不再触发刷新
- * - query 只浅复制顶层字段，嵌套对象与调用方共享引用
+ * - 取消是協作式的：透過 context.signal 通知 service；service 忽略 signal 時 Promise 不必立即結束，
+ *   但取消、reset 或作用域銷燬後，晚到的結果與錯誤不再寫入目前狀態，也不再觸發重新整理
+ * - query 只淺複製頂層欄位，巢狀物件與呼叫方共享引用
  */
 export type CrudKey = string | number
 export type CrudQuery = Record<string, unknown>
@@ -122,17 +122,17 @@ export const useCrud = <
   const detailError = ref<unknown>(null)
   const mutationError = ref<unknown>(null)
 
-  // 列表、详情请求代次：只有最新一次请求可写入状态
+  // 列表、詳情請求代次：只有最新一次請求可寫入狀態
   let listRequest = 0
   let detailRequest = 0
   let listController: AbortController | undefined
   let detailController: AbortController | undefined
-  // 变更代次：cancel('mutation' | 'all')、reset 后递增，作废此前仍在进行中的变更
+  // 變更代次：cancel('mutation' | 'all')、reset 後遞增，作廢此前仍在進行中的變更
   let mutationEpoch = 0
-  // 进行中的变更（按开始顺序）；mutationType 取最近开始且仍在进行中的一项
+  // 進行中的變更（按開始順序）；mutationType 取最近開始且仍在進行中的一項
   const activeMutations: { type: CrudMutation; controller: AbortController }[] = []
-  // 内部主动修改页码时，抑制页码 watch 对这次修改的请求：只匹配当时设置的页码 / 页大小，
-  // 等待结束后无论 watch 是否触发都释放，避免页码被改回等情况下标记残留、吞掉之后的正常翻页
+  // 內部主動修改頁碼時，抑制頁碼 watch 對這次修改的請求：只匹配當時設定的頁碼 / 頁大小，
+  // 等待結束後無論 watch 是否觸發都釋放，避免頁碼被改回等情況下標記殘留、吞掉之後的正常翻頁
   let suppressedPagination: { page: number; pageSize: number } | undefined
   let disposed = false
 
@@ -146,7 +146,7 @@ export const useCrud = <
     if (suppressedPagination === token) suppressedPagination = undefined
   }
 
-  // 等待期间列表流程是否已作废：cancel('list' | 'all')、reset、作用域销毁或已有更新的列表请求
+  // 等待期間列表流程是否已作廢：cancel('list' | 'all')、reset、作用域銷燬或已有更新的列表請求
   const isListStale = (request: number) => disposed || request !== listRequest
 
   const syncMutationState = () => {
@@ -157,7 +157,7 @@ export const useCrud = <
   }
 
   const fetchList = async () => {
-    // 作用域销毁后不再发起请求
+    // 作用域銷燬後不再發起請求
     if (disposed) throw abortError()
     const request = ++listRequest
     listController?.abort()
@@ -202,7 +202,7 @@ export const useCrud = <
       const token = suppressPaginationFetch()
       await nextTick()
       releasePaginationFetch(token)
-      // 等待页码更新期间被取消、reset 或销毁：不再发起已作废的请求
+      // 等待頁碼更新期間被取消、reset 或銷燬：不再發起已作廢的請求
       if (isListStale(request)) throw abortError()
     }
     return fetchList()
@@ -248,7 +248,7 @@ export const useCrud = <
     }
   }
 
-  // 变更是否仍有效：未被取消、reset，且所在作用域未销毁
+  // 變更是否仍有效：未被取消、reset，且所在作用域未銷燬
   const isMutationCurrent = (epoch: number) => epoch === mutationEpoch && !disposed
 
   const runMutation = async <Result>(
@@ -274,11 +274,11 @@ export const useCrud = <
       result = await action({ signal: entry.controller.signal })
       if (entry.controller.signal.aborted) throw abortError()
     } catch (error) {
-      // 已被取消或 reset 的变更，迟到的错误不写入当前状态
+      // 已被取消或 reset 的變更，遲到的錯誤不寫入目前狀態
       if (isMutationCurrent(epoch) && !isAbortError(error)) mutationError.value = error
       throw error
     } finally {
-      // 已被 cancel 移出的变更不再改动当前的 loading / type
+      // 已被 cancel 移出的變更不再改動目前的 loading / type
       const index = activeMutations.indexOf(entry)
       if (index !== -1) {
         activeMutations.splice(index, 1)
@@ -318,14 +318,14 @@ export const useCrud = <
         : undefined,
       { ...mutationOptions, refresh: false }
     )
-    // 已取消、reset 或作用域销毁后，不再修改选择与页码
+    // 已取消、reset 或作用域銷燬後，不再修改選擇與頁碼
     if (!isMutationCurrent(epoch)) return result
 
     const removed = new Set(uniqueKeys)
     selectedKeys.value = selectedKeys.value.filter((key) => !removed.has(key))
 
     if (mutationOptions.refresh !== false) {
-      // 删除后当前页超出总页数时，收敛到删除后的最后一页
+      // 刪除後目前頁超出總頁數時，收斂到刪除後的最後一頁
       const lastPage = Math.max(
         1,
         Math.ceil(Math.max(0, total.value - uniqueKeys.length) / pageSize.value)
@@ -338,7 +338,7 @@ export const useCrud = <
         const token = suppressPaginationFetch()
         await nextTick()
         releasePaginationFetch(token)
-        // 等待页码更新期间被取消、reset 或销毁：删除已成功，只是不再刷新
+        // 等待頁碼更新期間被取消、reset 或銷燬：刪除已成功，只是不再重新整理
         if (!isMutationCurrent(epoch) || isListStale(request)) return result
       }
       await fetchList()
@@ -434,7 +434,7 @@ export const useCrud = <
     token && releasePaginationFetch(token)
 
     if (fetch) {
-      // 等待期间再次取消、reset 或销毁：不再发起已作废的请求
+      // 等待期間再次取消、reset 或銷燬：不再發起已作廢的請求
       if (isListStale(request)) throw abortError()
       return fetchList()
     }
@@ -463,7 +463,7 @@ export const useCrud = <
     else start()
   }
 
-  // 作用域销毁：取消进行中的请求，迟到的变更不再刷新
+  // 作用域銷燬：取消進行中的請求，遲到的變更不再重新整理
   if (getCurrentScope()) {
     onScopeDispose(() => {
       disposed = true

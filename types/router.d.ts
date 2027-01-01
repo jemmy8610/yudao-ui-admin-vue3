@@ -2,38 +2,38 @@ import type { RouteRecordRaw } from 'vue-router'
 import { defineComponent } from 'vue'
 
 /**
-* redirect: noredirect        当设置 noredirect 的时候该路由在面包屑导航中不可被点击
-* name:'router-name'          设定路由的名字，一定要填写不然使用<keep-alive>时会出现各种问题
+* redirect: noredirect        當設定 noredirect 的時候該路由在麵包屑導航中不可被點選
+* name:'router-name'          設定路由的名字，一定要填寫不然使用<keep-alive>時會出現各種問題
 * meta : {
-    hidden: true              当设置 true 的时候该路由不会再侧边栏出现 如404，login等页面(默认 false)
+    hidden: true              當設定 true 的時候該路由不會再側邊欄出現 如404，login等頁面(預設 false)
 
-    alwaysShow: true          当你一个路由下面的 children 声明的路由大于1个时，自动会变成嵌套的模式，
-                              只有一个时，会将那个子路由当做根路由显示在侧边栏，
-                              若你想不管路由下面的 children 声明的个数都显示你的根路由，
-                              你可以设置 alwaysShow: true，这样它就会忽略之前定义的规则，
-                              一直显示根路由(默认 false)
+    alwaysShow: true          當你一個路由下面的 children 宣告的路由大於1個時，自動會變成巢狀的模式，
+                              只有一個時，會將那個子路由當做根路由顯示在側邊欄，
+                              若你想不管路由下面的 children 宣告的個數都顯示你的根路由，
+                              你可以設定 alwaysShow: true，這樣它就會忽略之前定義的規則，
+                              一直顯示根路由(預設 false)
 
-    title: 'title'            设置该路由在侧边栏和面包屑中展示的名字
+    title: 'title'            設定該路由在側邊欄和麵包屑中展示的名字
 
-    titleSuffix: '2'          当 path 和 title 重复时的后缀或备注
+    titleSuffix: '2'          當 path 和 title 重複時的字尾或備註
 
-    icon: 'svg-name'          设置该路由的图标
+    icon: 'svg-name'          設定該路由的圖示
 
-    noCache: true             如果设置为true，则不会被 <keep-alive> 缓存(默认 false)
+    noCache: true             如果設定為true，則不會被 <keep-alive> 快取(預設 false)
 
-    viewKey: 'view-name'      设置稳定的页面实例标识，路由地址变化时复用同一个组件实例
+    viewKey: 'view-name'      設定穩定的頁面例項標識，路由地址變化時複用同一個元件例項
 
-    breadcrumb: false         如果设置为false，则不会在breadcrumb面包屑中显示(默认 true)
+    breadcrumb: false         如果設定為false，則不會在breadcrumb麵包屑中顯示(預設 true)
 
-    affix: true               如果设置为true，则会一直固定在tag项中(默认 false)
+    affix: true               如果設定為true，則會一直固定在tag項中(預設 false)
 
-    noTagsView: true          如果设置为true，则不会出现在tag中(默认 false)
+    noTagsView: true          如果設定為true，則不會出現在tag中(預設 false)
 
-    activeMenu: '/home'  显示高亮的路由路径
+    activeMenu: '/home'  顯示高亮的路由路徑
 
-    followAuth: '/home'  跟随哪个路由进行权限过滤
+    followAuth: '/home'  跟隨哪個路由進行許可權過濾
 
-    canTo: true               设置为true即使hidden为true，也依然可以进行路由跳转(默认 false)
+    canTo: true               設定為true即使hidden為true，也依然可以進行路由跳轉(預設 false)
   }
 **/
 interface RouteMetaCustom extends Record<string | number | symbol, unknown> {
@@ -64,8 +64,8 @@ declare module 'vue-router' {
 type Component<T = any> =
   ReturnType<typeof defineComponent> | (() => Promise<typeof import('*.vue')>) | (() => Promise<T>)
 
-// RouteRecordRaw 为联合类型，Omit 后 component/children 仍为 vue-router 的类型，
-// 与下方自定义的 component（含 string）、children（自定义记录数组）不兼容，需一并排除
+// RouteRecordRaw 為聯合型別，Omit 後 component/children 仍為 vue-router 的型別，
+// 與下方自定義的 component（含 string）、children（自定義記錄陣列）不相容，需一併排除
 declare global {
   interface AppRouteRecordRaw extends Omit<RouteRecordRaw, 'meta' | 'component' | 'children'> {
     name: string

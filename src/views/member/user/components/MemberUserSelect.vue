@@ -1,16 +1,16 @@
 <!--
-  会员选择器：只读输入框 + 点击弹窗选择
+  會員選擇器：只讀輸入框 + 點選彈窗選擇
 
   Props:
-    modelValue  — 绑定的会员 ID（v-model）
-    multiple    — 是否多选
+    modelValue  — 繫結的會員 ID（v-model）
+    multiple    — 是否多選
     disabled    — 是否禁用
-    clearable   — 是否允许清空
-    placeholder — 占位文字
+    clearable   — 是否允許清空
+    placeholder — 佔位文字
   Events:
     update:modelValue — v-model 更新
   Expose:
-    reset() — 清空已选会员
+    reset() — 清空已選會員
 -->
 <template>
   <div
@@ -29,7 +29,7 @@
       :suffix-icon="suffixIcon"
     />
   </div>
-  <!-- 弹窗放在输入框外，避免弹窗点击事件触发选择器 -->
+  <!-- 彈窗放在輸入框外，避免彈窗點選事件觸發選擇器 -->
   <MemberUserSelectDialog ref="dialogRef" :multiple="multiple" @selected="handleSelected" />
 </template>
 
@@ -43,30 +43,30 @@ defineOptions({ name: 'MemberUserSelect', inheritAttrs: false })
 const attrs = useAttrs()
 const props = withDefaults(
   defineProps<{
-    modelValue?: number | number[] // 绑定的会员 ID
-    multiple?: boolean // 是否多选
+    modelValue?: number | number[] // 繫結的會員 ID
+    multiple?: boolean // 是否多選
     disabled?: boolean // 是否禁用
-    clearable?: boolean // 是否允许清空
-    placeholder?: string // 占位文字
+    clearable?: boolean // 是否允許清空
+    placeholder?: string // 佔位文字
   }>(),
   {
     disabled: false,
     clearable: true,
-    placeholder: '请选择会员'
+    placeholder: '請選擇會員'
   }
 )
 const emit = defineEmits<{
   'update:modelValue': [value: number | number[] | undefined]
 }>()
 
-const dialogRef = ref() // 弹窗 Ref
-const hovering = ref(false) // 鼠标是否悬停
+const dialogRef = ref() // 彈窗 Ref
+const hovering = ref(false) // 滑鼠是否懸停
 
-// ==================== 名称回显 ====================
-const selectedItems = ref<MemberApi.UserVO[]>([]) // 当前选中的会员
+// ==================== 名稱回顯 ====================
+const selectedItems = ref<MemberApi.UserVO[]>([]) // 目前選中的會員
 let requestId = 0
 
-/** 当前选中的会员编号 */
+/** 目前選中的會員編號 */
 const selectedIds = computed(() => {
   if (props.modelValue == null) {
     return []
@@ -74,31 +74,31 @@ const selectedIds = computed(() => {
   return Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]
 })
 
-/** 输入框显示文本 */
+/** 輸入框顯示文字 */
 const displayLabel = computed(() => {
   return selectedIds.value
-    .map((id) => selectedItems.value.find((item) => item.id === id)?.nickname || `会员 ${id}`)
+    .map((id) => selectedItems.value.find((item) => item.id === id)?.nickname || `會員 ${id}`)
     .join('、')
 })
 
-/** 是否显示清除图标 */
+/** 是否顯示清除圖示 */
 const showClear = computed(() => {
   return props.clearable && !props.disabled && hovering.value && selectedIds.value.length > 0
 })
 
-/** 后缀图标 */
+/** 字尾圖示 */
 const suffixIcon = computed(() => {
   return showClear.value ? CircleClose : Search
 })
 
-/** 根据编号查询会员信息（用于编辑回显） */
+/** 根據編號查詢會員資訊（用於編輯回顯） */
 const resolveItemById = async (ids: number[]) => {
   const current = ++requestId
   if (ids.length === 0) {
     selectedItems.value = []
     return
   }
-  // 已全部缓存时，按当前编号同步缓存，剔除已移除的会员，避免打开弹窗时仍勾选
+  // 已全部快取時，按目前編號同步快取，剔除已移除的會員，避免開啟彈窗時仍勾選
   const cachedItems = ids
     .map((id) => selectedItems.value.find((item) => item.id === id))
     .filter((item): item is MemberApi.UserVO => !!item)
@@ -116,12 +116,12 @@ const resolveItemById = async (ids: number[]) => {
   }
 }
 
-/** 监听 modelValue 变化，触发回显 */
+/** 監聽 modelValue 變化，觸發回顯 */
 watch(selectedIds, (ids) => resolveItemById(ids), { immediate: true })
 
-// ==================== 点击交互 ====================
+// ==================== 點選互動 ====================
 
-/** 点击组件：清除或打开弹窗 */
+/** 點選元件：清除或開啟彈窗 */
 const handleClick = async (e: MouseEvent) => {
   if (props.disabled) {
     return
@@ -136,7 +136,7 @@ const handleClick = async (e: MouseEvent) => {
   dialogRef.value?.open(selectedItems.value)
 }
 
-/** 接收选中的会员 */
+/** 接收選中的會員 */
 const handleSelected = (rows: MemberApi.UserVO[]) => {
   if (rows.length === 0) {
     return
@@ -145,7 +145,7 @@ const handleSelected = (rows: MemberApi.UserVO[]) => {
   emit('update:modelValue', props.multiple ? rows.map((item) => item.id!) : rows[0].id)
 }
 
-/** 重置选择 */
+/** 重設選擇 */
 const reset = () => {
   requestId++
   selectedItems.value = []

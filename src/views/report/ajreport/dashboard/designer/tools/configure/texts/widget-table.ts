@@ -10,14 +10,14 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetTable = {
   code: 'widget-table',
   type: 'text',
-  tabName: '文本栏',
+  tabName: '文字欄',
   label: '表格',
   icon: 'iconbiaoge',
   options: {
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
@@ -25,11 +25,11 @@ export const widgetTable = {
       },
       [
         {
-          name: '表格设置',
+          name: '表格設定',
           list: [
             {
               type: 'el-switch',
-              label: '显示导出按钮',
+              label: '顯示匯出按鈕',
               name: 'showExportButton',
               required: false,
               placeholder: '',
@@ -37,17 +37,17 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '显示行数',
+              label: '顯示行數',
               name: 'vis',
               required: false,
               placeholder: '',
               value: '5'
             },
             {
-              // 打开后不用上面的显示行数：按组件高度减去表头、分页条能完整放下的行数显示，拖动改高度时随之变化。
-              // 例外：开启分页且不开启滚动（手动翻页）时不生效，仍按「每页行数」显示当前页全部行，超出高度时在表格区内上下滚动
+              // 開啟後不用上面的顯示行數：按元件高度減去表頭、分頁條能完整放下的行數顯示，拖動改高度時隨之變化。
+              // 例外：開啟分頁且不開啟滾動（手動翻頁）時不生效，仍按「每頁行數」顯示當前頁全部行，超出高度時在表格區內上下滾動
               type: 'el-switch',
-              label: '行数随高度',
+              label: '行數隨高度',
               name: 'visFitHeight',
               required: false,
               placeholder: '',
@@ -71,7 +71,7 @@ export const widgetTable = {
             },
             {
               type: 'el-switch',
-              label: '边框线',
+              label: '邊框線',
               name: 'isLine',
               required: false,
               placeholder: '',
@@ -79,7 +79,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '边框宽度',
+              label: '邊框寬度',
               name: 'borderWidth',
               required: false,
               placeholder: '',
@@ -87,7 +87,7 @@ export const widgetTable = {
             },
             {
               type: 'vue-color',
-              label: '边框颜色',
+              label: '邊框顏色',
               name: 'borderColor',
               required: false,
               placeholder: '',
@@ -96,11 +96,11 @@ export const widgetTable = {
           ]
         },
         {
-          name: '表头设置',
+          name: '表頭設定',
           list: [
             {
               type: 'el-switch',
-              label: '表头显隐',
+              label: '表頭顯隱',
               name: 'isHeader',
               required: false,
               placeholder: '',
@@ -114,14 +114,14 @@ export const widgetTable = {
               placeholder: '',
               selectOptions: [
                 { code: 'center', name: '居中' },
-                { code: 'left', name: '左对齐' },
-                { code: 'right', name: '右对齐' }
+                { code: 'left', name: '左對齊' },
+                { code: 'right', name: '右對齊' }
               ],
               value: 'center'
             },
             {
               type: 'el-input-number',
-              label: '文字字号',
+              label: '文字字號',
               name: 'fontSizeHeader',
               required: false,
               placeholder: '',
@@ -129,7 +129,7 @@ export const widgetTable = {
             },
             {
               type: 'vue-color',
-              label: '文字颜色',
+              label: '文字顏色',
               name: 'headColor',
               require: false,
               placeholder: '',
@@ -137,34 +137,34 @@ export const widgetTable = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'headTextFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'headTextFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'headTextFontFamily',
               required: false,
               placeholder: '',
@@ -187,7 +187,7 @@ export const widgetTable = {
           ]
         },
         {
-          name: '表体设置',
+          name: '表體設定',
           list: [
             {
               type: 'el-select',
@@ -197,15 +197,15 @@ export const widgetTable = {
               placeholder: '',
               selectOptions: [
                 { code: 'center', name: '居中' },
-                { code: 'left', name: '左对齐' },
-                { code: 'right', name: '右对齐' }
+                { code: 'left', name: '左對齊' },
+                { code: 'right', name: '右對齊' }
               ],
               value: 'center'
             },
             {
-              // 文本超出单元格时：关闭为单行显示省略号，开启为在行高内折行；都不超出单元格，悬浮显示全文
+              // 文字超出單元格時：關閉為單行顯示省略號，開啟為在行高內折行；都不超出單元格，懸浮顯示全文
               type: 'el-switch',
-              label: '文字换行',
+              label: '文字換行',
               name: 'bodyTextWrap',
               required: false,
               placeholder: '',
@@ -213,7 +213,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '文字字号',
+              label: '文字字號',
               name: 'fontSizeBody',
               required: false,
               placeholder: '',
@@ -221,7 +221,7 @@ export const widgetTable = {
             },
             {
               type: 'vue-color',
-              label: '文字颜色',
+              label: '文字顏色',
               name: 'bodyColor',
               required: false,
               placeholder: '',
@@ -229,34 +229,34 @@ export const widgetTable = {
             },
             {
               type: 'el-select',
-              label: '字体粗细',
+              label: '字型粗細',
               name: 'bodyTextFontWeight',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'bold', name: '粗体' },
-                { code: 'bolder', name: '特粗体' },
-                { code: 'lighter', name: '细体' }
+                { code: 'bold', name: '粗體' },
+                { code: 'bolder', name: '特粗體' },
+                { code: 'lighter', name: '細體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体风格',
+              label: '字型風格',
               name: 'bodyTextFontStyle',
               required: false,
               placeholder: '',
               selectOptions: [
                 { code: 'normal', name: '正常' },
-                { code: 'italic', name: 'italic斜体' },
-                { code: 'oblique', name: 'oblique斜体' }
+                { code: 'italic', name: 'italic斜體' },
+                { code: 'oblique', name: 'oblique斜體' }
               ],
               value: 'normal'
             },
             {
               type: 'el-select',
-              label: '字体系列',
+              label: '字型系列',
               name: 'bodyTextFontFamily',
               required: false,
               placeholder: '',
@@ -270,7 +270,7 @@ export const widgetTable = {
             },
             {
               type: 'vue-color',
-              label: '奇行颜色',
+              label: '奇行顏色',
               name: 'oldColor',
               require: false,
               placeholder: '',
@@ -278,7 +278,7 @@ export const widgetTable = {
             },
             {
               type: 'vue-color',
-              label: '偶行颜色',
+              label: '偶行顏色',
               name: 'eventColor',
               required: false,
               placeholder: '',
@@ -287,11 +287,11 @@ export const widgetTable = {
           ]
         },
         {
-          name: '动画设置',
+          name: '動畫設定',
           list: [
             {
               type: 'el-switch',
-              label: '开启滚动',
+              label: '開啟滾動',
               name: 'isRoll',
               required: false,
               placeholder: '',
@@ -299,41 +299,41 @@ export const widgetTable = {
             },
             {
               type: 'el-select',
-              label: '动画效果',
+              label: '動畫效果',
               name: 'effect',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'top', name: '上滚动' },
-                { code: 'topLoop', name: '上循环滚动' },
-                { code: 'bottom', name: '下滚动' },
-                { code: 'bottomLoop', name: '下循环滚动' },
-                // 逐帧连续上移、首尾无缝衔接，速度见「平滑速度」；不用滚动间隔、动效时间、滚动个数
-                { code: 'smooth', name: '连续平滑滚动' }
+                { code: 'top', name: '上滾動' },
+                { code: 'topLoop', name: '上迴圈滾動' },
+                { code: 'bottom', name: '下滾動' },
+                { code: 'bottomLoop', name: '下迴圈滾動' },
+                // 逐幀連續上移、首尾無縫銜接，速度見「平滑速度」；不用滾動間隔、動效時間、滾動個數
+                { code: 'smooth', name: '連續平滑滾動' }
               ],
               value: 'topLoop'
             },
             {
               type: 'el-input-number',
-              label: '平滑速度(像素/秒)',
+              label: '平滑速度(畫素/秒)',
               name: 'smoothSpeed',
               required: false,
               placeholder: '',
               value: 30
             },
             {
-              // 关闭后鼠标悬停时照常滚动（旧大屏没有该项按开启，同原来）；标签页切到后台时总是暂停
+              // 關閉後滑鼠懸停時照常滾動（舊大屏沒有該項按開啟，同原來）；標籤頁切到後臺時總是暫停
               type: 'el-switch',
-              label: '悬停暂停',
+              label: '懸停暫停',
               name: 'rollPauseOnHover',
               required: false,
               placeholder: '',
               value: true
             },
             {
-              // 仅连续平滑滚动：行数不足一屏时按行循环补足一屏后照常滚动；关闭（默认、旧大屏）时同原来不滚动
+              // 僅連續平滑滾動：行數不足一屏時按行迴圈補足一屏後照常滾動；關閉（預設、舊大屏）時同原來不滾動
               type: 'el-switch',
-              label: '不足一屏也滚动',
+              label: '不足一屏也滾動',
               name: 'rollFillShort',
               required: false,
               placeholder: '',
@@ -341,7 +341,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '滚动间隔(毫秒)',
+              label: '滾動間隔(毫秒)',
               name: 'interTime',
               required: false,
               placeholder: '',
@@ -349,7 +349,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '动效时间(毫秒)',
+              label: '動效時間(毫秒)',
               name: 'delayTime',
               required: false,
               placeholder: '',
@@ -357,38 +357,38 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '滚动个数',
+              label: '滾動個數',
               name: 'scroll',
               required: false,
               placeholder: '',
               value: 1
             },
             {
-              // 自动滚动滚完一轮时：不处理（默认，旧大屏没有该项同此）；
-              // 滚完再刷新：定时刷新取回的新数据等这一轮滚完再换上，不把滚动打回第一行；
-              // 滚完翻页：开启分页时滚完当前页翻到下一页，最后一页之后回到第一页
+              // 自動滾動滾完一輪時：不處理（預設，舊大屏沒有該項同此）；
+              // 滾完再重新整理：定時重新整理取回的新資料等這一輪滾完再換上，不把滾動打回第一行；
+              // 滾完翻頁：開啟分頁時滾完當前頁翻到下一頁，最後一頁之後回到第一頁
               type: 'el-select',
-              label: '滚到底时',
+              label: '滾到底時',
               name: 'rollEndAction',
               required: false,
               placeholder: '',
               selectOptions: [
-                { code: 'none', name: '不处理' },
-                { code: 'refresh', name: '滚完再刷新' },
-                { code: 'nextPage', name: '滚完翻页' }
+                { code: 'none', name: '不處理' },
+                { code: 'refresh', name: '滾完再重新整理' },
+                { code: 'nextPage', name: '滾完翻頁' }
               ],
               value: 'none'
             }
           ]
         },
         {
-          // 两个字段都填了才按树形显示（旧大屏没有这两项按平铺显示）：首列按层级缩进，可展开、折叠，默认按默认展开层级。
-          // 父节点为空或 0 时为根；缺父、环、重复编号不丢行。静态数据分页时按根分页；动态数据分页时不按树形显示
-          name: '树形设置',
+          // 兩個欄位都填了才按樹形顯示（舊大屏沒有這兩項按平鋪顯示）：首列按層級縮排，可展開、摺疊，預設按預設展開層級。
+          // 父節點為空或 0 時為根；缺父、環、重複編號不丟行。靜態資料分頁時按根分頁；動態資料分頁時不按樹形顯示
+          name: '樹形設定',
           list: [
             {
               type: 'el-input-text',
-              label: '节点编号字段',
+              label: '節點編號欄位',
               name: 'treeIdKey',
               required: false,
               placeholder: '如 id',
@@ -396,7 +396,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-text',
-              label: '父节点字段',
+              label: '父節點欄位',
               name: 'treeParentKey',
               required: false,
               placeholder: '如 parentId',
@@ -404,7 +404,7 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '每层缩进(像素)',
+              label: '每層縮排(畫素)',
               name: 'treeIndent',
               required: false,
               placeholder: '',
@@ -412,9 +412,9 @@ export const widgetTable = {
               options: { min: 0, precision: 0 }
             },
             {
-              // 0 只显示根，1 显示到第二层，以此类推；-1（旧大屏没有该项也按 -1）全部展开
+              // 0 只顯示根，1 顯示到第二層，以此類推；-1（舊大屏沒有該項也按 -1）全部展開
               type: 'el-input-number',
-              label: '默认展开层级',
+              label: '預設展開層級',
               name: 'treeExpandDepth',
               required: false,
               placeholder: '',
@@ -424,14 +424,14 @@ export const widgetTable = {
           ]
         },
         {
-          // 默认关闭（旧大屏没有该项也按关闭），仍是原来一次显示全部、按动画设置滚动。
-          // 开启后表格下方显示分页：静态数据在前端分页；动态数据按页向后端取数，总条数以后端为准。
-          // 当前页的行仍按动画设置滚动；换数据、联动、筛选回到第一页，定时刷新保持当前页
-          name: '分页设置',
+          // 預設關閉（舊大屏沒有該項也按關閉），仍是原來一次顯示全部、按動畫設定滾動。
+          // 開啟後表格下方顯示分頁：靜態資料在前端分頁；動態資料按頁向後端取數，總條數以後端為準。
+          // 當前頁的行仍按動畫設定滾動；換資料、聯動、篩選回到第一頁，定時重新整理保持當前頁
+          name: '分頁設定',
           list: [
             {
               type: 'el-switch',
-              label: '开启分页',
+              label: '開啟分頁',
               name: 'pageEnabled',
               required: false,
               placeholder: '',
@@ -439,12 +439,12 @@ export const widgetTable = {
             },
             {
               type: 'el-input-number',
-              label: '每页行数',
+              label: '每頁行數',
               name: 'pageSize',
               required: false,
               placeholder: '',
               value: 10,
-              // 至少 1 行、整数；上限由后端 yudao.report.ajreport.sql.max-rows 校验，超出时取数报错
+              // 至少 1 行、整數；上限由後端 yudao.report.ajreport.sql.max-rows 校驗，超出時取數報錯
               options: { min: 1, precision: 0 }
             }
           ]
@@ -466,7 +466,7 @@ export const widgetTable = {
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -474,18 +474,18 @@ export const widgetTable = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -493,20 +493,20 @@ export const widgetTable = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
         value: [
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0001' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0002' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0003' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0004' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0005' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0006' },
-          { date: '2016-05-02', name: '王小虎', address: '上海市普陀区金沙江路 1518 弄0007' }
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0001' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0002' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0003' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0004' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0005' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0006' },
+          { date: '2016-05-02', name: '王小虎', address: '上海市普陀區金沙江路 1518 弄0007' }
         ]
       },
       {
@@ -525,7 +525,7 @@ export const widgetTable = {
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -533,7 +533,7 @@ export const widgetTable = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -541,10 +541,10 @@ export const widgetTable = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 600
       },
       {
@@ -552,7 +552,7 @@ export const widgetTable = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 300
       }
     ]

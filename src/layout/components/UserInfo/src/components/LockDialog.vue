@@ -42,19 +42,19 @@ const formRules = reactive({
   password: [required()]
 })
 
-const formRef = ref() // 表单 Ref
-const passwordRef = ref() // 密码输入框 Ref
-const locking = ref(false) // 锁定处理中，避免连续回车重复执行
+const formRef = ref() // 表單 Ref
+const passwordRef = ref() // 密碼輸入框 Ref
+const locking = ref(false) // 鎖定處理中，避免連續回車重複執行
 const handleLock = async () => {
   if (!formRef.value || locking.value) return
   locking.value = true
-  // 校验表单，校验失败时安全退出
+  // 驗證表單，驗證失敗時安全退出
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) {
     locking.value = false
     return
   }
-  // 提交请求
+  // 提交請求
   dialogVisible.value = false
   lockStore.setLockInfo({
     ...formData.value,
@@ -62,13 +62,13 @@ const handleLock = async () => {
   })
 }
 
-/** 回车锁定；输入法组合输入（确认候选词）与按住重复触发时忽略 */
+/** 回車鎖定；輸入法組合輸入（確認候選詞）與按住重複觸發時忽略 */
 const handleEnter = (e: KeyboardEvent) => {
   if (e.isComposing || e.keyCode === 229 || e.repeat) return
   handleLock()
 }
 
-/** 弹窗打开动画结束后聚焦密码框（首次挂载与重新打开都会触发） */
+/** 彈窗開啟動畫結束後聚焦密碼框（首次掛載與重新開啟都會觸發） */
 const handleOpened = () => {
   locking.value = false
   passwordRef.value?.focus()
@@ -90,14 +90,14 @@ const handleOpened = () => {
         {{ userName }}
       </span>
     </div>
-    <!-- 阻止原生 submit 默认动作，避免单输入框回车整页刷新 -->
+    <!-- 阻止原生 submit 預設動作，避免單輸入框回車整頁重新整理 -->
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="80px" @submit.prevent>
       <el-form-item :label="t('lock.lockPassword')" prop="password">
         <el-input
           ref="passwordRef"
           type="password"
           v-model="formData.password"
-          :placeholder="'请输入' + t('lock.lockPassword')"
+          :placeholder="'請輸入' + t('lock.lockPassword')"
           clearable
           show-password
           @keydown.enter="handleEnter"

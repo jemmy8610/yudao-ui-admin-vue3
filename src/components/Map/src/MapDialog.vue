@@ -1,13 +1,13 @@
-<!-- 地图选择弹窗组件：基于百度地图 GL 实现 -->
+<!-- 地圖選擇彈窗元件：基於百度地圖 GL 實現 -->
 <template>
   <Dialog
-    title="百度地图"
+    title="百度地圖"
     v-model="dialogVisible"
     @opened="handleDialogOpened"
     @closed="handleDialogClosed"
   >
     <div class="w-full">
-      <!-- 第一行：位置搜索 -->
+      <!-- 第一行：位置搜尋 -->
       <el-form label-width="80px">
         <el-form-item label="定位位置">
           <el-select
@@ -17,7 +17,7 @@
             filterable
             remote
             reserve-keyword
-            placeholder="可输入地址查询经纬度"
+            placeholder="可輸入地址查詢經緯度"
             :remote-method="autoSearch"
             @change="handleAddressSelect"
             :loading="state.loading"
@@ -30,28 +30,28 @@
             />
           </el-select>
         </el-form-item>
-        <!-- 第二行：坐标显示 -->
-        <el-form-item label="当前坐标">
+        <!-- 第二行：座標顯示 -->
+        <el-form-item label="目前座標">
           <div class="flex items-center gap-4">
-            <span>经度: {{ state.longitude || '-' }}</span>
-            <span>纬度: {{ state.latitude || '-' }}</span>
+            <span>經度: {{ state.longitude || '-' }}</span>
+            <span>緯度: {{ state.latitude || '-' }}</span>
           </div>
         </el-form-item>
       </el-form>
-      <!-- 第三行：地图 -->
+      <!-- 第三行：地圖 -->
       <iframe
         v-if="state.mapContainerReady && mapFrameHtml"
         ref="mapFrameRef"
         :srcdoc="mapFrameHtml"
         class="block w-full h-[400px] mt-[10px] border-0"
-        title="百度地图"
+        title="百度地圖"
       ></iframe>
       <div v-else class="w-full h-[400px] mt-[10px] flex items-center justify-center">
-        <span class="text-gray-400">地图加载中...</span>
+        <span class="text-gray-400">地圖載入中...</span>
       </div>
     </div>
     <template #footer>
-      <el-button @click="handleConfirm" type="primary">确 定</el-button>
+      <el-button @click="handleConfirm" type="primary">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -64,27 +64,27 @@ import { BAIDU_MAP_FRAME_READY, buildBaiduMapFrameHtml } from './utils'
 const emits = defineEmits(['confirm'])
 
 const dialogVisible = ref(false)
-const mapFrameRef = ref<HTMLIFrameElement>() // 地图 iframe
-const mapFrameHtml = buildBaiduMapFrameHtml() // 地图 iframe 页面
-let mapApi: any = null // 当前地图 iframe 中的百度地图 GL 命名空间，所有 SDK 对象都由它创建
+const mapFrameRef = ref<HTMLIFrameElement>() // 地圖 iframe
+const mapFrameHtml = buildBaiduMapFrameHtml() // 地圖 iframe 頁面
+let mapApi: any = null // 目前地圖 iframe 中的百度地圖 GL 名稱空間，所有 SDK 物件都由它建立
 const state = reactive({
-  lonLat: '', // 经纬度字符串，格式为 "经度,纬度"
-  address: '', // 地址信息
-  loading: false, // 地址搜索加载状态
-  latitude: '', // 纬度
-  longitude: '', // 经度
-  map: null as any, // 百度地图实例
-  mapAddressOptions: [] as any[], // 地址搜索选项
-  mapMarker: null as any, // 地图标记点
-  geocoder: null as any, // 地理编码器实例
-  mapContainerReady: false // 地图容器是否准备好
+  lonLat: '', // 經緯度字串，格式為 "經度,緯度"
+  address: '', // 地址資訊
+  loading: false, // 地址搜尋載入狀態
+  latitude: '', // 緯度
+  longitude: '', // 經度
+  map: null as any, // 百度地圖例項
+  mapAddressOptions: [] as any[], // 地址搜尋選項
+  mapMarker: null as any, // 地圖示記點
+  geocoder: null as any, // 地理編碼器例項
+  mapContainerReady: false // 地圖容器是否準備好
 })
 
-// 初始经纬度（打开弹窗时传入）
+// 初始經緯度（開啟彈窗時傳入）
 const initLongitude = ref<number | undefined>()
 const initLatitude = ref<number | undefined>()
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = (longitude?: number, latitude?: number) => {
   initLongitude.value = longitude
   initLatitude.value = latitude
@@ -98,16 +98,16 @@ const open = (longitude?: number, latitude?: number) => {
 defineExpose({ open })
 
 /**
- * 弹窗打开后显示地图 iframe，iframe 中的 SDK 加载完成后由 handleFrameMessage 初始化地图
+ * 彈窗開啟後顯示地圖 iframe，iframe 中的 SDK 載入完成後由 handleFrameMessage 初始化地圖
  *
- * 百度 GL SDK 的 destroy 会延迟清空实例并清理页面级共享样式，仍在排队的回调随后读取已清空的数据而抛错，公开 API 没有可等待的完成时机；
- * 因此地图与 SDK 运行在独立 iframe 中，关闭弹窗时移除 iframe，由浏览器回收其中的实例、定时器与 Worker，不调用 destroy
+ * 百度 GL SDK 的 destroy 會延遲清空例項並清理頁面級共享樣式，仍在排隊的回撥隨後讀取已清空的資料而拋錯，公開 API 沒有可等待的完成時機；
+ * 因此地圖與 SDK 執行在獨立 iframe 中，關閉彈窗時移除 iframe，由瀏覽器回收其中的例項、定時器與 Worker，不呼叫 destroy
  */
 const handleDialogOpened = () => {
   state.mapContainerReady = true
 }
 
-/** 弹窗关闭后移除地图 iframe */
+/** 彈窗關閉後移除地圖 iframe */
 const handleDialogClosed = () => {
   state.map = null
   state.mapMarker = null
@@ -117,7 +117,7 @@ const handleDialogClosed = () => {
   mapApi = null
 }
 
-/** 地图 iframe 的 SDK 加载完成后初始化地图，只处理当前 iframe 发出的消息 */
+/** 地圖 iframe 的 SDK 載入完成後初始化地圖，只處理目前 iframe 發出的訊息 */
 const handleFrameMessage = (event: MessageEvent) => {
   const frameWindow = mapFrameRef.value?.contentWindow as any
   if (
@@ -144,27 +144,27 @@ onBeforeUnmount(() => {
   window.removeEventListener('message', handleFrameMessage)
 })
 
-/** 初始化地图实例 */
+/** 初始化地圖例項 */
 const initMapInstance = (container: HTMLElement) => {
-  // 初始化地图和地理编码器
+  // 初始化地圖和地理編碼器
   initMap(container)
   initGeocoder()
 
-  // 监听地图点击事件
+  // 監聽地圖點選事件
   state.map.addEventListener('click', (e: any) => {
     const point = e.latlng
     state.lonLat = point.lng + ',' + point.lat
     regeoCode(state.lonLat)
   })
 
-  // 如果有初始经纬度，加载标记点
+  // 如果有初始經緯度，載入標記點
   if (Number.isFinite(initLongitude.value) && Number.isFinite(initLatitude.value)) {
     const lonLat = `${initLongitude.value},${initLatitude.value}`
     regeoCode(lonLat)
   }
 }
 
-/** 初始化地图 */
+/** 初始化地圖 */
 const initMap = (container: HTMLElement) => {
   state.map = new mapApi.Map(container)
   state.map.centerAndZoom(new mapApi.Point(116.404, 39.915), 11)
@@ -176,12 +176,12 @@ const initMap = (container: HTMLElement) => {
   state.map.addControl(new mapApi.ZoomControl())
 }
 
-/** 初始化地理编码器 */
+/** 初始化地理編碼器 */
 const initGeocoder = () => {
   state.geocoder = new mapApi.Geocoder()
 }
 
-/** 搜索地址 */
+/** 搜尋地址 */
 const autoSearch = (queryValue: string) => {
   if (!queryValue || !mapApi) {
     state.mapAddressOptions = []
@@ -215,14 +215,14 @@ const autoSearch = (queryValue: string) => {
   localSearch.search(queryValue)
 }
 
-/** 处理地址选择 */
+/** 處理地址選擇 */
 const handleAddressSelect = (value: string) => {
   if (value) {
     regeoCode(value)
   }
 }
 
-/** 添加标记点 */
+/** 新增標記點 */
 const setMarker = (lnglat: string[]) => {
   if (!lnglat) {
     return
@@ -239,7 +239,7 @@ const setMarker = (lnglat: string[]) => {
   state.map.centerAndZoom(point, 16)
 }
 
-/** 经纬度转地址、添加标记点 */
+/** 經緯度轉地址、新增標記點 */
 const regeoCode = (lonLat: string) => {
   if (!lonLat) {
     return
@@ -258,7 +258,7 @@ const regeoCode = (lonLat: string) => {
   getAddress(lnglat)
 }
 
-/** 根据经纬度获取地址信息 */
+/** 根據經緯度取得地址資訊 */
 const getAddress = (lnglat: string[]) => {
   const point = new mapApi.Point(lnglat[0], lnglat[1])
   state.geocoder.getLocation(point, (result: any) => {
@@ -268,7 +268,7 @@ const getAddress = (lnglat: string[]) => {
   })
 }
 
-/** 确认选择 */
+/** 確認選擇 */
 const handleConfirm = () => {
   if (state.longitude && state.latitude) {
     emits('confirm', {

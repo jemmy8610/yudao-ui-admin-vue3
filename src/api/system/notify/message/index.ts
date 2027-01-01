@@ -38,12 +38,12 @@ export const updateAllNotifyMessageRead = async () => {
   return await request.put({ url: '/system/notify-message/update-all-read' })
 }
 
-// 獲取當前使用者的最新站內信列表
+// 取得目前使用者的最新站內信列表
 export const getUnreadNotifyMessageList = async () => {
   return await request.get({ url: '/system/notify-message/get-unread-list' })
 }
 
-// 獲得當前使用者的未讀站內信數量
+// 獲得目前使用者的未讀站內信數量
 export const getUnreadNotifyMessageCount = async () => {
   return await request.get({ url: '/system/notify-message/get-unread-count' })
 }

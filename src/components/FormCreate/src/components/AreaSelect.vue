@@ -1,4 +1,4 @@
-<!-- 省市区选择器 (Element Plus 版本 - Vue3) -->
+<!-- 省市區選擇器 (Element Plus 版本 - Vue3) -->
 <template>
   <el-cascader
     v-model="selectedValue"
@@ -47,7 +47,7 @@ const props = withDefaults(defineProps<Props>(), {
   modelValue: undefined,
   level: AreaLevelEnum.DISTRICT,
   disabled: false,
-  placeholder: '请选择省市区',
+  placeholder: '請選擇省市區',
   clearable: true,
   showAllLevels: true,
   separator: '/'
@@ -61,48 +61,48 @@ const cascaderProps = {
   label: 'name',
   value: 'id',
   children: 'children',
-  checkStrictly: true, // 允许选择任意级别
-  emitPath: true // 返回完整路径
+  checkStrictly: true, // 允許選擇任意層級
+  emitPath: true // 返回完整路徑
 } // Element Plus Cascader 的 props 配置
 
-const areaTree = ref<AreaVO[]>([]) // 地区树形数据
-const selectedValue = ref<number[] | undefined>() // 当前选中值
-const loading = ref(false) // 加载状态
+const areaTree = ref<AreaVO[]>([]) // 地區樹形資料
+const selectedValue = ref<number[] | undefined>() // 目前選中值
+const loading = ref(false) // 載入狀態
 
-/** 加载地区树形数据 */
+/** 載入地區樹形資料 */
 async function loadAreaTree(): Promise<void> {
   try {
     loading.value = true
     const data = await getAreaTree()
-    // 根据 level 限制层级
+    // 根據 level 限制層級
     areaTree.value = filterTreeByLevel(data || [], props.level)
   } catch (error) {
-    console.warn('[AreaSelect] 加载地区数据失败:', error)
+    console.warn('[AreaSelect] 載入地區資料失敗:', error)
     areaTree.value = []
   } finally {
     loading.value = false
   }
 }
 
-/** 根据层级过滤树形数据 */
+/** 根據層級過濾樹形資料 */
 function filterTreeByLevel(tree: AreaVO[], maxLevel: number): AreaVO[] {
   if (maxLevel <= 0) {
     return []
   }
   return tree.map((node) => {
     const newNode = { ...node }
-    // 如果当前是最后一层，移除 children
+    // 如果目前是最後一層，移除 children
     if (maxLevel === 1) {
       delete newNode.children
     } else if (node.children && node.children.length > 0) {
-      // 递归处理子节点
+      // 遞迴處理子節點
       newNode.children = filterTreeByLevel(node.children, maxLevel - 1)
     }
     return newNode
   })
 }
 
-/** 处理选中值变化 */
+/** 處理選中值變化 */
 function handleChange(value: number[] | undefined): void {
   if (value === undefined || value === null) {
     emit('update:modelValue', undefined)
@@ -111,7 +111,7 @@ function handleChange(value: number[] | undefined): void {
   emit('update:modelValue', value)
 }
 
-/** 同步 modelValue 到内部选中值 */
+/** 同步 modelValue 到內部選中值 */
 function syncSelectedValue(): void {
   const newValue = props.modelValue
   if (newValue === undefined || newValue === null) {
@@ -119,7 +119,7 @@ function syncSelectedValue(): void {
     return
   }
 
-  // 确保是数组格式
+  // 確保是陣列格式
   if (Array.isArray(newValue)) {
     selectedValue.value = newValue as number[]
   } else {
@@ -127,10 +127,10 @@ function syncSelectedValue(): void {
   }
 }
 
-/** 监听 modelValue 变化 */
+/** 監聽 modelValue 變化 */
 watch(() => props.modelValue, syncSelectedValue, { immediate: true })
 
-/** 组件挂载时加载数据 */
+/** 元件掛載時載入資料 */
 onMounted(async () => {
   await loadAreaTree()
 })

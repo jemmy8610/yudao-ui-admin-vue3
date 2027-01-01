@@ -1,17 +1,17 @@
 import type { RouterHistory } from 'vue-router'
 
-/** 第三方登录回调时，记录 hash 路由的目标路由的参数名 */
+/** 第三方登入回撥時，記錄 hash 路由的目標路由的引數名 */
 const SOCIAL_ROUTE_KEY = 'socialRoute'
 
 /**
- * 获得第三方登录（社交登录、社交绑定）的回调地址
+ * 獲得第三方登入（社交登入、社交繫結）的回撥地址
  *
- * 1. params 需要整体 encode 一次，否则钉钉回调会丢失参数，配合 getUrlValue() 使用
- * 2. hash 路由时，回调地址不能带 #，否则 code、state 会被拼接到 # 之后，导致回调参数丢失（https://t.zsxq.com/QY7xI）。
- *    所以回调到 # 之前的页面，并通过 socialRoute 参数记录目标路由，配合 restoreSocialRoute() 使用
+ * 1. params 需要整體 encode 一次，否則釘釘回撥會丟失引數，配合 getUrlValue() 使用
+ * 2. hash 路由時，回撥地址不能帶 #，否則 code、state 會被拼接到 # 之後，導致回撥引數丟失（https://t.zsxq.com/QY7xI）。
+ *    所以回撥到 # 之前的頁面，並透過 socialRoute 引數記錄目標路由，配合 restoreSocialRoute() 使用
  *
- * @param href 目标路由的 href，即 router.resolve(path).href。history 路由为 /base/path，hash 路由为 #/path
- * @param params 回调需要携带的参数，例如说 type、redirect
+ * @param href 目標路由的 href，即 router.resolve(path).href。history 路由為 /base/path，hash 路由為 #/path
+ * @param params 回撥需要攜帶的引數，例如說 type、redirect
  */
 export const buildSocialRedirectUri = (
   href: string,
@@ -30,13 +30,13 @@ export const buildSocialRedirectUri = (
 }
 
 /**
- * 还原第三方登录回调的目标路由，需要在创建路由前调用
+ * 還原第三方登入回撥的目標路由，需要在建立路由前呼叫
  *
- * 配合 buildSocialRedirectUri() 使用：将 /?socialRoute=/xxx&code=... 还原为 /?socialRoute=/xxx&code=...#/xxx
- * 只有 hash 路由的回调地址才会带 socialRoute，所以 history 路由时不会处理
+ * 配合 buildSocialRedirectUri() 使用：將 /?socialRoute=/xxx&code=... 還原為 /?socialRoute=/xxx&code=...#/xxx
+ * 只有 hash 路由的回撥地址才會帶 socialRoute，所以 history 路由時不會處理
  */
 export const restoreSocialRoute = (): void => {
-  // 已经有路由，无需还原
+  // 已經有路由，無需還原
   if (location.hash.length > 2) {
     return
   }
@@ -44,7 +44,7 @@ export const restoreSocialRoute = (): void => {
   try {
     route = new URL(decodeURIComponent(location.href)).searchParams.get(SOCIAL_ROUTE_KEY) ?? ''
   } catch {
-    // 地址无法解析（例如说，非法的 % 编码），保持原样
+    // 地址無法解析（例如說，非法的 % 編碼），保持原樣
     return
   }
   if (!route.startsWith('/')) {
@@ -58,10 +58,10 @@ export const restoreSocialRoute = (): void => {
 }
 
 /**
- * 获得第三方登录回调的 code、state
+ * 獲得第三方登入回撥的 code、state
  *
- * 1. 从 location.search 读取，兼容 history、hash 路由（hash 路由时，回调参数在 # 之前）
- * 2. 钉钉新版登录回调的是 authCode，其它平台是 code
+ * 1. 從 location.search 讀取，相容 history、hash 路由（hash 路由時，回撥引數在 # 之前）
+ * 2. 釘釘新版登入回撥的是 authCode，其它平台是 code
  */
 export const getSocialCallback = (): { code: string; state: string } => {
   const searchParams = new URLSearchParams(location.search)
@@ -71,15 +71,15 @@ export const getSocialCallback = (): { code: string; state: string } => {
   }
 }
 
-/** 第三方登录回调清理后，仍需保留的参数：登录后的重定向地址，不含敏感信息 */
+/** 第三方登入回撥清理後，仍需保留的引數：登入後的重定向地址，不含敏感資訊 */
 const SOCIAL_REDIRECT_KEY = 'redirect'
 
 /**
- * 清理第三方登录回调的 search，只保留 redirect，且不改变 redirect 的编码
+ * 清理第三方登入回撥的 search，只保留 redirect，且不改變 redirect 的編碼
  *
- * 1. 路由 query 中的 redirect：原样保留
- * 2. buildSocialRedirectUri() 整体 encode 的参数：只保留其中的 redirect，并按同样的方式 encode，配合 getUrlValue() 使用
- * 3. 其它参数（code、authCode、state 等授权参数，以及 type、socialRoute）：全部清理
+ * 1. 路由 query 中的 redirect：原樣保留
+ * 2. buildSocialRedirectUri() 整體 encode 的引數：只保留其中的 redirect，並按同樣的方式 encode，配合 getUrlValue() 使用
+ * 3. 其它引數（code、authCode、state 等授權引數，以及 type、socialRoute）：全部清理
  */
 const cleanSocialSearch = (search: string): string => {
   const routeRedirects: string[] = []
@@ -98,21 +98,21 @@ const cleanSocialSearch = (search: string): string => {
         }
       }
     } catch {
-      // 无法解析的参数（例如说，非法的 % 编码），直接清理
+      // 無法解析的引數（例如說，非法的 % 編碼），直接清理
     }
   }
-  // 两者都有时，优先使用路由 query 中的 redirect
+  // 兩者都有時，優先使用路由 query 中的 redirect
   const segments = routeRedirects.length > 0 ? routeRedirects : encodedRedirects
   return segments.length > 0 ? `?${segments.join('&')}` : ''
 }
 
 /**
- * 清理第三方登录回调残留在地址栏的参数，避免 code 泄露或重复使用
+ * 清理第三方登入回撥殘留在位址列的引數，避免 code 洩露或重複使用
  *
- * 1. 只保留非敏感的 redirect，刷新后仍然可以回到原目标，详见 cleanSocialSearch() 说明
- * 2. hash 路由：回调参数在 # 之前，不属于路由地址，清理地址栏即可。之后 vue-router 使用 #/xxx 相对地址跳转，会沿用清理后的地址
- * 3. history 路由：回调参数属于路由地址，vue-router 会记录在 history.state.current 等处，并在下次 push 时写回地址栏。
- *    所以使用 routerHistory.replace() 同步更新地址栏、history.state、vue-router 记录的当前地址，它不会触发路由跳转，不会重建页面
+ * 1. 只保留非敏感的 redirect，重新整理後仍然可以回到原目標，詳見 cleanSocialSearch() 說明
+ * 2. hash 路由：回撥引數在 # 之前，不屬於路由地址，清理位址列即可。之後 vue-router 使用 #/xxx 相對地址跳轉，會沿用清理後的地址
+ * 3. history 路由：回撥引數屬於路由地址，vue-router 會記錄在 history.state.current 等處，並在下次 push 時寫回位址列。
+ *    所以使用 routerHistory.replace() 同步更新位址列、history.state、vue-router 記錄的目前地址，它不會觸發路由跳轉，不會重建頁面
  *
  * @param routerHistory 路由的 history，即 router.options.history
  */

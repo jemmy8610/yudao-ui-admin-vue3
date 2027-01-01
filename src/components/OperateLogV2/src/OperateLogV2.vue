@@ -1,4 +1,4 @@
-<!-- 某个记录的操作日志列表，目前主要用于 CRM 客户、商机等详情界面 -->
+<!-- 某個記錄的操作日誌列表，目前主要用於 CRM 客戶、商機等詳情介面 -->
 <template>
   <div class="pt-20px">
     <el-timeline>
@@ -31,14 +31,14 @@ import { ElTag } from 'element-plus'
 defineOptions({ name: 'OperateLogV2' })
 
 interface Props {
-  logList?: OperateLogVO[] // 操作日志列表
+  logList?: OperateLogVO[] // 操作日誌列表
 }
 
 withDefaults(defineProps<Props>(), {
   logList: () => []
 })
 
-/** 获得 userType 颜色 */
+/** 獲得 userType 顏色 */
 const getUserTypeColor = (type: number) => {
   const dict = getDictObj(DICT_TYPE.USER_TYPE, type)
   switch (dict?.colorType) {
@@ -56,7 +56,7 @@ const getUserTypeColor = (type: number) => {
 </script>
 
 <style lang="scss" scoped>
-// 时间线样式调整
+// 時間線樣式調整
 :deep(.el-timeline) {
   margin: 10px 0 0 110px;
 
@@ -81,11 +81,11 @@ const getUserTypeColor = (type: number) => {
     &::before {
       position: absolute;
       top: 10px;
-      left: 13px; /* 将伪元素水平居中 */
-      border-color: transparent #fff transparent transparent; /* 尖角颜色，左侧朝向 */
+      left: 13px; /* 將偽元素水平居中 */
+      border-color: transparent #fff transparent transparent; /* 尖角顏色，左側朝向 */
       border-style: solid;
-      border-width: 8px; /* 调整尖角大小 */
-      content: ''; /* 必须设置 content 属性 */
+      border-width: 8px; /* 調整尖角大小 */
+      content: ''; /* 必須設定 content 屬性 */
     }
   }
 }

@@ -2,7 +2,7 @@
   <div>
     <el-select
       filterable
-      placeholder="请选择租户"
+      placeholder="請選擇租戶"
       class="!w-180px"
       v-model="value"
       @change="handleChange"
@@ -20,23 +20,23 @@ import { getVisitTenantId, setVisitTenantId } from '@/utils/auth'
 import { useMessage } from '@/hooks/web/useMessage'
 import { useTagsView } from '@/hooks/web/useTagsView'
 
-const message = useMessage() // 消息弹窗
-const tagsView = useTagsView() // 标签页操作
+const message = useMessage() // 訊息彈窗
+const tagsView = useTagsView() // 頁籤操作
 
-const value = ref(getVisitTenantId()) // 当前选中的租户 ID
-const tenants = ref<any[]>([]) // 租户列表
+const value = ref(getVisitTenantId()) // 目前選中的租戶 ID
+const tenants = ref<any[]>([]) // 租戶列表
 
 const handleChange = (id: number) => {
-  // 设置访问租户 ID
+  // 設定訪問租戶 ID
   setVisitTenantId(id)
-  // 关闭其他标签页，只保留当前页
+  // 關閉其他頁籤，只保留目前頁
   tagsView.closeOther()
-  // 刷新当前页面
+  // 重新整理目前頁面
   tagsView.refreshPage()
-  // 提示切换成功
+  // 提示切換成功
   const tenant = tenants.value.find((item) => item.id === id)
   if (tenant) {
-    message.success(`切换当前租户为: ${tenant.name}`)
+    message.success(`切換目前租戶為: ${tenant.name}`)
   }
 }
 

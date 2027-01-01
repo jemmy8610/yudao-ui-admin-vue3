@@ -8,11 +8,11 @@
         {{ channelList.find((channel) => channel.id === detailData.channelId)?.signature }}
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE" :value="detailData.channelCode" />
       </el-descriptions-item>
-      <el-descriptions-item label="簡訊模板">
+      <el-descriptions-item label="簡訊範本">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE" :value="detailData.templateType!" />
       </el-descriptions-item>
-      <el-descriptions-item label="API 的模板編號">
+      <el-descriptions-item label="API 的範本編號">
         {{ detailData.apiTemplateId }}
       </el-descriptions-item>
       <el-descriptions-item label="使用者資訊">

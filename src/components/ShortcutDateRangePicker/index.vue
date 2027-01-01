@@ -9,8 +9,8 @@
       v-model="times"
       value-format="YYYY-MM-DD HH:mm:ss"
       type="daterange"
-      start-placeholder="开始日期"
-      end-placeholder="结束日期"
+      start-placeholder="開始日期"
+      end-placeholder="結束日期"
       :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
       :shortcuts="shortcuts"
       class="!w-240px"
@@ -23,13 +23,13 @@
 import dayjs from 'dayjs'
 import * as DateUtil from '@/utils/formatTime'
 
-/** 快捷日期范围选择组件 */
+/** 快捷日期範圍選擇元件 */
 defineOptions({ name: 'ShortcutDateRangePicker' })
 
-const shortcutDays = ref(7) // 日期快捷天数（单选按钮组）, 默认7天
-const times = ref<[string, string]>(['', '']) // 时间范围参数
-defineExpose({ times }) // 暴露时间范围参数
-/** 日期快捷选择 */
+const shortcutDays = ref(7) // 日期快捷天數（單選按鈕組）, 預設7天
+const times = ref<[string, string]>(['', '']) // 時間範圍引數
+defineExpose({ times }) // 暴露時間範圍引數
+/** 日期快捷選擇 */
 const shortcuts = [
   {
     text: '昨天',
@@ -43,7 +43,7 @@ const shortcuts = [
     text: '本月',
     value: () => {
       const date = dayjs()
-      // 统计默认截止昨天；每月 1 日兜底为当天，避免逆序范围
+      // 統計預設截止昨天；每月 1 日兜底為當天，避免逆序範圍
       const endDate = date.date() === 1 ? date : date.subtract(1, 'day')
       return DateUtil.getDateRange(date.startOf('month'), endDate)
     }
@@ -58,26 +58,26 @@ const shortcuts = [
   }
 ]
 
-/** 设置时间范围 */
+/** 設定時間範圍 */
 function setTimes() {
   const beginDate = dayjs().subtract(shortcutDays.value, 'd')
   const yesterday = dayjs().subtract(1, 'd')
   times.value = DateUtil.getDateRange(beginDate, yesterday)
 }
 
-/** 快捷日期单选按钮选中 */
+/** 快捷日期單選按鈕選中 */
 const handleShortcutDaysChange = async () => {
-  // 设置时间范围
+  // 設定時間範圍
   setTimes()
-  // 发送时间范围选中事件
+  // 傳送時間範圍選中事件
   await emitDateRangePicker()
 }
 
-/** 触发事件：时间范围选中 */
+/** 觸發事件：時間範圍選中 */
 const emits = defineEmits<{
   (e: 'change', times: [dayjs.ConfigType, dayjs.ConfigType]): void
 }>()
-/** 触发时间范围选中事件 */
+/** 觸發時間範圍選中事件 */
 const emitDateRangePicker = async () => {
   emits('change', times.value)
 }

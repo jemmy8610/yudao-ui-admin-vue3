@@ -8,7 +8,7 @@ import { useAppStore } from '@/store/modules/app'
 import type { ColumnPreference, TableColumn } from '../types'
 import ColumnSetting from './ColumnSetting.vue'
 
-// 让 div 形式的操作按钮支持键盘 Enter / 空格触发
+// 讓 div 形式的操作按鈕支援鍵盤 Enter / 空格觸發
 const onKeyActivate = (handler: () => void) => (event: KeyboardEvent) => {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault()
@@ -22,18 +22,18 @@ export default defineComponent({
     ColumnSetting
   },
   props: {
-    // 当前列（已叠加用户偏好的渲染列）
+    // 目前列（已疊加使用者偏好的渲染列）
     columns: {
       type: Array as PropType<TableColumn[]>,
       default: () => []
     },
-    // 列设置“还原”使用的默认列
+    // 列設定“還原”使用的預設列
     defaultColumns: {
       type: Array as PropType<TableColumn[]>,
       default: undefined
     }
   },
-  // confirm 事件参数为 ColumnPreference[]（按草稿顺序，仅 key / hidden / fixed）
+  // confirm 事件引數為 ColumnPreference[]（按草稿順序，僅 key / hidden / fixed）
   emits: ['refresh', 'changSize', 'confirm'],
   setup(props, { emit }) {
     const appStore = useAppStore()
@@ -61,15 +61,15 @@ export default defineComponent({
       <>
         <div class="text-right h-28px flex items-center justify-end">
           <div
-            title="刷新"
-            aria-label="刷新"
+            title="重新整理"
+            aria-label="重新整理"
             role="button"
             tabindex={0}
             class="w-30px h-20px flex items-center justify-end cursor-pointer"
             onClick={refresh}
             onKeydown={onKeyActivate(refresh)}
           >
-            {/* 悬停时图标变为主题色 */}
+            {/* 懸停時圖示變為主題色 */}
             <Icon icon="ant-design:sync-outlined" hoverColor="var(--el-color-primary)" />
           </div>
 
@@ -110,8 +110,8 @@ export default defineComponent({
           </ElDropdown>
 
           <div
-            title="列设置"
-            aria-label="列设置"
+            title="列設定"
+            aria-label="列設定"
             role="button"
             tabindex={0}
             class="w-30px h-20px flex items-center justify-end cursor-pointer"

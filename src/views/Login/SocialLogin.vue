@@ -7,12 +7,12 @@
       <div
         :class="`${prefixCls}__left flex-1 bg-gray-500 bg-opacity-20 relative p-30px lt-xl:hidden overflow-x-hidden overflow-y-auto`"
       >
-        <!-- 左上角的 logo + 系统标题 -->
+        <!-- 左上角的 logo + 系統標題 -->
         <div class="relative flex items-center text-white">
           <img alt="" class="mr-10px h-48px w-48px" src="@/assets/imgs/logo.png" />
           <span class="text-20px font-bold">{{ underlineToHump(appStore.getTitle) }}</span>
         </div>
-        <!-- 左边的背景图 + 欢迎语 -->
+        <!-- 左邊的背景圖 + 歡迎語 -->
         <div class="h-[calc(100%-60px)] flex items-center justify-center">
           <TransitionGroup
             appear
@@ -30,7 +30,7 @@
       <div
         class="relative flex-1 p-30px dark:bg-[var(--login-bg-color)] lt-sm:p-10px overflow-x-hidden overflow-y-auto"
       >
-        <!-- 右上角的主题、语言选择 -->
+        <!-- 右上角的主題、語言選擇 -->
         <div
           class="flex items-center justify-between text-white at-2xl:justify-end at-xl:justify-end"
         >
@@ -46,12 +46,12 @@
             <LocaleDropdown class="dark:text-white lt-xl:text-white" />
           </div>
         </div>
-        <!-- 右边的登录界面 -->
+        <!-- 右邊的登入介面 -->
         <Transition appear enter-active-class="animate__animated animate__bounceInRight">
           <div
             class="m-auto h-[calc(100%-60px)] w-[100%] flex items-center at-2xl:max-w-500px at-lg:max-w-500px at-md:max-w-500px at-xl:max-w-500px"
           >
-            <!-- 账号登录 -->
+            <!-- 帳號登入 -->
             <el-form
               v-show="getShow"
               ref="formLogin"
@@ -158,7 +158,7 @@ import { underlineToHump } from '@/utils'
 import { clearSocialCallback, getSocialCallback } from '@/utils/social'
 
 import { ElLoading } from 'element-plus'
-// 仅本页使用 animate.css 的进场动画，局部引入，不再全局加载
+// 僅本頁使用 animate.css 的進場動畫，區域性引入，不再全域性載入
 import 'animate.css'
 
 import { useDesign } from '@/hooks/web/useDesign'
@@ -194,7 +194,7 @@ const { getLoginState } = useLoginState()
 const { push } = useRouter()
 const loginLoading = ref(false)
 const verify = ref()
-const captchaType = ref('blockPuzzle') // blockPuzzle 滑块 clickWord 点击文字 pictureWord 文字验证码
+const captchaType = ref('blockPuzzle') // blockPuzzle 滑塊 clickWord 點選文字 pictureWord 文字驗證碼
 
 const getShow = computed(() => unref(getLoginState) === LoginStateEnum.LOGIN)
 
@@ -208,7 +208,7 @@ const loginData = reactive({
   captchaEnable: import.meta.env.VITE_APP_CAPTCHA_ENABLE !== 'false',
   tenantEnable: import.meta.env.VITE_APP_TENANT_ENABLE !== 'false',
   loginForm: {
-    tenantName: '芋道源码',
+    tenantName: '芋道原始碼',
     username: 'admin',
     password: 'admin123',
     captchaVerification: '',
@@ -216,31 +216,31 @@ const loginData = reactive({
   }
 })
 
-// 登录进行中的同步锁：Enter 与点击、验证码 success 重复回调只触发一次登录；
-// 不复用 loginLoading，避免其它流程未复位 loginLoading 时阻塞账号登录
+// 登入進行中的同步鎖：Enter 與點選、驗證碼 success 重複回撥只觸發一次登入；
+// 不復用 loginLoading，避免其它流程未復位 loginLoading 時阻塞帳號登入
 let loginPending = false
-// 获取验证码
+// 取得驗證碼
 const getCode = async () => {
   if (loginPending) {
     return
   }
-  // 情况一，未开启：则直接登录
+  // 情況一，未開啟：則直接登入
   if (!loginData.captchaEnable) {
     await handleLogin({})
   } else {
-    // 情况二，已开启：则展示验证码；只有完成验证码的情况，才进行登录
-    // 弹出验证码
+    // 情況二，已開啟：則展示驗證碼；只有完成驗證碼的情況，才進行登入
+    // 彈出驗證碼
     verify.value.show()
   }
 }
-//获取租户ID
+//取得租戶ID
 const getTenantId = async () => {
   if (loginData.tenantEnable) {
     const res = await LoginApi.getTenantIdByName(loginData.loginForm.tenantName)
     authUtil.setTenantId(res)
   }
 }
-// 记住我
+// 記住我
 const getCookie = () => {
   const loginForm = authUtil.getLoginForm()
   if (loginForm) {
@@ -252,7 +252,7 @@ const getCookie = () => {
     }
   }
 }
-// 取消记住我时，立即清除已缓存的登录信息
+// 取消記住我時，立即清除已快取的登入資訊
 watch(
   () => loginData.loginForm.rememberMe,
   (rememberMe) => {
@@ -261,32 +261,32 @@ watch(
     }
   }
 )
-const loading = ref() // ElLoading.service 返回的实例
+const loading = ref() // ElLoading.service 返回的例項
 
-// tricky: 配合LoginForm.vue中redirectUri需要对参数进行encode，需要在回调后进行decode
+// tricky: 配合LoginForm.vue中redirectUri需要對引數進行encode，需要在回撥後進行decode
 function getUrlValue(key: string): string {
   const url = new URL(decodeURIComponent(location.href))
   return url.searchParams.get(key) ?? ''
 }
 
-// 第三方登录回调的参数：读取后清理地址栏，避免 code 泄露或重复使用
+// 第三方登入回撥的引數：讀取後清理位址列，避免 code 洩露或重複使用
 const socialType = getUrlValue('type')
 const socialRedirect = getUrlValue('redirect')
 const { code: socialCode, state: socialState } = getSocialCallback()
 clearSocialCallback(router.options.history)
 
-// 尝试登录: 当账号已经绑定，socialLogin会直接获得token
+// 嘗試登入: 當帳號已經繫結，socialLogin會直接獲得token
 const tryLogin = async () => {
   try {
     const res = await LoginApi.socialLogin(socialType, socialCode, socialState)
     authUtil.setToken(res)
 
-    // redirect 可能带 query、hash，所以使用字符串跳转；只接受站内绝对路径
+    // redirect 可能帶 query、hash，所以使用字串跳轉；只接受站內絕對路徑
     router.push(resolveLoginRedirect(socialRedirect))
   } catch (err) {}
 }
 
-// 登录
+// 登入
 const handleLogin = async (params) => {
   if (loginPending) {
     return
@@ -304,11 +304,11 @@ const handleLogin = async (params) => {
 
     const loginDataLoginForm = { ...loginData.loginForm }
     const res = await LoginApi.login({
-      // 账号密码登录
+      // 帳號密碼登入
       username: loginDataLoginForm.username,
       password: loginDataLoginForm.password,
       captchaVerification: params.captchaVerification,
-      // 社交登录
+      // 社交登入
       socialCode,
       socialState,
       socialType
@@ -318,7 +318,7 @@ const handleLogin = async (params) => {
     }
     loading.value = ElLoading.service({
       lock: true,
-      text: '正在加载系统中...',
+      text: '正在載入系統中...',
       background: 'rgba(0, 0, 0, 0.7)'
     })
     if (loginDataLoginForm.rememberMe) {
@@ -330,24 +330,24 @@ const handleLogin = async (params) => {
     if (!redirect) {
       redirect = '/'
     }
-    // 判断是否为SSO登录
+    // 判斷是否為SSO登入
     if (redirect.indexOf('sso') !== -1) {
       window.location.href = window.location.href.replace('/login?redirect=', '')
     } else {
-      // 与账号登录一致：整串交给路由解析，原样保留 query、hash；只接受站内绝对路径
+      // 與帳號登入一致：整串交給路由解析，原樣保留 query、hash；只接受站內絕對路徑
       push(resolveLoginRedirect(redirect))
     }
   } finally {
     loginPending = false
     loginLoading.value = false
-    // 校验失败、接口无返回或异常时，尚未创建 loading 实例
+    // 驗證失敗、介面無返回或異常時，尚未建立 loading 例項
     loading.value?.close()
     loading.value = undefined
   }
 }
 
 onMounted(() => {
-  // 缺少回调参数（例如说，清理地址栏后刷新、直接访问），无法社交登录，退回登录页，并保留 redirect
+  // 缺少回撥引數（例如說，清理位址列後重新整理、直接訪問），無法社交登入，退回登入頁，並保留 redirect
   if (!socialType || !socialCode || !socialState) {
     router.replace({ path: '/login', query: socialRedirect ? { redirect: socialRedirect } : {} })
     return

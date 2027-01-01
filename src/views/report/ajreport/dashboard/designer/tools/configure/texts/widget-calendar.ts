@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 日历组件json
+ * @Descripttion: 日曆元件json
  * @version:
  * @Author: lishuaiwu
  * @Date: 2025-06-05 13:44:32
@@ -8,27 +8,27 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetCalendar = {
   code: 'widget-calendar',
   type: 'text',
-  tabName: '文本栏',
-  label: '日历',
+  tabName: '文字欄',
+  label: '日曆',
   icon: 'iconbiaoge',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '日历'
+        value: '日曆'
       },
       [
         {
-          name: '日历样式',
+          name: '日曆樣式',
           list: [
             {
               type: 'vue-color',
-              label: '边框线颜色',
+              label: '邊框線顏色',
               name: 'borderColor',
               required: false,
               placeholder: '',
@@ -36,7 +36,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '头部背景颜色',
+              label: '頭部背景顏色',
               name: 'headerBackground',
               required: false,
               placeholder: '',
@@ -44,7 +44,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '头部文字颜色',
+              label: '頭部文字顏色',
               name: 'headerTextColor',
               required: false,
               placeholder: '',
@@ -52,7 +52,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '头部按钮颜色',
+              label: '頭部按鈕顏色',
               name: 'headerBtnBackground',
               required: false,
               placeholder: '',
@@ -60,7 +60,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '头部按钮文字',
+              label: '頭部按鈕文字',
               name: 'headerBtnTextColor',
               required: false,
               placeholder: '',
@@ -76,7 +76,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '星期文字颜色',
+              label: '星期文字顏色',
               name: 'weekTextColor',
               required: false,
               placeholder: '',
@@ -92,7 +92,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '日期文字颜色',
+              label: '日期文字顏色',
               name: 'dayTextColor',
               required: false,
               placeholder: '',
@@ -100,7 +100,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '当日背景色',
+              label: '當日背景色',
               name: 'todayBackground',
               required: false,
               placeholder: '',
@@ -108,7 +108,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '当日文字颜色',
+              label: '當日文字顏色',
               name: 'todayTextColor',
               required: false,
               placeholder: '',
@@ -116,7 +116,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '选中背景色',
+              label: '選中背景色',
               name: 'selectedBackground',
               required: false,
               placeholder: '',
@@ -124,7 +124,7 @@ export const widgetCalendar = {
             },
             {
               type: 'vue-color',
-              label: '选中文字颜色',
+              label: '選中文字顏色',
               name: 'selectedTextColor',
               required: false,
               placeholder: '',
@@ -132,7 +132,7 @@ export const widgetCalendar = {
             },
             {
               type: 'el-switch',
-              label: '按钮显隐',
+              label: '按鈕顯隱',
               name: 'isButton',
               required: false,
               placeholder: '',
@@ -143,7 +143,7 @@ export const widgetCalendar = {
       ],
       [
         {
-          name: '组件联动',
+          name: '元件聯動',
           list: [
             {
               type: 'componentLinkage',
@@ -159,7 +159,7 @@ export const widgetCalendar = {
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -167,18 +167,18 @@ export const widgetCalendar = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -186,7 +186,7 @@ export const widgetCalendar = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
@@ -195,11 +195,11 @@ export const widgetCalendar = {
         value: [
           {
             date: '2025-06-01',
-            data: '2单'
+            data: '2單'
           },
           {
             date: '2025-06-02',
-            data: '10单'
+            data: '10單'
           }
         ]
       },
@@ -219,7 +219,7 @@ export const widgetCalendar = {
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -227,7 +227,7 @@ export const widgetCalendar = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -235,10 +235,10 @@ export const widgetCalendar = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 600
       },
       {
@@ -246,7 +246,7 @@ export const widgetCalendar = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 400
       }
     ]

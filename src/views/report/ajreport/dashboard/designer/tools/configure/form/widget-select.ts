@@ -10,14 +10,14 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetSelect = {
   code: 'widget-select',
   type: 'form',
-  tabName: '表单',
+  tabName: '表單',
   label: '下拉框',
   icon: 'iconxialakuang1',
   options: {
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
@@ -25,15 +25,15 @@ export const widgetSelect = {
       },
       {
         type: 'el-input-text',
-        label: '提示内容',
+        label: '提示內容',
         name: 'select_text',
         require: false,
         placeholder: '',
-        value: '请选择'
+        value: '請選擇'
       },
       {
         type: 'vue-color',
-        label: '字体颜色',
+        label: '字型顏色',
         name: 'select_color',
         required: false,
         placeholder: '',
@@ -41,7 +41,7 @@ export const widgetSelect = {
       },
       {
         type: 'vue-color',
-        label: '字体背景',
+        label: '字型背景',
         name: 'select_background',
         required: false,
         placeholder: '',
@@ -49,7 +49,7 @@ export const widgetSelect = {
       },
       {
         type: 'el-input-text',
-        label: '默认值',
+        label: '預設值',
         name: 'defaultValue',
         required: false,
         placeholder: '',
@@ -63,13 +63,13 @@ export const widgetSelect = {
         placeholder: '',
         selectOptions: [
           { code: '1', name: '下拉框' },
-          { code: '2', name: 'TAB按钮' }
+          { code: '2', name: 'TAB按鈕' }
         ],
         value: '1'
       },
       [
         {
-          name: '组件联动',
+          name: '元件聯動',
           list: [
             {
               type: 'componentLinkage',
@@ -85,7 +85,7 @@ export const widgetSelect = {
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -93,18 +93,18 @@ export const widgetSelect = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -112,14 +112,14 @@ export const widgetSelect = {
       },
       {
         type: 'el-button',
-        label: '静态数据',
+        label: '靜態資料',
         name: 'staticData',
         required: false,
         placeholder: '',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
         value: [
-          { label: '苹果', value: 1000 },
+          { label: '蘋果', value: 1000 },
           { label: '三星', value: 2229 },
           { label: '小米', value: 3879 },
           { label: 'oppo', value: 2379 },
@@ -142,7 +142,7 @@ export const widgetSelect = {
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -150,7 +150,7 @@ export const widgetSelect = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -158,10 +158,10 @@ export const widgetSelect = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 200
       },
       {
@@ -169,7 +169,7 @@ export const widgetSelect = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 40
       }
     ]

@@ -10,15 +10,15 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetIframe = {
   code: 'widget-iframe',
   type: 'text',
-  tabName: '文本栏',
-  label: '内联框架',
+  tabName: '文字欄',
+  label: '內聯框架',
   icon: 'iconkuangjia',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
@@ -26,24 +26,24 @@ export const widgetIframe = {
       },
       {
         type: 'el-select',
-        label: '切换动画',
+        label: '切換動畫',
         name: 'transitionEffect',
         required: false,
-        placeholder: '请选择切换动画效果',
+        placeholder: '請選擇切換動畫效果',
         selectOptions: [
-          { name: '无动画', code: 'none' },
+          { name: '無動畫', code: 'none' },
           { name: '淡入淡出', code: 'fade' },
-          { name: '滑动', code: 'slide' },
-          { name: '缩放', code: 'zoom' }
+          { name: '滑動', code: 'slide' },
+          { name: '縮放', code: 'zoom' }
         ],
         value: 'none'
       },
       {
         type: 'el-input-number',
-        label: '切换间隔(秒)',
+        label: '切換間隔(秒)',
         name: 'autoSwitchInterval',
         required: false,
-        placeholder: '0表示不自动切换',
+        placeholder: '0表示不自動切換',
         value: 0
       },
       {
@@ -53,7 +53,7 @@ export const widgetIframe = {
         required: false,
         value: [
           {
-            name: '百度地图',
+            name: '百度地圖',
             url: 'https://map.baidu.com/'
           },
           {
@@ -67,13 +67,13 @@ export const widgetIframe = {
         ]
       }
     ],
-    // 数据
+    // 資料
     data: [],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -81,7 +81,7 @@ export const widgetIframe = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -89,10 +89,10 @@ export const widgetIframe = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 300
       },
       {
@@ -100,7 +100,7 @@ export const widgetIframe = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 200
       }
     ]

@@ -7,7 +7,7 @@
   Events:
     node-click(deptId: number | undefined) — 點選節點後觸發，取消選中時傳 undefined
   Expose:
-    reset() — 清空選中狀態（供外部重置按鈕呼叫）
+    reset() — 清空選中狀態（供外部重設按鈕呼叫）
 -->
 <template>
   <div class="h-full">
@@ -55,7 +55,7 @@ const emit = defineEmits<{
 const filterText = ref('') // 過濾關鍵字
 const deptList = ref<Tree[]>([]) // 部門樹資料
 const treeRef = ref<InstanceType<typeof ElTree>>() // 樹 Ref
-let currentNodeId: number | null = null // 當前選中的節點 ID
+let currentNodeId: number | null = null // 目前選中的節點 ID
 
 /** 載入部門樹 */
 const loadTree = async () => {
@@ -88,7 +88,7 @@ const handleNodeClick = (row: { [key: string]: any }) => {
   }
 }
 
-/** 清空選中狀態（供外部重置按鈕呼叫） */
+/** 清空選中狀態（供外部重設按鈕呼叫） */
 const reset = () => {
   currentNodeId = null
   filterText.value = ''

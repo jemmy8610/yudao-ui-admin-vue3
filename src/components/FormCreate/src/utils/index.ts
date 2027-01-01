@@ -18,11 +18,11 @@ export const localeProps = (t, prefix, rules) => {
 }
 
 /**
- * 解析表单组件的  field, title 等字段（递归，如果组件包含子组件）
+ * 解析表單元件的  field, title 等欄位（遞迴，如果元件包含子元件）
  *
- * @param rule  组件的生成规则 https://www.form-create.com/v3/guide/rule
- * @param fields 解析后表单组件字段
- * @param parentTitle  如果是子表单，子表单的标题，默认为空
+ * @param rule  元件的生成規則 https://www.form-create.com/v3/guide/rule
+ * @param fields 解析後表單元件欄位
+ * @param parentTitle  如果是子表單，子表單的標題，預設為空
  */
 export const parseFormFields = (
   rule: Record<string, any>,
@@ -45,8 +45,8 @@ export const parseFormFields = (
       type,
       required
     }
-    // DONE 子表单 需要处理子表单字段
-    // 子表单（表格表单、子表单）：解析其子字段，用于配置子字段权限
+    // DONE 子表單 需要處理子表單欄位
+    // 子表單（表格表單、子表單）：解析其子欄位，用於配置子欄位許可權
     if (isSubForm(rule)) {
       item.children = parseSubFormFields(rule)
     }
@@ -59,21 +59,21 @@ export const parseFormFields = (
   }
 }
 
-/** 表格表单（tableForm）的类型 */
+/** 表格表單（tableForm）的型別 */
 export const TABLE_FORM_TYPE = 'tableForm'
-/** 子表单（group）的类型 */
+/** 子表單（group）的型別 */
 export const GROUP_FORM_TYPE = 'group'
 
-/** 是否为子表单：表格表单、子表单，值都是对象数组 */
+/** 是否為子表單：表格表單、子表單，值都是物件陣列 */
 export const isSubForm = (rule?: Record<string, any>) => {
   return rule?.type === TABLE_FORM_TYPE || rule?.type === GROUP_FORM_TYPE
 }
 
 /**
- * 解析子表单的子字段：表格表单在 props.columns[].rule，子表单在 props.rule
+ * 解析子表單的子欄位：表格表單在 props.columns[].rule，子表單在 props.rule
  *
- * @param rule 子表单的生成规则
- * @return 子字段；表格表单的 title 优先使用列名
+ * @param rule 子表單的生成規則
+ * @return 子欄位；表格表單的 title 優先使用列名
  */
 export const parseSubFormFields = (rule: Record<string, any>) => {
   const fields: Array<{ field: string; title: string; rule: Record<string, any> }> = []
@@ -95,7 +95,7 @@ export const parseSubFormFields = (rule: Record<string, any>) => {
   return fields
 }
 
-/** 收集组件规则中的字段：递归布局组件，不进入字段组件内部 */
+/** 收集元件規則中的欄位：遞迴佈局元件，不進入欄位元件內部 */
 export const collectFieldRules = (
   rules?: Array<Record<string, any>>,
   fieldRules: Array<Record<string, any>> = []

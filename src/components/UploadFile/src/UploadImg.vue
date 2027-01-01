@@ -35,7 +35,7 @@
         <div class="upload-empty">
           <slot name="empty">
             <Icon icon="ep:plus" />
-            <!-- <span>请上传图片</span> -->
+            <!-- <span>請上傳圖片</span> -->
           </slot>
         </div>
       </template>
@@ -67,19 +67,19 @@ type FileTypes =
   | 'image/webp'
   | 'image/x-icon'
 
-// 接受父组件参数
+// 接受父元件引數
 const props = defineProps({
   modelValue: { type: String, default: '' },
-  drag: { type: Boolean, default: true }, // 是否支持拖拽上传 ==> 非必传（默认为 true）
-  disabled: { type: Boolean, default: false }, // 是否禁用上传组件 ==> 非必传（默认为 false）
-  fileSize: { type: Number, default: 5 }, // 图片大小限制 ==> 非必传（默认为 5M）
-  fileType: { type: Array, default: () => ['image/jpeg', 'image/png', 'image/gif'] }, // 图片类型限制 ==> 非必传（默认为 ["image/jpeg", "image/png", "image/gif"]）
-  height: { type: String, default: '150px' }, // 组件高度 ==> 非必传（默认为 150px）
-  width: { type: String, default: '150px' }, // 组件宽度 ==> 非必传（默认为 150px）
-  borderradius: { type: String, default: '8px' }, // 组件边框圆角 ==> 非必传（默认为 8px）
-  showDelete: { type: Boolean, default: true }, // 是否显示删除按钮
-  showBtnText: { type: Boolean, default: true }, // 是否显示按钮文字
-  directory: { type: String } // 上传目录 ==> 非必传（默认为 undefined）
+  drag: { type: Boolean, default: true }, // 是否支援拖拽上傳 ==> 非必傳（預設為 true）
+  disabled: { type: Boolean, default: false }, // 是否禁用上傳元件 ==> 非必傳（預設為 false）
+  fileSize: { type: Number, default: 5 }, // 圖片大小限制 ==> 非必傳（預設為 5M）
+  fileType: { type: Array, default: () => ['image/jpeg', 'image/png', 'image/gif'] }, // 圖片型別限制 ==> 非必傳（預設為 ["image/jpeg", "image/png", "image/gif"]）
+  height: { type: String, default: '150px' }, // 元件高度 ==> 非必傳（預設為 150px）
+  width: { type: String, default: '150px' }, // 元件寬度 ==> 非必傳（預設為 150px）
+  borderradius: { type: String, default: '8px' }, // 元件邊框圓角 ==> 非必傳（預設為 8px）
+  showDelete: { type: Boolean, default: true }, // 是否顯示刪除按鈕
+  showBtnText: { type: Boolean, default: true }, // 是否顯示按鈕文字
+  directory: { type: String } // 上傳目錄 ==> 非必傳（預設為 undefined）
 })
 
 const uploadStyle = computed(() => ({
@@ -88,11 +88,11 @@ const uploadStyle = computed(() => ({
   '--upload-border-radius': props.borderradius
 }))
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
-// 生成组件唯一id
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
+// 生成元件唯一id
 const uuid = ref('id-' + generateUUID())
-// 查看图片
+// 檢視圖片
 const imagePreview = (imgUrl: string) => {
   createImageViewer({
     zIndex: 9999999,
@@ -117,20 +117,20 @@ const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
   const imgSize = rawFile.size / 1024 / 1024 < props.fileSize
   const imgType = props.fileType
   if (!imgType.includes(rawFile.type as FileTypes))
-    message.notifyWarning('上传图片不符合所需的格式！')
-  if (!imgSize) message.notifyWarning(`上传图片大小不能超过 ${props.fileSize}M！`)
+    message.notifyWarning('上傳圖片不符合所需的格式！')
+  if (!imgSize) message.notifyWarning(`上傳圖片大小不能超過 ${props.fileSize}M！`)
   return imgType.includes(rawFile.type as FileTypes) && imgSize
 }
 
-// 图片上传成功提示
+// 圖片上傳成功提示
 const uploadSuccess: UploadProps['onSuccess'] = (res: any): void => {
-  message.success('上传成功')
+  message.success('上傳成功')
   emit('update:modelValue', res.data)
 }
 
-// 图片上传错误提示
+// 圖片上傳錯誤提示
 const uploadError = () => {
-  message.notifyError('图片上传失败，请您重新上传！')
+  message.notifyError('圖片上傳失敗，請您重新上傳！')
 }
 </script>
 <style lang="scss" scoped>

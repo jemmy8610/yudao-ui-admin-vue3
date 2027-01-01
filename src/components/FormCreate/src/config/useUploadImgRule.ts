@@ -2,7 +2,7 @@ import { generateUUID } from '@/utils'
 import { localeProps, makeRequiredRule } from '@/components/FormCreate/src/utils'
 
 export const useUploadImgRule = () => {
-  const label = '单图上传'
+  const label = '單圖上傳'
   const name = 'UploadImg'
   return {
     icon: 'icon-upload',
@@ -23,13 +23,13 @@ export const useUploadImgRule = () => {
         {
           type: 'switch',
           field: 'drag',
-          title: '拖拽上传',
+          title: '拖拽上傳',
           value: false
         },
         {
           type: 'select',
           field: 'fileType',
-          title: '图片类型限制',
+          title: '圖片型別限制',
           value: ['image/jpeg', 'image/png', 'image/gif'],
           options: [
             { label: 'image/apng', value: 'image/apng' },
@@ -56,19 +56,19 @@ export const useUploadImgRule = () => {
         {
           type: 'input',
           field: 'height',
-          title: '组件高度',
+          title: '元件高度',
           value: '150px'
         },
         {
           type: 'input',
           field: 'width',
-          title: '组件宽度',
+          title: '元件寬度',
           value: '150px'
         },
         {
           type: 'input',
           field: 'borderradius',
-          title: '组件边框圆角',
+          title: '元件邊框圓角',
           value: '8px'
         },
         {
@@ -80,7 +80,7 @@ export const useUploadImgRule = () => {
         {
           type: 'switch',
           field: 'showBtnText',
-          title: '是否显示按钮文字',
+          title: '是否顯示按鈕文字',
           value: true
         }
       ])

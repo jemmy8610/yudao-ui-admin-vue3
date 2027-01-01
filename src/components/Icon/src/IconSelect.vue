@@ -22,22 +22,22 @@ const props = defineProps({
 const emit = defineEmits<{ (e: 'update:modelValue', v: string) }>()
 
 const visible = ref(false)
-// 输入框手动输入时，通过 emit 同步绑定值（props 只读，不能直接修改）
+// 輸入框手動輸入時，透過 emit 同步繫結值（props 只讀，不能直接修改）
 const inputValue = computed({
   get: () => props.modelValue,
   set: (val) => emit('update:modelValue', val ?? '')
 })
 const iconList = ref(IconJson)
-// 输入框右侧预览的图标：未选择时展示默认图标
+// 輸入框右側預覽的圖示：未選擇時展示預設圖示
 const previewIcon = computed(() => props.modelValue || 'ep:add-location')
 const currentActiveType = ref('ep:')
-// 深拷贝图标数据，前端做搜索
+// 深複製圖示資料，前端做搜尋
 const copyIconList = cloneDeep(iconList.value)
 
 const pageSize = ref(96)
 const currentPage = ref(1)
 
-// 搜索条件
+// 搜尋條件
 const filterValue = ref('')
 
 const tabsList = [
@@ -55,7 +55,7 @@ const tabsList = [
   }
 ]
 
-// 当前分类下，按搜索条件过滤后的图标
+// 目前分類下，按搜尋條件過濾後的圖示
 const filterIconList = computed<string[]>(() => {
   const keyword = filterValue.value.trim().toLowerCase()
   return (copyIconList[currentActiveType.value] ?? []).filter((v) => v.includes(keyword))
@@ -64,13 +64,13 @@ const pageList = computed(() => {
   const start = pageSize.value * (currentPage.value - 1)
   return filterIconList.value.slice(start, start + pageSize.value)
 })
-// 分页总数使用过滤后的数量，避免搜索后出现空白页
+// 分頁總數使用過濾後的數量，避免搜尋後出現空白頁
 const iconCount = computed(() => filterIconList.value.length)
 
 const { configGlobal } = useConfigGlobal()
 
-// 预览框与图标单元格尺寸跟随全局组件尺寸：
-// 优先 ConfigGlobal 注入的 size，未注入时回退 app store 的 currentSize，均没有时按 default
+// 預覽框與圖示單元格尺寸跟隨全域性元件尺寸：
+// 優先 ConfigGlobal 注入的 size，未注入時回退 app store 的 currentSize，均沒有時按 default
 const iconSize = computed(() => {
   const size = configGlobal?.size ?? useAppStoreWithOut().getCurrentSize
   return size === 'small'
@@ -87,7 +87,7 @@ const iconWrapStyle = computed((): CSSProperties => {
   }
 })
 
-// border-box：1px 边框计入宽高，small 下单元格不被撑大
+// border-box：1px 邊框計入寬高，small 下單元格不被撐大
 const iconCellStyle = computed((): CSSProperties => {
   return {
     width: iconSize.value,
@@ -107,7 +107,7 @@ const iconItemStyle = computed((): ParameterCSSProperties => {
   }
 })
 
-// 切换分类只切换展示的图标，不修改绑定值
+// 切換分類只切換展示的圖示，不修改繫結值
 function handleClick({ props }) {
   currentPage.value = 1
   currentActiveType.value = props.name
@@ -115,7 +115,7 @@ function handleClick({ props }) {
 
 function onChangeIcon(item) {
   const icon = currentActiveType.value + item
-  // 开启 clearable 时，再次点击已选中的图标视为清空
+  // 開啟 clearable 時，再次點選已選中的圖示視為清空
   emit('update:modelValue', props.clearable && icon === props.modelValue ? '' : icon)
   visible.value = false
 }
@@ -129,7 +129,7 @@ function clearIcon() {
   visible.value = false
 }
 
-// 解析绑定值的分类及图标名，前缀不属于已知分类时返回 undefined
+// 解析繫結值的分類及圖示名，字首不屬於已知分類時返回 undefined
 function parseModelValue() {
   const index = props.modelValue ? props.modelValue.indexOf(':') : -1
   if (index < 0) {
@@ -142,14 +142,14 @@ function parseModelValue() {
   return { type, name: props.modelValue!.substring(index + 1) }
 }
 
-// 计算图标在当前过滤后列表中的页码，不存在时为第 1 页
+// 計算圖示在目前過濾後列表中的頁碼，不存在時為第 1 頁
 function getIconPage(name: string) {
   const iconIndex = filterIconList.value.indexOf(name)
   return iconIndex >= 0 ? Math.floor(iconIndex / pageSize.value) + 1 : 1
 }
 
-// 定位到绑定图标所属分类及所在页；空值或未知前缀时保持当前浏览位置
-// 页码按当前搜索过滤后的列表计算，选中图标不在过滤结果中时回到第 1 页
+// 定位到繫結圖示所屬分類及所在頁；空值或未知字首時保持目前瀏覽位置
+// 頁碼按目前搜尋過濾後的列表計算，選中圖示不在過濾結果中時回到第 1 頁
 function locateSelected() {
   const selected = parseModelValue()
   if (!selected) {
@@ -159,7 +159,7 @@ function locateSelected() {
   currentPage.value = getIconPage(selected.name)
 }
 
-// 绑定值变化（含编辑回显）时定位
+// 繫結值變化（含編輯回顯）時定位
 watch(
   () => {
     return props.modelValue
@@ -169,13 +169,13 @@ watch(
   },
   { immediate: true }
 )
-// 每次打开弹层时重新定位，浏览其它分类/页后未选择而关闭，再次打开仍回到选中图标
+// 每次開啟彈層時重新定位，瀏覽其它分類/頁後未選擇而關閉，再次開啟仍回到選中圖示
 watch(visible, (value) => {
   if (value) {
     locateSelected()
   }
 })
-// 搜索时回到第 1 页；清空搜索时，若选中图标属于当前分类，则回到其所在页
+// 搜尋時回到第 1 頁；清空搜尋時，若選中圖示屬於目前分類，則回到其所在頁
 watch(
   () => {
     return filterValue.value
@@ -216,7 +216,7 @@ watch(
             </div>
           </template>
 
-          <ElInput v-model="filterValue" class="p-2" clearable placeholder="搜索图标" />
+          <ElInput v-model="filterValue" class="p-2" clearable placeholder="搜尋圖示" />
           <ElDivider border-style="dashed" />
 
           <ElTabs v-model="currentActiveType" @tab-click="handleClick">
@@ -226,7 +226,7 @@ watch(
               :label="pane.label"
               :name="pane.name"
             >
-              <!-- 各 tab 共用同一份分页数据，只渲染当前 tab，避免重复渲染图标 -->
+              <!-- 各 tab 共用同一份分頁資料，只渲染目前 tab，避免重複渲染圖示 -->
               <template v-if="pane.name === currentActiveType">
                 <ElDivider border-style="dashed" class="tab-divider" />
                 <ElScrollbar height="220px">

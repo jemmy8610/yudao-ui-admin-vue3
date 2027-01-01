@@ -1,10 +1,10 @@
 <template>
-  <doc-alert title="定时任务" url="https://doc.iocoder.cn/job/" />
-  <doc-alert title="异步任务" url="https://doc.iocoder.cn/async-task/" />
-  <doc-alert title="消息队列" url="https://doc.iocoder.cn/message-queue/" />
+  <doc-alert title="排程任務" url="https://doc.iocoder.cn/job/" />
+  <doc-alert title="非同步任務" url="https://doc.iocoder.cn/async-task/" />
+  <doc-alert title="訊息佇列" url="https://doc.iocoder.cn/message-queue/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -12,19 +12,19 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="任务名称" prop="name">
+      <el-form-item label="任務名稱" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入任务名称"
+          placeholder="請輸入任務名稱"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="任务状态" prop="status">
+      <el-form-item label="任務狀態" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择任务状态"
+          placeholder="請選擇任務狀態"
           clearable
           class="!w-240px"
         >
@@ -36,18 +36,18 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="处理器的名字" prop="handlerName">
+      <el-form-item label="處理器的名字" prop="handlerName">
         <el-input
           v-model="queryParams.handlerName"
-          placeholder="请输入处理器的名字"
+          placeholder="請輸入處理器的名字"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="primary"
           plain
@@ -63,7 +63,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['infra:job:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> 批次刪除
         </el-button>
         <el-button
           type="success"
@@ -72,10 +72,10 @@
           :loading="exportLoading"
           v-hasPermi="['infra:job:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> 匯出
         </el-button>
         <el-button type="info" plain @click="handleJobLog()" v-hasPermi="['infra:job:query']">
-          <Icon icon="ep:zoom-in" class="mr-5px" /> 执行日志
+          <Icon icon="ep:zoom-in" class="mr-5px" /> 執行日誌
         </el-button>
         <el-button
           type="warning"
@@ -84,7 +84,7 @@
           :loading="syncLoading"
           v-hasPermi="['infra:job:create']"
         >
-          <Icon icon="ep:refresh" class="mr-5px" /> 同步任务
+          <Icon icon="ep:refresh" class="mr-5px" /> 同步任務
         </el-button>
       </el-form-item>
     </el-form>
@@ -94,16 +94,16 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="任务编号" align="center" prop="id" />
-      <el-table-column label="任务名称" align="center" prop="name" />
-      <el-table-column label="任务状态" align="center" prop="status">
+      <el-table-column label="任務編號" align="center" prop="id" />
+      <el-table-column label="任務名稱" align="center" prop="name" />
+      <el-table-column label="任務狀態" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_JOB_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="处理器的名字" align="center" prop="handlerName" />
-      <el-table-column label="处理器的参数" align="center" prop="handlerParam" />
-      <el-table-column label="CRON 表达式" align="center" prop="cronExpression" />
+      <el-table-column label="處理器的名字" align="center" prop="handlerName" />
+      <el-table-column label="處理器的引數" align="center" prop="handlerParam" />
+      <el-table-column label="CRON 表示式" align="center" prop="cronExpression" />
       <el-table-column label="操作" align="center" width="200">
         <template #default="scope">
           <el-button
@@ -120,7 +120,7 @@
             @click="handleChangeStatus(scope.row)"
             v-hasPermi="['infra:job:update']"
           >
-            {{ scope.row.status === InfraJobStatusEnum.STOP ? '开启' : '暂停' }}
+            {{ scope.row.status === InfraJobStatusEnum.STOP ? '開啟' : '暫停' }}
           </el-button>
           <el-button
             type="danger"
@@ -128,7 +128,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['infra:job:delete']"
           >
-            删除
+            刪除
           </el-button>
           <el-dropdown
             @command="(command) => handleCommand(command, scope.row)"
@@ -138,13 +138,13 @@
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item command="handleRun" v-if="checkPermi(['infra:job:trigger'])">
-                  执行一次
+                  執行一次
                 </el-dropdown-item>
                 <el-dropdown-item command="openDetail" v-if="checkPermi(['infra:job:query'])">
-                  任务详细
+                  任務詳細
                 </el-dropdown-item>
                 <el-dropdown-item command="handleJobLog" v-if="checkPermi(['infra:job:query'])">
-                  调度日志
+                  排程日誌
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
@@ -152,7 +152,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页组件 -->
+    <!-- 分頁元件 -->
     <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
@@ -161,9 +161,9 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <JobForm ref="formRef" @success="getList" />
-  <!-- 表单弹窗：查看 -->
+  <!-- 表單彈窗：檢視 -->
   <JobDetail ref="detailRef" />
 </template>
 <script lang="ts" setup>
@@ -177,13 +177,13 @@ import { InfraJobStatusEnum } from '@/utils/constants'
 
 defineOptions({ name: 'InfraJob' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 const { push } = useRouter() // 路由
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<JobApi.JobVO[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<JobApi.JobVO[]>([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -191,11 +191,11 @@ const queryParams = reactive({
   status: undefined,
   handlerName: undefined
 })
-const queryFormRef = ref() // 搜索的表单
-const exportLoading = ref(false) // 导出的加载中
-const syncLoading = ref(false) // 同步的加载中
+const queryFormRef = ref() // 搜尋的表單
+const exportLoading = ref(false) // 匯出的載入中
+const syncLoading = ref(false) // 同步的載入中
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -207,37 +207,37 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 导出按钮操作 */
+/** 匯出按鈕操作 */
 const handleExport = async () => {
   try {
-    // 导出的二次确认
+    // 匯出的二次確認
     await message.exportConfirm()
-    // 发起导出
+    // 發起匯出
     exportLoading.value = true
     const data = await JobApi.exportJob(queryParams)
-    download.excel(data, '定时任务.xls')
+    download.excel(data, '排程任務.xls')
   } catch {
   } finally {
     exportLoading.value = false
   }
 }
 
-/** 同步任务到 Quartz */
+/** 同步任務到 Quartz */
 const handleSyncJob = async () => {
   try {
-    await message.confirm('确认要同步所有任务到调度器?', t('common.reminder'))
+    await message.confirm('確認要同步所有任務到排程器?', t('common.reminder'))
     syncLoading.value = true
     await JobApi.syncJob()
     message.success('同步成功')
@@ -248,44 +248,44 @@ const handleSyncJob = async () => {
   }
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 修改状态操作 */
+/** 修改狀態操作 */
 const handleChangeStatus = async (row: JobApi.JobVO) => {
   try {
-    // 修改状态的二次确认
-    const text = row.status === InfraJobStatusEnum.STOP ? '开启' : '关闭'
+    // 修改狀態的二次確認
+    const text = row.status === InfraJobStatusEnum.STOP ? '開啟' : '關閉'
     await message.confirm(
-      '确认要' + text + '定时任务编号为"' + row.id + '"的数据项?',
+      '確認要' + text + '排程任務編號為"' + row.id + '"的資料項?',
       t('common.reminder')
     )
     const status =
       row.status === InfraJobStatusEnum.STOP ? InfraJobStatusEnum.NORMAL : InfraJobStatusEnum.STOP
     await JobApi.updateJobStatus(row.id, status)
     message.success(text + '成功')
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await JobApi.deleteJob(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除按钮操作 */
+/** 批次刪除按鈕操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows: JobApi.JobVO[]) => {
   checkedIds.value = rows.map((row) => row.id)
@@ -293,18 +293,18 @@ const handleRowCheckboxChange = (rows: JobApi.JobVO[]) => {
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await JobApi.deleteJobList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** '更多'操作按钮 */
+/** '更多'操作按鈕 */
 const handleCommand = (command, row) => {
   switch (command) {
     case 'handleRun':
@@ -321,26 +321,26 @@ const handleCommand = (command, row) => {
   }
 }
 
-/** 执行一次 */
+/** 執行一次 */
 const handleRun = async (row: JobApi.JobVO) => {
   try {
-    // 二次确认
-    await message.confirm('确认要立即执行一次' + row.name + '?', t('common.reminder'))
-    // 提交执行
+    // 二次確認
+    await message.confirm('確認要立即執行一次' + row.name + '?', t('common.reminder'))
+    // 提交執行
     await JobApi.runJob(row.id)
-    message.success('执行成功')
-    // 刷新列表
+    message.success('執行成功')
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 查看操作 */
+/** 檢視操作 */
 const detailRef = ref()
 const openDetail = (id: number) => {
   detailRef.value.open(id)
 }
 
-/** 跳转执行日志 */
+/** 跳轉執行日誌 */
 const handleJobLog = (id?: number) => {
   if (id && id > 0) {
     push('/job/job-log?id=' + id)

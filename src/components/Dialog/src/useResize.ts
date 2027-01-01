@@ -1,20 +1,20 @@
 import { useDesign } from '@/hooks/web/useDesign'
 
 export interface UseResizeOptions {
-  // 最小宽度（px）
+  // 最小寬度（px）
   minWidth: () => number
-  // 最小内容高度（px）
+  // 最小內容高度（px）
   minHeight: () => number
-  // 宽度变化：拖拽中实时回调
+  // 寬度變化：拖拽中實時回撥
   onWidthChange: (width: number) => void
-  // 内容高度变化：拖拽中实时回调
+  // 內容高度變化：拖拽中實時回撥
   onHeightChange: (height: number) => void
 }
 
-// 距离对话框边缘多少像素内可以拖拽调整尺寸
+// 距離對話方塊邊緣多少畫素內可以拖拽調整尺寸
 const EDGE_SIZE = 8
 
-// 内容区最大高度需要给标题栏、底部按钮及上下边距预留的空间
+// 內容區最大高度需要給標題欄、底部按鈕及上下邊距預留的空間
 const RESERVED_HEIGHT = 165
 
 const CURSOR_MAP: Record<string, string> = {
@@ -29,11 +29,11 @@ const CURSOR_MAP: Record<string, string> = {
 }
 
 /**
- * 对话框拖拽调整尺寸
+ * 對話方塊拖拽調整尺寸
  *
- * 不注册全局指令、不使用 MutationObserver；由调用方在对话框打开后 attach 到自己的 .el-dialog 元素，
- * 关闭、卸载时 detach。document 上的 mousemove / mouseup 只在拖拽期间通过 addEventListener 添加，
- * 不覆盖 document.onmousemove / onmouseup。全屏时不响应拖拽，也不写入宽高内联样式
+ * 不註冊全域性指令、不使用 MutationObserver；由呼叫方在對話方塊開啟後 attach 到自己的 .el-dialog 元素，
+ * 關閉、解除安裝時 detach。document 上的 mousemove / mouseup 只在拖拽期間透過 addEventListener 新增，
+ * 不覆蓋 document.onmousemove / onmouseup。全屏時不響應拖拽，也不寫入寬高內聯樣式
  */
 export const useResize = (options: UseResizeOptions) => {
   const { variables } = useDesign()
@@ -54,7 +54,7 @@ export const useResize = (options: UseResizeOptions) => {
 
     const isFullscreen = () => dialogEl.classList.contains('is-fullscreen')
 
-    // 内容区高度：Dialog 开启 scroll 时由 ElScrollbar 承载
+    // 內容區高度：Dialog 開啟 scroll 時由 ElScrollbar 承載
     const getContentHeight = () => {
       const scrollbar = dialogEl.querySelector<HTMLElement>(
         `.${elNamespace}-dialog__body .${elNamespace}-scrollbar`
@@ -62,7 +62,7 @@ export const useResize = (options: UseResizeOptions) => {
       return scrollbar?.offsetHeight ?? 0
     }
 
-    // 鼠标所在边缘：top / bottom / left / right 及四角组合，不在边缘时为 ''
+    // 滑鼠所在邊緣：top / bottom / left / right 及四角組合，不在邊緣時為 ''
     const getDirection = (e: MouseEvent) => {
       const rect = dialogEl.getBoundingClientRect()
       let vertical = ''
@@ -75,7 +75,7 @@ export const useResize = (options: UseResizeOptions) => {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      // 拖拽中保持当前方向与光标
+      // 拖拽中保持目前方向與游標
       if (stopResizing) return
       direction = isFullscreen() ? '' : getDirection(e)
       dialogEl.style.cursor = CURSOR_MAP[direction] || ''
@@ -87,7 +87,7 @@ export const useResize = (options: UseResizeOptions) => {
       dialogEl.style.cursor = ''
     }
 
-    // 捕获阶段处理：位于边缘时阻止事件继续传到标题栏，避免同时触发 ElDialog 的拖动
+    // 捕獲階段處理：位於邊緣時阻止事件繼續傳到標題欄，避免同時觸發 ElDialog 的拖動
     const handleMouseDown = (e: MouseEvent) => {
       if (!direction || e.button !== 0 || isFullscreen()) return
       e.preventDefault()
@@ -100,14 +100,14 @@ export const useResize = (options: UseResizeOptions) => {
       const currentDirection = direction
 
       const handleResizing = (event: MouseEvent) => {
-        // 拖拽中切换为全屏时停止
+        // 拖拽中切換為全屏時停止
         if (isFullscreen()) {
           stopResizing?.()
           return
         }
         const dx = event.clientX - startX
         const dy = event.clientY - startY
-        // 对话框水平居中，左右两侧同时变化，宽度按位移的 2 倍计算
+        // 對話方塊水平居中，左右兩側同時變化，寬度按位移的 2 倍計算
         if (currentDirection.includes('left') || currentDirection.includes('right')) {
           const delta = currentDirection.includes('right') ? dx * 2 : -dx * 2
           const maxWidth = window.innerWidth

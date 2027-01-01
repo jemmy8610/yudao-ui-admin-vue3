@@ -2,13 +2,13 @@ import { getCurrentScope, onScopeDispose } from 'vue'
 import { useEmitt } from '@/hooks/web/useEmitt'
 
 interface Option {
-  name: string // 事件名称
-  callback: Fn // 回调
+  name: string // 事件名稱
+  callback: Fn // 回撥
 }
 
 /**
- * 事件总线（与上游 useEventBus 写法一致）
- * 与 useEmitt 共用同一个 mitt 实例，两种写法注册/触发的事件互通
+ * 事件匯流排（與上游 useEventBus 寫法一致）
+ * 與 useEmitt 共用同一個 mitt 例項，兩種寫法註冊/觸發的事件互通
  */
 export const useEventBus = (option?: Option) => {
   const { emitter } = useEmitt()
@@ -16,7 +16,7 @@ export const useEventBus = (option?: Option) => {
   if (option) {
     emitter.on(option.name, option.callback)
 
-    // 组件卸载或 effectScope 停止时只移除本次注册的回调，不影响其他组件对同名事件的监听
+    // 元件解除安裝或 effectScope 停止時只移除本次註冊的回撥，不影響其他元件對同名事件的監聽
     if (getCurrentScope()) {
       onScopeDispose(() => {
         emitter.off(option.name, option.callback)

@@ -13,7 +13,7 @@ interface ErrorMap {
 
 const { t } = useI18n()
 
-// 文案随语言切换更新：不刷新页面切换语言后，错误页提示与按钮也使用新语言
+// 文案隨語言切換更新：不重新整理頁面切換語言後，錯誤頁提示與按鈕也使用新語言
 const errorMap = computed<Record<string, ErrorMap>>(() => ({
   '404': {
     url: pageError,
@@ -32,7 +32,7 @@ const errorMap = computed<Record<string, ErrorMap>>(() => ({
   }
 }))
 
-// 原生运行时 props 声明，保留取值范围的运行时校验与默认 404
+// 原生執行時 props 宣告，保留取值範圍的執行時驗證與預設 404
 const props = defineProps({
   type: {
     type: String,

@@ -1,131 +1,131 @@
 import request from '@/config/axios'
 
-/** 学生课程信息 */
+/** 學生課程資訊 */
 export interface Demo03Course {
-  id?: number // 编号
-  studentId?: number // 学生编号
+  id?: number // 編號
+  studentId?: number // 學生編號
   name?: string // 名字
-  score?: number // 分数
+  score?: number // 分數
 }
 
-/** 学生班级信息 */
+/** 學生班級資訊 */
 export interface Demo03Grade {
-  id?: number // 编号
-  studentId?: number // 学生编号
+  id?: number // 編號
+  studentId?: number // 學生編號
   name?: string // 名字
   teacher?: string // 班主任
 }
 
-/** 学生信息 */
+/** 學生資訊 */
 export interface Demo03Student {
-  id?: number // 编号
+  id?: number // 編號
   name?: string // 名字
-  sex?: number // 性别
+  sex?: number // 性別
   birthday?: string | number // 出生日期
-  description?: string // 简介
+  description?: string // 簡介
 }
 
-// 学生 API
+// 學生 API
 export const Demo03StudentApi = {
-  // 查询学生分页
+  // 查詢學生分頁
   getDemo03StudentPage: async (params: any) => {
     return await request.get({ url: `/infra/demo03-student-erp/page`, params })
   },
 
-  // 查询学生详情
+  // 查詢學生詳情
   getDemo03Student: async (id: number) => {
     return await request.get({ url: `/infra/demo03-student-erp/get?id=` + id })
   },
 
-  // 新增学生
+  // 新增學生
   createDemo03Student: async (data: Demo03Student) => {
     return await request.post({ url: `/infra/demo03-student-erp/create`, data })
   },
 
-  // 修改学生
+  // 修改學生
   updateDemo03Student: async (data: Demo03Student) => {
     return await request.put({ url: `/infra/demo03-student-erp/update`, data })
   },
 
-  // 删除学生
+  // 刪除學生
   deleteDemo03Student: async (id: number) => {
     return await request.delete({ url: `/infra/demo03-student-erp/delete?id=` + id })
   },
 
-  /** 批量删除学生 */
+  /** 批次刪除學生 */
   deleteDemo03StudentList: async (ids: number[]) => {
     return await request.delete({
       url: `/infra/demo03-student-erp/delete-list?ids=${ids.join(',')}`
     })
   },
 
-  // 导出学生 Excel
+  // 匯出學生 Excel
   exportDemo03Student: async (params) => {
     return await request.download({ url: `/infra/demo03-student-erp/export-excel`, params })
   },
 
-  // ==================== 子表（学生课程） ====================
+  // ==================== 子表（學生課程） ====================
 
-  // 获得学生课程分页
+  // 獲得學生課程分頁
   getDemo03CoursePage: async (params) => {
     return await request.get({ url: `/infra/demo03-student-erp/demo03-course/page`, params })
   },
-  // 新增学生课程
+  // 新增學生課程
   createDemo03Course: async (data: Demo03Course) => {
     return await request.post({ url: `/infra/demo03-student-erp/demo03-course/create`, data })
   },
 
-  // 修改学生课程
+  // 修改學生課程
   updateDemo03Course: async (data: Demo03Course) => {
     return await request.put({ url: `/infra/demo03-student-erp/demo03-course/update`, data })
   },
 
-  // 删除学生课程
+  // 刪除學生課程
   deleteDemo03Course: async (id: number) => {
     return await request.delete({ url: `/infra/demo03-student-erp/demo03-course/delete?id=` + id })
   },
 
-  /** 批量删除学生课程 */
+  /** 批次刪除學生課程 */
   deleteDemo03CourseList: async (ids: number[]) => {
     return await request.delete({
       url: `/infra/demo03-student-erp/demo03-course/delete-list?ids=${ids.join(',')}`
     })
   },
 
-  // 获得学生课程
+  // 獲得學生課程
   getDemo03Course: async (id: number) => {
     return await request.get({ url: `/infra/demo03-student-erp/demo03-course/get?id=` + id })
   },
 
-  // ==================== 子表（学生班级） ====================
+  // ==================== 子表（學生班級） ====================
 
-  // 获得学生班级分页
+  // 獲得學生班級分頁
   getDemo03GradePage: async (params) => {
     return await request.get({ url: `/infra/demo03-student-erp/demo03-grade/page`, params })
   },
-  // 新增学生班级
+  // 新增學生班級
   createDemo03Grade: async (data: Demo03Grade) => {
     return await request.post({ url: `/infra/demo03-student-erp/demo03-grade/create`, data })
   },
 
-  // 修改学生班级
+  // 修改學生班級
   updateDemo03Grade: async (data: Demo03Grade) => {
     return await request.put({ url: `/infra/demo03-student-erp/demo03-grade/update`, data })
   },
 
-  // 删除学生班级
+  // 刪除學生班級
   deleteDemo03Grade: async (id: number) => {
     return await request.delete({ url: `/infra/demo03-student-erp/demo03-grade/delete?id=` + id })
   },
 
-  /** 批量删除学生班级 */
+  /** 批次刪除學生班級 */
   deleteDemo03GradeList: async (ids: number[]) => {
     return await request.delete({
       url: `/infra/demo03-student-erp/demo03-grade/delete-list?ids=${ids.join(',')}`
     })
   },
 
-  // 获得学生班级
+  // 獲得學生班級
   getDemo03Grade: async (id: number) => {
     return await request.get({ url: `/infra/demo03-student-erp/demo03-grade/get?id=` + id })
   }

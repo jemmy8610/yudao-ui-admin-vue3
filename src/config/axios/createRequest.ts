@@ -1,21 +1,21 @@
 /**
- * 与 UI 无关的通用 Axios 请求工厂
+ * 與 UI 無關的通用 Axios 請求工廠
  *
- * 可选模块：只依赖 axios，不引入 Vue / store / router / Element Plus；未被导入时不进入构建产物。
- * 请直接从 '@/config/axios/createRequest' 导入，它不经 '@/config/axios' 再导出。
+ * 可選模組：只依賴 axios，不引入 Vue / store / router / Element Plus；未被匯入時不進入構建產物。
+ * 請直接從 '@/config/axios/createRequest' 匯入，它不經 '@/config/axios' 再匯出。
  *
- * 与默认请求（'@/config/axios'）的区别：
- * 1. 不接入芋道的认证、租户、加解密、刷新令牌、业务码与消息提示；需要时由使用方通过 beforeRequest /
+ * 與預設請求（'@/config/axios'）的區別：
+ * 1. 不接入芋道的認證、租戶、加解密、重新整理權杖、業務碼與訊息提示；需要時由使用方透過 beforeRequest /
  *    transformResponse / onError 自行提供。
- * 2. 默认返回 response.data，而不是默认请求解包后的 data.data。
- * 3. 实例由 axios.create 创建，按 Axios 标准会继承创建时 axios.defaults 中的配置（含 headers.common），
- *    不保证与全局 headers 隔离。
- * 4. 取消登记按实例独立：本实例的 cancelRequest / cancelAllRequest 与默认请求互不影响。
- *    调用方传入的 signal 会联动到本实例内部的 AbortController（仅限本实例，与默认请求的约定无关）。
+ * 2. 預設返回 response.data，而不是預設請求解包後的 data.data。
+ * 3. 例項由 axios.create 建立，按 Axios 標準會繼承建立時 axios.defaults 中的配置（含 headers.common），
+ *    不保證與全域性 headers 隔離。
+ * 4. 取消登記按例項獨立：本例項的 cancelRequest / cancelAllRequest 與預設請求互不影響。
+ *    呼叫方傳入的 signal 會聯動到本例項內部的 AbortController（僅限本例項，與預設請求的約定無關）。
  *
- * 等待 beforeRequest 期间也可取消，取消后立即拒绝且不发送请求。
- * 等待期间按原始 config 的取消键登记、跟随原始 signal；发送前再按 beforeRequest 返回的 config 重新登记。
- * 配置 beforeRequest 时 getRequestKey 会对原始与返回的 config 各调用一次，应为纯函数。
+ * 等待 beforeRequest 期間也可取消，取消後立即拒絕且不傳送請求。
+ * 等待期間按原始 config 的取消鍵登記、跟隨原始 signal；傳送前再按 beforeRequest 返回的 config 重新登記。
+ * 配置 beforeRequest 時 getRequestKey 會對原始與返回的 config 各呼叫一次，應為純函式。
  */
 import axios, {
   CanceledError,
@@ -27,8 +27,8 @@ import axios, {
 
 type MaybePromise<Value> = Value | Promise<Value>
 
-// 等待 value 完成；期间 signal 中止则立即以 CanceledError 拒绝，不再等待 value，其后的结果或异常被忽略
-// （与默认请求 requestCancellation 的“取消即拒绝”一致）
+// 等待 value 完成；期間 signal 中止則立即以 CanceledError 拒絕，不再等待 value，其後的結果或異常被忽略
+// （與預設請求 requestCancellation 的“取消即拒絕”一致）
 const untilAborted = <Value>(value: MaybePromise<Value>, signal: AbortSignal) =>
   new Promise<Value>((resolve, reject) => {
     const onAbort = () => reject(new CanceledError())
@@ -40,7 +40,7 @@ const untilAborted = <Value>(value: MaybePromise<Value>, signal: AbortSignal) =>
   })
 
 export interface RequestConfig<Data = unknown> extends AxiosRequestConfig<Data> {
-  /** 取消登记的键，只用于 cancelRequest，发送前移除，不会传给 axios */
+  /** 取消登記的鍵，只用於 cancelRequest，傳送前移除，不會傳給 axios */
   requestKey?: string
 }
 
@@ -48,9 +48,9 @@ export interface CreateRequestOptions {
   axiosConfig?: CreateAxiosDefaults
   beforeRequest?: <Data>(config: RequestConfig<Data>) => MaybePromise<RequestConfig<Data>>
   transformResponse?: (response: AxiosResponse) => MaybePromise<unknown>
-  /** 请求前置、发送、响应转换中的错误都会经过这里（包括取消，可用 isCancel 区分），之后原样抛出 */
+  /** 請求前置、傳送、響應轉換中的錯誤都會經過這裡（包括取消，可用 isCancel 區分），之後原樣丟擲 */
   onError?: (error: unknown) => MaybePromise<void>
-  /** 未传 requestKey 时生成取消键；默认不设置，取消键回退为 url。返回空串时只能被 cancelAllRequest 取消 */
+  /** 未傳 requestKey 時生成取消鍵；預設不設定，取消鍵回退為 url。返回空串時只能被 cancelAllRequest 取消 */
   getRequestKey?: <Data>(config: RequestConfig<Data>) => string
 }
 
@@ -86,7 +86,7 @@ export const createRequest = (options: CreateRequestOptions = {}): RequestClient
     if (keyedControllers?.size === 0) controllersByKey.delete(key)
   }
 
-  // 取消键优先级：requestKey > getRequestKey(config) > url > ''
+  // 取消鍵優先順序：requestKey > getRequestKey(config) > url > ''
   const resolveKey = <Data>(config: RequestConfig<Data>) =>
     config.requestKey ?? options.getRequestKey?.(config) ?? config.url ?? ''
 
@@ -98,8 +98,8 @@ export const createRequest = (options: CreateRequestOptions = {}): RequestClient
     let externalSignal: AbortSignal | undefined
     let unfollow = () => {}
 
-    // 把内部 controller 登记到取消键，并让它跟随调用方的 signal：已中止则立即中止，否则在其中止时跟随中止。
-    // 再次调用时先解除上一次的登记；signal 未变化时沿用原监听，变化时改为跟随新的 signal
+    // 把內部 controller 登記到取消鍵，並讓它跟隨呼叫方的 signal：已中止則立即中止，否則在其中止時跟隨中止。
+    // 再次呼叫時先解除上一次的登記；signal 未變化時沿用原監聽，變化時改為跟隨新的 signal
     const bind = (nextKey: string, nextSignal: AbortSignal | undefined) => {
       untrack(controller, key)
       track(controller, nextKey)
@@ -124,9 +124,9 @@ export const createRequest = (options: CreateRequestOptions = {}): RequestClient
 
     let prepared: RequestConfig<Data> = config
     if (options.beforeRequest) {
-      // 等待 beforeRequest 期间也登记，否则期间的取消会被漏掉、请求仍会发出：
-      // 等待期间按原始 config 解析的键登记并跟随原始 signal，cancelRequest(该键) / cancelAllRequest / signal 中止
-      // 会立即以 CanceledError 拒绝且不再发送；beforeRequest 只调用一次，取消后其结果或异常被忽略
+      // 等待 beforeRequest 期間也登記，否則期間的取消會被漏掉、請求仍會發出：
+      // 等待期間按原始 config 解析的鍵登記並跟隨原始 signal，cancelRequest(該鍵) / cancelAllRequest / signal 中止
+      // 會立即以 CanceledError 拒絕且不再傳送；beforeRequest 只呼叫一次，取消後其結果或異常被忽略
       bind(resolveKey(config), config.signal as AbortSignal | undefined)
       try {
         prepared = await untilAborted(options.beforeRequest(config), controller.signal)
@@ -137,7 +137,7 @@ export const createRequest = (options: CreateRequestOptions = {}): RequestClient
       }
     }
 
-    // 发送阶段按 beforeRequest 返回的 config 重新解析取消键、跟随其 signal
+    // 傳送階段按 beforeRequest 返回的 config 重新解析取消鍵、跟隨其 signal
     try {
       bind(resolveKey(prepared), prepared.signal as AbortSignal | undefined)
     } catch (error) {

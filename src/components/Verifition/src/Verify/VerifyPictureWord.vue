@@ -48,7 +48,7 @@
 <script setup type="text/babel">
 /**
  * VerifyPictureWord
- * @description 输入文字
+ * @description 輸入文字
  * */
 import { resetSize } from '../utils/util'
 import { aesEncrypt } from '../utils/ase'
@@ -56,7 +56,7 @@ import { getCode, reqCheck } from '@/api/login'
 import { getCurrentInstance, nextTick, onMounted, reactive, ref, toRefs } from 'vue'
 
 const props = defineProps({
-  // 弹出式 pop，固定 fixed
+  // 彈出式 pop，固定 fixed
   mode: {
     type: String,
     default: 'fixed'
@@ -64,7 +64,7 @@ const props = defineProps({
   captchaType: {
     type: String
   },
-  // 间隔
+  // 間隔
   vSpace: {
     type: Number,
     default: 5
@@ -92,10 +92,10 @@ const props = defineProps({
 const { t } = useI18n()
 const { mode, captchaType } = toRefs(props)
 const { proxy } = getCurrentInstance()
-let secretKey = ref(''), // 后端返回的ase加密秘钥
-  userCode = ref(''), // 用户输入的验证码 暂存至pointJson，无需加密
-  verificationCodeImg = ref(''), // 后端获取到的背景图片
-  backToken = ref(''), // 后端返回的token值
+let secretKey = ref(''), // 後端返回的ase加密金鑰
+  userCode = ref(''), // 使用者輸入的驗證碼 暫存至pointJson，無需加密
+  verificationCodeImg = ref(''), // 後端取得到的背景圖片
+  backToken = ref(''), // 後端返回的token值
   setSize = reactive({
     imgHeight: 0,
     imgWidth: 0,
@@ -110,7 +110,7 @@ let secretKey = ref(''), // 后端返回的ase加密秘钥
   checking = ref(false)
 
 const init = () => {
-  // 加载页面
+  // 載入頁面
   getPicture()
   nextTick(() => {
     let { imgHeight, imgWidth, barHeight, barWidth } = resetSize(proxy)
@@ -132,7 +132,7 @@ const canvas = ref(null)
 
 const submit = () => {
   checking.value = true
-  // 发送后端请求
+  // 傳送後端請求
   const captchaVerification = secretKey.value
     ? aesEncrypt(backToken.value + '---' + userCode.value, secretKey.value)
     : backToken.value + '---' + userCode.value
@@ -178,7 +178,7 @@ const refresh = async function () {
   showRefresh.value = true
 }
 
-// 请求背景图片和验证图片
+// 請求背景圖片和驗證圖片
 const getPicture = async () => {
   let data = {
     captchaType: captchaType.value

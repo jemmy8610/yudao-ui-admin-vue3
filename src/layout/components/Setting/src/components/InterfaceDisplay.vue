@@ -16,68 +16,68 @@ const appStore = useAppStore()
 
 const water = ref()
 
-// 面包屑
+// 麵包屑
 const breadcrumb = ref(appStore.getBreadcrumb)
 
 const breadcrumbChange = (show: boolean) => {
   appStore.setBreadcrumb(show)
 }
 
-// 面包屑图标
+// 麵包屑圖示
 const breadcrumbIcon = ref(appStore.getBreadcrumbIcon)
 
 const breadcrumbIconChange = (show: boolean) => {
   appStore.setBreadcrumbIcon(show)
 }
 
-// 折叠图标
+// 摺疊圖示
 const hamburger = ref(appStore.getHamburger)
 
 const hamburgerChange = (show: boolean) => {
   appStore.setHamburger(show)
 }
 
-// 全屏图标
+// 全屏圖示
 const screenfull = ref(appStore.getScreenfull)
 
 const screenfullChange = (show: boolean) => {
   appStore.setScreenfull(show)
 }
 
-// 尺寸图标
+// 尺寸圖示
 const size = ref(appStore.getSize)
 
 const sizeChange = (show: boolean) => {
   appStore.setSize(show)
 }
 
-// 多语言图标
+// 多語言圖示
 const locale = ref(appStore.getLocale)
 
 const localeChange = (show: boolean) => {
   appStore.setLocale(show)
 }
 
-// 消息图标
+// 訊息圖示
 const message = ref(appStore.getMessage)
 
 const messageChange = (show: boolean) => {
   appStore.setMessage(show)
 }
 
-// IM 即时通讯图标
+// IM 即時通訊圖示
 const im = ref(appStore.getIm)
 
 const imChange = (show: boolean) => {
   appStore.setIm(show)
 }
 
-// 标签页
+// 頁籤
 const tagsView = ref(appStore.getTagsView)
 
 const tagsViewChange = (show: boolean) => {
-  // 切换标签栏显示时，同步切换标签栏的高度
-  // 显示时去掉内联值，回落 var.css 的标签栏高度（38px）
+  // 切換標籤欄顯示時，同步切換標籤欄的高度
+  // 顯示時去掉內聯值，回落 var.css 的標籤欄高度（38px）
   if (show) {
     document.documentElement.style.removeProperty('--tags-view-height')
   } else {
@@ -86,14 +86,14 @@ const tagsViewChange = (show: boolean) => {
   appStore.setTagsView(show)
 }
 
-// 标签页沉浸
+// 頁籤沉浸
 const tagsViewImmerse = ref(appStore.getTagsViewImmerse)
 
 const tagsViewImmerseChange = (immerse: boolean) => {
   appStore.setTagsViewImmerse(immerse)
 }
 
-// 标签页图标
+// 頁籤圖示
 const tagsViewIcon = ref(appStore.getTagsViewIcon)
 
 const tagsViewIconChange = (show: boolean) => {
@@ -107,21 +107,21 @@ const logoChange = (show: boolean) => {
   appStore.setLogo(show)
 }
 
-// 菜单手风琴
+// 選單手風琴
 const uniqueOpened = ref(appStore.getUniqueOpened)
 
 const uniqueOpenedChange = (uniqueOpened: boolean) => {
   appStore.setUniqueOpened(uniqueOpened)
 }
 
-// 固定头部
+// 固定頭部
 const fixedHeader = ref(appStore.getFixedHeader)
 
 const fixedHeaderChange = (show: boolean) => {
   appStore.setFixedHeader(show)
 }
 
-// 页脚
+// 頁尾
 const footer = ref(appStore.getFooter)
 
 const footerChange = (show: boolean) => {
@@ -135,14 +135,14 @@ const greyModeChange = (show: boolean) => {
   appStore.setGreyMode(show)
 }
 
-// 固定菜单
+// 固定選單
 const fixedMenu = ref(appStore.getFixedMenu)
 
 const fixedMenuChange = (show: boolean) => {
   appStore.setFixedMenu(show)
 }
 
-// 设置水印
+// 設定水印
 const setWater = () => {
   setWatermark(water.value)
 }

@@ -3,10 +3,10 @@ import { localeProps, makeRequiredRule } from '@/components/FormCreate/src/utils
 import { AreaLevelEnum } from '@/utils/constants'
 
 /**
- * 省市区选择器规则
+ * 省市區選擇器規則
  */
 export const useAreaSelectRule = () => {
-  const label = '省市区选择器'
+  const label = '省市區選擇器'
   const name = 'AreaSelect'
 
   return {
@@ -28,20 +28,20 @@ export const useAreaSelectRule = () => {
         {
           type: 'select',
           field: 'level',
-          title: '选择层级',
+          title: '選擇層級',
           value: AreaLevelEnum.DISTRICT,
           options: [
             { label: '省', value: AreaLevelEnum.PROVINCE },
             { label: '省/市', value: AreaLevelEnum.CITY },
-            { label: '省/市/区', value: AreaLevelEnum.DISTRICT }
+            { label: '省/市/區', value: AreaLevelEnum.DISTRICT }
           ],
-          info: '限制可选择的地区层级'
+          info: '限制可選擇的地區層級'
         },
         {
           type: 'input',
           field: 'placeholder',
-          title: '占位符',
-          value: '请选择省市区'
+          title: '佔位符',
+          value: '請選擇省市區'
         },
         {
           type: 'switch',
@@ -52,16 +52,16 @@ export const useAreaSelectRule = () => {
         {
           type: 'switch',
           field: 'showAllLevels',
-          title: '显示完整路径',
+          title: '顯示完整路徑',
           value: true,
-          info: '输入框中是否显示选中值的完整路径'
+          info: '輸入框中是否顯示選中值的完整路徑'
         },
         {
           type: 'input',
           field: 'separator',
           title: '分隔符',
           value: '/',
-          info: '选项分隔符'
+          info: '選項分隔符'
         },
         {
           type: 'switch',

@@ -7,8 +7,8 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="郵箱帳號" prop="accountId">
-        <el-select v-model="formData.accountId" placeholder="請選擇郵箱帳號">
+      <el-form-item label="信箱帳號" prop="accountId">
+        <el-select v-model="formData.accountId" placeholder="請選擇信箱帳號">
           <el-option
             v-for="account in accountList"
             :key="account.id"
@@ -17,19 +17,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板編碼" prop="code">
-        <el-input v-model="formData.code" placeholder="請輸入模板編碼" />
+      <el-form-item label="範本編碼" prop="code">
+        <el-input v-model="formData.code" placeholder="請輸入範本編碼" />
       </el-form-item>
-      <el-form-item label="模板名稱" prop="name">
-        <el-input v-model="formData.name" placeholder="請輸入模板名稱" />
+      <el-form-item label="範本名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入範本名稱" />
       </el-form-item>
       <el-form-item label="傳送人名稱" prop="nickname">
         <el-input v-model="formData.nickname" placeholder="請輸入傳送人名稱" />
       </el-form-item>
-      <el-form-item label="模板標題" prop="title">
-        <el-input v-model="formData.title" placeholder="請輸入模板標題" />
+      <el-form-item label="範本標題" prop="title">
+        <el-input v-model="formData.title" placeholder="請輸入範本標題" />
       </el-form-item>
-      <el-form-item label="模板內容" prop="content">
+      <el-form-item label="範本內容" prop="content">
         <Editor v-model="formData.content" height="200px" />
       </el-form-item>
       <el-form-item label="開啟狀態" prop="status">
@@ -76,15 +76,15 @@ const formData = ref({
   status: CommonStatusEnum.ENABLE
 })
 const formRules = reactive({
-  accountId: [{ required: true, message: '郵箱帳號不能為空', trigger: 'change' }],
-  code: [{ required: true, message: '模板編碼不能為空', trigger: 'blur' }],
-  name: [{ required: true, message: '模板名稱不能為空', trigger: 'blur' }],
-  title: [{ required: true, message: '模板標題不能為空', trigger: 'blur' }],
-  content: [{ required: true, message: '模板內容不能為空', trigger: 'blur' }],
+  accountId: [{ required: true, message: '信箱帳號不能為空', trigger: 'change' }],
+  code: [{ required: true, message: '範本編碼不能為空', trigger: 'blur' }],
+  name: [{ required: true, message: '範本名稱不能為空', trigger: 'blur' }],
+  title: [{ required: true, message: '範本標題不能為空', trigger: 'blur' }],
+  content: [{ required: true, message: '範本內容不能為空', trigger: 'blur' }],
   status: [{ required: true, message: '開啟狀態不能為空', trigger: 'blur' }]
 })
 const formRef = ref() // 表單 Ref
-const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 郵箱帳號列表
+const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 信箱帳號列表
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
@@ -100,7 +100,7 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 載入郵箱帳號列表
+  // 載入信箱帳號列表
   accountList.value = await MailAccountApi.getSimpleMailAccountList()
 }
 defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
@@ -108,7 +108,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -130,7 +130,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

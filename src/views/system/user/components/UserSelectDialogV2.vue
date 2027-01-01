@@ -72,7 +72,7 @@
                 <Icon icon="ep:search" class="mr-5px" /> 搜尋
               </el-button>
               <el-button @click="resetQuery">
-                <Icon icon="ep:refresh" class="mr-5px" /> 重置
+                <Icon icon="ep:refresh" class="mr-5px" /> 重設
               </el-button>
             </el-form-item>
           </el-form>
@@ -274,7 +274,7 @@ const getList = async () => {
   }
 }
 
-/** 恢復預選狀態（當前頁可見範圍內） */
+/** 恢復預選狀態（目前頁可見範圍內） */
 const applyPreSelection = () => {
   if (preSelectedIds.value.length === 0) {
     return
@@ -304,7 +304,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置查詢條件 */
+/** 重設查詢條件 */
 const resetQuery = () => {
   queryParams.username = undefined
   queryParams.mobile = undefined
@@ -340,7 +340,7 @@ const open = async (selectedIds?: number[], disabledIds?: number[], _activityId?
   preDisabledIds.value = disabledIds ?? []
   activityId.value = _activityId
   dialogVisible.value = true
-  // 重置查詢條件 + 頁碼，避免二次開啟繼承上次過濾上下文
+  // 重設查詢條件 + 頁碼，避免二次開啟繼承上次過濾上下文
   queryParams.username = undefined
   queryParams.mobile = undefined
   queryParams.status = CommonStatusEnum.ENABLE

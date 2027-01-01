@@ -28,7 +28,7 @@ export const getMenuList = (params) => {
   return request.get({ url: '/system/menu/list', params })
 }
 
-// 獲取選單詳情
+// 取得選單詳情
 export const getMenu = (id: number) => {
   return request.get({ url: '/system/menu/get?id=' + id })
 }

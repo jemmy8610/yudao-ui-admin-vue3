@@ -6,22 +6,22 @@ import Dialog from './Dialog.vue'
 import { useResize } from './useResize'
 
 /**
- * 可拖拽边缘调整宽高的对话框
+ * 可拖拽邊緣調整寬高的對話方塊
  *
- * 基于本地 Dialog，标题、全屏、底部按钮、loading 等属性与插槽原样透传；内容区固定开启滚动，
- * 拖拽调整的是 Dialog 的 width 与 maxHeight。不替换、不修改原 Dialog
+ * 基於本地 Dialog，標題、全屏、底部按鈕、loading 等屬性與插槽原樣透傳；內容區固定開啟滾動，
+ * 拖拽調整的是 Dialog 的 width 與 maxHeight。不替換、不修改原 Dialog
  */
 defineOptions({ name: 'ResizeDialog', inheritAttrs: false })
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
-  // 初始宽度 40%、内容区初始高度 400px：保留本组件原有兼容默认值（不随 Dialog 回落 50%）
+  // 初始寬度 40%、內容區初始高度 400px：保留本元件原有相容預設值（不隨 Dialog 回落 50%）
   width: { type: [String, Number], default: '40%' },
   maxHeight: { type: [String, Number], default: '400px' },
-  // 初始宽高：设置时优先于 width / maxHeight（单位 px）
+  // 初始寬高：設定時優先於 width / maxHeight（單位 px）
   initWidth: { type: Number },
   initHeight: { type: Number },
-  // 拖拽时的最小宽度、最小内容高度（px）
+  // 拖拽時的最小寬度、最小內容高度（px）
   minResizeWidth: { type: Number, default: 300 },
   minResizeHeight: { type: Number, default: 100 }
 })
@@ -31,7 +31,7 @@ const emit = defineEmits(['update:modelValue'])
 const { getPrefixCls, variables } = useDesign()
 const prefixCls = getPrefixCls('resize-dialog')
 
-// 每个实例独立的标记类名：Dialog 内容通过 Teleport 渲染到 body，按该类名定位自己的 .el-dialog
+// 每個例項獨立的標記類名：Dialog 內容透過 Teleport 渲染到 body，按該類名定位自己的 .el-dialog
 const ownerClass = `${prefixCls}--${useId()}`
 
 const toSize = (value: string | number) => (isNumber(value) ? `${value}px` : value)
@@ -63,7 +63,7 @@ const { attach, detach } = useResize({
   }
 })
 
-// 定位本实例的 .el-dialog：标记类名通常落在 .el-dialog 上，兼容落在其外层或内层的结构
+// 定位本例項的 .el-dialog：標記類名通常落在 .el-dialog 上，相容落在其外層或內層的結構
 const getDialogEl = () => {
   const owner = document.querySelector<HTMLElement>(`.${ownerClass}`)
   if (!owner) return null
@@ -76,7 +76,7 @@ const getDialogEl = () => {
 
 let isUnmounted = false
 
-// 绑定拖拽监听；重复打开时 attach 内部会先清理上一次的监听
+// 繫結拖拽監聽；重複開啟時 attach 內部會先清理上一次的監聽
 const handleOpened = () => {
   if (isUnmounted || !props.modelValue) return
   const dialogEl = getDialogEl()
@@ -87,7 +87,7 @@ const handleUpdate = (value: boolean) => {
   emit('update:modelValue', value)
 }
 
-// 打开时尽早绑定（打开动画结束的 opened 事件会再次确认）；关闭、卸载时立即清理监听
+// 開啟時儘早繫結（開啟動畫結束的 opened 事件會再次確認）；關閉、解除安裝時立即清理監聽
 watch(
   () => props.modelValue,
   async (visible) => {

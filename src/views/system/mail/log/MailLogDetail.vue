@@ -4,13 +4,13 @@
       <el-descriptions-item label="日誌主鍵" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="郵箱帳號">
+      <el-descriptions-item label="信箱帳號">
         {{ accountList.find((account) => account.id === detailData.accountId)?.mail }}
       </el-descriptions-item>
-      <el-descriptions-item label="郵件模板">
+      <el-descriptions-item label="郵件範本">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版傳送人名稱">
+      <el-descriptions-item label="範本傳送人名稱">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
       <el-descriptions-item label="接收使用者">
@@ -80,7 +80,7 @@ defineOptions({ name: 'SystemMailLogDetail' })
 const dialogVisible = ref(false) // 彈窗的是否展示
 const detailLoading = ref(false) // 表單的載入中
 const detailData = ref({} as MailLogApi.MailLogVO) // 詳情資料
-const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 郵箱帳號列表
+const accountList = ref<MailAccountApi.MailAccountVO[]>([]) // 信箱帳號列表
 
 /** 開啟彈窗 */
 const open = async (id: number) => {

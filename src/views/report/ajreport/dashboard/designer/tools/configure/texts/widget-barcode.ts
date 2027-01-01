@@ -1,29 +1,29 @@
 /*
- * 一维码：把一段文本画成 CODE128 条码，可设线条颜色、条码底色、左右留白、是否显示文字、文字大小。
- * 只支持英文、数字和常用符号（可打印 ASCII），字符串的前导零原样保留。
- * 数据同二维码：静态数据为一段文本；动态数据沿用文本组件的取数约定（chartType widget-text、字段用途 TEXT_PROPERTIES），取第一行
+ * 一維碼：把一段文字畫成 CODE128 條碼，可設線條顏色、條碼底色、左右留白、是否顯示文字、文字大小。
+ * 只支援英文、數字和常用符號（可列印 ASCII），字串的前導零原樣保留。
+ * 資料同二維碼：靜態資料為一段文字；動態資料沿用文字元件的取數約定（chartType widget-text、欄位用途 TEXT_PROPERTIES），取第一行
  */
 import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tools/types'
 export const widgetBarcode = {
   code: 'widget-barcode',
   type: 'text',
-  tabName: '文本栏',
-  label: '一维码',
+  tabName: '文字欄',
+  label: '一維碼',
   icon: 'iconliebiao',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '一维码'
+        value: '一維碼'
       },
       {
         type: 'vue-color',
-        label: '线条颜色',
+        label: '線條顏色',
         name: 'lineColor',
         required: false,
         placeholder: '',
@@ -31,32 +31,32 @@ export const widgetBarcode = {
       },
       {
         type: 'vue-color',
-        label: '条码底色',
+        label: '條碼底色',
         name: 'barcodeBackground',
         required: false,
         placeholder: '',
         value: '#FFFFFF'
       },
       {
-        // 单位同线宽 2 的条码，随组件缩放；20 约为 CODE128 要求的 10 个模块静区；上下固定 4
+        // 單位同線寬 2 的條碼，隨元件縮放；20 約為 CODE128 要求的 10 個模組靜區；上下固定 4
         type: 'el-input-number',
         label: '左右留白',
         name: 'margin',
         required: false,
-        placeholder: '扫码需要的两侧空白',
+        placeholder: '掃碼需要的兩側空白',
         options: { min: 0, max: 50 },
         value: 20
       },
       {
         type: 'el-switch',
-        label: '显示文字',
+        label: '顯示文字',
         name: 'displayValue',
         required: false,
         placeholder: '',
         value: true
       },
       {
-        // 单位同留白，随组件缩放
+        // 單位同留白，隨元件縮放
         type: 'el-input-number',
         label: '文字大小',
         name: 'fontSize',
@@ -67,18 +67,18 @@ export const widgetBarcode = {
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'background',
         required: false,
         placeholder: '',
         value: 'rgba(0,0,0,0)'
       }
     ],
-    // 数据
+    // 資料
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -86,18 +86,18 @@ export const widgetBarcode = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -105,10 +105,10 @@ export const widgetBarcode = {
       },
       {
         type: 'el-input-text',
-        label: '条码内容',
+        label: '條碼內容',
         name: 'staticData',
         required: false,
-        placeholder: '英文、数字或常用符号',
+        placeholder: '英文、數字或常用符號',
         relactiveDom: 'dataType',
         relactiveDomValue: 'staticData',
         value: '0012345678'
@@ -126,11 +126,11 @@ export const widgetBarcode = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -138,7 +138,7 @@ export const widgetBarcode = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -146,10 +146,10 @@ export const widgetBarcode = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 300
       },
       {
@@ -157,7 +157,7 @@ export const widgetBarcode = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 120
       }
     ]

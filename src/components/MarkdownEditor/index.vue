@@ -11,11 +11,11 @@
         </el-tooltip>
       </div>
       <el-radio-group v-model="mode" size="small">
-        <el-radio-button value="edit">编辑</el-radio-button>
-        <el-radio-button value="preview">预览</el-radio-button>
+        <el-radio-button value="edit">編輯</el-radio-button>
+        <el-radio-button value="preview">預覽</el-radio-button>
       </el-radio-group>
     </div>
-    <!-- 编辑模式 -->
+    <!-- 編輯模式 -->
     <el-input
       v-show="mode === 'edit'"
       ref="inputRef"
@@ -26,7 +26,7 @@
       :input-style="{ height }"
       @update:model-value="emit('update:modelValue', $event)"
     />
-    <!-- 预览模式 -->
+    <!-- 預覽模式 -->
     <el-scrollbar
       v-show="mode === 'preview'"
       :height="height"
@@ -39,7 +39,7 @@
         :linkify="linkify"
         :breaks="breaks"
       />
-      <el-empty v-else description="暂无可预览内容" :image-size="64" />
+      <el-empty v-else description="暫無可預覽內容" :image-size="64" />
     </el-scrollbar>
   </div>
 </template>
@@ -48,7 +48,7 @@
 import type { InputInstance } from 'element-plus'
 import MarkdownView from '@/components/MarkdownView/index.vue'
 
-/** Markdown 编辑器：工具栏快捷语法插入 + 编辑/预览切换 */
+/** Markdown 編輯器：工具列快捷語法插入 + 編輯/預覽切換 */
 defineOptions({ name: 'MarkdownEditor' })
 
 interface ToolbarAction {
@@ -64,13 +64,13 @@ const props = withDefaults(
     modelValue?: string
     placeholder?: string
     height?: string
-    // 以下预览渲染选项同 markdown-it，默认关闭；调用方按保存时的渲染选项开启，使预览与保存结果一致
-    html?: boolean // 是否渲染内嵌 HTML（预览经 DOMPurify 净化）
-    linkify?: boolean // 是否自动识别链接
-    breaks?: boolean // 是否将单个换行渲染为 <br>
+    // 以下預覽渲染選項同 markdown-it，預設關閉；呼叫方按儲存時的渲染選項開啟，使預覽與儲存結果一致
+    html?: boolean // 是否渲染內嵌 HTML（預覽經 DOMPurify 淨化）
+    linkify?: boolean // 是否自動識別連結
+    breaks?: boolean // 是否將單個換行渲染為 <br>
   }>(),
   {
-    placeholder: '请输入 Markdown 内容',
+    placeholder: '請輸入 Markdown 內容',
     height: '420px'
   }
 )
@@ -83,31 +83,31 @@ const mode = ref<'edit' | 'preview'>('edit')
 const inputRef = ref<InputInstance>()
 const content = computed(() => props.modelValue || '')
 
-// 工具栏快捷语法配置
+// 工具列快捷語法配置
 const toolbarActions: ToolbarAction[] = [
-  { name: '标题', icon: 'lucide:heading-2', prefix: '## ', suffix: '', placeholder: '标题' },
-  { name: '粗体', icon: 'lucide:bold', prefix: '**', suffix: '**', placeholder: '粗体文本' },
-  { name: '斜体', icon: 'lucide:italic', prefix: '*', suffix: '*', placeholder: '斜体文本' },
-  { name: '引用', icon: 'lucide:quote', prefix: '> ', suffix: '', placeholder: '引用内容' },
+  { name: '標題', icon: 'lucide:heading-2', prefix: '## ', suffix: '', placeholder: '標題' },
+  { name: '粗體', icon: 'lucide:bold', prefix: '**', suffix: '**', placeholder: '粗體文字' },
+  { name: '斜體', icon: 'lucide:italic', prefix: '*', suffix: '*', placeholder: '斜體文字' },
+  { name: '引用', icon: 'lucide:quote', prefix: '> ', suffix: '', placeholder: '引用內容' },
   {
-    name: '链接',
+    name: '連結',
     icon: 'lucide:link',
     prefix: '[',
     suffix: '](https://)',
-    placeholder: '链接文字'
+    placeholder: '連結文字'
   },
   {
-    name: '图片',
+    name: '圖片',
     icon: 'lucide:image',
     prefix: '![',
     suffix: '](https://)',
-    placeholder: '图片描述'
+    placeholder: '圖片描述'
   },
-  { name: '代码', icon: 'lucide:code-2', prefix: '`', suffix: '`', placeholder: '代码' },
-  { name: '无序列表', icon: 'lucide:list', prefix: '- ', suffix: '', placeholder: '列表项' }
+  { name: '程式碼', icon: 'lucide:code-2', prefix: '`', suffix: '`', placeholder: '程式碼' },
+  { name: '無序列表', icon: 'lucide:list', prefix: '- ', suffix: '', placeholder: '列表項' }
 ]
 
-// 在光标处插入快捷语法，有选中文本时包裹选中内容，否则填入占位文字
+// 在游標處插入快捷語法，有選中文字時包裹選中內容，否則填入佔位文字
 const insertSyntax = async (action: ToolbarAction) => {
   const textarea = inputRef.value?.textarea
   if (!textarea) return
@@ -127,7 +127,7 @@ const insertSyntax = async (action: ToolbarAction) => {
 </script>
 
 <style scoped lang="scss">
-/* 覆盖 element-plus textarea 内部样式，unocss 无法作用于深层节点 */
+/* 覆蓋 element-plus textarea 內部樣式，unocss 無法作用於深層節點 */
 .markdown-editor {
   :deep(.el-textarea__inner) {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

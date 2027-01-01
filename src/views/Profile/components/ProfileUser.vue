@@ -64,7 +64,7 @@ const getUserInfo = async () => {
   userInfo.value = users
 }
 
-// 监听 userStore 中头像的变化，同步更新本地 userInfo
+// 監聽 userStore 中頭像的變化，同步更新本地 userInfo
 watch(
   () => userStore.getUser.avatar,
   (newAvatar) => {
@@ -74,7 +74,7 @@ watch(
   }
 )
 
-// 暴露刷新方法
+// 暴露重新整理方法
 defineExpose({
   refresh: getUserInfo
 })

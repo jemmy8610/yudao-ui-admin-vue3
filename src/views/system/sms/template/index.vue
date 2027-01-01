@@ -2,7 +2,7 @@
   <doc-alert title="簡訊配置" url="https://doc.iocoder.cn/sms/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -40,19 +40,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板編碼" prop="code">
+      <el-form-item label="範本編碼" prop="code">
         <el-input
           v-model="queryParams.code"
-          placeholder="請輸入模板編碼"
+          placeholder="請輸入範本編碼"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="簡訊 API 的模板編號" prop="apiTemplateId">
+      <el-form-item label="簡訊 API 的範本編號" prop="apiTemplateId">
         <el-input
           v-model="queryParams.apiTemplateId"
-          placeholder="請輸入簡訊 API 的模板編號"
+          placeholder="請輸入簡訊 API 的範本編號"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -89,7 +89,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="primary"
           plain
@@ -125,21 +125,21 @@
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
       <el-table-column
-        label="模板編碼"
+        label="範本編碼"
         align="center"
         prop="code"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板名稱"
+        label="範本名稱"
         align="center"
         prop="name"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板內容"
+        label="範本內容"
         align="center"
         prop="content"
         width="200"
@@ -157,7 +157,7 @@
       </el-table-column>
       <el-table-column label="備註" align="center" prop="remark" />
       <el-table-column
-        label="簡訊 API 的模板編號"
+        label="簡訊 API 的範本編號"
         align="center"
         prop="apiTemplateId"
         width="200"
@@ -271,7 +271,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
@@ -329,7 +329,7 @@ const handleExport = async () => {
     // 發起匯出
     exportLoading.value = true
     const data = await SmsTemplateApi.exportSmsTemplate(queryParams)
-    download.excel(data, '簡訊模板.xls')
+    download.excel(data, '簡訊範本.xls')
   } catch {
   } finally {
     exportLoading.value = false

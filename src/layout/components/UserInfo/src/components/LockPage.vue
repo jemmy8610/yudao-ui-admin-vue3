@@ -26,9 +26,9 @@ const { hour, month, minute, meridiem, year, day, week } = useNow(true)
 
 const { t } = useI18n()
 
-const passwordInputRef = ref() // 密码输入框 Ref
+const passwordInputRef = ref() // 密碼輸入框 Ref
 
-// 解锁
+// 解鎖
 async function unLock() {
   if (!password.value || loading.value) {
     return
@@ -43,15 +43,15 @@ async function unLock() {
   }
 }
 
-// 返回登录
+// 返回登入
 async function goLogin() {
-  // 登出时统一清理 token、用户缓存、标签页与本会话的动态路由（接口失败时同样清理）
+  // 登出時統一清理 token、使用者快取、頁籤與本會話的動態路由（介面失敗時同樣清理）
   await userStore.loginOut().catch(() => {})
   lockStore.resetLockInfo()
   replace('/login')
 }
 
-// 回车解锁；输入法组合输入（确认候选词）与按住重复触发时忽略
+// 回車解鎖；輸入法組合輸入（確認候選詞）與按住重複觸發時忽略
 function handleEnter(e: KeyboardEvent) {
   if (e.isComposing || e.keyCode === 229 || e.repeat) return
   unLock()
@@ -60,7 +60,7 @@ function handleEnter(e: KeyboardEvent) {
 function handleShowForm(show = false) {
   showDate.value = show
   if (!show) {
-    // 输入区显示后聚焦密码框
+    // 輸入區顯示後聚焦密碼框
     nextTick(() => passwordInputRef.value?.focus())
   }
 }

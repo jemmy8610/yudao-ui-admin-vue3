@@ -23,7 +23,7 @@ const toggleCollapse = () => {
 </script>
 
 <template>
-  <!-- 原生 button，可键盘聚焦并带可访问名称及展开状态 -->
+  <!-- 原生 button，可鍵盤聚焦並帶可存取名稱及展開狀態 -->
   <button
     :aria-expanded="!collapse"
     :aria-label="t(collapse ? 'layout.expandNavigation' : 'layout.collapseNavigation')"
@@ -40,7 +40,7 @@ const toggleCollapse = () => {
   </button>
 </template>
 <style lang="scss" scoped>
-// :where 不增加优先级，只重置原生 button 默认样式；高度、内边距、hover 仍由外部 header-action 决定，保留 focus outline
+// :where 不增加優先順序，只重設原生 button 預設樣式；高度、內邊距、hover 仍由外部 header-action 決定，保留 focus outline
 :where(.v-collapse) {
   padding: 0;
   font: inherit;

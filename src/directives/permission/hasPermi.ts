@@ -1,7 +1,7 @@
 import type { App } from 'vue'
 import { useUserStoreWithOut } from '@/store/modules/user'
 
-/** 判断权限的指令 directive */
+/** 判斷許可權的指令 directive */
 export function hasPermi(app: App<Element>) {
   app.directive('hasPermi', (el, binding) => {
     const { value } = binding
@@ -13,17 +13,17 @@ export function hasPermi(app: App<Element>) {
         el.parentNode && el.parentNode.removeChild(el)
       }
     } else {
-      // 指令模块在 setupI18n 之前加载，翻译在抛错时再取，避免模块顶层绑定到原样返回 key 的函数
+      // 指令模組在 setupI18n 之前載入，翻譯在拋錯時再取，避免模組頂層繫結到原樣返回 key 的函式
       const { t } = useI18n()
       throw new Error(t('permission.hasPermission'))
     }
   })
 }
 
-/** 判断权限的方法 function */
+/** 判斷許可權的方法 function */
 const all_permission = '*:*:*'
 export const hasPermission = (permission: string[]) => {
-  // 调用时再获取 store：模块可能在 setupStore 之前加载，此时还没有激活的 Pinia
+  // 呼叫時再取得 store：模組可能在 setupStore 之前載入，此時還沒有啟用的 Pinia
   const userStore = useUserStoreWithOut()
   return (
     userStore.permissions.has(all_permission) ||

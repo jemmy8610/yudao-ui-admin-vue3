@@ -3,10 +3,10 @@ import type { ConfigEnv, UserConfig } from 'vite'
 import { loadEnv, normalizePath } from 'vite'
 import { createVitePlugins } from './build/vite'
 import { exclude, include } from './build/vite/optimize'
-// 当前执行node命令时文件夹的地址(工作目录)
+// 目前執行node命令時資料夾的地址(工作目錄)
 const root = process.cwd()
 
-// 路径查找
+// 路徑查詢
 function pathResolve(dir: string) {
   return resolve(root, '.', dir)
 }
@@ -20,23 +20,23 @@ function getRelativeScssUsePath(filename: string, targetPath: string) {
 // https://vitejs.dev/config/
 export default ({ command, mode }: ConfigEnv): UserConfig => {
   const isBuild = command === 'build'
-  // 统一使用 Vite 解析后的 mode，兼容 --mode=x、--host 在前等任意参数顺序
+  // 統一使用 Vite 解析後的 mode，相容 --mode=x、--host 在前等任意引數順序
   const env = loadEnv(mode, root) as any
   const variablesScssPath = pathResolve('src/styles/variables.scss')
-  // CSS 产物目标：VITE_CSS_TARGET 为逗号分隔的目标（如 chrome87,safari14），设置时用于 CSS 转换与压缩，
-  // 避免 autoprefixer 加的前缀按默认现代目标被剔除；未设置保持 Vite 默认。只影响 CSS，不代表 JS 及依赖兼容这些浏览器；无效目标构建报错
+  // CSS 產物目標：VITE_CSS_TARGET 為逗號分隔的目標（如 chrome87,safari14），設定時用於 CSS 轉換與壓縮，
+  // 避免 autoprefixer 加的字首按預設現代目標被剔除；未設定保持 Vite 預設。隻影響 CSS，不代表 JS 及依賴相容這些瀏覽器；無效目標構建報錯
   const cssTarget = String(env.VITE_CSS_TARGET || '')
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean)
   return {
     base: env.VITE_BASE_PATH,
-    // 服务端渲染
+    // 服務端渲染
     server: {
-      port: env.VITE_PORT, // 端口号
+      port: env.VITE_PORT, // 埠號
       host: '0.0.0.0',
       open: env.VITE_OPEN === 'true'
-      // 本地跨域代理. 目前注释的原因：暂时没有用途，server 端已经支持跨域
+      // 本地跨域代理. 目前註解的原因：暫時沒有用途，server 端已經支援跨域
       // proxy: {
       //   ['/admin-api']: {
       //     target: env.VITE_BASE_URL,
@@ -46,7 +46,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
       //   },
       // },
     },
-    // 项目使用的vite插件。 单独提取到build/vite/plugin中管理
+    // 專案使用的vite外掛。 單獨提取到build/vite/plugin中管理
     plugins: createVitePlugins(isBuild, env),
     css: {
       lightningcss: {
@@ -57,8 +57,8 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
         scss: {
           additionalData: (source: string, filename: string) => {
             const normalizedFilename = normalizePath(filename)
-            // Windows 下更容易触发重复注入：定义或显式转导变量的文件，不能再次注入同一个
-            // `@use ... as *`，否则 Sass 会报 duplicate global variables。
+            // Windows 下更容易觸發重複注入：定義或顯式轉導變數的檔案，不能再次注入同一個
+            // `@use ... as *`，否則 Sass 會報 duplicate global variables。
             if (
               normalizedFilename.endsWith('/src/styles/variables.scss') ||
               normalizedFilename.endsWith('/src/styles/global.module.scss')
@@ -71,7 +71,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
         }
       }
     },
-    // 使用 Vite 默认的 resolve.extensions；样式文件导入需带扩展名
+    // 使用 Vite 預設的 resolve.extensions；樣式檔案匯入需帶副檔名
     resolve: {
       alias: [
         {
@@ -85,12 +85,12 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
       minify: 'oxc',
       outDir: env.VITE_OUT_DIR || 'dist',
       reportCompressedSize: false,
-      // 开启时生成独立的 .map 文件
+      // 開啟時生成獨立的 .map 檔案
       sourcemap: env.VITE_SOURCEMAP === 'true',
-      // CSS 分包开关：未配置时保持现有按 chunk 拆分 CSS，仅 VITE_USE_CSS_SPLIT=false 时合并为单个 CSS 文件
+      // CSS 分包開關：未配置時保持現有按 chunk 拆分 CSS，僅 VITE_USE_CSS_SPLIT=false 時合併為單個 CSS 檔案
       cssCodeSplit: env.VITE_USE_CSS_SPLIT !== 'false',
       ...(cssTarget.length ? { cssTarget } : {}),
-      // Vite 8 中 rollupOptions 是 rolldownOptions 的弃用别名
+      // Vite 8 中 rollupOptions 是 rolldownOptions 的棄用別名
       rolldownOptions: {
         output: {
           minify: {
@@ -100,11 +100,18 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
             }
           },
           codeSplitting: {
-            // 目标：ECharts、表单渲染/设计器等重库随使用它们的页面加载，避免阻塞不使用它们的页面；
-            // vendor-initial 只减少入口已静态依赖的第三方包的请求碎片，并不是把异步重库合进入口
+            // 目標：ECharts、表單渲染/設計器等重庫隨使用它們的頁面載入，避免阻塞不使用它們的頁面；
+            // vendor-initial 只減少入口已靜態依賴的第三方包的請求碎片，並不是把非同步重庫合進入口
             groups: [
-              // ECharts 及其渲染引擎 zrender 各自独立成 chunk。priority 高于 vendor-initial，避免被其兜底规则吞掉；
-              // includeDependenciesRecursively 只对这两组关闭，防止 echarts 组把依赖 zrender 一并收入，vendor-initial 仍保持默认行为
+              // ECharts 及其渲染引擎 zrender 各自獨立成 chunk。priority 高於 vendor-initial，避免被其兜底規則吞掉；
+              // includeDependenciesRecursively 只對這兩組關閉，防止 echarts 組把依賴 zrender 一併收入，vendor-initial 仍保持預設行為
+              // tslib 獨立成無相依葉節點，避免 Rolldown 將 __extends 併入 Echart 導致 Echart -> echarts -> zrender -> Echart 迴圈初始化錯誤
+              {
+                name: 'tslib',
+                test: /node_modules[\\/]tslib[\\/]/,
+                priority: 15,
+                includeDependenciesRecursively: false
+              },
               {
                 name: 'zrender',
                 test: /node_modules[\\/]zrender[\\/]/,
@@ -117,7 +124,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
                 priority: 10,
                 includeDependenciesRecursively: false
               },
-              { name: 'vendor-initial', test: /node_modules[\\/]/, tags: ['$initial'] } // 仅合并入口静态依赖链上的第三方模块，避免 Element Plus 等被拆成大量小文件；路由异步依赖不受影响
+              { name: 'vendor-initial', test: /node_modules[\\/]/, tags: ['$initial'] } // 僅合併入口靜態依賴鏈上的第三方模組，避免 Element Plus 等被拆成大量小檔案；路由非同步依賴不受影響
             ]
           }
         }

@@ -5,6 +5,7 @@
     :placeholder="placeholder"
     :disabled="disabled"
     :clearable="clearable"
+    :multiple="multiple"
     filterable
     :filter-method="handleFilter"
     class="!w-1/1"
@@ -28,21 +29,23 @@ defineOptions({ name: 'UserSelect' })
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: number
+    modelValue?: number | number[]
     disabled?: boolean
     clearable?: boolean
+    multiple?: boolean
     placeholder?: string
   }>(),
   {
     disabled: false,
     clearable: true,
+    multiple: false,
     placeholder: '請選擇使用者'
   }
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: number | undefined]
-  change: [item: UserApi.UserVO | undefined]
+  'update:modelValue': [value: number | number[] | undefined]
+  change: [item: UserApi.UserVO | UserApi.UserVO[] | undefined]
 }>()
 
 const allList = ref<UserApi.UserVO[]>([])
@@ -68,7 +71,11 @@ const handleFilter = (query: string) => {
 }
 
 /** 選中變化 */
-const handleChange = (val: number | undefined) => {
+const handleChange = (val: number | number[] | undefined) => {
+  if (Array.isArray(val)) {
+    emit('change', allList.value.filter((o) => val.includes(o.id!)))
+    return
+  }
   const item = allList.value.find((o) => o.id === val)
   emit('change', item)
 }

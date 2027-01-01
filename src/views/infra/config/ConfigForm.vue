@@ -7,19 +7,19 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="参数分类" prop="category">
-        <el-input v-model="formData.category" placeholder="请输入参数分类" />
+      <el-form-item label="引數分類" prop="category">
+        <el-input v-model="formData.category" placeholder="請輸入引數分類" />
       </el-form-item>
-      <el-form-item label="参数名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入参数名称" />
+      <el-form-item label="引數名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入引數名稱" />
       </el-form-item>
-      <el-form-item label="参数键名" prop="key">
-        <el-input v-model="formData.key" placeholder="请输入参数键名" />
+      <el-form-item label="引數鍵名" prop="key">
+        <el-input v-model="formData.key" placeholder="請輸入引數鍵名" />
       </el-form-item>
-      <el-form-item label="参数键值" prop="value">
-        <el-input v-model="formData.value" placeholder="请输入参数键值" />
+      <el-form-item label="引數鍵值" prop="value">
+        <el-input v-model="formData.value" placeholder="請輸入引數鍵值" />
       </el-form-item>
-      <el-form-item label="是否可见" prop="visible">
+      <el-form-item label="是否可見" prop="visible">
         <el-radio-group v-model="formData.visible">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -30,12 +30,12 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入内容" type="textarea" />
+      <el-form-item label="備註" prop="remark">
+        <el-input v-model="formData.remark" placeholder="請輸入內容" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -46,13 +46,13 @@ import * as ConfigApi from '@/api/infra/config'
 
 defineOptions({ name: 'InfraConfigForm' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 國際化
+const message = useMessage() // 訊息彈窗
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const dialogVisible = ref(false) // 彈窗的是否展示
+const dialogTitle = ref('') // 彈窗的標題
+const formLoading = ref(false) // 表單的載入中：1）修改時的資料載入；2）提交的按鈕禁用
+const formType = ref('') // 表單的型別：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   category: '',
@@ -63,21 +63,21 @@ const formData = ref({
   remark: ''
 })
 const formRules = reactive({
-  category: [{ required: true, message: '参数分类不能为空', trigger: 'blur' }],
-  name: [{ required: true, message: '参数名称不能为空', trigger: 'blur' }],
-  key: [{ required: true, message: '参数键名不能为空', trigger: 'blur' }],
-  value: [{ required: true, message: '参数键值不能为空', trigger: 'blur' }],
-  visible: [{ required: true, message: '是否可见不能为空', trigger: 'blur' }]
+  category: [{ required: true, message: '引數分類不能為空', trigger: 'blur' }],
+  name: [{ required: true, message: '引數名稱不能為空', trigger: 'blur' }],
+  key: [{ required: true, message: '引數鍵名不能為空', trigger: 'blur' }],
+  value: [{ required: true, message: '引數鍵值不能為空', trigger: 'blur' }],
+  visible: [{ required: true, message: '是否可見不能為空', trigger: 'blur' }]
 })
-const formRef = ref() // 表单 Ref
+const formRef = ref() // 表單 Ref
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  // 修改时，设置数据
+  // 修改時，設定資料
   if (id) {
     formLoading.value = true
     try {
@@ -87,16 +87,16 @@ const open = async (type: string, id?: number) => {
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+/** 提交表單 */
+const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校验表单
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // 提交请求
+  // 提交請求
   formLoading.value = true
   try {
     const data = formData.value as ConfigApi.ConfigVO
@@ -108,14 +108,14 @@ const submitForm = async () => {
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
   }
 }
 
-/** 重置表单 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

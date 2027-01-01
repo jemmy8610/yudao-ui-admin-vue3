@@ -2,35 +2,35 @@ import axios, { CanceledError } from 'axios'
 import type { InternalAxiosRequestConfig } from 'axios'
 
 /**
- * request 封装的请求取消能力（cancelRequest / cancelAllRequest）
+ * request 封裝的請求取消能力（cancelRequest / cancelAllRequest）
  *
- * 只登记通过 request 封装发起、且调用方没有自行传入 signal / cancelToken 的请求；
- * 调用方自管的取消方式保持原样，不登记、不受 cancelRequest / cancelAllRequest 影响。
- * 按取消键登记：调用方传入 requestKey 时为 requestKey，否则为 url。
- * 不做自动取消或去重：同一取消键并发的多个请求各自登记，按该键取消时一并取消。
+ * 只登記透過 request 封裝發起、且呼叫方沒有自行傳入 signal / cancelToken 的請求；
+ * 呼叫方自管的取消方式保持原樣，不登記、不受 cancelRequest / cancelAllRequest 影響。
+ * 按取消鍵登記：呼叫方傳入 requestKey 時為 requestKey，否則為 url。
+ * 不做自動取消或去重：同一取消鍵併發的多個請求各自登記，按該鍵取消時一併取消。
  */
 
-// 取消键（requestKey，或调用方传入的原始 option.url，未拼接 baseURL / params）-> 进行中请求的控制器
+// 取消鍵（requestKey，或呼叫方傳入的原始 option.url，未拼接 baseURL / params）-> 進行中請求的控制器
 const pendingRequests = new Map<string, Set<AbortController>>()
-// 本能力创建的 signal，用于识别"被本能力主动取消"的错误
+// 本能力建立的 signal，用於識別"被本能力主動取消"的錯誤
 const managedSignals = new WeakSet<AbortSignal>()
 
-/** 调用方是否自行管理取消（传入了 signal 或 cancelToken） */
+/** 呼叫方是否自行管理取消（傳入了 signal 或 cancelToken） */
 export const hasCallerCancellation = (option: Recordable): boolean => {
   return option?.signal != null || option?.cancelToken != null
 }
 
 /**
- * 登记并发起一个可取消请求，返回的 Promise 与 send 的结果一致。
- * 取消时立即以 axios CanceledError 拒绝（axios.isCancel 判定为 true），不等待 401 刷新令牌、队列回放结束；
- * signal 已中止，之后的刷新回放在 axios 发送前即被拒绝，不会再发出原请求。
- * 无论成功、失败或取消，结束后都会注销登记并移除监听。
+ * 登記併發起一個可取消請求，返回的 Promise 與 send 的結果一致。
+ * 取消時立即以 axios CanceledError 拒絕（axios.isCancel 判定為 true），不等待 401 重新整理權杖、佇列回放結束；
+ * signal 已中止，之後的重新整理回放在 axios 傳送前即被拒絕，不會再發出原請求。
+ * 無論成功、失敗或取消，結束後都會登出登記並移除監聽。
  */
 export const runCancellableRequest = <T>(
   cancelKey: unknown,
   send: (signal: AbortSignal) => Promise<T>
 ): Promise<T> => {
-  // 取消键为空（未传、空字符串、非字符串）时登记在 '' 下：不能按键取消，仅 cancelAllRequest 生效
+  // 取消鍵為空（未傳、空字串、非字串）時登記在 '' 下：不能按鍵取消，僅 cancelAllRequest 生效
   const key = typeof cancelKey === 'string' ? cancelKey : ''
   const controller = new AbortController()
   const { signal } = controller
@@ -51,10 +51,10 @@ export const runCancellableRequest = <T>(
   try {
     sending = send(signal)
   } catch (error) {
-    // 请求构建阶段的同步异常同样走清理流程
+    // 請求構建階段的同步異常同樣走清理流程
     sending = Promise.reject(error)
   }
-  // race 同时订阅两个 Promise，落败一方之后的拒绝也已被处理，不会产生 unhandled rejection
+  // race 同時訂閱兩個 Promise，落敗一方之後的拒絕也已被處理，不會產生 unhandled rejection
   return Promise.race([sending, canceled]).finally(() => {
     signal.removeEventListener('abort', onAbort)
     const current = pendingRequests.get(key)
@@ -65,7 +65,7 @@ export const runCancellableRequest = <T>(
   })
 }
 
-/** 中止指定取消键（requestKey，未传时为 url）下所有进行中的登记请求；空键忽略，已结束的请求不再登记，重复取消无副作用 */
+/** 中止指定取消鍵（requestKey，未傳時為 url）下所有進行中的登記請求；空鍵忽略，已結束的請求不再登記，重複取消無副作用 */
 export const cancelRequest = (cancelKey: string | string[]) => {
   const keys = Array.isArray(cancelKey) ? cancelKey : [cancelKey]
   for (const key of keys) {
@@ -76,14 +76,14 @@ export const cancelRequest = (cancelKey: string | string[]) => {
   }
 }
 
-/** 中止全部进行中的登记请求（含取消键为空的请求） */
+/** 中止全部進行中的登記請求（含取消鍵為空的請求） */
 export const cancelAllRequest = () => {
   for (const controllers of [...pendingRequests.values()]) {
     for (const controller of [...controllers]) controller.abort()
   }
 }
 
-/** 在异步响应处理继续后复核自己的取消状态，避免已取消的请求继续弹出业务错误提示 */
+/** 在非同步響應處理繼續後複核自己的取消狀態，避免已取消的請求繼續彈出業務錯誤提示 */
 export const throwIfRequestCanceled = (config: InternalAxiosRequestConfig) => {
   const signal = config.signal as AbortSignal | undefined
   if (signal?.aborted && managedSignals.has(signal)) {
@@ -93,7 +93,7 @@ export const throwIfRequestCanceled = (config: InternalAxiosRequestConfig) => {
   }
 }
 
-/** 是否为本能力创建、且已被 cancelRequest / cancelAllRequest 中止的请求错误；调用方自管 signal 的取消不在此列 */
+/** 是否為本能力建立、且已被 cancelRequest / cancelAllRequest 中止的請求錯誤；呼叫方自管 signal 的取消不在此列 */
 export const isCanceledByRequestCancellation = (error: unknown): boolean => {
   if (!axios.isCancel(error)) return false
   const signal = (error as CanceledError<unknown>).config?.signal

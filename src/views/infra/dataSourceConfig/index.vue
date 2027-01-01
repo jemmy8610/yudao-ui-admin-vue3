@@ -1,6 +1,6 @@
 <template>
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作列 -->
     <el-form class="-mb-15px" :inline="true">
       <el-form-item>
         <el-button
@@ -18,7 +18,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['infra:data-source-config:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> 批次刪除
         </el-button>
       </el-form-item>
     </el-form>
@@ -28,12 +28,12 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="主键编号" align="center" prop="id" />
-      <el-table-column label="数据源名称" align="center" prop="name" />
-      <el-table-column label="数据源连接" align="center" prop="url" :show-overflow-tooltip="true" />
-      <el-table-column label="用户名" align="center" prop="username" />
+      <el-table-column label="主鍵編號" align="center" prop="id" />
+      <el-table-column label="資料來源名稱" align="center" prop="name" />
+      <el-table-column label="資料來源連線" align="center" prop="url" :show-overflow-tooltip="true" />
+      <el-table-column label="使用者名稱" align="center" prop="username" />
       <el-table-column
-        label="创建时间"
+        label="建立時間"
         align="center"
         prop="createTime"
         width="180"
@@ -48,7 +48,7 @@
             v-hasPermi="['infra:data-source-config:update']"
             :disabled="scope.row.id === 0"
           >
-            编辑
+            編輯
           </el-button>
           <el-button
             link
@@ -57,14 +57,14 @@
             v-hasPermi="['infra:data-source-config:delete']"
             :disabled="scope.row.id === 0"
           >
-            删除
+            刪除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <DataSourceConfigForm ref="formRef" @success="getList" />
 </template>
 <script lang="ts" setup>
@@ -74,13 +74,13 @@ import DataSourceConfigForm from './DataSourceConfigForm.vue'
 
 defineOptions({ name: 'InfraDataSourceConfig' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
 
-const loading = ref(true) // 列表的加载中
-const list = ref([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const list = ref([]) // 列表的資料
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -90,41 +90,41 @@ const getList = async () => {
   }
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await DataSourceConfigApi.deleteDataSourceConfig(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除按钮操作 */
+/** 批次刪除按鈕操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows: DataSourceConfigApi.DataSourceConfigVO[]) => {
-  // 过滤掉id为 0 的主数据源
+  // 過濾掉id為 0 的主資料來源
   checkedIds.value = rows.map((row) => row.id!).filter((id) => id !== 0 && Boolean(id))
 }
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await DataSourceConfigApi.deleteDataSourceConfigList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }

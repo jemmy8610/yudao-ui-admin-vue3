@@ -51,7 +51,7 @@ export default defineComponent({
       type: Array as PropType<AppRouteRecordRaw[]>,
       default: undefined
     },
-    // 二级菜单标题：未传时，split（mixed-nav 左侧）取当前一级菜单标题，其它为空不显示
+    // 二級選單標題：未傳時，split（mixed-nav 左側）取目前一級選單標題，其它為空不顯示
     secondaryTitle: {
       type: String,
       default: undefined
@@ -96,7 +96,7 @@ export default defineComponent({
               ...route.meta,
               icon: firstVisibleChild.meta?.icon,
               title: firstVisibleChild.meta?.title,
-              // 标题来源随标题一起复制，后端菜单原文不被当作语言 key 翻译
+              // 標題來源隨標題一起復制，後端選單原文不被當作語言 key 翻譯
               titleSource: firstVisibleChild.meta?.titleSource
             }
       return {
@@ -116,7 +116,7 @@ export default defineComponent({
       return sourceRouters.map(getRootOnlyMenuRoute)
     })
 
-    // 二级菜单标题：标题来源与顶栏一级菜单一致（含首个可见子项回退、后端原文）
+    // 二級選單標題：標題來源與頂欄一級選單一致（含首個可見子項回退、後端原文）
     const secondaryTitle = computed(() => {
       if (props.secondaryTitle !== undefined) {
         return props.secondaryTitle
@@ -129,7 +129,7 @@ export default defineComponent({
       return rootRoute ? getRouteTitle(getRootOnlyMenuRoute(rootRoute).meta) : ''
     })
 
-    // 仅垂直且未折叠时显示（双栏布局的扩展菜单不折叠，与 ElMenu 的 collapse 规则一致）
+    // 僅垂直且未摺疊時顯示（雙欄佈局的擴充套件選單不折疊，與 ElMenu 的 collapse 規則一致）
     const showSecondaryTitle = computed(
       () =>
         !!unref(secondaryTitle) &&
@@ -407,7 +407,7 @@ export default defineComponent({
       if (props.menuSelect) {
         props.menuSelect(index)
       }
-      // 自定义事件
+      // 自定義事件
       if (isUrl(index)) {
         window.open(index)
       } else {
@@ -622,14 +622,14 @@ $prefix-cls: #{$namespace}-menu;
     width: 100% !important;
     border-right: none;
 
-    // 设置选中时子标题的颜色
+    // 設定選中時子標題的顏色
     .is-active {
       & > .#{$elNamespace}-sub-menu__title {
         color: var(--left-menu-text-active-color) !important;
       }
     }
 
-    // 设置子菜单悬停的高亮和背景色
+    // 設定子選單懸停的高亮和背景色
     .#{$elNamespace}-sub-menu__title,
     .#{$elNamespace}-menu-item {
       &:hover {
@@ -638,7 +638,7 @@ $prefix-cls: #{$namespace}-menu;
       }
     }
 
-    // 设置选中时的高亮背景和高亮颜色
+    // 設定選中時的高亮背景和高亮顏色
     .#{$elNamespace}-menu-item.is-active {
       color: var(--left-menu-text-active-color) !important;
       background-color: var(--left-menu-bg-active-color) !important;
@@ -652,7 +652,7 @@ $prefix-cls: #{$namespace}-menu;
       position: relative;
     }
 
-    // 设置子菜单的背景颜色
+    // 設定子選單的背景顏色
     .#{$elNamespace}-menu {
       .#{$elNamespace}-sub-menu__title,
       .#{$elNamespace}-menu-item:not(.is-active) {
@@ -661,7 +661,7 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 折叠时的最小宽度
+  // 摺疊時的最小寬度
   :deep(.#{$elNamespace}-menu--collapse) {
     width: var(--left-menu-min-width);
 
@@ -672,14 +672,14 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 折叠动画的时候，就需要把文字给隐藏掉
+  // 摺疊動畫的時候，就需要把文字給隱藏掉
   :deep(.horizontal-collapse-transition) {
     .#{$prefix-cls}__title {
       display: none;
     }
   }
 
-  // 垂直菜单
+  // 垂直選單
   &__vertical {
     :deep(.#{$elNamespace}-menu--vertical) {
       &:not(.#{$elNamespace}-menu--collapse) .#{$elNamespace}-sub-menu__title,
@@ -689,7 +689,7 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 水平菜单
+  // 水平選單
   &__horizontal {
     height: calc(var(--top-tool-height)) !important;
     min-width: 0;
@@ -700,7 +700,7 @@ $prefix-cls: #{$namespace}-menu;
       height: calc(var(--top-tool-height));
       min-width: 100%;
       border-bottom: none;
-      // 重新设置底部高亮颜色
+      // 重新設定底部高亮顏色
       & > .#{$elNamespace}-sub-menu.is-active {
         .#{$elNamespace}-sub-menu__title {
           border-bottom-color: var(--el-color-primary) !important;
@@ -759,7 +759,7 @@ $prefix-cls: #{$namespace}-menu;
   }
 }
 
-// 二级菜单标题：46px 标题行 + 主色圆点
+// 二級選單標題：46px 標題行 + 主色圓點
 .#{$prefix-cls}__secondary-title {
   height: 46px;
   padding: 0 18px;
@@ -805,10 +805,10 @@ $prefix-cls: #{$namespace}-menu;
   display: block;
 }
 
-// 菜单 pill 外观：
-// 用伪元素在菜单项内侧绘制圆角底色，菜单项宽度、内边距与点击区域不受 pill 影响；
-// 颜色全部取自菜单 / 头部主题变量，已保存的自定义主题继续生效
-// 密度（可见 44px、间距 3px 10px）：行高 50px、pill 上下内缩 3px，点击区域仍为整行 50px
+// 選單 pill 外觀：
+// 用偽元素在選單項內側繪製圓角底色，選單項寬度、內邊距與點選區域不受 pill 影響；
+// 顏色全部取自選單 / 頭部主題變數，已儲存的自定義主題繼續生效
+// 密度（可見 44px、間距 3px 10px）：行高 50px、pill 上下內縮 3px，點選區域仍為整行 50px
 .#{$prefix-cls}.#{$prefix-cls}__vertical {
   :deep(.#{$elNamespace}-menu) {
     --el-menu-item-height: 50px;
@@ -848,7 +848,7 @@ $prefix-cls: #{$namespace}-menu;
       }
     }
 
-    // 内联子菜单区域保留浅色底；子项 44px 行加 6px 间距，pill 不再上下内缩，避免与间距叠加
+    // 內聯子選單區域保留淺色底；子項 44px 行加 6px 間距，pill 不再上下內縮，避免與間距疊加
     .#{$elNamespace}-menu--inline {
       --el-menu-item-height: 44px;
       --el-menu-sub-item-height: 44px;
@@ -859,7 +859,7 @@ $prefix-cls: #{$namespace}-menu;
       padding-top: 6px;
       background-color: var(--left-menu-bg-light-color) !important;
 
-      // 展开动画的 max-height 取不含 padding 的内容高度，过渡期间按 content-box 计算，避免末尾跳动
+      // 展開動畫的 max-height 取不含 padding 的內容高度，過渡期間按 content-box 計算，避免末尾跳動
       &.#{$elNamespace}-collapse-transition-enter-active {
         box-sizing: content-box;
       }
@@ -871,13 +871,13 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 一级菜单上下留白（上游 .el-menu padding 8px 0），内联子菜单不加
+  // 一級選單上下留白（上游 .el-menu padding 8px 0），內聯子選單不加
   :deep(.#{$elNamespace}-menu--vertical) {
     padding-top: 8px;
     padding-bottom: 8px;
   }
 
-  // 折叠态：一级项图标居中、显示 48px pill（72px 宽 - 2 × 12px），选中沿用收起选中色
+  // 摺疊態：一級項圖示居中、顯示 48px pill（72px 寬 - 2 × 12px），選中沿用收起選中色
   :deep(.#{$elNamespace}-menu--collapse) {
     & > .#{$elNamespace}-menu-item,
     & > .#{$elNamespace}-menu-item .#{$elNamespace}-menu-tooltip__trigger,
@@ -900,7 +900,7 @@ $prefix-cls: #{$namespace}-menu;
       background-color: var(--left-menu-collapse-bg-active-color);
     }
 
-    // 图标 22px，需覆盖 Icon 的内联字号
+    // 圖示 22px，需覆蓋 Icon 的內聯字號
     .#{$namespace}-icon {
       flex: none;
       width: 22px;
@@ -914,7 +914,7 @@ $prefix-cls: #{$namespace}-menu;
   }
 }
 
-// 水平菜单：pill 上下内缩至 38px，底部高亮线隐藏（边框宽度保留，不改变菜单项宽度与 More 溢出计算）
+// 水平選單：pill 上下內縮至 38px，底部高亮線隱藏（邊框寬度保留，不改變選單項寬度與 More 溢位計算）
 .#{$prefix-cls}.#{$prefix-cls}__horizontal {
   :deep(.#{$elNamespace}-menu--horizontal) {
     & > .#{$elNamespace}-menu-item,
@@ -963,14 +963,14 @@ $prefix-cls: #{$namespace}-menu-popper;
 
 .#{$prefix-cls}--vertical,
 .#{$prefix-cls}--horizontal {
-  // 设置选中时子标题的颜色
+  // 設定選中時子標題的顏色
   .is-active {
     & > .el-sub-menu__title {
       color: var(--left-menu-text-active-color) !important;
     }
   }
 
-  // 设置子菜单悬停的高亮和背景色
+  // 設定子選單懸停的高亮和背景色
   .el-sub-menu__title,
   .el-menu-item {
     &:hover {
@@ -979,7 +979,7 @@ $prefix-cls: #{$namespace}-menu-popper;
     }
   }
 
-  // 设置选中时的高亮背景
+  // 設定選中時的高亮背景
   .el-menu-item.is-active {
     position: relative;
     background-color: var(--left-menu-bg-active-color) !important;
@@ -990,7 +990,7 @@ $prefix-cls: #{$namespace}-menu-popper;
   }
 }
 
-// 折叠菜单的子菜单弹层过长时，限制在视口内并滚动（多级子菜单已 teleported，不会被裁切）
+// 摺疊選單的子選單彈層過長時，限制在視口內並滾動（多級子選單已 teleported，不會被裁切）
 .#{$prefix-cls}--vertical .el-menu--popup {
   max-height: calc(100vh - 16px);
   overflow-y: auto;
@@ -1030,10 +1030,10 @@ $prefix-cls: #{$namespace}-menu-popper;
   }
 }
 
-// 弹层圆角、边框与阴影，菜单项圆角；背景与文字颜色仍取主题变量
+// 彈層圓角、邊框與陰影，選單項圓角；背景與文字顏色仍取主題變數
 .#{$prefix-cls}--vertical,
 .#{$prefix-cls}--horizontal {
-  // 弹层菜单项高度 40px，垂直 / 横向弹层统一
+  // 彈層選單項高度 40px，垂直 / 橫向彈層統一
   --el-menu-item-height: 40px;
   --el-menu-sub-item-height: 40px;
   --el-menu-horizontal-sub-item-height: 40px;
@@ -1054,7 +1054,7 @@ $prefix-cls: #{$namespace}-menu-popper;
   }
 }
 
-// 侧栏折叠弹层的悬停底色（头部主题弹层沿用上方 --header 规则）
+// 側欄摺疊彈層的懸停底色（頭部主題彈層沿用上方 --header 規則）
 .#{$prefix-cls}--vertical:not(.#{$prefix-cls}--header) {
   .el-sub-menu__title,
   .el-menu-item:not(.is-active) {
@@ -1068,7 +1068,7 @@ $prefix-cls: #{$namespace}-menu-popper;
   }
 }
 
-// 横向弹层选中项：600 字重 + 主色浅底；自定义 More 弹层在组件内，需高于组件内 header 选中规则
+// 橫向彈層選中項：600 字重 + 主色淺底；自定義 More 彈層在元件內，需高於元件內 header 選中規則
 .#{$prefix-cls}--horizontal .el-menu--popup .el-menu-item.is-active,
 .#{$namespace}-menu-overflow-fallback.#{$prefix-cls}--horizontal
   .el-menu.el-menu--popup

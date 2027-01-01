@@ -5,8 +5,8 @@ import type {
   RouteRecordRaw
 } from 'vue-router'
 
-// 等待首次加载（用户信息、菜单路由）的导航在加载结束后要跳转的目标，按导航的目标路由对象区分。
-// failed 为 true 表示加载失败、跳转登录页，否则为加载成功后回到原目标
+// 等待首次載入（使用者資訊、選單路由）的導航在載入結束後要跳轉的目標，按導航的目標路由物件區分。
+// failed 為 true 表示載入失敗、跳轉登入頁，否則為載入成功後回到原目標
 const bootstrapTargets = new WeakMap<
   RouteLocationNormalized,
   { location: RouteLocationRaw; failed: boolean }
@@ -20,7 +20,7 @@ export const setBootstrapTarget = (
   bootstrapTargets.set(to, { location, failed })
 }
 
-// 取出并移除导航的跳转目标；onlyFailed 时只取加载失败的目标，加载成功的目标留给 beforeResolve
+// 取出並移除導航的跳轉目標；onlyFailed 時只取載入失敗的目標，載入成功的目標留給 beforeResolve
 export const consumeBootstrapTarget = (
   to: RouteLocationNormalized,
   onlyFailed = false
@@ -31,15 +31,15 @@ export const consumeBootstrapTarget = (
   return target.location
 }
 
-// 加载失败时尽早跳转登录页：路由记录的 beforeEnter 在 Vue Router 对 beforeEach 等守卫的取消检查之后、
-// 加载目标页面组件之前执行，已被新导航取代的旧导航走不到这里；也不会先加载原目标的懒加载页面，
-// 避免该页面加载失败时中断跳转、丢失登录页的 redirect。没有新进入的路由记录时由 beforeResolve 跳转
+// 載入失敗時儘早跳轉登入頁：路由記錄的 beforeEnter 在 Vue Router 對 beforeEach 等守衛的取消檢查之後、
+// 載入目標頁面元件之前執行，已被新導航取代的舊導航走不到這裡；也不會先載入原目標的懶載入頁面，
+// 避免該頁面載入失敗時中斷跳轉、丟失登入頁的 redirect。沒有新進入的路由記錄時由 beforeResolve 跳轉
 const bootstrapFailureGuard: NavigationGuardWithThis<undefined> = (to) => {
   return consumeBootstrapTarget(to, true)
 }
 
-// 为路由及其各级子路由加上 bootstrapFailureGuard，排在原有 beforeEnter 之前，原有守卫保持不变。
-// 返回新的路由对象，不修改传入的路由（静态路由模块还用于生成菜单）
+// 為路由及其各級子路由加上 bootstrapFailureGuard，排在原有 beforeEnter 之前，原有守衛保持不變。
+// 返回新的路由物件，不修改傳入的路由（靜態路由模組還用於生成選單）
 export const withBootstrapFailureGuard = (routes: RouteRecordRaw[]): RouteRecordRaw[] => {
   return routes.map((route) => {
     const { beforeEnter, children } = route

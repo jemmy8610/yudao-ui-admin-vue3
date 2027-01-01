@@ -88,7 +88,7 @@ export default defineComponent({
 
     const showTitle = ref(true)
 
-    // 展开后延时显示标题的定时器；每次切换先清除，避免快速展开又收起时旧定时器在收起态重新显示标题
+    // 展開後延時顯示標題的定時器；每次切換先清除，避免快速展開又收起時舊定時器在收起態重新顯示標題
     let showTitleTimer: ReturnType<typeof setTimeout> | undefined
 
     const clearShowTitleTimer = () => {
@@ -102,7 +102,7 @@ export default defineComponent({
       () => collapse.value,
       (collapse: boolean, oldCollapse?: boolean) => {
         clearShowTitleTimer()
-        // 首次（immediate）直接同步，避免挂载时新增延时回调
+        // 首次（immediate）直接同步，避免掛載時新增延時回撥
         if (!collapse && oldCollapse !== undefined) {
           showTitleTimer = setTimeout(() => {
             showTitleTimer = undefined
@@ -119,7 +119,7 @@ export default defineComponent({
 
     onBeforeUnmount(clearShowTitleTimer)
 
-    // 是否显示菜单
+    // 是否顯示選單
     const showMenu = ref(unref(fixedMenu) || unref(headerMixed) || unref(twoColumn))
 
     // tab高亮
@@ -134,9 +134,9 @@ export default defineComponent({
       return currentPath === tabPath || currentPath.startsWith(`${tabPath}/`)
     }
 
-    // 以 / 开头的子路由由 vue-router 按绝对路径注册，完整路径不以所属一级菜单为前缀，前缀匹配无法命中；
-    // 非 header-mixed-nav（一级为顶层菜单）时，按菜单树定位其所属一级菜单作为兜底。
-    // 仅在没有任何一级菜单前缀命中、树中命中且当前路径不在该一级菜单路径之下时生效，前缀能命中的原有场景不受影响
+    // 以 / 開頭的子路由由 vue-router 按絕對路徑註冊，完整路徑不以所屬一級選單為字首，字首匹配無法命中；
+    // 非 header-mixed-nav（一級為頂層選單）時，按選單樹定位其所屬一級選單作為兜底。
+    // 僅在沒有任何一級選單字首命中、樹中命中且目前路徑不在該一級選單路徑之下時生效，字首能命中的原有場景不受影響
     const absoluteDescendantRootTab = computed((): AppRouteRecordRaw | undefined => {
       if (unref(headerMixed)) {
         return undefined
@@ -248,7 +248,7 @@ export default defineComponent({
       }
     )
 
-    // tab点击事件
+    // tab點選事件
     const tabClick = (item: AppRouteRecordRaw) => {
       const link = item.meta?.link
       if (typeof link === 'string') {
@@ -281,7 +281,7 @@ export default defineComponent({
       }
     }
 
-    // 扩展菜单的二级标题：当前展开的一级入口标题
+    // 擴充套件選單的二級標題：目前展開的一級入口標題
     const extraMenuTitle = computed(() => {
       const activeTab = unref(tabRouters).find(
         (route) => getFullTabPath(route) === unref(tabActive)
@@ -289,7 +289,7 @@ export default defineComponent({
       return activeTab ? getRouteTitle(activeTab.meta) : ''
     })
 
-    // 设置高亮
+    // 設定高亮
     const isActive = (currentPath: string) => {
       const { path } = unref(currentRoute)
       if (isCurrentRouteInTab(currentPath) || tabPathMap[currentPath]?.includes(path)) {
@@ -319,16 +319,16 @@ export default defineComponent({
         onMouseleave={mouseleave}
       >
         <ElScrollbar class="!h-[calc(100%-var(--tab-menu-collapse-height))]">
-          {/* 一级导航语义地标；顶部混合导航下此列为二级入口，不重复“主导航”名称 */}
+          {/* 一級導航語義地標；頂部混合導航下此列為二級入口，不重複“主導航”名稱 */}
           <nav aria-label={unref(headerMixed) ? undefined : t('layout.mainNavigation')}>
             {() => {
               return unref(tabRouters).map((v) => {
                 const fullTabPath = getFullTabPath(v)
                 const item = getTabItem(v)
                 const active = isActive(fullTabPath)
-                // 原生 button，可键盘聚焦、Enter/Space 触发；
-                // 收起时只显示图标，以 aria-label 提供可访问名称，并以 title 悬停提示标题
-                // （展开时标题已可见，不重复提示）；以完整路径作 key，重排时焦点不错位到其它路由
+                // 原生 button，可鍵盤聚焦、Enter/Space 觸發；
+                // 收起時只顯示圖示，以 aria-label 提供可存取名稱，並以 title 懸停提示標題
+                // （展開時標題已可見，不重複提示）；以完整路徑作 key，重排時焦點不錯位到其它路由
                 return (
                   <button
                     key={fullTabPath}
@@ -347,7 +347,7 @@ export default defineComponent({
                       tabClick(item)
                     }}
                   >
-                    {/* button 内只放 phrasing content：block span 代替原 div / p（全局 var.css 已将 p 外边距置 0） */}
+                    {/* button 內只放 phrasing content：block span 代替原 div / p（全域性 var.css 已將 p 外邊距置 0） */}
                     <span class="block">
                       <Icon icon={item?.meta?.icon}></Icon>
                     </span>
@@ -405,7 +405,7 @@ $prefix-cls: #{$namespace}-tab-menu;
 .#{$prefix-cls} {
   transition: all var(--transition-time-02);
 
-  // 原生 button 默认样式重置：只重置原子类未设置的属性（不动 font-size、上下内边距、行高原子类）
+  // 原生 button 預設樣式重設：只重設原子類未設定的屬性（不動 font-size、上下內邊距、行高原子類）
   &__item,
   &--collapse {
     padding-inline: 0;
@@ -443,9 +443,9 @@ $prefix-cls: #{$namespace}-tab-menu;
     background-color: var(--left-menu-bg-active-color);
   }
 
-  // 一级入口 pill + 选中主色指示条：
-  // 用伪元素绘制，按钮尺寸与点击区域不变；颜色全部取自菜单主题变量，已保存的自定义主题继续生效
-  // 展开宽度 72px 时 pill 宽 56px
+  // 一級入口 pill + 選中主色指示條：
+  // 用偽元素繪製，按鈕尺寸與點選區域不變；顏色全部取自選單主題變數，已儲存的自定義主題繼續生效
+  // 展開寬度 72px 時 pill 寬 56px
   &__item {
     isolation: isolate;
 
@@ -483,7 +483,7 @@ $prefix-cls: #{$namespace}-tab-menu;
     }
   }
 
-  // 收起（30px）时 pill 内缩减小，避免挤占图标
+  // 收起（30px）時 pill 內縮減小，避免擠佔圖示
   &.is-collapsed .#{$prefix-cls}__item::before {
     inset: 4px 3px;
   }

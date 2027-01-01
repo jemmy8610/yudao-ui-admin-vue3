@@ -23,12 +23,12 @@ export interface ApiAccessLogVO {
   createTime: Date
 }
 
-// 查询列表API 访问日志
+// 查詢列表API 存取日誌
 export const getApiAccessLogPage = (params: PageParam) => {
   return request.get({ url: '/infra/api-access-log/page', params })
 }
 
-// 导出API 访问日志
+// 匯出API 存取日誌
 export const exportApiAccessLog = (params) => {
   return request.download({ url: '/infra/api-access-log/export-excel', params })
 }

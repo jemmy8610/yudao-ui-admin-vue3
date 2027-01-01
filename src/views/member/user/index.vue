@@ -1,8 +1,8 @@
 <template>
-  <doc-alert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
+  <doc-alert title="會員使用者、標籤、分組" url="https://doc.iocoder.cn/member/user/" />
 
   <ContentWrap>
-    <!-- 搜索工作栏 -->
+    <!-- 搜尋工作列 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -10,74 +10,73 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="用户昵称" prop="nickname">
+      <el-form-item label="使用者暱稱" prop="nickname">
         <el-input
           v-model="queryParams.nickname"
           class="!w-240px"
           clearable
-          placeholder="请输入用户昵称"
+          placeholder="請輸入使用者暱稱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机号" prop="mobile">
+      <el-form-item label="手機號碼" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
           clearable
-          placeholder="请输入手机号"
+          placeholder="請輸入手機號碼"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="邮箱" prop="email">
+      <el-form-item label="信箱" prop="email">
         <el-input
           v-model="queryParams.email"
           class="!w-240px"
           clearable
-          placeholder="请输入邮箱"
+          placeholder="請輸入信箱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="注册时间" prop="createTime">
+      <el-form-item label="註冊時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-placeholder="結束日期"
+          start-placeholder="開始日期"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
-      <el-form-item label="登录时间" prop="loginDate">
+      <el-form-item label="登入時間" prop="loginDate">
         <el-date-picker
           v-model="queryParams.loginDate"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-placeholder="結束日期"
+          start-placeholder="開始日期"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
-      <el-form-item label="用户标签" prop="tagIds">
+      <el-form-item label="使用者標籤" prop="tagIds">
         <MemberTagSelect v-model="queryParams.tagIds" />
       </el-form-item>
-      <el-form-item label="用户等级" prop="levelId">
+      <el-form-item label="使用者等級" prop="levelId">
         <MemberLevelSelect v-model="queryParams.levelId" />
       </el-form-item>
-      <el-form-item label="用户分组" prop="groupId">
+      <el-form-item label="使用者分組" prop="groupId">
         <MemberGroupSelect v-model="queryParams.groupId" />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
-        <el-button v-hasPermi="['promotion:coupon:send']" @click="openCoupon">发送优惠券</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -92,21 +91,21 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55" />
-      <el-table-column align="center" label="用户编号" prop="id" width="120px" />
-      <el-table-column align="center" label="头像" prop="avatar" width="80px">
+      <el-table-column align="center" label="使用者編號" prop="id" width="120px" />
+      <el-table-column align="center" label="頭像" prop="avatar" width="80px">
         <template #default="scope">
           <img :src="scope.row.avatar" style="width: 40px" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机号" prop="mobile" width="120px" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180px" />
-      <el-table-column align="center" label="昵称" prop="nickname" width="80px" />
-      <el-table-column align="center" label="等级" prop="levelName" width="100px" />
-      <el-table-column align="center" label="分组" prop="groupName" width="100px" />
+      <el-table-column align="center" label="手機號碼" prop="mobile" width="120px" />
+      <el-table-column align="center" label="信箱" prop="email" width="180px" />
+      <el-table-column align="center" label="暱稱" prop="nickname" width="80px" />
+      <el-table-column align="center" label="等級" prop="levelName" width="100px" />
+      <el-table-column align="center" label="分組" prop="groupName" width="100px" />
       <el-table-column
         :show-overflow-tooltip="false"
         align="center"
-        label="用户标签"
+        label="使用者標籤"
         prop="tagNames"
       >
         <template #default="scope">
@@ -115,8 +114,8 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="积分" prop="point" width="100px" />
-      <el-table-column align="center" label="状态" prop="status" width="100px">
+      <el-table-column align="center" label="積分" prop="point" width="100px" />
+      <el-table-column align="center" label="狀態" prop="status" width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
@@ -124,14 +123,14 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="登录时间"
+        label="登入時間"
         prop="loginDate"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="注册时间"
+        label="註冊時間"
         prop="createTime"
         width="180px"
       />
@@ -144,13 +143,12 @@
       >
         <template #default="scope">
           <div class="flex items-center justify-center">
-            <el-button link type="primary" @click="openDetail(scope.row.id)">详情</el-button>
+            <el-button link type="primary" @click="openDetail(scope.row.id)">詳情</el-button>
             <el-dropdown
               v-hasPermi="[
                 'member:user:update',
                 'member:user:update-level',
-                'member:user:update-point',
-                'pay:wallet:update-balance'
+                'member:user:update-point'
               ]"
               @command="(command) => handleCommand(command, scope.row)"
             >
@@ -164,25 +162,19 @@
                     v-if="checkPermi(['member:user:update'])"
                     command="handleUpdate"
                   >
-                    编辑
+                    編輯
                   </el-dropdown-item>
                   <el-dropdown-item
                     v-if="checkPermi(['member:user:update-level'])"
                     command="handleUpdateLevel"
                   >
-                    修改等级
+                    修改等級
                   </el-dropdown-item>
                   <el-dropdown-item
                     v-if="checkPermi(['member:user:update-point'])"
                     command="handleUpdatePoint"
                   >
-                    修改积分
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    v-if="checkPermi(['pay:wallet:update-balance'])"
-                    command="handleUpdateBlance"
-                  >
-                    修改余额
+                    修改積分
                   </el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -191,7 +183,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       v-model:limit="queryParams.pageSize"
       v-model:page="queryParams.pageNo"
@@ -200,16 +192,12 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
+  <!-- 表單彈窗：新增/修改 -->
   <UserForm ref="formRef" @success="getList" />
-  <!-- 修改用户等级弹窗 -->
+  <!-- 修改使用者等級彈窗 -->
   <UserLevelUpdateForm ref="updateLevelFormRef" @success="getList" />
-  <!-- 修改用户积分弹窗 -->
+  <!-- 修改使用者積分彈窗 -->
   <UserPointUpdateForm ref="updatePointFormRef" @success="getList" />
-  <!-- 修改用户余额弹窗 -->
-  <UserBalanceUpdateForm ref="UpdateBalanceFormRef" @success="getList" />
-  <!-- 发送优惠券弹窗 -->
-  <CouponSendForm ref="couponSendFormRef" />
 </template>
 <script lang="ts" setup>
 import { dateFormatter } from '@/utils/formatTime'
@@ -221,17 +209,15 @@ import MemberLevelSelect from '@/views/member/level/components/MemberLevelSelect
 import MemberGroupSelect from '@/views/member/group/components/MemberGroupSelect.vue'
 import UserLevelUpdateForm from './components/UserLevelUpdateForm.vue'
 import UserPointUpdateForm from './components/UserPointUpdateForm.vue'
-import UserBalanceUpdateForm from './components/UserBalanceUpdateForm.vue'
-import { CouponSendForm } from '@/views/mall/promotion/coupon/components'
 import { checkPermi } from '@/utils/permission'
 
 defineOptions({ name: 'MemberUser' })
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<UserApi.UserVO[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<UserApi.UserVO[]>([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -244,13 +230,12 @@ const queryParams = reactive({
   levelId: undefined as number | undefined,
   groupId: undefined as number | undefined
 })
-const queryFormRef = ref() // 搜索的表单
-const updateLevelFormRef = ref() // 修改会员等级表单
-const updatePointFormRef = ref() // 修改会员积分表单
-const UpdateBalanceFormRef = ref() // 修改用户余额表单
-const selectedIds = ref<number[]>([]) // 表格的选中 ID 数组
+const queryFormRef = ref() // 搜尋的表單
+const updateLevelFormRef = ref() // 修改會員等級表單
+const updatePointFormRef = ref() // 修改會員積分表單
+const selectedIds = ref<number[]>([]) // 表格的選中 ID 陣列
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -262,46 +247,36 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 打开会员详情 */
+/** 開啟會員詳情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'MemberUserDetail', params: { id } })
 }
 
-/** 添加/修改操作 */
+/** 新增/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 表格选中事件 */
+/** 表格選中事件 */
 const handleSelectionChange = (rows: UserApi.UserVO[]) => {
   selectedIds.value = rows.map((row) => row.id!)
 }
 
-/** 发送优惠券 */
-const couponSendFormRef = ref()
-const openCoupon = () => {
-  if (selectedIds.value.length === 0) {
-    message.warning('请选择要发送优惠券的用户')
-    return
-  }
-  couponSendFormRef.value.open(selectedIds.value)
-}
-
-/** 操作分发 */
+/** 操作分發 */
 const handleCommand = (command: string, row: UserApi.UserVO) => {
   switch (command) {
     case 'handleUpdate':
@@ -312,9 +287,6 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
       break
     case 'handleUpdatePoint':
       updatePointFormRef.value.open(row.id)
-      break
-    case 'handleUpdateBlance':
-      UpdateBalanceFormRef.value.open(row.id)
       break
     default:
       break

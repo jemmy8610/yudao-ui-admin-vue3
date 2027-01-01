@@ -1,10 +1,10 @@
 import { getCurrentScope, onScopeDispose, ref } from 'vue'
 
-// 与上游 @/hooks/web/useClipboard 同名同返回结构：copy / text / copied / isSupported
-// 只有真正写入成功才更新 text、copied；业务页面原有的 @vueuse/core useClipboard 不受影响
+// 與上游 @/hooks/web/useClipboard 同名同返回結構：copy / text / copied / isSupported
+// 只有真正寫入成功才更新 text、copied；業務頁面原有的 @vueuse/core useClipboard 不受影響
 
 interface UseClipboardOptions {
-  // 复制成功后 copied 保持为 true 的毫秒数
+  // 複製成功後 copied 保持為 true 的毫秒數
   copiedDuring?: number
 }
 
@@ -16,7 +16,7 @@ const hasLegacyCopy = (): boolean => {
   return typeof document !== 'undefined' && typeof document.execCommand === 'function'
 }
 
-// 优先使用 Clipboard API，拒绝或异常时返回 false
+// 優先使用 Clipboard API，拒絕或異常時返回 false
 const writeByClipboardApi = async (value: string): Promise<boolean> => {
   if (!hasClipboardApi()) return false
   try {
@@ -27,10 +27,10 @@ const writeByClipboardApi = async (value: string): Promise<boolean> => {
   }
 }
 
-// 非安全上下文（如内网 http）兜底：临时 textarea + execCommand，以其返回值判断是否成功
+// 非安全上下文（如內網 http）兜底：臨時 textarea + execCommand，以其返回值判斷是否成功
 const writeByExecCommand = (value: string): boolean => {
   if (!hasLegacyCopy() || !document.body) return false
-  // 记录原焦点与选区，复制后恢复
+  // 記錄原焦點與選區，複製後恢復
   const activeElement = document.activeElement as HTMLElement | null
   const selection = document.getSelection()
   const ranges: Range[] = []
@@ -75,7 +75,7 @@ const useClipboard = (options: UseClipboardOptions = {}) => {
   const isSupported = ref(hasClipboardApi() || hasLegacyCopy())
 
   let timer: ReturnType<typeof setTimeout> | undefined
-  // 连续复制时，只让最后一次调用更新状态
+  // 連續複製時，只讓最後一次呼叫更新狀態
   let copyId = 0
 
   const clearTimer = () => {
@@ -89,7 +89,7 @@ const useClipboard = (options: UseClipboardOptions = {}) => {
     const id = ++copyId
     const str = String(value ?? '')
     let success = await writeByClipboardApi(str)
-    // 失效的异步请求不能再启动一次新的旧版复制；已发出的系统 Clipboard API 无法撤回。
+    // 失效的非同步請求不能再啟動一次新的舊版複製；已發出的系統 Clipboard API 無法撤回。
     if (id !== copyId) return success
     if (!success) success = writeByExecCommand(str)
     if (id !== copyId) return success
@@ -108,7 +108,7 @@ const useClipboard = (options: UseClipboardOptions = {}) => {
     return true
   }
 
-  // 组件卸载 / effect scope 销毁时清理计时器，并让未完成的复制不再更新状态
+  // 元件解除安裝 / effect scope 銷燬時清理計時器，並讓未完成的複製不再更新狀態
   if (getCurrentScope()) {
     onScopeDispose(() => {
       copyId++

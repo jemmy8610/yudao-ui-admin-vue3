@@ -12,7 +12,7 @@ export interface RecordVO {
   createDate: Date
 }
 
-// 查询用户积分记录列表
+// 查詢使用者積分記錄列表
 export const getRecordPage = async (params) => {
   return await request.get({ url: `/member/point/record/page`, params })
 }

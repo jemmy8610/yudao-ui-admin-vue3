@@ -2,7 +2,7 @@
   <doc-alert title="OAuth 2.0（SSO 單點登入)" url="https://doc.iocoder.cn/oauth2/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -45,7 +45,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -53,8 +53,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="訪問令牌" align="center" prop="accessToken" width="300" />
-      <el-table-column label="重新整理令牌" align="center" prop="refreshToken" width="300" />
+      <el-table-column label="訪問權杖" align="center" prop="accessToken" width="300" />
+      <el-table-column label="重新整理權杖" align="center" prop="refreshToken" width="300" />
       <el-table-column label="使用者編號" align="center" prop="userId" />
       <el-table-column label="使用者型別" align="center" prop="userType">
         <template #default="scope">
@@ -138,7 +138,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

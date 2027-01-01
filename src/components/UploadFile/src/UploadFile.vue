@@ -22,14 +22,14 @@
     >
       <el-button type="primary">
         <Icon icon="ep:upload-filled" />
-        选取文件
+        選取檔案
       </el-button>
       <template v-if="isShowTip" #tip>
         <div style="font-size: 8px">
-          大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>
+          大小不超過 <b style="color: #f56c6c">{{ fileSize }}MB</b>
         </div>
         <div v-if="fileType.length" style="font-size: 8px">
-          格式为 <b style="color: #f56c6c">{{ fileType.join('/') }}</b> 的文件
+          格式為 <b style="color: #f56c6c">{{ fileType.join('/') }}</b> 的檔案
         </div>
       </template>
       <template #file="row">
@@ -43,24 +43,24 @@
               target="_blank"
               type="primary"
             >
-              下载
+              下載
             </el-link>
           </div>
           <div class="ml-10px">
-            <el-button link type="danger" @click="handleRemove(row.file)"> 删除</el-button>
+            <el-button link type="danger" @click="handleRemove(row.file)"> 刪除</el-button>
           </div>
         </div>
       </template>
     </el-upload>
   </div>
 
-  <!-- 上传操作禁用时 -->
+  <!-- 上傳操作禁用時 -->
   <div v-if="disabled" class="upload-file">
     <div v-for="(file, index) in fileList" :key="index" class="flex items-center file-list-item">
       <span>{{ file.name }}</span>
       <div class="ml-10px">
         <el-link :href="file.url" :underline="false" download target="_blank" type="primary">
-          下载
+          下載
         </el-link>
       </div>
     </div>
@@ -76,28 +76,28 @@ import { UploadFile } from 'element-plus/es/components/upload/src/upload'
 
 defineOptions({ name: 'UploadFile' })
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 const emit = defineEmits(['update:modelValue', 'update:fileSize'])
 
 const props = defineProps({
   modelValue: { type: [String, Array] as PropType<string | string[]>, required: true },
-  fileType: { type: Array, default: () => ['doc', 'xls', 'ppt', 'txt', 'pdf'] }, // 文件类型，空数组表示不限制格式
+  fileType: { type: Array, default: () => ['doc', 'xls', 'ppt', 'txt', 'pdf'] }, // 檔案型別，空陣列表示不限制格式
   fileSize: { type: Number, default: 5 }, // 大小限制(MB)
-  limit: { type: Number, default: 5 }, // 数量限制
-  autoUpload: { type: Boolean, default: true }, // 自动上传
-  drag: { type: Boolean, default: false }, // 拖拽上传
-  isShowTip: { type: Boolean, default: true }, // 是否显示提示
-  disabled: { type: Boolean, default: false }, // 是否禁用上传组件 ==> 非必传（默认为 false）
-  directory: { type: String } // 上传目录 ==> 非必传（默认为 undefined）
+  limit: { type: Number, default: 5 }, // 數量限制
+  autoUpload: { type: Boolean, default: true }, // 自動上傳
+  drag: { type: Boolean, default: false }, // 拖拽上傳
+  isShowTip: { type: Boolean, default: true }, // 是否顯示提示
+  disabled: { type: Boolean, default: false }, // 是否禁用上傳元件 ==> 非必傳（預設為 false）
+  directory: { type: String } // 上傳目錄 ==> 非必傳（預設為 undefined）
 })
 
-// ========== 上传相关 ==========
+// ========== 上傳相關 ==========
 const fileList = ref<UploadUserFile[]>([])
-let emittedModelValue: string | string[] | undefined // 区分自身回写与切换表单后的外部重置
+let emittedModelValue: string | string[] | undefined // 區分自身回寫與切換表單後的外部重設
 
 const { uploadUrl, httpRequest } = useUpload(props.directory)
 
-// 移除校验未通过的待上传文件
+// 移除驗證未透過的待上傳檔案
 const removeRejectedFile = (file: UploadRawFile) => {
   const index = fileList.value.findIndex((item) => item.uid === file.uid)
   if (index > -1) {
@@ -105,10 +105,10 @@ const removeRejectedFile = (file: UploadRawFile) => {
   }
 }
 
-// 文件上传之前判断
+// 檔案上傳之前判斷
 const beforeUpload: UploadProps['beforeUpload'] = (file: UploadRawFile) => {
   if (fileList.value.length >= props.limit) {
-    message.error(`上传文件数量不能超过${props.limit}个!`)
+    message.error(`上傳檔案數量不能超過${props.limit}個!`)
     removeRejectedFile(file)
     return false
   }
@@ -124,25 +124,25 @@ const beforeUpload: UploadProps['beforeUpload'] = (file: UploadRawFile) => {
     })
   const isLimit = file.size < props.fileSize * 1024 * 1024
   if (!isAllowedType) {
-    message.error(`文件格式不正确, 请上传${props.fileType.join('/')}格式!`)
+    message.error(`檔案格式不正確, 請上傳${props.fileType.join('/')}格式!`)
     removeRejectedFile(file)
     return false
   }
   if (!isLimit) {
-    message.error(`上传文件大小不能超过${props.fileSize}MB!`)
+    message.error(`上傳檔案大小不能超過${props.fileSize}MB!`)
     removeRejectedFile(file)
     return false
   }
-  message.success('正在上传文件，请稍候...')
+  message.success('正在上傳檔案，請稍候...')
   return true
 }
-// 处理上传的文件发生变化
+// 處理上傳的檔案發生變化
 // const handleFileChange = (uploadFile: UploadFile): void => {
 //   uploadRef.value.data.path = uploadFile.name
 // }
-// 文件上传成功
+// 檔案上傳成功
 const handleFileSuccess: UploadProps['onSuccess'] = (res: any, uploadFile): void => {
-  // 按上传文件定位；表单切换或文件删除后到达的旧回调不能写入新列表。
+  // 按上傳檔案定位；表單切換或檔案刪除後到達的舊回撥不能寫入新列表。
   const index = fileList.value.findIndex((item) => item.uid === uploadFile.uid)
   if (index < 0) {
     return
@@ -155,19 +155,19 @@ const handleFileSuccess: UploadProps['onSuccess'] = (res: any, uploadFile): void
     url: response.data,
     status: 'success'
   }
-  message.success('上传成功')
+  message.success('上傳成功')
   emitUpdateModelValue()
   emit('update:fileSize', fileSize)
 }
-// 文件数超出提示
+// 檔案數超出提示
 const handleExceed: UploadProps['onExceed'] = (): void => {
-  message.error(`上传文件数量不能超过${props.limit}个!`)
+  message.error(`上傳檔案數量不能超過${props.limit}個!`)
 }
-// 上传错误提示
+// 上傳錯誤提示
 const excelUploadError: UploadProps['onError'] = (): void => {
-  message.error('导入数据失败，请您重新上传！')
+  message.error('匯入資料失敗，請您重新上傳！')
 }
-// 删除上传文件
+// 刪除上傳檔案
 const handleRemove = (file: UploadFile) => {
   const index = fileList.value.findIndex((item) => item.uid === file.uid)
   if (index > -1) {
@@ -180,38 +180,38 @@ const handlePreview: UploadProps['onPreview'] = (uploadFile) => {
   console.log(uploadFile)
 }
 
-// 监听模型绑定值变动
+// 監聽模型繫結值變動
 watch(
   () => props.modelValue,
   (val: string | string[]) => {
     if (toRaw(val) === emittedModelValue) {
       emittedModelValue = undefined
-      return // 保留同一批次尚未完成的上传文件
+      return // 保留同一批次尚未完成的上傳檔案
     }
     emittedModelValue = undefined
     if (!val) {
-      fileList.value = [] // fix：处理掉缓存，表单重置后上传组件的内容并没有重置
+      fileList.value = [] // fix：處理掉快取，表單重設後上傳元件的內容並沒有重設
       return
     }
 
-    fileList.value = [] // 保障数据为空
-    // 情况1：字符串
+    fileList.value = [] // 保障資料為空
+    // 情況1：字串
     if (isString(val)) {
       fileList.value.push(...val.split(',').map((url) => ({ name: getFileNameFromUrl(url), url })))
       return
     }
-    // 情况2：数组
+    // 情況2：陣列
     fileList.value.push(...(val as string[]).map((url) => ({ name: getFileNameFromUrl(url), url })))
   },
   { immediate: true, deep: true }
 )
-// 发送文件链接列表更新
+// 傳送檔案連結列表更新
 const emitUpdateModelValue = () => {
-  // 情况1：数组结果
+  // 情況1：陣列結果
   let result: string | string[] = fileList.value
     .filter((file) => !file.status || file.status === 'success')
     .map((file) => file.url!)
-  // 情况2：逗号分隔的字符串
+  // 情況2：逗號分隔的字串
   if (props.limit === 1 || isString(props.modelValue)) {
     result = result.join(',')
   }

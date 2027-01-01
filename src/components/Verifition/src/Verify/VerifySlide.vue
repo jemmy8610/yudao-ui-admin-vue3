@@ -74,7 +74,7 @@
 <script setup type="text/babel">
 /**
  * VerifySlide
- * @description 滑块
+ * @description 滑塊
  * */
 import { aesEncrypt } from './../utils/ase'
 import { resetSize } from './../utils/util'
@@ -88,7 +88,7 @@ const props = defineProps({
     type: String,
     default: '1'
   },
-  //弹出式pop，固定fixed
+  //彈出式pop，固定fixed
   mode: {
     type: String,
     default: 'fixed'
@@ -133,13 +133,13 @@ const props = defineProps({
 const { t } = useI18n()
 const { mode, captchaType, type, blockSize, explain } = toRefs(props)
 const { proxy } = getCurrentInstance()
-let secretKey = ref(''), //后端返回的ase加密秘钥
-  passFlag = ref(''), //是否通过的标识
-  backImgBase = ref(''), //验证码背景图片
-  blockBackImgBase = ref(''), //验证滑块的背景图片
-  backToken = ref(''), //后端返回的唯一token值
-  startMoveTime = ref(''), //移动开始的时间
-  endMovetime = ref(''), //移动结束的时间
+let secretKey = ref(''), //後端返回的ase加密金鑰
+  passFlag = ref(''), //是否透過的標識
+  backImgBase = ref(''), //驗證碼背景圖片
+  blockBackImgBase = ref(''), //驗證滑塊的背景圖片
+  backToken = ref(''), //後端返回的唯一token值
+  startMoveTime = ref(''), //移動開始的時間
+  endMovetime = ref(''), //移動結束的時間
   tipWords = ref(''),
   text = ref(''),
   finishText = ref(''),
@@ -151,13 +151,13 @@ let secretKey = ref(''), //后端返回的ase加密秘钥
   }),
   moveBlockLeft = ref(undefined),
   leftBarWidth = ref(undefined),
-  // 移动中样式
+  // 移動中樣式
   moveBlockBackgroundColor = ref(undefined),
   leftBarBorderColor = ref('#ddd'),
   iconColor = ref(undefined),
   iconClass = ref('icon-right'),
-  status = ref(false), //鼠标状态
-  isEnd = ref(false), //是够验证完成
+  status = ref(false), //滑鼠狀態
+  isEnd = ref(false), //是夠驗證完成
   showRefresh = ref(true),
   transitionLeft = ref(''),
   transitionWidth = ref(''),
@@ -216,18 +216,18 @@ onMounted(() => {
 onBeforeUnmount(() => {
   removeDragListeners()
 })
-//鼠标按下
+//滑鼠按下
 const start = (e) => {
   e = e || window.event
   if (!e.touches) {
-    //兼容PC端
+    //相容PC端
     var x = e.clientX
   } else {
-    //兼容移动端
+    //相容移動端
     var x = e.touches[0].pageX
   }
   startLeft.value = Math.floor(x - barArea.value.getBoundingClientRect().left)
-  startMoveTime.value = +new Date() //开始滑动的时间
+  startMoveTime.value = +new Date() //開始滑動的時間
   if (isEnd.value == false) {
     text.value = ''
     moveBlockBackgroundColor.value = '#337ab7'
@@ -237,19 +237,19 @@ const start = (e) => {
     status.value = true
   }
 }
-//鼠标移动
+//滑鼠移動
 const move = (e) => {
   e = e || window.event
   if (status.value && isEnd.value == false) {
     if (!e.touches) {
-      //兼容PC端
+      //相容PC端
       var x = e.clientX
     } else {
-      //兼容移动端
+      //相容移動端
       var x = e.touches[0].pageX
     }
     var bar_area_left = barArea.value.getBoundingClientRect().left
-    var move_block_left = x - bar_area_left //小方块相对于父元素的left值
+    var move_block_left = x - bar_area_left //小方塊相對於父元素的left值
     if (
       move_block_left >=
       barArea.value.offsetWidth - parseInt(parseInt(blockSize.value.width) / 2) - 2
@@ -260,16 +260,16 @@ const move = (e) => {
     if (move_block_left <= 0) {
       move_block_left = parseInt(parseInt(blockSize.value.width) / 2)
     }
-    //拖动后小方块的left值
+    //拖動後小方塊的left值
     moveBlockLeft.value = move_block_left - startLeft.value + 'px'
     leftBarWidth.value = move_block_left - startLeft.value + 'px'
   }
 }
 
-//鼠标松开
+//滑鼠鬆開
 const end = () => {
   endMovetime.value = +new Date()
-  //判断是否重合
+  //判斷是否重合
   if (status.value && isEnd.value == false) {
     var moveLeftDistance = parseInt((moveBlockLeft.value || '0').replace('px', ''))
     moveLeftDistance = (moveLeftDistance * 310) / parseInt(setSize.imgWidth)
@@ -352,7 +352,7 @@ const refresh = async () => {
   }, 300)
 }
 
-// 请求背景图片和验证图片
+// 請求背景圖片和驗證圖片
 const getPictrue = async () => {
   let data = {
     captchaType: captchaType.value

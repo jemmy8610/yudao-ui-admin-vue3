@@ -95,57 +95,57 @@ export type CodegenUpdateReqVO = {
   columns: CodegenColumnVO[]
 }
 
-// 查询列表代码生成表定义
+// 查詢列表程式碼產生表定義
 export const getCodegenTableList = (dataSourceConfigId: number) => {
   return request.get({ url: '/infra/codegen/table/list?dataSourceConfigId=' + dataSourceConfigId })
 }
 
-// 查询列表代码生成表定义
+// 查詢列表程式碼產生表定義
 export const getCodegenTablePage = (params: PageParam) => {
   return request.get({ url: '/infra/codegen/table/page', params })
 }
 
-// 查询详情代码生成表定义
+// 查詢詳情程式碼產生表定義
 export const getCodegenTable = (id: number) => {
   return request.get<CodegenUpdateReqVO>({ url: '/infra/codegen/detail?tableId=' + id })
 }
 
-// 修改代码生成表定义
+// 修改程式碼產生表定義
 export const updateCodegenTable = (data: CodegenUpdateReqVO) => {
   return request.put({ url: '/infra/codegen/update', data })
 }
 
-// 基于数据库的表结构，同步数据库的表和字段定义
+// 基於資料庫的表結構，同步資料庫的表和欄位定義
 export const syncCodegenFromDB = (id: number) => {
   return request.put({ url: '/infra/codegen/sync-from-db?tableId=' + id })
 }
 
-// 预览生成代码
+// 預覽生成程式碼
 export const previewCodegen = (id: number) => {
   return request.get({ url: '/infra/codegen/preview?tableId=' + id })
 }
 
-// 下载生成代码
+// 下載生成程式碼
 export const downloadCodegen = (id: number) => {
   return request.download({ url: '/infra/codegen/download?tableId=' + id })
 }
 
-// 获得表定义
+// 獲得表定義
 export const getSchemaTableList = (params) => {
   return request.get({ url: '/infra/codegen/db/table/list', params })
 }
 
-// 基于数据库的表结构，创建代码生成器的表定义
+// 基於資料庫的表結構，建立程式碼產生器的表定義
 export const createCodegenList = (data) => {
   return request.post({ url: '/infra/codegen/create-list', data })
 }
 
-// 删除代码生成表定义
+// 刪除程式碼產生表定義
 export const deleteCodegenTable = (id: number) => {
   return request.delete({ url: '/infra/codegen/delete?tableId=' + id })
 }
 
-// 批量删除代码生成表定义
+// 批次刪除程式碼產生表定義
 export const deleteCodegenTableList = (ids: number[]) => {
   return request.delete({ url: '/infra/codegen/delete-list', params: { tableIds: ids.join(',') } })
 }

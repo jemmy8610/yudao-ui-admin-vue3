@@ -23,9 +23,9 @@
       <div class="flex justify-between">
         <el-button @click="reset">
           <Icon class="mr-5px" icon="ep:refresh-left" />
-          恢复默认
+          恢復預設
         </el-button>
-        <el-button type="primary" @click="drawerVisible = false">确定</el-button>
+        <el-button type="primary" @click="drawerVisible = false">確定</el-button>
       </div>
     </template>
   </el-drawer>
@@ -47,7 +47,7 @@ const props = withDefaults(
     columns: TableColumn[]
     buttonText?: string
     drawerSize?: string | number
-    /** 列展示的本地存储 Key；不传时只在当前页面内生效 */
+    /** 列展示的本地儲存 Key；不傳時只在目前頁面內生效 */
     storageKey?: string
   }>(),
   {
@@ -56,13 +56,13 @@ const props = withDefaults(
   }
 )
 
-// 列展示本地存储 Key 的前缀；存储在读写时才创建，浏览器禁止访问存储时只影响持久化，不影响组件本身
+// 列展示本地儲存 Key 的字首；儲存在讀寫時才建立，瀏覽器禁止訪問儲存時隻影響持久化，不影響元件本身
 const STORAGE_KEY_PREFIX = 'tableColumnSetting:'
 
 const checkedColumns = ref<string[]>([])
 const drawerVisible = ref(false)
 
-/** 获得已保存的列展示，按列 prop 记录是否展示；存储不可用或内容无效时返回 undefined */
+/** 獲得已儲存的列展示，按列 prop 記錄是否展示；儲存不可用或內容無效時返回 undefined */
 const getSavedColumns = (): Record<string, boolean> | undefined => {
   if (!props.storageKey) {
     return undefined
@@ -75,7 +75,7 @@ const getSavedColumns = (): Record<string, boolean> | undefined => {
   }
 }
 
-/** 加载列展示：已保存的列按保存的设置，新增的列按自身默认 */
+/** 載入列展示：已儲存的列按儲存的設定，新增的列按自身預設 */
 const load = () => {
   const savedColumns = getSavedColumns()
   checkedColumns.value = props.columns
@@ -86,7 +86,7 @@ const load = () => {
     .map((column) => column.prop)
 }
 
-/** 保存列展示：只保存当前列，已不存在的列不再保留 */
+/** 儲存列展示：只儲存目前列，已不存在的列不再保留 */
 const save = () => {
   if (!props.storageKey) {
     return
@@ -97,11 +97,11 @@ const save = () => {
   try {
     useCache().wsCache.set(STORAGE_KEY_PREFIX + props.storageKey, columns)
   } catch {
-    // 存储不可用时，列展示只在当前页面内生效
+    // 儲存不可用時，列展示只在目前頁面內生效
   }
 }
 
-/** 重置列展示，并清除已保存的设置 */
+/** 重設列展示，並清除已儲存的設定 */
 const reset = () => {
   checkedColumns.value = props.columns
     .filter((column) => column.visible !== false)
@@ -112,14 +112,14 @@ const reset = () => {
   try {
     useCache().wsCache.delete(STORAGE_KEY_PREFIX + props.storageKey)
   } catch {
-    // 存储不可用时无需清除
+    // 儲存不可用時無需清除
   }
 }
 
-/** 判断列是否展示 */
+/** 判斷列是否展示 */
 const isVisible = (prop: string) => checkedColumns.value.includes(prop)
 
-// 只在列集合或存储 Key 变化时重新加载，列名随模型等变化时保留已调整的列展示；加载只读取，不写入存储
+// 只在列集合或儲存 Key 變化時重新載入，列名隨模型等變化時保留已調整的列展示；載入只讀取，不寫入儲存
 watch([() => props.storageKey, () => props.columns.map((column) => column.prop).join(',')], load, {
   immediate: true
 })

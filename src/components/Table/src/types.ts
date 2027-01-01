@@ -1,7 +1,7 @@
 import type { ComponentSize } from 'element-plus'
 import type { CSSProperties, VNodeChild } from 'vue'
 
-// 注意：本文件是 Table 类型的唯一定义处，外部请通过公共入口 @/components/Table 以 import type 导入
+// 注意：本檔案是 Table 型別的唯一定義處，外部請透過公共入口 @/components/Table 以 import type 匯入
 
 /** 列固定方式：false 表示不固定 */
 export type ColumnFixed = false | 'left' | 'right'
@@ -11,7 +11,7 @@ export interface TableColumn {
   label?: string
   type?: string
   /**
-   * 是否隐藏
+   * 是否隱藏
    */
   hidden?: boolean
   children?: TableColumn[]
@@ -23,7 +23,7 @@ export interface TableColumn {
   columnKey?: string
   width?: string | number
   minWidth?: string | number
-  // true 与 ElTableColumn 一致，等同于 left
+  // true 與 ElTableColumn 一致，等同於 left
   fixed?: boolean | 'left' | 'right'
   renderHeader?: (...args: any[]) => VNodeChild
   sortMethod?: (...args: any[]) => number
@@ -32,11 +32,11 @@ export interface TableColumn {
   resizable?: boolean
   formatter?: (...args: any[]) => any
   /**
-   * 字典类型：未配置 slots / formatter 时，使用 DictTag 渲染单元格，例如 DICT_TYPE.COMMON_STATUS
+   * 字典型別：未配置 slots / formatter 時，使用 DictTag 渲染單元格，例如 DICT_TYPE.COMMON_STATUS
    */
   dictType?: string
   /**
-   * 字典值类型（兼容原 CrudSchema 的配置）：DictTag 按字符串比较字典值，表格渲染不依赖该值
+   * 字典值型別（相容原 CrudSchema 的配置）：DictTag 按字串比較字典值，表格渲染不依賴該值
    */
   dictClass?: 'string' | 'number' | 'boolean'
   showOverflowTooltip?: boolean
@@ -86,10 +86,10 @@ export interface TableSetProps {
   value: any
 }
 
-// 芋道原有名称
+// 芋道原有名稱
 export type TableSetPropsType = TableSetProps
 
-// 列设置中用户确认的偏好（按顺序），只叠加在渲染列上，不写回源列
+// 列設定中使用者確認的偏好（按順序），只疊加在渲染列上，不寫回源列
 export interface ColumnPreference {
   key: string
   hidden: boolean
@@ -99,37 +99,37 @@ export interface ColumnPreference {
 export type TableProps = {
   pageSize?: number
   currentPage?: number
-  // 是否多选
+  // 是否多選
   selection?: boolean
-  // 是否展开行
+  // 是否展開行
   expand?: boolean
-  // 是否展示表格的工具栏
+  // 是否展示表格的工具列
   showAction?: boolean
-  // 是否所有的超出隐藏，优先级低于schema中的showOverflowTooltip,
+  // 是否所有的超出隱藏，優先順序低於schema中的showOverflowTooltip,
   showOverflowTooltip?: boolean
-  // 表头
+  // 表頭
   columns?: TableColumn[]
-  // 列设置“还原”使用的默认列
+  // 列設定“還原”使用的預設列
   defaultColumns?: TableColumn[]
-  // 是否展示分页
+  // 是否展示分頁
   pagination?: Pagination | undefined
-  // 仅对 type=selection 的列有效，类型为 Boolean，为 true 则会在数据更新之后保留之前选中的数据（需指定 row-key）
+  // 僅對 type=selection 的列有效，型別為 Boolean，為 true 則會在資料更新之後保留之前選中的資料（需指定 row-key）
   reserveSelection?: boolean
-  // 加载状态
+  // 載入狀態
   loading?: boolean
-  // 是否叠加索引
+  // 是否疊加索引
   reserveIndex?: boolean
-  // 对齐方式
+  // 對齊方式
   align?: 'left' | 'center' | 'right'
-  // 表头对齐方式
+  // 表頭對齊方式
   headerAlign?: 'left' | 'center' | 'right'
   data?: Recordable
-  // 图片、视频自动预览字段数组
+  // 圖片、影片自動預覽欄位陣列
   imagePreview?: string[]
   videoPreview?: string[]
   size?: ComponentSize
   rowKey?: string | ((row: Recordable) => string | number)
-  // 自定义内容（卡片模式）
+  // 自定義內容（卡片模式）
   customContent?: boolean
   cardBodyStyle?: CSSProperties
   cardBodyClass?: string

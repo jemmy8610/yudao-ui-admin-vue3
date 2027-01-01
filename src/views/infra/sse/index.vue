@@ -1,7 +1,7 @@
 <template>
-  <doc-alert title="SSE 实时推送" url="https://doc.iocoder.cn/sse/" />
+  <doc-alert title="SSE 實時推送" url="https://doc.iocoder.cn/sse/" />
 
-  <!-- 状态栏 -->
+  <!-- 狀態列 -->
   <el-card shadow="never" class="mb-12px">
     <div class="grid grid-cols-5 gap-16px">
       <div v-for="item in statusItems" :key="item.label">
@@ -14,30 +14,30 @@
   </el-card>
 
   <el-row :gutter="12">
-    <!-- 左侧：连接管理、发送测试事件 -->
+    <!-- 左側：連線管理、傳送測試事件 -->
     <el-col :span="10">
       <el-card shadow="never" class="h-full">
         <template #header>
           <div class="flex items-center justify-between">
             <span class="flex items-center gap-8px font-medium">
               <span class="h-8px w-8px rounded-full" :class="statusMeta.dot"></span>
-              连接与发送（SSE 下行 · HTTP 上行）
+              連線與傳送（SSE 下行 · HTTP 上行）
             </span>
             <el-tag :type="statusMeta.tag" effect="plain">{{ statusMeta.text }}</el-tag>
           </div>
         </template>
         <el-form label-width="84px" label-position="left">
-          <el-form-item label="服务地址">
+          <el-form-item label="服務地址">
             <el-input :model-value="maskedServer" readonly />
           </el-form-item>
-          <el-form-item label="客户端编号">
+          <el-form-item label="客戶端編號">
             <el-input :model-value="clientId" readonly />
           </el-form-item>
-          <el-form-item label="连接编号">
-            <el-input :model-value="connectionId || '连接后由服务端分配'" readonly />
+          <el-form-item label="連線編號">
+            <el-input :model-value="connectionId || '連線後由服務端分配'" readonly />
           </el-form-item>
         </el-form>
-        <!-- 连接操作：左侧状态说明，右侧操作按钮 -->
+        <!-- 連線操作：左側狀態說明，右側操作按鈕 -->
         <div
           class="flex items-center justify-between gap-12px rounded-4px bg-[var(--el-fill-color-light)] px-12px py-8px"
         >
@@ -49,18 +49,18 @@
               :loading="status === 'CONNECTING'"
               @click="connect"
             >
-              <Icon v-if="status !== 'CONNECTING'" icon="ep:link" class="mr-5px" /> 开启连接
+              <Icon v-if="status !== 'CONNECTING'" icon="ep:link" class="mr-5px" /> 開啟連線
             </el-button>
             <el-button type="danger" plain :disabled="!source" @click="disconnect">
-              <Icon icon="ep:close" class="mr-5px" /> 关闭连接
+              <Icon icon="ep:close" class="mr-5px" /> 關閉連線
             </el-button>
           </div>
         </div>
 
-        <el-divider content-position="left">发送测试事件（HTTP 上行）</el-divider>
+        <el-divider content-position="left">傳送測試事件（HTTP 上行）</el-divider>
         <el-form label-width="84px" label-position="left">
           <el-form-item label="接收人">
-            <el-select v-model="toUserId" clearable placeholder="所有人（群发）" class="w-full">
+            <el-select v-model="toUserId" clearable placeholder="所有人（群發）" class="w-full">
               <el-option
                 v-for="user in userList"
                 :key="user.id"
@@ -69,17 +69,17 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="事件类型">
+          <el-form-item label="事件型別">
             <el-input :model-value="DEMO_EVENT" readonly />
           </el-form-item>
-          <el-form-item label="内容">
+          <el-form-item label="內容">
             <el-input
               v-model="sendText"
               type="textarea"
               :rows="3"
               maxlength="500"
               show-word-limit
-              placeholder="SSE 没有上行通道，通过 HTTP 接口发布测试事件"
+              placeholder="SSE 沒有上行通道，透過 HTTP 介面釋出測試事件"
             />
           </el-form-item>
         </el-form>
@@ -91,16 +91,16 @@
           v-hasPermi="['infra:sse:send']"
           @click="sendDemo"
         >
-          <Icon icon="ep:promotion" class="mr-5px" /> 发送测试事件
+          <Icon icon="ep:promotion" class="mr-5px" /> 傳送測試事件
         </el-button>
         <div class="mt-12px text-12px leading-20px text-[var(--el-text-color-secondary)]">
-          服务端以 messageType 作为 event 名下发；心跳使用注释帧 : ping，浏览器不会触发事件； 断线后
-          EventSource 按 retry 自动重连，主动关闭后不再重连。
+          服務端以 messageType 作為 event 名下發；心跳使用註解幀 : ping，瀏覽器不會觸發事件； 斷線後
+          EventSource 按 retry 自動重連，主動關閉後不再重連。
         </div>
       </el-card>
     </el-col>
 
-    <!-- 右侧：事件流 -->
+    <!-- 右側：事件流 -->
     <el-col :span="14">
       <el-card shadow="never" class="h-full">
         <template #header>
@@ -109,30 +109,30 @@
             <div class="flex items-center gap-8px">
               <el-radio-group v-model="filter" size="small">
                 <el-radio-button value="all">全部</el-radio-button>
-                <el-radio-button value="business">业务</el-radio-button>
-                <el-radio-button value="system">系统</el-radio-button>
+                <el-radio-button value="business">業務</el-radio-button>
+                <el-radio-button value="system">系統</el-radio-button>
               </el-radio-group>
               <el-button size="small" @click="events = []">清空</el-button>
             </div>
           </div>
         </template>
         <div class="mb-8px text-12px text-[var(--el-text-color-secondary)]">
-          业务事件 {{ businessCount }} · 系统事件 {{ events.length - businessCount }}
+          業務事件 {{ businessCount }} · 系統事件 {{ events.length - businessCount }}
         </div>
         <el-empty
           v-if="filteredEvents.length === 0"
           :image-size="96"
-          :description="connected ? '已连接，等待服务端推送事件' : '尚未连接，请先点击「开启连接」'"
+          :description="connected ? '已連線，等待服務端推送事件' : '尚未連線，請先點選「開啟連線」'"
         />
         <el-table v-else :data="filteredEvents" size="small" max-height="520">
-          <el-table-column label="时间" prop="time" width="90" />
+          <el-table-column label="時間" prop="time" width="90" />
           <el-table-column label="事件" width="140">
             <template #default="{ row }">
               <el-tag size="small" :type="getEventTagType(row.kind)">{{ row.kind }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column label="eventId" prop="eventId" width="150" show-overflow-tooltip />
-          <el-table-column label="内容" min-width="200">
+          <el-table-column label="內容" min-width="200">
             <template #default="{ row }">
               <span class="whitespace-pre-wrap break-all">{{ row.text }}</span>
             </template>
@@ -150,31 +150,31 @@ import * as UserApi from '@/api/system/user'
 
 defineOptions({ name: 'InfraSse' })
 
-/** 演示事件类型 */
+/** 演示事件型別 */
 const DEMO_EVENT = 'demo-sse-test'
-/** 需要订阅的业务事件：服务端使用 messageType 作为 SSE 的 event 名，必须按名称订阅，onmessage 收不到 */
+/** 需要訂閱的業務事件：服務端使用 messageType 作為 SSE 的 event 名，必須按名稱訂閱，onmessage 收不到 */
 const BUSINESS_EVENTS = [DEMO_EVENT, 'notice-push']
-/** 系统事件：连接、关闭、异常 */
+/** 系統事件：連線、關閉、異常 */
 const SYSTEM_EVENTS = ['connected', 'close', 'error']
 
 type SseEventItem = { id: string; kind: string; time: string; eventId: string; text: string }
 type SseStatus = 'CLOSED' | 'CONNECTING' | 'OPEN' | 'RECONNECTING'
 
-const message = useMessage() // 消息弹窗
+const message = useMessage() // 訊息彈窗
 
-const ssePath = ref('/infra/sse') // SSE 接口路径前缀
-const heartbeatInterval = ref(25000) // 心跳间隔，单位：毫秒
-const retryInterval = ref(5000) // 重连间隔，单位：毫秒
+const ssePath = ref('/infra/sse') // SSE 介面路徑字首
+const heartbeatInterval = ref(25000) // 心跳間隔，單位：毫秒
+const retryInterval = ref(5000) // 重連間隔，單位：毫秒
 
-const status = ref<SseStatus>('CLOSED') // 连接状态
+const status = ref<SseStatus>('CLOSED') // 連線狀態
 const connected = computed(() => status.value === 'OPEN')
-const connectionId = ref('') // 服务端分配的连接编号，用于主动关闭
-const openedAt = ref<number>() // 本次连接建立的时间
-const reconnectCount = ref(0) // 自动重连次数
-const now = ref(Date.now()) // 当前时间，用于计算连接时长
+const connectionId = ref('') // 服務端分配的連線編號，用於主動關閉
+const openedAt = ref<number>() // 本次連線建立的時間
+const reconnectCount = ref(0) // 自動重連次數
+const now = ref(Date.now()) // 目前時間，用於計算連線時長
 let timer: ReturnType<typeof setInterval> | undefined
 
-/** 客户端编号：每个标签页一个，保存在 sessionStorage，同一标签页重连时服务端替换旧连接 */
+/** 客戶端編號：每個頁籤一個，儲存在 sessionStorage，同一頁籤重連時服務端替換舊連線 */
 const CLIENT_ID_KEY = 'yudao.sse.client-id'
 const getClientId = () => {
   let id = sessionStorage.getItem(CLIENT_ID_KEY)
@@ -186,53 +186,53 @@ const getClientId = () => {
 }
 const clientId = getClientId()
 
-const refreshToken = getRefreshToken() // 与 WebSocket 一样使用 refreshToken：EventSource 无法方便的刷新访问令牌
+const refreshToken = getRefreshToken() // 與 WebSocket 一樣使用 refreshToken：EventSource 無法方便的重新整理訪問權杖
 const server = computed(
   () =>
     `${import.meta.env.VITE_BASE_URL}${ssePath.value}/connect?clientId=${clientId}&token=${encodeURIComponent(refreshToken)}`
 )
-/** 展示用的服务地址：令牌只保留首尾 4 位 */
+/** 展示用的服務地址：權杖只保留首尾 4 位 */
 const maskedServer = computed(() => {
   const token = refreshToken || ''
   const masked = token.length > 8 ? `${token.slice(0, 4)}****${token.slice(-4)}` : '****'
   return server.value.replace(encodeURIComponent(token), masked)
 })
 
-/** 连接状态的展示：文案、标签颜色、圆点颜色、操作提示 */
+/** 連線狀態的展示：文案、標籤顏色、圓點顏色、操作提示 */
 const statusMeta = computed(() => {
   switch (status.value) {
     case 'OPEN':
       return {
-        text: '已连接',
+        text: '已連線',
         tag: 'success' as const,
         dot: 'bg-[var(--el-color-success)]',
-        hint: '连接已建立，可以发送测试事件'
+        hint: '連線已建立，可以傳送測試事件'
       }
     case 'CONNECTING':
       return {
-        text: '连接中',
+        text: '連線中',
         tag: 'warning' as const,
         dot: 'bg-[var(--el-color-warning)]',
-        hint: '正在建立连接…'
+        hint: '正在建立連線…'
       }
     case 'RECONNECTING':
       return {
-        text: '重连中',
+        text: '重連中',
         tag: 'warning' as const,
         dot: 'bg-[var(--el-color-warning)]',
-        hint: '连接中断，EventSource 正在自动重连…'
+        hint: '連線中斷，EventSource 正在自動重連…'
       }
     default:
       return {
-        text: '未连接',
+        text: '未連線',
         tag: 'info' as const,
         dot: 'bg-[var(--el-text-color-placeholder)]',
-        hint: '连接未建立，开启连接后才能接收事件'
+        hint: '連線未建立，開啟連線後才能接收事件'
       }
   }
 })
 
-/** 连接时长，格式 HH:mm:ss */
+/** 連線時長，格式 HH:mm:ss */
 const duration = computed(() => {
   if (!connected.value || !openedAt.value) {
     return '-'
@@ -242,10 +242,10 @@ const duration = computed(() => {
   return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`
 })
 
-/** 状态栏 */
+/** 狀態列 */
 const statusItems = computed(() => [
   {
-    label: '连接状态',
+    label: '連線狀態',
     value: `${statusMeta.value.text} ${status.value}`,
     class: connected.value
       ? 'text-[var(--el-color-success)]'
@@ -253,14 +253,14 @@ const statusItems = computed(() => [
         ? 'text-[var(--el-text-color-secondary)]'
         : 'text-[var(--el-color-warning)]'
   },
-  { label: '协议 / 方向', value: 'HTTP · 服务端单向推送', class: '' },
-  { label: '心跳', value: `注释帧 : ping · 每 ${heartbeatInterval.value / 1000}s`, class: '' },
+  { label: '協議 / 方向', value: 'HTTP · 服務端單向推送', class: '' },
+  { label: '心跳', value: `註解幀 : ping · 每 ${heartbeatInterval.value / 1000}s`, class: '' },
   {
-    label: '自动重连',
-    value: `retry ${retryInterval.value / 1000}s · 已重连 ${reconnectCount.value} 次`,
+    label: '自動重連',
+    value: `retry ${retryInterval.value / 1000}s · 已重連 ${reconnectCount.value} 次`,
     class: ''
   },
-  { label: '已连接时长', value: duration.value, class: '' }
+  { label: '已連線時長', value: duration.value, class: '' }
 ])
 
 /** 事件流 */
@@ -288,7 +288,7 @@ const append = (kind: string, text: string, eventId = '') => {
   })
 }
 
-/** 事件标签的颜色 */
+/** 事件標籤的顏色 */
 const getEventTagType = (kind: string) => {
   if (kind === 'error' || kind === 'close') {
     return 'danger'
@@ -299,7 +299,7 @@ const getEventTagType = (kind: string) => {
   return 'primary'
 }
 
-/** 解析 JSON，失败时返回 undefined */
+/** 解析 JSON，失敗時返回 undefined */
 const parseJson = (text?: string) => {
   try {
     return text ? JSON.parse(text) : undefined
@@ -308,14 +308,14 @@ const parseJson = (text?: string) => {
   }
 }
 
-/** 处理 connected 事件 */
+/** 處理 connected 事件 */
 const handleConnected = (event: MessageEvent) => {
   const data = parseJson(event.data) || {}
   connectionId.value = data.connectionId || ''
-  append('connected', `连接成功，connectionId：${connectionId.value}`)
+  append('connected', `連線成功，connectionId：${connectionId.value}`)
 }
 
-/** 处理 close 事件：reconnect=false 时（TOKEN_INVALID、REPLACED、CLIENT_CLOSE）停止重连 */
+/** 處理 close 事件：reconnect=false 時（TOKEN_INVALID、REPLACED、CLIENT_CLOSE）停止重連 */
 const handleClose = (event: MessageEvent) => {
   const data = parseJson(event.data) || {}
   append('close', `${data.message || data.reason}（${data.reason}）`)
@@ -324,7 +324,7 @@ const handleClose = (event: MessageEvent) => {
   }
 }
 
-/** 处理业务事件：data 与 WebSocket 一致，为 {type, content, eventId, timestamp} */
+/** 處理業務事件：data 與 WebSocket 一致，為 {type, content, eventId, timestamp} */
 const receivedEventIds: string[] = [] // 最近收到的 eventId
 const handleBusinessEvent = (event: MessageEvent) => {
   const data = parseJson(event.data)
@@ -332,7 +332,7 @@ const handleBusinessEvent = (event: MessageEvent) => {
     append(event.type, event.data, event.lastEventId)
     return
   }
-  // 前端兜底去重：重连后服务端的连接级去重缓存会清空
+  // 前端兜底去重：重連後服務端的連線級去重快取會清空
   const eventId = data.eventId || event.lastEventId
   if (eventId) {
     if (receivedEventIds.includes(eventId)) {
@@ -346,14 +346,14 @@ const handleBusinessEvent = (event: MessageEvent) => {
   const content = parseJson(data.content) || {}
   let text = data.content
   if (data.type === DEMO_EVENT) {
-    text = `【${content.single ? '单发' : '群发'}】用户编号(${content.fromUserId})：${content.text}`
+    text = `【${content.single ? '單發' : '群發'}】使用者編號(${content.fromUserId})：${content.text}`
   } else if (data.type === 'notice-push') {
-    text = `【系统通知】：${content.title}`
+    text = `【系統通知】：${content.title}`
   }
   append(event.type, text, eventId)
 }
 
-/** 关闭本地的 EventSource，停止自动重连 */
+/** 關閉本地的 EventSource，停止自動重連 */
 const source = shallowRef<EventSource>()
 const closeSource = () => {
   source.value?.close()
@@ -363,7 +363,7 @@ const closeSource = () => {
   openedAt.value = undefined
 }
 
-/** 开启连接 */
+/** 開啟連線 */
 const connect = () => {
   closeSource()
   reconnectCount.value = 0
@@ -382,48 +382,48 @@ const connect = () => {
   BUSINESS_EVENTS.forEach((name) =>
     eventSource.addEventListener(name, (event) => handleBusinessEvent(event as MessageEvent))
   )
-  eventSource.onmessage = handleBusinessEvent // 未指定 event 名的消息
+  eventSource.onmessage = handleBusinessEvent // 未指定 event 名的訊息
   eventSource.onerror = () => {
     if (source.value !== eventSource) {
       return
     }
-    // 非 200 响应（例如说令牌失效、SSE 未开启）时，浏览器不会再重连
+    // 非 200 響應（例如說權杖失效、SSE 未開啟）時，瀏覽器不會再重連
     if (eventSource.readyState === EventSource.CLOSED) {
       closeSource()
-      append('error', '连接失败，请检查登录状态，或确认已配置 yudao.sse.enable=true')
+      append('error', '連線失敗，請檢查登入狀態，或確認已配置 yudao.sse.enable=true')
       return
     }
     status.value = 'RECONNECTING'
     openedAt.value = undefined
-    append('error', `连接中断，EventSource 将在 ${retryInterval.value / 1000}s 后自动重连`)
+    append('error', `連線中斷，EventSource 將在 ${retryInterval.value / 1000}s 後自動重連`)
   }
 }
 
-/** 关闭连接：先关闭本地连接，再通知服务端释放 */
+/** 關閉連線：先關閉本地連線，再通知服務端釋放 */
 const disconnect = async () => {
   const id = connectionId.value
   closeSource()
   if (id) {
     await SseApi.closeSseConnection(id, ssePath.value).catch(() => undefined)
   }
-  append('close', '已主动关闭连接')
+  append('close', '已主動關閉連線')
 }
 
-/** 发送测试事件 */
-const sendText = ref('hello sse') // 发送内容
-const toUserId = ref<number>() // 接收人，为空时群发
+/** 傳送測試事件 */
+const sendText = ref('hello sse') // 傳送內容
+const toUserId = ref<number>() // 接收人，為空時群發
 const sending = ref(false)
 const sendDemo = async () => {
   sending.value = true
   try {
     const eventId = await SseApi.sendSseDemo({ text: sendText.value, toUserId: toUserId.value })
-    message.success(`发送成功，事件编号：${eventId}`)
+    message.success(`傳送成功，事件編號：${eventId}`)
   } finally {
     sending.value = false
   }
 }
 
-/** 初始化：读取 SSE 配置、用户列表 */
+/** 初始化：讀取 SSE 配置、使用者列表 */
 const userList = ref<UserApi.UserVO[]>([])
 onMounted(async () => {
   timer = setInterval(() => (now.value = Date.now()), 1000)

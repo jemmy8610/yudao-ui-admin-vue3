@@ -45,7 +45,7 @@ defineOptions({ name: 'SystemNoticePushForm' })
 
 type PushMode = 'WEBSOCKET' | 'SSE'
 
-/** 推送方式：每種協議各自的使用文件 */
+/** 推送方式：每種協議各自的使用檔案 */
 const PUSH_MODES: {
   value: PushMode
   label: string
@@ -57,15 +57,15 @@ const PUSH_MODES: {
     value: 'WEBSOCKET',
     label: 'WebSocket 推送',
     description: '全雙工長連線，適合雙向通訊和線上互動，使用 ping/pong 保持連線。',
-    docText: 'WebSocket 文件',
+    docText: 'WebSocket 檔案',
     docUrl: 'https://doc.iocoder.cn/websocket/'
   },
   {
     value: 'SSE',
     label: 'SSE 推送',
     description: '基於 HTTP 的服務端單向推送，適合通知類訊息，EventSource 按 retry 自動重連。',
-    docText: 'SSE 文件',
-    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 文件待發布，發布後確認路徑
+    docText: 'SSE 檔案',
+    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 檔案待發布，發布後確認路徑
   }
 ]
 const PUSH_MODE_KEY = 'yudao.push.mode' // 上次選擇的推送方式

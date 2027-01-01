@@ -11,7 +11,7 @@
         </span>
       </div>
       <div :style="{ padding: mode == 'pop' ? '10px' : '0' }" class="verifybox-bottom">
-        <!-- 验证码容器 -->
+        <!-- 驗證碼容器 -->
         <component
           :is="componentType"
           v-if="componentType"
@@ -33,8 +33,8 @@
 </template>
 <script type="text/babel">
 /**
- * Verify 验证码组件
- * @description 分发验证码使用
+ * Verify 驗證碼元件
+ * @description 分發驗證碼使用
  * */
 import { VerifyPictureWord, VerifyPoints, VerifySlide } from './Verify'
 import { computed, ref, toRefs, watchEffect } from 'vue'
@@ -101,7 +101,7 @@ export default {
     })
     /**
      * refresh
-     * @description 刷新
+     * @description 重新整理
      * */
     const refresh = () => {
       if (instance.value.refresh) {
@@ -232,7 +232,7 @@ export default {
 
 /* ---------------------------- */
 
-/* 常规验证码 */
+/* 常規驗證碼 */
 .verify-code {
   margin-bottom: 5px;
   font-size: 20px;
@@ -282,7 +282,7 @@ export default {
   border-radius: 8px;
 }
 
-/* 滑动验证码 */
+/* 滑動驗證碼 */
 .verify-bar-area {
   position: relative;
   text-align: center;
@@ -368,7 +368,7 @@ export default {
   z-index: 3;
 }
 
-/* 字体图标的css */
+/* 字型圖示的css */
 
 /* @font-face {font-family: "iconfont"; */
 

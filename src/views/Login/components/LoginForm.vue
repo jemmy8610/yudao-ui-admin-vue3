@@ -121,17 +121,17 @@
           </div>
         </el-form-item>
       </el-col>
-      <el-divider content-position="center">萌新必读</el-divider>
+      <el-divider content-position="center">萌新必讀</el-divider>
       <el-col :span="24" class="px-10px">
         <el-form-item>
           <div class="w-full flex justify-between">
-            <el-link href="https://doc.iocoder.cn/" target="_blank">📚开发指南</el-link>
-            <el-link href="https://doc.iocoder.cn/video/" target="_blank">🔥视频教程</el-link>
+            <el-link href="https://doc.iocoder.cn/" target="_blank">📚開發指南</el-link>
+            <el-link href="https://doc.iocoder.cn/video/" target="_blank">🔥影片教學</el-link>
             <el-link href="https://www.iocoder.cn/Interview/good-collection/" target="_blank">
-              ⚡面试手册
+              ⚡面試手冊
             </el-link>
             <el-link href="http://static.yudao.iocoder.cn/mp/Aix9975.jpeg" target="_blank">
-              🤝外包咨询
+              🤝外包諮詢
             </el-link>
           </div>
         </el-form-item>
@@ -165,7 +165,7 @@ const { currentRoute, push, resolve } = useRouter()
 const redirect = ref<string>('')
 const loginLoading = ref(false)
 const verify = ref()
-const captchaType = ref('blockPuzzle') // blockPuzzle 滑块 clickWord 点击文字 pictureWord 文字验证码
+const captchaType = ref('blockPuzzle') // blockPuzzle 滑塊 clickWord 點選文字 pictureWord 文字驗證碼
 
 const getShow = computed(() => unref(getLoginState) === LoginStateEnum.LOGIN)
 
@@ -183,7 +183,7 @@ const loginData = reactive({
     username: import.meta.env.VITE_APP_DEFAULT_LOGIN_USERNAME || '',
     password: import.meta.env.VITE_APP_DEFAULT_LOGIN_PASSWORD || '',
     captchaVerification: '',
-    rememberMe: true // 默认记录我。如果不需要，可手动修改
+    rememberMe: true // 預設記錄我。如果不需要，可手動修改
   }
 })
 
@@ -194,36 +194,36 @@ const socialList = [
   { icon: 'ant-design:alipay-circle-filled', type: 0 }
 ]
 
-// 登录进行中的同步锁：Enter 与点击、验证码 success 重复回调只触发一次登录；
-// 不复用 loginLoading，避免社交登录失败未复位 loginLoading 时阻塞账号登录
+// 登入進行中的同步鎖：Enter 與點選、驗證碼 success 重複回撥只觸發一次登入；
+// 不復用 loginLoading，避免社交登入失敗未復位 loginLoading 時阻塞帳號登入
 let loginPending = false
-// 获取验证码
+// 取得驗證碼
 const getCode = async () => {
   if (loginPending) {
     return
   }
-  // 情况一，未开启：则直接登录
+  // 情況一，未開啟：則直接登入
   if (loginData.captchaEnable === 'false') {
     await handleLogin({})
   } else {
-    // 情况二，已开启：则展示验证码；只有完成验证码的情况，才进行登录
-    // 弹出验证码
+    // 情況二，已開啟：則展示驗證碼；只有完成驗證碼的情況，才進行登入
+    // 彈出驗證碼
     verify.value.show()
   }
 }
-// 获取租户 ID
+// 取得租戶 ID
 const getTenantId = async () => {
   if (loginData.tenantEnable === 'true') {
     const res = await LoginApi.getTenantIdByName(loginData.loginForm.tenantName)
     authUtil.setTenantId(res)
   }
 }
-// 扫码登录与账号登录一样，先确定租户。
+// 掃碼登入與帳號登入一樣，先確定租戶。
 const handleQrcodeLogin = async () => {
   await getTenantId()
   setLoginState(LoginStateEnum.QR_CODE)
 }
-// 记住我
+// 記住我
 const getLoginFormCache = () => {
   const loginForm = authUtil.getLoginForm()
   if (loginForm) {
@@ -235,7 +235,7 @@ const getLoginFormCache = () => {
     }
   }
 }
-// 根据域名，获得租户信息
+// 根據域名，獲得租戶資訊
 const getTenantByWebsite = async () => {
   if (loginData.tenantEnable === 'true') {
     const website = location.host
@@ -246,8 +246,8 @@ const getTenantByWebsite = async () => {
     }
   }
 }
-const loading = ref() // ElLoading.service 返回的实例
-// 登录
+const loading = ref() // ElLoading.service 返回的例項
+// 登入
 const handleLogin = async (params: any) => {
   if (loginPending) {
     return
@@ -268,7 +268,7 @@ const handleLogin = async (params: any) => {
     }
     loading.value = ElLoading.service({
       lock: true,
-      text: '正在加载系统中...',
+      text: '正在載入系統中...',
       background: 'rgba(0, 0, 0, 0.7)'
     })
     if (loginDataLoginForm.rememberMe) {
@@ -280,35 +280,35 @@ const handleLogin = async (params: any) => {
     if (!redirect.value) {
       redirect.value = '/'
     }
-    // 判断是否为SSO登录
+    // 判斷是否為SSO登入
     if (redirect.value.indexOf('sso') !== -1) {
       window.location.href = window.location.href.replace('/login?redirect=', '')
     } else {
-      // 整串交给路由解析，原样保留 query、hash（{ path } 形式会丢弃 query 并重复编码 hash）；只接受站内绝对路径
+      // 整串交給路由解析，原樣保留 query、hash（{ path } 形式會丟棄 query 並重複編碼 hash）；只接受站內絕對路徑
       await push(resolveLoginRedirect(redirect.value))
     }
   } finally {
     loginPending = false
     loginLoading.value = false
-    // 校验失败、接口无返回或异常时，尚未创建 loading 实例
+    // 驗證失敗、介面無返回或異常時，尚未建立 loading 例項
     loading.value?.close()
     loading.value = undefined
   }
 }
 
-// 社交登录
+// 社交登入
 const doSocialLogin = async (type: number) => {
   if (type === 0) {
-    message.error('此方式未配置')
+    message.error('此方式未設定')
   } else {
     loginLoading.value = true
     if (loginData.tenantEnable === 'true') {
-      // 尝试先通过 tenantName 获取租户
+      // 嘗試先透過 tenantName 取得租戶
       await getTenantId()
-      // 如果获取不到，则需要弹出提示，进行处理
+      // 如果取得不到，則需要彈出提示，進行處理
       if (!authUtil.getTenantId()) {
         try {
-          const data = await message.prompt('请输入租户名称', t('common.reminder'))
+          const data = await message.prompt('請輸入租戶名稱', t('common.reminder'))
           if (data?.action !== 'confirm') throw 'cancel'
           const res = await LoginApi.getTenantIdByName(data.value)
           authUtil.setTenantId(res)
@@ -319,19 +319,19 @@ const doSocialLogin = async (type: number) => {
         }
       }
     }
-    // 计算 redirectUri
-    // 注意: type、redirect 需要先 encode 一次，否则钉钉回调会丢失。
+    // 計算 redirectUri
+    // 注意: type、redirect 需要先 encode 一次，否則釘釘回撥會丟失。
     // 配合 social-login.vue#getUrlValue() 使用
     const redirectUri = buildSocialRedirectUri(resolve('/social-login').href, {
       type,
       redirect: redirect.value || '/'
     })
 
-    // 进行跳转
+    // 進行跳轉
     window.location.href = await LoginApi.socialAuthRedirect(type, encodeURIComponent(redirectUri))
   }
 }
-// 取消记住我时，立即清除已缓存的登录信息
+// 取消記住我時，立即清除已快取的登入資訊
 watch(
   () => loginData.loginForm.rememberMe,
   (rememberMe) => {

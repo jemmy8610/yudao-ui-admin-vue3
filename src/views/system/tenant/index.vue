@@ -71,7 +71,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" />
-          重置
+          重設
         </el-button>
         <el-button
           type="primary"
@@ -236,7 +236,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
@@ -298,7 +298,7 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 獲取租戶套餐列表
+  // 取得租戶套餐列表
   packageList.value = await TenantPackageApi.getTenantPackageList()
 })
 </script>

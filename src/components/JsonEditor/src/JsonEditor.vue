@@ -8,7 +8,7 @@ import JSONEditor, { JSONEditorMode, JSONEditorOptions } from 'jsoneditor'
 import 'jsoneditor/dist/jsoneditor.min.css'
 import { JsonEditorEmits, JsonEditorExpose, JsonEditorProps } from '../types'
 
-/** 基于 https://github.com/josdejong/jsoneditor 二次封装组件，提供 JSON 编辑器功能。 */
+/** 基於 https://github.com/josdejong/jsoneditor 二次封裝元件，提供 JSON 編輯器功能。 */
 defineOptions({ name: 'JsonEditor' })
 
 const props = withDefaults(defineProps<JsonEditorProps>(), {
@@ -25,10 +25,10 @@ const jsonObj = useVModel(props, 'modelValue', emits) as Ref<any>
 const jsonEditorContainer = ref<HTMLElement | null>(null)
 let jsonEditor: JSONEditor | null = null
 
-// 高度跟随 props 变化
+// 高度跟隨 props 變化
 const height = computed(() => props.height)
 
-// 读取编辑器当前 JSON；code / text 模式下文本草稿无法解析（如输入到一半）时 valid 为 false
+// 讀取編輯器目前 JSON；code / text 模式下文字草稿無法解析（如輸入到一半）時 valid 為 false
 const readEditorJson = (): { valid: boolean; value?: any } => {
   try {
     return { valid: true, value: jsonEditor?.get() }
@@ -37,19 +37,19 @@ const readEditorJson = (): { valid: boolean; value?: any } => {
   }
 }
 
-// v-model 未设值（undefined、''）时沿用 SDK 的空对象初值；false / 0 / null 为合法 JSON，原样使用
+// v-model 未設值（undefined、''）時沿用 SDK 的空物件初值；false / 0 / null 為合法 JSON，原樣使用
 const getModelJson = () => {
   return jsonObj.value === undefined || jsonObj.value === '' ? {} : jsonObj.value
 }
 
-// 编辑器本次写回 v-model 的 JSON 文本（仅在同一轮更新内有效）：其回声到达时不再回写编辑器，避免覆盖其后输入的（可能无效的）草稿
+// 編輯器本次寫回 v-model 的 JSON 文字（僅在同一輪更新內有效）：其回聲到達時不再回寫編輯器，避免覆蓋其後輸入的（可能無效的）草稿
 let pendingEchoJson: string | undefined
 
 // 初始化JSONEditor
 const initJsonEditor = () => {
   if (!jsonEditorContainer.value) return
 
-  // 合并默认配置和用户自定义配置
+  // 合併預設配置和使用者自定義配置
   const options: JSONEditorOptions = {
     mode: props.mode,
     modes: props.showModeSelection
@@ -59,13 +59,13 @@ const initJsonEditor = () => {
     statusBar: props.showStatusBar,
     mainMenuBar: props.showMainMenuBar,
     onChange: () => {
-      // 草稿暂时无效时不写回 v-model、不触发 change，保留最近一次有效值
+      // 草稿暫時無效時不寫回 v-model、不觸發 change，保留最近一次有效值
       const current = readEditorJson()
       if (!current.valid) return
       const echoJson = JSON.stringify(current.value)
       pendingEchoJson = echoJson
       jsonObj.value = current.value
-      // 回声只在本次写回触发的同一轮更新中有效：父级未采纳（如受控忽略）时随后清除，不吞掉之后真实的父级赋值
+      // 回聲只在本次寫回觸發的同一輪更新中有效：父級未採納（如受控忽略）時隨後清除，不吞掉之後真實的父級賦值
       nextTick(() => {
         if (pendingEchoJson === echoJson) pendingEchoJson = undefined
       })
@@ -77,45 +77,45 @@ const initJsonEditor = () => {
     ...props.options
   } as JSONEditorOptions
 
-  // 创建JSONEditor实例
+  // 建立JSONEditor例項
   jsonEditor = new JSONEditor(jsonEditorContainer.value, options)
 
-  // 设置初始值：false / 0 / null 也是合法 JSON；undefined、'' 保持 SDK 空初值
+  // 設定初始值：false / 0 / null 也是合法 JSON；undefined、'' 保持 SDK 空初值
   if (jsonObj.value !== undefined && jsonObj.value !== '') {
     jsonEditor.set(jsonObj.value)
   }
 
   if (props.mode === 'view') {
-    jsonEditor?.expandAll() // 默认展开全部
+    jsonEditor?.expandAll() // 預設展開全部
   }
 }
 
-// 监听数据变化
+// 監聽資料變化
 watch(
   () => jsonObj.value,
   (newValue) => {
     if (!jsonEditor) return
 
-    // 编辑器自身写回的回声（只消费一次）：编辑器已是该值或之后又有更新的草稿，不回写
+    // 編輯器自身寫回的回聲（只消費一次）：編輯器已是該值或之後又有更新的草稿，不回寫
     const newJson = JSON.stringify(newValue)
     const isEcho = pendingEchoJson !== undefined && newJson === pendingEchoJson
     pendingEchoJson = undefined
     if (isEcho) return
 
     try {
-      // 防止无限循环更新：内容相同时不更新；当前草稿无效时以父级值覆盖（如取消编辑时重置）
+      // 防止無限迴圈更新：內容相同時不更新；目前草稿無效時以父級值覆蓋（如取消編輯時重設）
       const current = readEditorJson()
       if (!current.valid || JSON.stringify(current.value) !== newJson) {
         jsonEditor.update(newValue)
       }
     } catch (error) {
-      console.error('JSON更新失败:', error)
+      console.error('JSON更新失敗:', error)
     }
   },
   { deep: true }
 )
 
-// 监听模式变化
+// 監聽模式變化
 watch(
   () => props.mode,
   (newMode) => {
@@ -124,22 +124,22 @@ watch(
       try {
         jsonEditor.setMode(newMode)
       } catch (error) {
-        // SDK 切换前需解析当前文本；草稿无效时先恢复为 v-model 最近一次有效值（空值为空对象）再切换，
-        // 避免父级切回只读（view）时停留在可编辑模式
+        // SDK 切換前需解析目前文字；草稿無效時先恢復為 v-model 最近一次有效值（空值為空物件）再切換，
+        // 避免父級切回只讀（view）時停留在可編輯模式
         if (readEditorJson().valid) throw error
         jsonEditor.set(getModelJson())
         jsonEditor.setMode(newMode)
       }
       if (newMode === 'view') {
-        jsonEditor.expandAll() // 与初始化一致，view 模式默认展开全部
+        jsonEditor.expandAll() // 與初始化一致，view 模式預設展開全部
       }
     } catch (error) {
-      console.error('切换模式失败:', error)
+      console.error('切換模式失敗:', error)
     }
   }
 )
 
-// 生命周期钩子
+// 生命週期鉤子
 onMounted(() => {
   initJsonEditor()
 })
@@ -153,15 +153,15 @@ onBeforeUnmount(() => {
 
 // 暴露方法
 defineExpose<JsonEditorExpose>({
-  // 获取编辑器实例，以便可以调用更多JSONEditor的原生方法
+  // 取得編輯器例項，以便可以呼叫更多JSONEditor的原生方法
   getEditor: () => jsonEditor
 })
 </script>
 
 <style lang="scss" scoped>
-/* 隐藏 Ace 编辑器的 powered by ace 标记 */
+/* 隱藏 Ace 編輯器的 powered by ace 標記 */
 :deep(.jsoneditor-menu) {
-  /* 隐藏 powered by ace 标记 */
+  /* 隱藏 powered by ace 標記 */
   .jsoneditor-poweredBy {
     display: none !important;
   }

@@ -1,33 +1,33 @@
 import request from '@/config/axios'
 
-// 文件预签名地址 Response VO
+// 檔案預簽名地址 Response VO
 export interface FilePresignedUrlRespVO {
-  // 文件配置编号
+  // 檔案設定編號
   configId: number
-  // 文件上传 URL
+  // 檔案上傳 URL
   uploadUrl: string
-  // 文件 URL
+  // 檔案 URL
   url: string
-  // 文件路径
+  // 檔案路徑
   path: string
 }
 
-// 查询文件列表
+// 查詢檔案列表
 export const getFilePage = (params: PageParam) => {
   return request.get({ url: '/infra/file/page', params })
 }
 
-// 删除文件
+// 刪除檔案
 export const deleteFile = (id: number) => {
   return request.delete({ url: '/infra/file/delete?id=' + id })
 }
 
-// 批量删除文件
+// 批次刪除檔案
 export const deleteFileList = (ids: number[]) => {
   return request.delete({ url: '/infra/file/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 获取文件预签名地址
+// 取得檔案預簽名地址
 export const getFilePresignedUrl = (name: string, directory?: string) => {
   return request.get<FilePresignedUrlRespVO>({
     url: '/infra/file/presigned-url',
@@ -35,12 +35,12 @@ export const getFilePresignedUrl = (name: string, directory?: string) => {
   })
 }
 
-// 创建文件
+// 建立檔案
 export const createFile = (data: any) => {
   return request.post({ url: '/infra/file/create', data })
 }
 
-// 上传文件
+// 上傳檔案
 export const updateFile = (data: any, onUploadProgress?: Function) => {
   return request.upload({ url: '/infra/file/upload', data, onUploadProgress })
 }

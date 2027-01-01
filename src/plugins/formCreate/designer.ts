@@ -3,9 +3,9 @@ import { getCurrentInstance } from 'vue'
 import FcDesigner from '@form-create/designer'
 import { setupFormCreate } from './index'
 
-const installedApps = new WeakSet<App>() // 已安装表单设计器的应用
+const installedApps = new WeakSet<App>() // 已安裝表單設計器的應用
 
-/** 安装表单设计器（依赖 form-create 渲染器及自定义组件） */
+/** 安裝表單設計器（依賴 form-create 渲染器及自定義元件） */
 export const setupFcDesigner = (app: App) => {
   setupFormCreate(app)
   if (installedApps.has(app)) {
@@ -16,9 +16,9 @@ export const setupFcDesigner = (app: App) => {
 }
 
 /**
- * 按需安装表单设计器：在使用 <fc-designer /> 的组件 setup 中同步调用，保证渲染设计器前已注册
+ * 按需安裝表單設計器：在使用 <fc-designer /> 的元件 setup 中同步呼叫，保證渲染設計器前已註冊
  *
- * 注意：不在 main.ts 启动时安装，表单设计器仅在需要设计功能的页面加载
+ * 注意：不在 main.ts 啟動時安裝，表單設計器僅在需要設計功能的頁面載入
  */
 export const useFcDesigner = () => {
   const instance = getCurrentInstance()

@@ -7,17 +7,17 @@
       label-width="140px"
       v-loading="formLoading"
     >
-      <el-form-item label="模版編碼" prop="code">
-        <el-input v-model="formData.code" placeholder="請輸入模版編碼" />
+      <el-form-item label="範本編碼" prop="code">
+        <el-input v-model="formData.code" placeholder="請輸入範本編碼" />
       </el-form-item>
-      <el-form-item label="模板名稱" prop="name">
-        <el-input v-model="formData.name" placeholder="請輸入模版名稱" />
+      <el-form-item label="範本名稱" prop="name">
+        <el-input v-model="formData.name" placeholder="請輸入範本名稱" />
       </el-form-item>
       <el-form-item label="發件人名稱" prop="nickname">
         <el-input v-model="formData.nickname" placeholder="請輸入發件人名稱" />
       </el-form-item>
-      <el-form-item label="模板內容" prop="content">
-        <el-input type="textarea" v-model="formData.content" placeholder="請輸入模板內容" />
+      <el-form-item label="範本內容" prop="content">
+        <el-input type="textarea" v-model="formData.content" placeholder="請輸入範本內容" />
       </el-form-item>
       <el-form-item label="型別" prop="type">
         <el-select v-model="formData.type" placeholder="請選擇型別">
@@ -74,10 +74,10 @@ const formData = ref<NotifyTemplateApi.NotifyTemplateVO>({
 const formRules = reactive({
   type: [{ required: true, message: '訊息型別不能為空', trigger: 'change' }],
   status: [{ required: true, message: '開啟狀態不能為空', trigger: 'blur' }],
-  code: [{ required: true, message: '模板編碼不能為空', trigger: 'blur' }],
-  name: [{ required: true, message: '模板名稱不能為空', trigger: 'blur' }],
+  code: [{ required: true, message: '範本編碼不能為空', trigger: 'blur' }],
+  name: [{ required: true, message: '範本名稱不能為空', trigger: 'blur' }],
   nickname: [{ required: true, message: '發件人姓名不能為空', trigger: 'blur' }],
-  content: [{ required: true, message: '模板內容不能為空', trigger: 'blur' }]
+  content: [{ required: true, message: '範本內容不能為空', trigger: 'blur' }]
 })
 const formRef = ref() // 表單 Ref
 
@@ -102,7 +102,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -123,7 +123,7 @@ const submitForm = async () => {
     formLoading.value = false
   }
 }
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

@@ -229,14 +229,14 @@ module.exports = {
             ignorePseudoElements: ['v-deep', 'v-global', 'v-slotted']
           }
         ],
-        // Vue SFC 样式里会使用 @use、@include 等 SCSS at-rule。
+        // Vue SFC 樣式裡會使用 @use、@include 等 SCSS at-rule。
         'at-rule-no-unknown': [
           true,
           {
             ignoreAtRules: ['function', 'if', 'each', 'include', 'mixin', 'extend', 'use']
           }
         ],
-        // TagsView 使用的 WebKit 私有 mask 语法有效，但 Stylelint 不能完整识别。
+        // TagsView 使用的 WebKit 私有 mask 語法有效，但 Stylelint 不能完整識別。
         'declaration-property-value-no-unknown': [
           true,
           {
@@ -247,8 +247,8 @@ module.exports = {
         ]
       }
     },
-    // 独立 SCSS 文件不会被全局 postcss-html 语法完整检查。
-    // 先只让这个 IM 选择弹窗公共 partial 使用 SCSS parser，暂不放大全量历史 SCSS 问题。
+    // 獨立 SCSS 檔案不會被全域性 postcss-html 語法完整檢查。
+    // 先只讓這個 IM 選擇彈窗公共 partial 使用 SCSS parser，暫不放大全量歷史 SCSS 問題。
     {
       files: ['src/views/im/home/components/picker/picker-dialog.scss'],
       customSyntax: 'postcss-scss'

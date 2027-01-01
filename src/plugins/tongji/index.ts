@@ -1,11 +1,11 @@
 import router from '@/router'
 
-// 用于 router push
+// 用於 router push
 window._hmt = window._hmt || []
 // HM_ID
 const HM_ID = import.meta.env.VITE_APP_BAIDU_CODE
 ;(function () {
-  // 有值的时候，才开启
+  // 有值的時候，才開啟
   if (!HM_ID) {
     return
   }

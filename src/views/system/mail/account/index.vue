@@ -9,10 +9,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="郵箱" prop="mail">
+      <el-form-item label="信箱" prop="mail">
         <el-input
           v-model="queryParams.mail"
-          placeholder="請輸入郵箱"
+          placeholder="請輸入信箱"
           clearable
           class="!w-240px"
           @keyup.enter="handleQuery"
@@ -40,7 +40,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           type="primary"
           plain
@@ -67,7 +67,7 @@
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
       <el-table-column label="編號" align="center" prop="id" />
-      <el-table-column label="郵箱" align="center" prop="mail" />
+      <el-table-column label="信箱" align="center" prop="mail" />
       <el-table-column label="使用者名稱" align="center" prop="username" />
       <el-table-column label="SMTP 伺服器域名" align="center" prop="host" />
       <el-table-column label="SMTP 伺服器埠" align="center" prop="port" />
@@ -162,7 +162,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

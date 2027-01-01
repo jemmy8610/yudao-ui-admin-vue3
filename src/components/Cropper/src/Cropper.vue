@@ -16,7 +16,7 @@ const props = defineProps({
   alt: { type: String, default: '' },
   circled: { type: Boolean, default: false },
   realTimePreview: { type: Boolean, default: true },
-  // 只返回原图坐标、不生成裁剪图片；坐标按未旋转、未斜切的图片换算
+  // 只返回原圖座標、不生成裁剪圖片；座標按未旋轉、未斜切的圖片換算
   coordinatesOnly: { type: Boolean, default: false },
   aspectRatio: { type: Number, default: 1 },
   transformable: { type: Boolean, default: true },
@@ -136,8 +136,8 @@ async function croppered() {
   }
 }
 
-// 将选区坐标转换为原图坐标：取选区与图片的交集，无交集时返回空区域
-// 注意：按图片显示区域等比换算，适用于未旋转、未斜切的图片（缩放、平移不影响）
+// 將選區座標轉換為原圖座標：取選區與圖片的交集，無交集時返回空區域
+// 注意：按圖片顯示區域等比換算，適用於未旋轉、未斜切的圖片（縮放、平移不影響）
 function getSourceImageCoordinates(selection: HTMLElement) {
   const cropperImage = cropper.value?.getCropperImage()
   if (!cropperImage) return { x: 0, y: 0, width: 0, height: 0 }
@@ -150,7 +150,7 @@ function getSourceImageCoordinates(selection: HTMLElement) {
   }
   const scaleX = naturalWidth / imageRect.width
   const scaleY = naturalHeight / imageRect.height
-  // 选区与图片显示区域的交集，四个方向都裁剪
+  // 選區與圖片顯示區域的交集，四個方向都裁剪
   const left = Math.max(selectionRect.left, imageRect.left)
   const top = Math.max(selectionRect.top, imageRect.top)
   const right = Math.min(selectionRect.left + selectionRect.width, imageRect.left + imageRect.width)
@@ -192,7 +192,7 @@ function getRoundedCanvas(sourceCanvas: HTMLCanvasElement) {
 $prefix-cls: #{$namespace}-cropper-image;
 
 .#{$prefix-cls} {
-  // cropperjs 动态插入的自定义元素不受 scoped 样式约束，需要穿透设置高度
+  // cropperjs 動態插入的自定義元素不受 scoped 樣式約束，需要穿透設定高度
   > :deep(cropper-canvas) {
     height: 100%;
   }

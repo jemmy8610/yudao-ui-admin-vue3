@@ -7,10 +7,10 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="模板內容" prop="content">
+      <el-form-item label="範本內容" prop="content">
         <el-input
           v-model="formData.content"
-          placeholder="請輸入模板內容"
+          placeholder="請輸入範本內容"
           readonly
           type="textarea"
         />
@@ -78,7 +78,7 @@ const formData = ref({
 })
 const formRules = reactive({
   userId: [{ required: true, message: '使用者編號不能為空', trigger: 'change' }],
-  templateCode: [{ required: true, message: '模版編號不能為空', trigger: 'blur' }],
+  templateCode: [{ required: true, message: '範本編號不能為空', trigger: 'blur' }],
   templateParams: {}
 })
 const formRef = ref() // 表單 Ref
@@ -113,7 +113,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 
 /** 提交表單 */
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -131,7 +131,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     content: '',

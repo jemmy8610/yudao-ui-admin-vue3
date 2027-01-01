@@ -13,7 +13,7 @@ const { variables } = useDesign()
 
 const appStore = useAppStore()
 
-// 原生运行时 props 声明，保留尺寸取值的运行时校验与默认 default；props 仍 provide 给 configGlobal 使用方
+// 原生執行時 props 宣告，保留尺寸取值的執行時驗證與預設 default；props 仍 provide 給 configGlobal 使用方
 const props = defineProps({
   size: {
     type: String as PropType<ComponentSize>,
@@ -24,19 +24,19 @@ const props = defineProps({
 
 provide('configGlobal', props)
 
-// 初始化所有主题色
+// 初始化所有主題色
 onMounted(() => {
   appStore.setCssVarTheme()
 })
 
 const { width } = useWindowSize()
 
-// 监听窗口变化
+// 監聽視窗變化
 watch(
   () => width.value,
   (width: number) => {
     if (width < 768) {
-      // 只在从桌面进入移动端时收起菜单；已处于移动端时宽度再变化，保留用户展开的菜单
+      // 只在從桌面進入移動端時收起選單；已處於移動端時寬度再變化，保留使用者展開的選單
       if (!appStore.getMobile) {
         appStore.setMobile(true)
         appStore.setCollapse(true)
@@ -48,10 +48,10 @@ watch(
     } else {
       if (appStore.getMobile) {
         appStore.setMobile(false)
-        // 移动端强制的 sidebar-nav 未写缓存，回到桌面端恢复用户选择的布局
+        // 移動端強制的 sidebar-nav 未寫快取，回到桌面端恢復使用者選擇的佈局
         appStore.restoreLayout()
       }
-      // 桌面端去掉移动端写入的内联值，回落 var.css 的折叠宽度（72px），尺寸只在 var.css 维护
+      // 桌面端去掉移動端寫入的內聯值，回落 var.css 的摺疊寬度（72px），尺寸只在 var.css 維護
       document.documentElement.style.removeProperty('--left-menu-min-width')
     }
   },
@@ -60,7 +60,7 @@ watch(
   }
 )
 
-// 多语言相关
+// 多語言相關
 const localeStore = useLocaleStore()
 
 const currentLocale = computed(() => localeStore.currentLocale)

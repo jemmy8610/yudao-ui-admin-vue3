@@ -9,36 +9,36 @@ import type { QrcodeLogo } from './types'
 defineOptions({ name: 'Qrcode' })
 
 const props = defineProps({
-  // img 或者 canvas,img不支持logo嵌套
+  // img 或者 canvas,img不支援logo巢狀
   tag: {
     type: String,
     default: 'canvas',
     validator: (v: string) => ['canvas', 'img'].includes(v)
   },
-  // 二维码内容
+  // QR Code內容
   text: {
     type: [String, Array] as PropType<string | Recordable[]>,
     default: null
   },
-  // qrcode.js配置项
+  // qrcode.js設定項
   options: {
     type: Object as PropType<QRCodeRenderersOptions>,
     default: () => ({})
   },
-  // 宽度
+  // 寬度
   width: { type: Number, default: 200 },
   // logo
   logo: {
     type: [String, Object] as PropType<Partial<QrcodeLogo> | string>,
     default: ''
   },
-  // 是否过期
+  // 是否過期
   disabled: { type: Boolean, default: false },
-  // 过期提示内容
+  // 過期提示內容
   disabledText: { type: String, default: '' }
 })
 
-// error：编码失败、logo 加载失败或 canvas 无法导出时触发
+// error：編碼失敗、logo 載入失敗或 canvas 無法匯出時觸發
 const emit = defineEmits(['done', 'click', 'disabled-click', 'error'])
 
 const { getPrefixCls } = useDesign()
@@ -60,13 +60,13 @@ const wrapStyle = computed(() => {
   }
 })
 
-// 渲染代次：内容或配置快速变化时，只有最新一次渲染可提交画面、触发 done / error 并结束 loading
+// 渲染代次：內容或配置快速變化時，只有最新一次渲染可提交畫面、觸發 done / error 並結束 loading
 let renderId = 0
 let isUnmounted = false
-// 取消加载中的 logo（解绑图片回调）
+// 取消載入中的 logo（解綁圖片回撥）
 let cancelLogo: (() => void) | undefined
 
-// 将离屏 canvas 的画面与尺寸提交到页面 canvas
+// 將離屏 canvas 的畫面與尺寸提交到頁面 canvas
 const commitCanvas = (source: HTMLCanvasElement, target: HTMLCanvasElement) => {
   target.width = source.width
   target.height = source.height
@@ -75,7 +75,7 @@ const commitCanvas = (source: HTMLCanvasElement, target: HTMLCanvasElement) => {
   target.getContext('2d')?.drawImage(source, 0, 0)
 }
 
-// 清空已显示的二维码（canvas 画面、img 地址）
+// 清空已顯示的QR Code（canvas 畫面、img 地址）
 const clearQrcode = () => {
   const target = unref(wrapRef)
   if (!target) return
@@ -90,7 +90,7 @@ const initQrcode = async () => {
   const id = ++renderId
   cancelLogo?.()
   const isStale = () => isUnmounted || id !== renderId
-  // 空文本：同样作废之前的渲染与加载中的 logo，结束 loading 并清空旧画面，不触发 done
+  // 空文字：同樣作廢之前的渲染與載入中的 logo，結束 loading 並清空舊畫面，不觸發 done
   if (!renderText.value) {
     loading.value = false
     await nextTick()
@@ -103,13 +103,13 @@ const initQrcode = async () => {
     if (isStale()) return
     const options = cloneDeep(props.options || {})
     if (props.tag === 'canvas') {
-      // 容错率，默认对内容少的二维码采用高容错率，内容多的二维码采用低容错率
+      // 容錯率，預設對內容少的QR Code採用高容錯率，內容多的QR Code採用低容錯率
       options.errorCorrectionLevel =
         options.errorCorrectionLevel || getErrorCorrectionLevel(unref(renderText))
       const _width: number = await getOriginWidth(unref(renderText), options)
       if (isStale()) return
       options.scale = props.width === 0 ? undefined : (props.width / _width) * 4
-      // 先绘制到离屏 canvas，确认仍是最新一次渲染后再提交到页面，避免旧渲染覆盖新画面
+      // 先繪製到離屏 canvas，確認仍是最新一次渲染後再提交到頁面，避免舊渲染覆蓋新畫面
       let canvasRef = document.createElement('canvas')
       await toCanvas(canvasRef, unref(renderText), options)
       if (isStale()) return
@@ -117,7 +117,7 @@ const initQrcode = async () => {
         try {
           canvasRef = await createLogoCode(canvasRef, isStale)
         } catch (error) {
-          // logo 加载失败：提示错误，仍展示不带 logo 的二维码
+          // logo 載入失敗：提示錯誤，仍展示不帶 logo 的QR Code
           if (isStale()) return
           emit('error', error)
         }
@@ -126,7 +126,7 @@ const initQrcode = async () => {
       const target = unref(wrapRef) as HTMLCanvasElement | null
       if (!target) return
       commitCanvas(canvasRef, target)
-      // 跨域 logo 污染 canvas 时 toDataURL 会抛出异常，由下方 catch 触发 error
+      // 跨域 logo 汙染 canvas 時 toDataURL 會丟擲異常，由下方 catch 觸發 error
       emit('done', canvasRef.toDataURL())
     } else {
       const url = await toDataURL(renderText.value, {
@@ -141,14 +141,14 @@ const initQrcode = async () => {
       emit('done', url)
     }
   } catch (error) {
-    // 编码失败等：不触发 done
+    // 編碼失敗等：不觸發 done
     if (!isStale()) emit('error', error)
   } finally {
     if (!isStale()) loading.value = false
   }
 }
 
-// 内容、宽度、配置、logo、标签变化时重新绘制
+// 內容、寬度、配置、logo、標籤變化時重新繪製
 watch(
   () => [renderText.value, props.width, props.options, props.logo, props.tag],
   () => {
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
   cancelLogo?.()
 })
 
-// 在二维码副本上绘制 logo：logo 加载失败时，调用方仍可使用不带 logo 的二维码
+// 在QR Code副本上繪製 logo：logo 載入失敗時，呼叫方仍可使用不帶 logo 的QR Code
 const createLogoCode = (
   qrCanvas: HTMLCanvasElement,
   isStale: () => boolean
@@ -214,12 +214,12 @@ const createLogoCode = (
   // logo
   const image = new Image()
 
-  // 使用image绘制可以避免某些跨域情况
+  // 使用image繪製可以避免某些跨域情況
   const drawLogoWithImage = (image: HTMLImageElement) => {
     ctx.drawImage(image, logoXY, logoXY, logoWidth, logoWidth)
   }
 
-  // 使用canvas绘制以获得更多的功能
+  // 使用canvas繪製以獲得更多的功能
   const drawLogoWithCanvas = (image: HTMLImageElement) => {
     const canvasImage = document.createElement('canvas')
     canvasImage.width = logoXY + logoWidth
@@ -237,7 +237,7 @@ const createLogoCode = (
     }
   }
 
-  // 将 logo 绘制到 canvas 上：先绑定回调再设置 src；被新的渲染取消或卸载时解绑回调
+  // 將 logo 繪製到 canvas 上：先繫結回撥再設定 src；被新的渲染取消或解除安裝時解綁回撥
   return new Promise<HTMLCanvasElement>((resolve, reject) => {
     const detach = () => {
       image.onload = null
@@ -270,14 +270,14 @@ const createLogoCode = (
   })
 }
 
-// 得到原QrCode的大小，以便缩放得到正确的QrCode大小
+// 得到原QrCode的大小，以便縮放得到正確的QrCode大小
 const getOriginWidth = async (content: string, options: QRCodeRenderersOptions) => {
   const _canvas = document.createElement('canvas')
   await toCanvas(_canvas, content, options)
   return _canvas.width
 }
 
-// 对于内容少的QrCode，增大容错率
+// 對於內容少的QrCode，增大容錯率
 const getErrorCorrectionLevel = (content: string) => {
   if (content.length > 36) {
     return 'M'
@@ -288,7 +288,7 @@ const getErrorCorrectionLevel = (content: string) => {
   }
 }
 
-// copy来的方法，用于绘制圆角
+// copy來的方法，用於繪製圓角
 const canvasRoundRect = (ctx: CanvasRenderingContext2D) => {
   return (x: number, y: number, w: number, h: number, r: number) => {
     const minSize = Math.min(w, h)

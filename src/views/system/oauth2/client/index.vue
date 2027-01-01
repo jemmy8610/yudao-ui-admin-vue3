@@ -31,7 +31,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
         <el-button
           plain
           type="primary"
@@ -70,10 +70,10 @@
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="訪問令牌的有效期" align="center" prop="accessTokenValiditySeconds">
+      <el-table-column label="訪問權杖的有效期" align="center" prop="accessTokenValiditySeconds">
         <template #default="scope">{{ scope.row.accessTokenValiditySeconds }} 秒</template>
       </el-table-column>
-      <el-table-column label="重新整理令牌的有效期" align="center" prop="refreshTokenValiditySeconds">
+      <el-table-column label="重新整理權杖的有效期" align="center" prop="refreshTokenValiditySeconds">
         <template #default="scope">{{ scope.row.refreshTokenValiditySeconds }} 秒</template>
       </el-table-column>
       <el-table-column label="授權型別" align="center" prop="authorizedGrantTypes">
@@ -169,7 +169,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

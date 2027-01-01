@@ -20,11 +20,11 @@ const appStore = useAppStore()
 const layout = computed(() => appStore.getLayout)
 const { drawerVisible } = useSetting()
 
-// 主题色相关
+// 主題色相關
 const systemTheme = ref(appStore.getTheme.elColorPrimary)
 
-// 显式选择主色：主色记为已自定义；已自定义菜单色时按新主色重新推导菜单选中色（原行为），
-// 未自定义菜单色时默认菜单选中色由 var.css 随主色变化，不把菜单记为自定义
+// 顯式選擇主色：主色記為已自定義；已自定義選單色時按新主色重新推導選單選中色（原行為），
+// 未自定義選單色時預設選單選中色由 var.css 隨主色變化，不把選單記為自定義
 const setSystemTheme = (color: string) => {
   setCssVar('--el-color-primary', color)
   appStore.setTheme({ elColorPrimary: color })
@@ -34,18 +34,18 @@ const setSystemTheme = (color: string) => {
   }
 }
 
-// 头部 / 菜单色块只回显用户显式选过的颜色；未自定义时不选中任何色块（默认颜色随明暗变化）
-// 头部主题相关
+// 頭部 / 選單色塊只回顯使用者顯式選過的顏色；未自定義時不選中任何色塊（預設顏色隨明暗變化）
+// 頭部主題相關
 const headerTheme = ref(
   appStore.getCustomThemeParts.includes('header') ? appStore.getTheme.topHeaderBgColor || '' : ''
 )
 
-// 头部、菜单主题计算统一由 app store 提供，这里转调，便于其它页面复用
+// 頭部、選單主題計算統一由 app store 提供，這裡轉調，便於其它頁面複用
 const setHeaderTheme = (color: string) => {
   appStore.setHeaderTheme(color)
 }
 
-// 菜单主题相关
+// 選單主題相關
 const menuTheme = ref(
   appStore.getCustomThemeParts.includes('menu') ? appStore.getTheme.leftMenuBgColor || '' : ''
 )
@@ -54,81 +54,81 @@ const setMenuTheme = (color: string) => {
   appStore.setMenuTheme(color)
 }
 
-// 挂载、切换布局不再自动写入头部 / 菜单颜色（只有显式选色才改主题），
-// 顶部导航布局下菜单跟随头部色由 app store 的 setLayout / setCssVarTheme 渲染
+// 掛載、切換佈局不再自動寫入頭部 / 選單顏色（只有顯式選色才改主題），
+// 頂部導航佈局下選單跟隨頭部色由 app store 的 setLayout / setCssVarTheme 渲染
 
-// 拷贝
+// 複製
 const copyConfig = async () => {
   const { copy, copied, isSupported } = useClipboard({
     legacy: true,
     source: `
-      // 面包屑
+      // 麵包屑
       breadcrumb: ${appStore.getBreadcrumb},
-      // 面包屑图标
+      // 麵包屑圖示
       breadcrumbIcon: ${appStore.getBreadcrumbIcon},
-      // 折叠图标
+      // 摺疊圖示
       hamburger: ${appStore.getHamburger},
-      // 全屏图标
+      // 全屏圖示
       screenfull: ${appStore.getScreenfull},
-      // 尺寸图标
+      // 尺寸圖示
       size: ${appStore.getSize},
-      // 多语言图标
+      // 多語言圖示
       locale: ${appStore.getLocale},
-      // 消息图标
+      // 訊息圖示
       message: ${appStore.getMessage},
-      // IM 即时通讯图标
+      // IM 即時通訊圖示
       im: ${appStore.getIm},
-      // 标签页
+      // 頁籤
       tagsView: ${appStore.getTagsView},
-      // 标签页
+      // 頁籤
       tagsViewImmerse: ${appStore.getTagsViewImmerse},
-      // 标签页图标
+      // 頁籤圖示
       tagsViewIcon: ${appStore.getTagsViewIcon},
       // logo
       logo: ${appStore.getLogo},
-      // 菜单手风琴
+      // 選單手風琴
       uniqueOpened: ${appStore.getUniqueOpened},
       // 固定header
       fixedHeader: ${appStore.getFixedHeader},
-      // 页脚
+      // 頁尾
       footer: ${appStore.getFooter},
       // 灰色模式
       greyMode: ${appStore.getGreyMode},
-      // layout布局
+      // layout佈局
       layout: '${appStore.getLayout}',
       // 暗黑模式
       isDark: ${appStore.getIsDark},
-      // 组件尺寸
+      // 元件尺寸
       currentSize: '${appStore.getCurrentSize}',
-      // 主题相关
+      // 主題相關
       theme: {
-        // 主题色
+        // 主題色
         elColorPrimary: '${appStore.getTheme.elColorPrimary}',
-        // 左侧菜单边框颜色
+        // 左側選單邊框顏色
         leftMenuBorderColor: '${appStore.getTheme.leftMenuBorderColor}',
-        // 左侧菜单背景颜色
+        // 左側選單背景顏色
         leftMenuBgColor: '${appStore.getTheme.leftMenuBgColor}',
-        // 左侧菜单浅色背景颜色
+        // 左側選單淺色背景顏色
         leftMenuBgLightColor: '${appStore.getTheme.leftMenuBgLightColor}',
-        // 左侧菜单选中背景颜色
+        // 左側選單選中背景顏色
         leftMenuBgActiveColor: '${appStore.getTheme.leftMenuBgActiveColor}',
-        // 左侧菜单收起选中背景颜色
+        // 左側選單收起選中背景顏色
         leftMenuCollapseBgActiveColor: '${appStore.getTheme.leftMenuCollapseBgActiveColor}',
-        // 左侧菜单字体颜色
+        // 左側選單字型顏色
         leftMenuTextColor: '${appStore.getTheme.leftMenuTextColor}',
-        // 左侧菜单选中字体颜色
+        // 左側選單選中字型顏色
         leftMenuTextActiveColor: '${appStore.getTheme.leftMenuTextActiveColor}',
-        // logo字体颜色
+        // logo字型顏色
         logoTitleTextColor: '${appStore.getTheme.logoTitleTextColor}',
-        // logo边框颜色
+        // logo邊框顏色
         logoBorderColor: '${appStore.getTheme.logoBorderColor}',
-        // 头部背景颜色
+        // 頭部背景顏色
         topHeaderBgColor: '${appStore.getTheme.topHeaderBgColor}',
-        // 头部字体颜色
+        // 頭部字型顏色
         topHeaderTextColor: '${appStore.getTheme.topHeaderTextColor}',
-        // 头部悬停颜色
+        // 頭部懸停顏色
         topHeaderHoverColor: '${appStore.getTheme.topHeaderHoverColor}',
-        // 头部边框颜色
+        // 頭部邊框顏色
         topToolBorderColor: '${appStore.getTheme.topToolBorderColor}'
       }
     `
@@ -143,7 +143,7 @@ const copyConfig = async () => {
   }
 }
 
-// 清空缓存
+// 清空快取
 const clear = () => {
   const { wsCache } = useCache()
   wsCache.delete(CACHE_KEY.LAYOUT)
@@ -164,18 +164,18 @@ const clear = () => {
     </template>
 
     <div class="text-center">
-      <!-- 主题 -->
+      <!-- 主題 -->
       <ElDivider>{{ t('setting.theme') }}</ElDivider>
       <ThemeSwitch
         :model-value="appStore.getIsDark"
         @update:model-value="appStore.setIsDark($event)"
       />
 
-      <!-- 布局 -->
+      <!-- 佈局 -->
       <ElDivider>{{ t('setting.layout') }}</ElDivider>
       <LayoutRadioPicker />
 
-      <!-- 系统主题 -->
+      <!-- 系統主題 -->
       <ElDivider>{{ t('setting.systemTheme') }}</ElDivider>
       <ColorRadioPicker
         v-model="systemTheme"
@@ -193,7 +193,7 @@ const clear = () => {
         @change="setSystemTheme"
       />
 
-      <!-- 头部主题 -->
+      <!-- 頭部主題 -->
       <ElDivider>{{ t('setting.headerTheme') }}</ElDivider>
       <ColorRadioPicker
         v-model="headerTheme"
@@ -210,7 +210,7 @@ const clear = () => {
         @change="setHeaderTheme"
       />
 
-      <!-- 菜单主题 -->
+      <!-- 選單主題 -->
       <template v-if="!isHeaderNavLayout(layout)">
         <ElDivider>{{ t('setting.menuTheme') }}</ElDivider>
         <ColorRadioPicker
@@ -230,7 +230,7 @@ const clear = () => {
       </template>
     </div>
 
-    <!-- 界面显示 -->
+    <!-- 介面顯示 -->
     <ElDivider>{{ t('setting.interfaceDisplay') }}</ElDivider>
     <InterfaceDisplay />
 

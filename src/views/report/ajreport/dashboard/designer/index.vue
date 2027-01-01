@@ -1,310 +1,119 @@
+<!-- 大屏設計器 -->
 <!--
- * @Descripttion: 大屏报表设计器-主体页面
  * @Author: Devli
  * @Date: 2021-3-19 10:23:27
  * @LastEditors: qianlishi
  * @LastEditTime: 2023-03-17 17:38:44
 -->
-<template>
-  <div class="layout aj-dashboard-designer box-border flex w-full h-full overflow-hidden">
-    <el-result
-      v-if="!hasDesignPermission"
-      class="w-full"
-      icon="warning"
-      title="无权限"
-      sub-title="当前账号没有大屏设计权限（report:aj:dashboard:design）"
-    />
-    <template v-else>
-      <DesignerSidebar
-        v-if="toolIsShow"
-        v-model:layer-widget="layerWidget"
-        :width="widthLeftForTools"
-        :widget-tools="widgetTools"
-        :widget-index="widgetIndex"
-        @drag-start="dragStart"
-        @drag-end="dragEnd"
-        @layer-sort="handleLayerSort"
-        @layer-click="layerClick"
-      />
-
-      <div
-        class="layout-left-fold flex h-full pt-[26%] overflow-hidden text-12px cursor-pointer bg-[#242a30]"
-        :style="{ width: widthLeftForToolsHideButton + 'px' }"
-        @click="toolIsShow = !toolIsShow"
-      >
-        <Icon icon="ep:arrow-right" :size="18" />
-      </div>
-
-      <div
-        class="layout-middle relative box-border items-center h-full text-center align-middle bg-[#242a30] border border-solid border-[#242a30]"
-        :style="{ width: middleWidth + 'px', height: middleHeight + 'px' }"
-      >
-        <DesignerToolbar
-          ref="toolbarRef"
-          :current-size-range-index="currentSizeRangeIndex"
-          :default-size-index="defaultSize.index"
-          :scale-num="scaleNum"
-          :import-request="handleUpload"
-          :snap-enabled="snapEnabled"
-          :history-items="historyItems"
-          @save="saveData"
-          @preview="viewScreen"
-          @undo="handleUndo"
-          @redo="handleRedo"
-          @toggle-snap="toggleSnap"
-          @set-size="setSize"
-          @export="exportDashboard"
-          @history-open="refreshHistory"
-          @history-jump="handleHistoryJump"
-          @shortcut-help="shortcutHelpVisible = true"
-        />
-        <!-- 中间操作内容  主体：高度扣掉 40px 工具栏，画布超出时在这里横纵滚动；按住空格时可拖动平移（见 useShortcuts） -->
-        <div
-          ref="workbenchContainerRef"
-          class="workbench-container relative box-border p-0 m-0 h-[calc(100%-40px)] overflow-auto origin-top-left"
-          :class="{ 'is-space-pan': spaceHeld || panning, 'is-space-panning': panning }"
-          @mousedown="handleMouseDown"
-        >
-          <!-- 外层按当前生效的缩放比例占位，放大后滚动条能到画布四边 -->
-          <div
-            :style="{
-              width: (+bigscreenWidth + 18) * currentScale + 'px',
-              height: (+bigscreenHeight + 18) * currentScale + 'px'
-            }"
-            class="vue-ruler-tool-wrap"
-          >
-            <!-- 大屏设计页面的标尺插件 -->
-            <RulerTool
-              ref="rulerToolRef"
-              v-model="dashboard.presetLine"
-              class="vueRuler"
-              :step-length="50"
-              :parent="true"
-              :position="'relative'"
-              :is-scale-revise="true"
-              v-model:visible="dashboard.presetLineVisible"
-              :style="{
-                width: +bigscreenWidth + 18 + 'px',
-                height: +bigscreenHeight + 18 + 'px',
-                transform: `scale(${currentScale})`,
-                transformOrigin: '0 0'
-              }"
-            >
-              <div
-                id="workbench"
-                class="relative p-0 m-0 select-none bg-[#1e1e1e] origin-top-left"
-                :style="{
-                  width: bigscreenWidth + 'px',
-                  height: bigscreenHeight + 'px',
-                  'background-color': dashboard.backgroundColor,
-                  'background-image': 'url(' + dashboard.backgroundImageUrl + ')',
-                  'background-position': '0% 0%',
-                  'background-size': '100% 100%',
-                  'background-repeat': 'initial',
-                  'background-attachment': 'initial',
-                  'background-origin': 'initial',
-                  'background-clip': 'initial'
-                }"
-                @click.self="setOptionsOnClickScreen"
-                @drop="widgetOnDragged($event)"
-                @dragover="dragOver($event)"
-                @mousedown.self="handleCanvasMouseDown($event)"
-                @mouseup="handleCanvasMouseUp($event)"
-                @mousemove="handleCanvasMouseMove($event)"
-              >
-                <div v-if="grade" class="bg-grid"></div>
-                <Widget
-                  ref="widgetRefs"
-                  v-for="(widget, index) in widgets"
-                  :key="index"
-                  v-model:value="widget.value"
-                  :index="index"
-                  :step="step"
-                  :snap="snapEnabled ? snapWidgetMove : undefined"
-                  :external-move="isGroupDragTarget(widget.value)"
-                  :type="widget.type"
-                  :bigscreen="{ bigscreenWidth, bigscreenHeight }"
-                  @on-activated="setOptionsOnClickWidget"
-                  @contextmenu.prevent="rightClick($event, index)"
-                  @mousedown.prevent="handleWidgetMousedown($event, index)"
-                  @mouseup.prevent="grade = false"
-                />
-                <!-- 吸附对齐的参考线：画布坐标，盖在组件（激活时 z-index 9999）之上，不挡鼠标 -->
-                <div
-                  v-for="line in snapLines"
-                  :key="line.axis"
-                  class="pointer-events-none absolute z-10000 bg-[#f56c6c]"
-                  :style="getSnapLineStyle(line)"
-                ></div>
-              </div>
-            </RulerTool>
-          </div>
-        </div>
-      </div>
-
-      <div
-        ref="optionsPanelRef"
-        class="inline-block h-full"
-        :style="{ width: widthLeftForOptions + 'px' }"
-      >
-        <el-tabs v-model="activeName" type="border-card" :stretch="true">
-          <el-tab-pane
-            v-if="!isEmpty(widgetOptions.setup) || !isEmpty(widgetOptions.collapse)"
-            name="first"
-            label="配置"
-          >
-            <DynamicForm
-              :options="widgetOptions.setup"
-              :layer-widget="layerWidget"
-              :widget-index="widgetIndex"
-              :widget-params-config="widgetParamsConfig"
-              @on-changed="(val) => widgetValueChanged('setup', val)"
-            />
-          </el-tab-pane>
-          <el-tab-pane v-if="!isEmpty(widgetOptions.data)" name="second" label="数据">
-            <!-- 数据面板按组件重建（见 dataPanelOwner）：面板上未点「刷新」的修改只属于这个组件 -->
-            <DynamicForm
-              :key="dataPanelOwner"
-              :options="widgetOptions.data"
-              @on-changed="(val) => widgetValueChanged('data', val)"
-            />
-          </el-tab-pane>
-          <el-tab-pane v-if="!isEmpty(widgetOptions.position)" name="third" label="坐标">
-            <DynamicForm
-              :options="widgetOptions.position"
-              @on-changed="(val) => widgetValueChanged('position', val)"
-            />
-          </el-tab-pane>
-        </el-tabs>
-      </div>
-
-      <ContentMenu
-        v-model:visible="visibleContentMenu"
-        :style-obj="styleObj"
-        @delete-layer="deleteLayer"
-        @lock-layer="lockLayer"
-        @unlock-layer="unlockLayer"
-        @copy-layer="copyLayer"
-        @move-layer-to-top="moveLayerToTop"
-        @move-layer-to-bottom="moveLayerToBottom"
-        @move-layer-up="moveLayerUp"
-        @move-layer-down="moveLayerDown"
-        @alignment="alignment"
-        @group-layer="groupLayer"
-        @ungroup-layer="ungroupLayer"
-      />
-      <ShortcutHelp v-model="shortcutHelpVisible" />
-    </template>
-  </div>
-</template>
-
 <script lang="ts" setup>
+import type { HistoryItem, ShortcutAction } from './utils'
+
+import { resetLinkage } from '@/views/report/ajreport/dashboard/components/core/linkage/linkage-state'
+
 import { widgetTools, getToolByCode } from './tools/index'
-import { resetLinkage } from '@/views/report/ajreport/dashboard/components/core/linkage/linkageState'
-import Widget from './components/WidgetShell.vue'
-import DynamicForm from './components/setting/DynamicForm.vue'
-import RulerTool from '@/views/report/ajreport/dashboard/designer/components/RulerTool.vue' // 大屏设计页面的标尺
-import ContentMenu from './components/contentMenu.vue'
-import DesignerToolbar from './components/DesignerToolbar.vue'
-import DesignerSidebar from './components/DesignerSidebar.vue'
-import ShortcutHelp from './components/ShortcutHelp.vue'
-import { useSelection } from './composables/useSelection'
-import { useLayer } from './composables/useLayer'
-import { usePersist } from './composables/usePersist'
-import { useSnap } from './composables/useSnap'
-import { useShortcuts } from './composables/useShortcuts'
-import type { ShortcutAction } from './utils/shortcuts'
-import type { HistoryItem } from './utils/revoke'
+import Widget from './modules/widget-shell.vue'
+import DynamicForm from './modules/setting/dynamic-form.vue'
+
+import RulerTool from '@/views/report/ajreport/dashboard/designer/modules/ruler-tool.vue' // 大屏設計頁面的標尺
+
+import ContentMenu from './modules/content-menu.vue'
+
 import { checkPermi } from '@/utils/permission'
-import { isEmpty, isObject } from '@/utils/is'
-import { cloneDeep } from 'lodash-es'
+import { cloneDeep, isEmpty, isPlainObject } from '@/utils'
+
+import DesignerToolbar from './modules/designer-toolbar.vue'
+import DesignerSidebar from './modules/designer-sidebar.vue'
+import ShortcutHelp from './modules/shortcut-help.vue'
+import { useSelection } from './composables/use-selection'
+import { useLayer } from './composables/use-layer'
+import { usePersist } from './composables/use-persist'
+import { useSnap } from './composables/use-snap'
+import { useShortcuts } from './composables/use-shortcuts'
 import '../components/styles/iconfont.scss'
 import '../components/styles/designer.scss'
 
-// 选中、图层（含编组）与撤销重做、取数与保存、吸附对齐、快捷键分别在 composables 下的 useSelection、useLayer、usePersist、useSnap、useShortcuts；
-// 本文件保留布局与缩放、标尺、从工具栏拖入、右侧配置面板
+// 選中、圖層（含編組）與撤銷重做、取數與儲存、吸附對齊、快捷鍵分別在 composables 下的 useSelection、useLayer、usePersist、useSnap、useShortcuts；
+// 本檔案保留佈局與縮放、標尺、從工具欄拖入、右側配置面板
 defineOptions({ name: 'AjDashboardDesigner' })
 
-// 进入设计器需要 report:aj:dashboard:design 权限，没有权限显示提示，不取数
+// 進入設計器需要 report:aj:dashboard:design 許可權，沒有許可權顯示提示，不取數
 const hasDesignPermission = checkPermi(['report:aj:dashboard:design'])
 
-// 网页宽度、中间区的高度（网页高度）：窗口大小或浏览器缩放（50%、125%、175% 等）变化时重新读取，
-// 否则中间区、右侧配置栏按打开时的尺寸占位，默认缩放比例也不跟着变
+// 網頁寬度、中間區的高度（網頁高度）：視窗大小或瀏覽器縮放（50%、125%、175% 等）變化時重新讀取，
+// 否則中間區、右側配置欄按開啟時的尺寸佔位，預設縮放比例也不跟著變
 const bodyWidth = ref(document.body.clientWidth)
 const middleHeight = ref(document.body.clientHeight)
-const widthLeftForTools = 200 // 左侧工具栏宽度
-const widthLeftForToolsHideButton = 15 // 左侧工具栏折叠按钮宽度
-const widthLeftForOptions = 300 // 右侧属性配置区
+const widthLeftForTools = 200 // 左側工具欄寬度
+const widthLeftForToolsHideButton = 15 // 左側工具欄摺疊按鈕寬度
+const widthLeftForOptions = 300 // 右側屬性配置區
 const widthPaddingTools = 18
-const sizeRange = [20, 40, 60, 80, 100, 150, 200, 300, 400] // 缩放百分比
+const sizeRange = [20, 40, 60, 80, 100, 150, 200, 300, 400] // 縮放百分比
 
-const toolIsShow = ref(true) // 左侧工具栏是否显示
-const grade = ref(false) // 是否显示网格
-const layerWidget = ref<any[]>([]) // 图层栏
-const bigscreenWidth = ref<number | string>(1920) // 大屏设计的大小
+const toolIsShow = ref(true) // 左側工具欄是否顯示
+const grade = ref(false) // 是否顯示網格
+const layerWidget = ref<any[]>([]) // 圖層欄
+const bigscreenWidth = ref<number | string>(1920) // 大屏設計的大小
 const bigscreenHeight = ref<number | string>(1080)
-const dashboard = ref<Record<string, any>>({}) // 大屏属性
-const widgets = ref<any[]>([]) // 工作区中拖放的组件
-const widgetIndex = ref(0) // 当前激活组件
+const dashboard = ref<Record<string, any>>({}) // 大屏屬性
+const widgets = ref<any[]>([]) // 工作區中拖放的元件
+const widgetIndex = ref(0) // 當前啟用元件
 /**
- * 数据面板所属的组件：按组件 widgetId（缺失时按下标）。选中其他组件时数据面板随之重建，
- * 上一个组件未点「刷新」的修改、进行中的数据集请求不会留到新组件的面板上，保存时也不会写进新组件。
- * 同一组件拖动、缩放、再次点选后不重建、不重新回显（见 showWidgetOptions），面板上的修改保留
+ * 資料面板所屬的元件：按元件 widgetId（缺失時按下標）。選中其他元件時資料面板隨之重建，
+ * 上一個元件未點「重新整理」的修改、進行中的資料集請求不會留到新元件的面板上，儲存時也不會寫進新元件。
+ * 同一元件拖動、縮放、再次點選後不重建、不重新回顯（見 showWidgetOptions），面板上的修改保留
  */
 const dataPanelOwner = computed(() => {
   const widget = widgets.value[widgetIndex.value]
   return widget ? widget.value.widgetId || 'index-' + widgetIndex.value : ''
 })
-// 当前激活组件右侧配置属性
+// 當前啟用元件右側配置屬性
 const widgetOptions = ref<Record<string, any>>({
   setup: [], // 配置
-  data: [], // 数据
-  position: [] // 坐标
+  data: [], // 資料
+  position: [] // 座標
 })
-// 大屏根配置项（右侧「大屏设置」）：本设计器自己的一份，打开、导入大屏时由 usePersist 从默认配置深拷贝重建；
-// 不直接用 tools 里的 screenConfig，那是模块级共享对象，改写后会带到下一个打开的大屏
+// 大屏根配置項（右側「大屏設定」）：本設計器自己的一份，開啟、匯入大屏時由 usePersist 從預設配置深複製重建；
+// 不直接用 tools 裡的 screenConfig，那是模組級共享物件，改寫後會帶到下一個開啟的大屏
 const screenOptions = ref<Record<string, any>>(cloneDeep(getToolByCode('screen')!.options))
 const activeName = ref('first')
-const scaleNum = ref<number | string>(0) // 当前缩放百分比的值
-const currentSizeRangeIndex = ref(-1) // 当前是哪个缩放比分比
-const widgetParamsConfig = ref<any[]>([]) // 各组件动态数据集的参数配置情况
+const scaleNum = ref<number | string>(0) // 當前縮放百分比的值
+const currentSizeRangeIndex = ref(-1) // 當前是哪個縮放比分比
+const widgetParamsConfig = ref<any[]>([]) // 各元件動態資料集的引數配置情況
 
-let timers: ReturnType<typeof setTimeout>[] = [] // 延时任务的定时器，卸载时清理
-let screenCode = '' // 大屏的标记：为 screen 时右侧面板编辑的是大屏属性
-let dragWidgetCode = '' // 从工具栏拖拽的组件code
-let currentWidgetTotal = 0 // 开始拖入时画布上的组件数
+let timers: ReturnType<typeof setTimeout>[] = [] // 延時任務的定時器，解除安裝時清理
+let screenCode = '' // 大屏的標記：為 screen 時右側面板編輯的是大屏屬性
+let dragWidgetCode = '' // 從工具欄拖拽的元件code
+let currentWidgetTotal = 0 // 開始拖入時畫布上的元件數
 
-const toolbarRef = ref() // 顶部工具栏
-const rulerToolRef = ref() // 标尺
-const widgetRefs = ref<any[]>([]) // 画布上的组件实例（components/WidgetShell.vue）
-const optionsPanelRef = ref<HTMLElement>() // 右侧配置面板
-const workbenchContainerRef = ref<HTMLElement>() // 画布滚动区：空格拖动、⌘/Ctrl + 滚轮缩放
-const shortcutHelpVisible = ref(false) // 快捷键帮助
-const historyItems = ref<HistoryItem[]>([]) // 操作历史面板的列表
+const toolbarRef = ref<InstanceType<typeof DesignerToolbar>>() // 頂部工具欄
+const rulerToolRef = ref<InstanceType<typeof RulerTool>>() // 標尺
+const widgetRefs = ref<InstanceType<typeof Widget>[]>([]) // 畫布上的元件例項（modules/widget-shell.vue）
+const optionsPanelRef = ref<HTMLElement>() // 右側配置面板
+const workbenchContainerRef = ref<HTMLElement>() // 畫布滾動區：空格拖動、⌘/Ctrl + 滾輪縮放
+const shortcutHelpVisible = ref(false) // 快捷鍵幫助
+const historyItems = ref<HistoryItem[]>([]) // 操作歷史面板的列表
 
-// ========== 布局与缩放 ==========
+// ========== 佈局與縮放 ==========
 
-/** 左侧折叠切换时，动态计算中间区的宽度 */
 const middleWidth = computed(() => {
   let widthLeftAndRight = 0
   if (toolIsShow.value) {
-    widthLeftAndRight += widthLeftForTools // 左侧工具栏宽度
+    widthLeftAndRight += widthLeftForTools // 左側工具欄寬度
   }
-  widthLeftAndRight += widthLeftForToolsHideButton // 左侧工具栏折叠按钮宽度
-  widthLeftAndRight += widthLeftForOptions // 右侧配置栏宽度
+  widthLeftAndRight += widthLeftForToolsHideButton // 左側工具欄摺疊按鈕寬度
+  widthLeftAndRight += widthLeftForOptions // 右側配置欄寬度
   return bodyWidth.value - widthLeftAndRight
-})
+}) // 左側摺疊切換時，動態計算中間區的寬度
 
-/** 设计台按大屏的缩放比例 */
 const bigscreenScaleInWorkbench = computed(() => {
   const widthScale = (middleWidth.value - widthPaddingTools) / +bigscreenWidth.value
   const heightScale = (middleHeight.value - widthPaddingTools) / +bigscreenHeight.value
   return Math.min(widthScale, heightScale)
-})
+}) // 設計臺按大屏的縮放比例
 
 /**
- * 当前生效的缩放比例：默认档位按设计台自适应，其余按 sizeRange 档位。
- * 画布变换、外层占位、拖动缩放步长、拖入和框选的落点换算共用，避免放大缩小后拖动与鼠标不同步、滚动不到边
+ * 當前生效的縮放比例：預設檔位按設計臺自適應，其餘按 sizeRange 檔位。
+ * 畫布變換、外層佔位、拖動縮放步長、拖入和框選的落點換算共用，避免放大縮小後拖動與滑鼠不同步、滾動不到邊
  */
 const currentScale = computed(() =>
   currentSizeRangeIndex.value === defaultSize.value.index
@@ -312,12 +121,8 @@ const currentScale = computed(() =>
     : sizeRange[currentSizeRangeIndex.value] / 100
 )
 
-/** 拖动组件的步长：缩放后鼠标移动 1px 对应的画布像素 */
-const step = computed(() => {
-  return 1 / currentScale.value
-})
+const step = computed(() => 1 / currentScale.value) // 拖動元件的步長：縮放後滑鼠移動 1px 對應的畫布畫素
 
-/** 初始的缩放百分比 和 下标 */
 const defaultSize = computed(() => {
   const obj: { index: number; size: number | string } = {
     index: -1,
@@ -334,20 +139,24 @@ const defaultSize = computed(() => {
     obj.size = sizeRange[0]
   }
   return obj
-})
+}) // 初始的縮放百分比 和 下標
 
 /**
- * 缩放
+ * 縮放
  *
- * @param num 0 缩小 1 放大 2 默认比例；档位见 sizeRange
+ * @param num 0 縮小 1 放大 2 預設比例；檔位見 sizeRange
  */
-const setSize = (num: number) => {
+function setSize(num: number) {
   switch (num) {
     case 0:
-      if (currentSizeRangeIndex.value !== 0) currentSizeRangeIndex.value -= 1
+      if (currentSizeRangeIndex.value !== 0) {
+        currentSizeRangeIndex.value -= 1
+      }
       break
     case 1:
-      if (currentSizeRangeIndex.value !== 8) currentSizeRangeIndex.value += 1
+      if (currentSizeRangeIndex.value !== 8) {
+        currentSizeRangeIndex.value += 1
+      }
       break
     case 2:
       currentSizeRangeIndex.value = defaultSize.value.index
@@ -358,13 +167,15 @@ const setSize = (num: number) => {
       : sizeRange[currentSizeRangeIndex.value]
 }
 
-/** 初始化 修正插件样式：按大屏尺寸重写标尺刻度 */
-const initVueRulerTool = () => {
-  if (!rulerToolRef.value) return
-  const vueRulerToolDom = rulerToolRef.value.$el // 操作面板 标尺组件（components/RulerTool.vue）
+/** 初始化 修正外掛樣式：按大屏尺寸重寫標尺刻度 */
+function initVueRulerTool() {
+  if (!rulerToolRef.value) {
+    return
+  }
+  const vueRulerToolDom = rulerToolRef.value.$el // 操作面板 標尺元件（modules/ruler-tool.vue）
   const contentDom = vueRulerToolDom.querySelector('.vue-ruler-content')
-  const vueRulerX = vueRulerToolDom.querySelector('.vue-ruler-h') // 横向标尺
-  const vueRulerY = vueRulerToolDom.querySelector('.vue-ruler-v') // 纵向标尺
+  const vueRulerX = vueRulerToolDom.querySelector('.vue-ruler-h') // 橫向標尺
+  const vueRulerY = vueRulerToolDom.querySelector('.vue-ruler-v') // 縱向標尺
   contentDom.style.width = '100%'
   contentDom.style.height = '100%'
 
@@ -384,15 +195,15 @@ const initVueRulerTool = () => {
   vueRulerY.innerHTML = yHtmlContent
 }
 
-/** 屏幕坐标（clientX、clientY）换算成画布坐标：减去画布左上角，再除以当前缩放比例。拖入组件和框选共用 */
-const getWorkbenchPoint = (clientX: number, clientY: number) => {
+/** 螢幕座標（clientX、clientY）換算成畫布座標：減去畫布左上角，再除以當前縮放比例。拖入元件和框選共用 */
+function getWorkbenchPoint(clientX: number, clientY: number) {
   const workbench = document.getElementById('workbench')
   const { top, left } = workbench ? workbench.getBoundingClientRect() : { top: 0, left: 0 }
   return { x: (clientX - left) / currentScale.value, y: (clientY - top) / currentScale.value }
 }
 
-/** 延时执行，并记录定时器以便卸载时清理 */
-const delayRun = (fn: () => void, ms: number) => {
+/** 延時執行，並記錄定時器以便解除安裝時清理 */
+function delayRun(fn: () => void, ms: number) {
   const id = setTimeout(() => {
     timers = timers.filter((t) => t !== id)
     fn()
@@ -400,7 +211,7 @@ const delayRun = (fn: () => void, ms: number) => {
   timers.push(id)
 }
 
-// ========== 选中、图层、取数与保存 ==========
+// ========== 選中、圖層、取數與儲存 ==========
 
 const selection = useSelection({
   widgets,
@@ -479,20 +290,20 @@ const { getData, saveData, viewScreen, exportDashboard, handleUpload } = usePers
   resetHistory: () => revoke.reset()
 })
 
-// ========== 操作历史与快捷键 ==========
+// ========== 操作歷史與快捷鍵 ==========
 
-/** 刷新操作历史面板的列表（撤销栈每次记录后、打开面板时） */
-const refreshHistory = () => {
+/** 重新整理操作歷史面板的列表（撤銷棧每次記錄後、開啟面板時） */
+function refreshHistory() {
   historyItems.value = revoke.list()
 }
 
-/** 操作历史：跳到某一步；换上快照后的记录（widgets 监听）完成后再刷新列表 */
-const handleHistoryJump = (index: number) => {
+/** 操作歷史：跳到某一步；換上快照後的記錄（widgets 監聽）完成後再重新整理列表 */
+function handleHistoryJump(index: number) {
   jumpHistory(index)
 }
 
-/** 取消选中：清掉选中框，右侧面板回到大屏设置 */
-const clearSelection = () => {
+/** 取消選中：清掉選中框，右側面板回到大屏設定 */
+function clearSelection() {
   selectedWidgets.value = []
   boxSelectFlag.value = false
   visibleContentMenu.value = false
@@ -502,13 +313,15 @@ const clearSelection = () => {
 
 const message = useMessage()
 
-/** 执行快捷键动作（清单见 utils/shortcuts.ts）；作用于选中的组件，没有选中时复制、删除、锁定不做任何事 */
-const runShortcut = async (action: ShortcutAction) => {
+/** 執行快捷鍵動作（清單見 utils/shortcuts.ts）；作用於選中的元件，沒有選中時複製、刪除、鎖定不做任何事 */
+async function runShortcut(action: ShortcutAction) {
   switch (action) {
     case 'save': {
-      // 右侧面板里正在编辑的输入框先失焦，按原有的失焦提交写回组件，再保存
+      // 右側面板里正在編輯的輸入框先失焦，按原有的失焦提交寫回元件，再儲存
       const active = document.activeElement
-      if (active instanceof HTMLElement && active !== document.body) active.blur()
+      if (active instanceof HTMLElement && active !== document.body) {
+        active.blur()
+      }
       await nextTick()
       saveData()
       break
@@ -523,19 +336,25 @@ const runShortcut = async (action: ShortcutAction) => {
       copySelection()
       break
     case 'delete': {
-      if (!hasSelection()) return
+      if (!hasSelection()) {
+        return
+      }
       try {
-        await message.confirm('是否删除所选图层?', '提示')
+        await message.confirm('是否刪除所選圖層?', '提示')
       } catch {
         return
       }
-      if (deleteSelection()) message.success('删除成功!')
+      if (deleteSelection()) {
+        message.success('刪除成功!')
+      }
       break
     }
     case 'lock':
     case 'unlock': {
       const count = setSelectionLocked(action === 'lock')
-      if (count) message.success(`已${action === 'lock' ? '锁定' : '解锁'} ${count} 个组件`)
+      if (count) {
+        message.success(`已${action === 'lock' ? '鎖定' : '解鎖'} ${count} 個元件`)
+      }
       break
     }
     case 'selectNone':
@@ -554,18 +373,18 @@ const { spaceHeld, panning } = useShortcuts({
   zoom: (direction) => setSize(direction > 0 ? 1 : 0)
 })
 
-// ========== 图层栏 ==========
+// ========== 圖層欄 ==========
 
-/** 按画布组件生成图层栏 */
-const getLayerData = (val) => {
+/** 按畫布元件生成圖層欄 */
+function getLayerData(val) {
   const layerWidgetArr: any[] = []
   for (let i = 0; i < val.length; i++) {
-    const obj: any = { key: 'item' + i } // 图层拖拽列表的 item-key
-    const myItem = getToolByCode(val[i].type)! // 画布上只有已知类型：取数时找不到配置的组件已跳过
+    const obj: any = { key: 'item' + i } // 圖層拖拽列表的 item-key
+    const myItem = getToolByCode(val[i].type)! // 畫布上只有已知型別：取數時找不到配置的元件已跳過
     obj.icon = myItem.icon
-    obj.code = myItem.code // 组件类型code
+    obj.code = myItem.code // 元件型別code
     obj.widgetId = val[i].value.widgetId || '' // 唯一id
-    obj.groupId = val[i].value.groupId || '' // 编组 id，图层栏按它标出同组
+    obj.groupId = val[i].value.groupId || '' // 編組 id，圖層欄按它標出同組
     if (val[i].value.paramsKeys) {
       obj.paramsKeys = val[i].value.paramsKeys
     }
@@ -580,19 +399,17 @@ const getLayerData = (val) => {
   layerWidget.value = layerWidgetArr
 }
 
-/** 返回每个组件的动态数据集参数配置情况 */
-const handlerdynamicDataParamsConfig = (val) => {
-  widgetParamsConfig.value = val.map((item) => {
-    return item.value.data
-  })
+/** 返回每個元件的動態資料集引數配置情況 */
+function handlerdynamicDataParamsConfig(val) {
+  widgetParamsConfig.value = val.map((item) => item.value.data)
 }
 
 /**
- * 按下画布上的组件：先让右侧配置面板里的输入框失焦，再切换选中。
- * 这里阻止了默认行为，输入框不会自己失焦，要等面板换成新组件后才失焦提交，没提交的输入（如图片地址）会落到新组件上；
- * 先失焦则按原有的失焦提交同步写回当前组件。只处理配置面板里的焦点，画布上组件的焦点（方向键微调）不受影响
+ * 按下畫布上的元件：先讓右側配置面板裡的輸入框失焦，再切換選中。
+ * 這裡阻止了預設行為，輸入框不會自己失焦，要等面板換成新元件後才失焦提交，沒提交的輸入（如圖片地址）會落到新元件上；
+ * 先失焦則按原有的失焦提交同步寫回當前元件。只處理配置面板裡的焦點，畫布上元件的焦點（方向鍵微調）不受影響
  */
-const handleWidgetMousedown = (event: MouseEvent, index: number) => {
+function handleWidgetMousedown(event: MouseEvent, index: number) {
   const active = document.activeElement
   if (active instanceof HTMLElement && optionsPanelRef.value?.contains(active)) {
     active.blur()
@@ -600,58 +417,62 @@ const handleWidgetMousedown = (event: MouseEvent, index: number) => {
   widgetsClick(event, index)
 }
 
-/** 点击图层：选中对应的组件 */
-const layerClick = (event, index: number) => {
+/** 點選圖層：選中對應的元件 */
+function layerClick(event, index: number) {
   widgetIndex.value = index
   widgetsClick(event, index)
 }
 
-// ========== 从工具栏拖入 ==========
+// ========== 從工具欄拖入 ==========
 
-const dragStart = (widgetCode: string) => {
+/** 開始從工具欄拖入元件 */
+function dragStart(widgetCode: string) {
   dragWidgetCode = widgetCode
-  currentWidgetTotal = widgets.value.length // 开始拖入时画布上的组件数
+  currentWidgetTotal = widgets.value.length // 開始拖入時畫布上的元件數
 }
 
-const dragEnd = () => {
-  // 新增组件后右侧配置要同步更新，否则当前选中的组件没更新会导致配置错乱；
-  // 拖到画布之外不会添加组件，所以要先判断是否真的新增了
+/** 拖入結束：確實新增了元件時設定編號並選中 */
+function dragEnd() {
+  // 新增元件後右側配置要同步更新，否則當前選中的元件沒更新會導致配置錯亂；
+  // 拖到畫布之外不會新增元件，所以要先判斷是否真的新增了
   nextTick(() => {
     if (widgets.value.length === currentWidgetTotal + 1) {
-      // 确实新增了一个组件到操作面板上
+      // 確實新增了一個元件到操作面板上
       const uuid = Number(Math.random().toString().substr(2)).toString(36)
       widgets.value[currentWidgetTotal].value.widgetId = uuid
       layerWidget.value[currentWidgetTotal].widgetId = uuid
       widgets.value[currentWidgetTotal].value.widgetCode = dragWidgetCode
       const index = widgets.value.length - 1
       widgetIndex.value = index
-      widgetsClickAndCtrl(index) // 选中当前新增的组件（不传事件参数，实际不会加入多选集合）
-      grade.value = false // 去除网格线
+      widgetsClickAndCtrl(index) // 選中當前新增的元件（不傳事件引數，實際不會加入多選集合）
+      grade.value = false // 去除網格線
     }
-    dragWidgetCode = '' // 本次拖入结束：之后从浏览器外拖进来的内容不会当成上一次的组件
+    dragWidgetCode = '' // 本次拖入結束：之後從瀏覽器外拖進來的內容不會當成上一次的元件
   })
 }
 
-/** 画布上的拖动经过：工具栏的组件显示为可放下，其他来源（浏览器外的文件、链接、文字）显示为不可放下 */
-const dragOver = (evt: DragEvent) => {
+/** 畫布上的拖動經過：工具欄的元件顯示為可放下，其他來源（瀏覽器外的檔案、連結、文字）顯示為不可放下 */
+function dragOver(evt: DragEvent) {
   evt.preventDefault()
   evt.stopPropagation()
   evt.dataTransfer!.dropEffect = dragWidgetCode ? 'copy' : 'none'
 }
 
-/** 拖动一个组件放到工作区中去，在拖动结束时，放到工作区对应的坐标点上去 */
-const widgetOnDragged = (evt: DragEvent) => {
-  // 阻止浏览器对放下内容的默认处理：拖入的链接、文件会被打开（如在新标签页打开链接）
+/** 拖動一個元件放到工作區中去，在拖動結束時，放到工作區對應的座標點上去 */
+function widgetOnDragged(evt: DragEvent) {
+  // 阻止瀏覽器對放下內容的預設處理：拖入的連結、檔案會被開啟（如在新標籤頁開啟連結）
   evt.preventDefault()
   const widgetType = dragWidgetCode
-  // 只接受从工具栏拖入的组件；浏览器外拖进来的内容（没有工具栏的拖动编码）不处理
+  // 只接受從工具欄拖入的元件；瀏覽器外拖進來的內容（沒有工具欄的拖動編碼）不處理
   const tool = widgetType ? getToolByCode(widgetType) : undefined
-  if (!tool) return
+  if (!tool) {
+    return
+  }
 
-  // 获取结束坐标（屏幕坐标换算成画布坐标）
+  // 獲取結束座標（螢幕座標換算成畫布座標）
   const { x, y } = getWorkbenchPoint(evt.clientX, evt.clientY)
 
-  // 复制一个组件
+  // 複製一個元件
   const widgetJson = {
     type: widgetType,
     value: {
@@ -667,31 +488,32 @@ const widgetOnDragged = (evt: DragEvent) => {
     },
     options: tool.options
   }
-  // 处理默认值
+  // 處理預設值
   const widgetJsonValue = getWidgetConfigValue(widgetJson)
 
   widgetJsonValue.value.position.left = x - widgetJsonValue.value.position.width / 2
   widgetJsonValue.value.position.top = y - widgetJsonValue.value.position.height / 2
 
-  // 将选中的复制组件，放到工作区中去
+  // 將選中的複製元件，放到工作區中去
   widgets.value.push(cloneDeep(widgetJsonValue))
-  // 激活新组件的配置属性
+  // 啟用新元件的配置屬性
   setOptionsOnClickWidget(widgets.value.length - 1)
 }
 
-const getWidgetConfigValue = (widgetJson) => {
+/** 按元件配置項填充預設值 */
+function getWidgetConfigValue(widgetJson) {
   setWidgetConfigValue(widgetJson.options.setup, widgetJson.value.setup)
   setWidgetConfigValue(widgetJson.options.position, widgetJson.value.position)
   setWidgetConfigValue(widgetJson.options.data, widgetJson.value.data)
   return widgetJson
 }
 
-/** 把配置项的默认值写进组件的值（含折叠分组里的配置项） */
-const setWidgetConfigValue = (config, configValue) => {
-  // 循环遍历前非空判断
+/** 把配置項的預設值寫進元件的值（含摺疊分組裡的配置項） */
+function setWidgetConfigValue(config, configValue) {
+  // 迴圈遍歷前非空判斷
   if (config) {
     config.forEach((item) => {
-      if (isObject(item)) {
+      if (isPlainObject(item)) {
         configValue[item.name] = item.value
       }
       if (Array.isArray(item)) {
@@ -705,34 +527,36 @@ const setWidgetConfigValue = (config, configValue) => {
   }
 }
 
-// ========== 右侧配置面板 ==========
+// ========== 右側配置面板 ==========
 
-/** 如果是点击大屏设计器中的底层，加载大屏底层属性 */
-const setOptionsOnClickScreen = () => {
+/** 如果是點選大屏設計器中的底層，載入大屏底層屬性 */
+function setOptionsOnClickScreen() {
   if (selectedWidgets.value.length > 0 && boxSelectFlag.value) {
-    // 框选结束后点击大屏底层，保留框选的选中，不切到大屏属性
+    // 框選結束後點選大屏底層，保留框選的選中，不切到大屏屬性
     return
   }
   selectFlag.value = false
   boxSelectFlag.value = false
   selectedWidgets.value = []
   screenCode = 'screen'
-  // 选中不同的组件 右侧都显示第一栏
+  // 選中不同的元件 右側都顯示第一欄
   activeName.value = 'first'
   widgetOptions.value = screenOptions.value
 }
 
-/** 右侧面板当前数据面板所属的组件；显示大屏属性时为空 */
-const currentDataPanelOwner = () => (screenCode == 'screen' ? '' : dataPanelOwner.value)
+/** 右側面板當前資料面板所屬的元件；顯示大屏屬性時為空 */
+function currentDataPanelOwner() {
+  return screenCode == 'screen' ? '' : dataPanelOwner.value
+}
 
 /**
- * 右侧面板换成组件 index 的配置项（深拷贝）。数据面板仍属于同一组件时（拖动、缩放、再次点选该组件），
- * 沿用面板当前的数据配置项：数据面板不重新回显，面板上未点「刷新」的修改保留到保存。换组件、从大屏属性切回时整份换新
+ * 右側面板換成元件 index 的配置項（深複製）。資料面板仍屬於同一元件時（拖動、縮放、再次點選該元件），
+ * 沿用面板當前的資料配置項：資料面板不重新回顯，面板上未點「重新整理」的修改保留到儲存。換元件、從大屏屬性切回時整份換新
  *
- * @param index 组件下标（调用前已切到 widgetIndex）
- * @param previousOwner 切换前数据面板所属的组件，见 currentDataPanelOwner
+ * @param index 元件下標（呼叫前已切到 widgetIndex）
+ * @param previousOwner 切換前資料面板所屬的元件，見 currentDataPanelOwner
  */
-const showWidgetOptions = (index: number, previousOwner: string) => {
+function showWidgetOptions(index: number, previousOwner: string) {
   const options = cloneDeep(widgets.value[index]['options'])
   if (previousOwner && previousOwner === dataPanelOwner.value) {
     options.data = widgetOptions.value.data
@@ -740,13 +564,13 @@ const showWidgetOptions = (index: number, previousOwner: string) => {
   widgetOptions.value = options
 }
 
-/** 如果是点击某个组件，获取该组件的配置项；拖动、缩放组件后传入的是新位置 */
-const setOptionsOnClickWidget = (obj) => {
+/** 如果是點選某個元件，獲取該元件的配置項；拖動、縮放元件後傳入的是新位置 */
+function setOptionsOnClickWidget(obj) {
   const previousOwner = currentDataPanelOwner()
   screenCode = ''
   if (typeof obj == 'number') {
-    // 先把当前组件下标切到新组件，再换右侧表单的配置项：
-    // Element Plus 的开关等控件在挂载时可能补发 change，下标还是旧的话，新组件的默认值会被写到上一个组件上
+    // 先把當前元件下標切到新元件，再換右側表單的配置項：
+    // Element Plus 的開關等控制元件在掛載時可能補發 change，下標還是舊的話，新元件的預設值會被寫到上一個元件上
     widgetIndex.value = obj
     showWidgetOptions(obj, previousOwner)
     return
@@ -755,7 +579,7 @@ const setOptionsOnClickWidget = (obj) => {
     return
   }
   widgetIndex.value = obj.index
-  // 只合入新的位置、尺寸：保留锁定标记（disabled）等其余坐标属性，不随拖动、缩放、方向键微调丢掉
+  // 只合入新的位置、尺寸：保留鎖定標記（disabled）等其餘座標屬性，不隨拖動、縮放、方向鍵微調丟掉
   widgets.value[obj.index].value.position = { ...widgets.value[obj.index].value.position, ...obj }
   widgets.value[obj.index].options.position.forEach((el) => {
     for (const key in obj) {
@@ -767,8 +591,8 @@ const setOptionsOnClickWidget = (obj) => {
   showWidgetOptions(obj.index, previousOwner)
 }
 
-/** 把组件当前的位置写回它的坐标配置项（options.position），右侧「坐标」面板与之后的改值都以它为准 */
-const syncPositionOptions = (widget) => {
+/** 把元件當前的位置寫回它的座標配置項（options.position），右側「座標」面板與之後的改值都以它為準 */
+function syncPositionOptions(widget) {
   const position = widget.value.position
   widget.options.position.forEach((el) => {
     if (el.name in position) {
@@ -778,11 +602,11 @@ const syncPositionOptions = (widget) => {
 }
 
 /**
- * 整组拖动结束：移动过的组件同步坐标配置，右侧面板换成当前组件同步后的配置，
- * 否则再改宽度等坐标项时，面板里旧的左边距、上边距会把组件写回拖动前的位置。
- * 撤销记录：同步引起的 widgets 监听仍在拖动状态里、不记录；这里在刷新后单独记一条，不与前后的修改合并
+ * 整組拖動結束：移動過的元件同步座標配置，右側面板換成當前元件同步後的配置，
+ * 否則再改寬度等座標項時，面板裡舊的左邊距、上邊距會把元件寫回拖動前的位置。
+ * 撤銷記錄：同步引起的 widgets 監聽仍在拖動狀態裡、不記錄；這裡在重新整理後單獨記一條，不與前後的修改合併
  */
-const handleGroupDragEnd = (values: Record<string, any>[]) => {
+function handleGroupDragEnd(values: Record<string, any>[]) {
   widgets.value.forEach((widget) => {
     if (values.includes(widget.value)) {
       syncPositionOptions(widget)
@@ -797,8 +621,8 @@ const handleGroupDragEnd = (values: Record<string, any>[]) => {
   })
 }
 
-/** 将当前选中的组件，右侧属性值更新 */
-const widgetValueChanged = (key: string, val) => {
+/** 將當前選中的元件，右側屬性值更新 */
+function widgetValueChanged(key: string, val) {
   if (screenCode == 'screen') {
     const newSetup: any[] = []
     dashboard.value = cloneDeep(val)
@@ -822,7 +646,7 @@ const widgetValueChanged = (key: string, val) => {
   } else {
     for (let i = 0; i < widgets.value.length; i++) {
       if (widgetIndex.value == i) {
-        // 坐标面板只有位置、尺寸：合入原坐标，保留锁定标记（disabled）
+        // 座標面板只有位置、尺寸：合入原座標，保留鎖定標記（disabled）
         widgets.value[i].value[key] =
           key === 'position'
             ? { ...widgets.value[i].value.position, ...cloneDeep(val) }
@@ -833,10 +657,10 @@ const widgetValueChanged = (key: string, val) => {
   }
 }
 
-/** 把右侧表单的值同步回组件的配置项，下次打开面板时回显 */
-const setDefaultValue = (options, val) => {
+/** 把右側表單的值同步回元件的配置項，下次開啟面板時回顯 */
+function setDefaultValue(options, val) {
   for (let i = 0; i < options.length; i++) {
-    if (isObject(options[i])) {
+    if (isPlainObject(options[i])) {
       for (const k in val) {
         if (options[i].name == k) {
           options[i].value = val[k]
@@ -857,7 +681,7 @@ const setDefaultValue = (options, val) => {
   }
 }
 
-// ========== 监听与生命周期 ==========
+// ========== 監聽與生命週期 ==========
 
 watch(
   defaultSize,
@@ -874,9 +698,11 @@ watch(
   (val) => {
     getLayerData(val)
     handlerdynamicDataParamsConfig(val)
-    // 整组拖动中（含松手同步坐标配置的那次刷新）不记录：整次拖动由 handleGroupDragEnd 单独记一条
-    if (groupDragging.value) return
-    // 记录撤销重做的历史（含可读说明，见 utils/revoke.ts），并刷新操作历史面板
+    // 整組拖動中（含鬆手同步座標配置的那次重新整理）不記錄：整次拖動由 handleGroupDragEnd 單獨記一條
+    if (groupDragging.value) {
+      return
+    }
+    // 記錄撤銷重做的歷史（含可讀說明，見 utils/revoke.ts），並重新整理操作歷史面板
     nextTick(() => {
       revoke.push(widgets.value)
       refreshHistory()
@@ -885,28 +711,37 @@ watch(
   { deep: true }
 )
 
-/** window 上的 mouseup：松开鼠标时去掉网格、吸附参考线 */
-const handleWindowMouseup = () => {
+/** window 上的 mouseup：鬆開滑鼠時去掉網格、吸附參考線 */
+function handleWindowMouseup() {
   grade.value = false
   clearSnapLines()
 }
 
-/** window 上的 resize（含浏览器缩放）：重新读取网页宽高，中间区和默认缩放比例随之更新 */
-const handleWindowResize = () => {
+/** window 上的 resize（含瀏覽器縮放）：重新讀取網頁寬高，中間區和預設縮放比例隨之更新 */
+function handleWindowResize() {
   bodyWidth.value = document.body.clientWidth
   middleHeight.value = document.body.clientHeight
 }
 
+// 沒有設計許可權時不取數
+if (hasDesignPermission) {
+  getData()
+}
+
+/** 初始化 */
 onMounted(() => {
-  if (!hasDesignPermission) return
+  if (!hasDesignPermission) {
+    return
+  }
   widgets.value = []
   window.addEventListener('mouseup', handleWindowMouseup)
   window.addEventListener('resize', handleWindowResize)
   nextTick(() => {
-    initVueRulerTool() // 初始化 修正插件样式
+    initVueRulerTool() // 初始化 修正外掛樣式
   })
 })
 
+/** 解除安裝 */
 onBeforeUnmount(() => {
   window.removeEventListener('mouseup', handleWindowMouseup)
   window.removeEventListener('resize', handleWindowResize)
@@ -919,9 +754,197 @@ onBeforeUnmount(() => {
   selection.rect.value = null
   resetLinkage()
 })
-
-// 没有设计权限时不取数
-if (hasDesignPermission) {
-  getData()
-}
 </script>
+
+<template>
+  <div class="layout aj-dashboard-designer box-border flex w-full h-full overflow-hidden">
+    <ElResult
+      v-if="!hasDesignPermission"
+      class="w-full"
+      icon="warning"
+      title="無許可權"
+      sub-title="當前賬號沒有大屏設計許可權（report:aj:dashboard:design）"
+    />
+    <template v-else>
+      <DesignerSidebar
+        v-if="toolIsShow"
+        v-model:layer-widget="layerWidget"
+        :width="widthLeftForTools"
+        :widget-tools="widgetTools"
+        :widget-index="widgetIndex"
+        @drag-start="dragStart"
+        @drag-end="dragEnd"
+        @layer-sort="handleLayerSort"
+        @layer-click="layerClick"
+      />
+
+      <div
+        class="layout-left-fold flex h-full pt-[26%] overflow-hidden text-12px cursor-pointer bg-[#242a30]"
+        :style="{ width: widthLeftForToolsHideButton + 'px' }"
+        @click="toolIsShow = !toolIsShow"
+      >
+        <Icon icon="ep:arrow-right" :size="18" />
+      </div>
+
+      <div
+        class="layout-middle relative box-border items-center h-full text-center align-middle bg-[#242a30] border border-solid border-[#242a30]"
+        :style="{ width: middleWidth + 'px', height: middleHeight + 'px' }"
+      >
+        <DesignerToolbar
+          ref="toolbarRef"
+          :current-size-range-index="currentSizeRangeIndex"
+          :default-size-index="defaultSize.index"
+          :scale-num="scaleNum"
+          :import-request="handleUpload"
+          :snap-enabled="snapEnabled"
+          :history-items="historyItems"
+          @save="saveData"
+          @preview="viewScreen"
+          @undo="handleUndo"
+          @redo="handleRedo"
+          @toggle-snap="toggleSnap"
+          @set-size="setSize"
+          @export="exportDashboard"
+          @history-open="refreshHistory"
+          @history-jump="handleHistoryJump"
+          @shortcut-help="shortcutHelpVisible = true"
+        />
+        <!-- 中間操作內容  主體：高度扣掉 40px 工具欄，畫布超出時在這裡橫縱滾動；按住空格時可拖動平移（見 useShortcuts） -->
+        <div
+          ref="workbenchContainerRef"
+          class="workbench-container relative box-border p-0 m-0 h-[calc(100%-40px)] overflow-auto origin-top-left"
+          :class="{ 'is-space-pan': spaceHeld || panning, 'is-space-panning': panning }"
+          @mousedown="handleMouseDown"
+        >
+          <!-- 外層按當前生效的縮放比例佔位，放大後捲軸能到畫布四邊 -->
+          <div
+            :style="{
+              width: (+bigscreenWidth + 18) * currentScale + 'px',
+              height: (+bigscreenHeight + 18) * currentScale + 'px'
+            }"
+            class="vue-ruler-tool-wrap"
+          >
+            <!-- 大屏設計頁面的標尺外掛 -->
+            <RulerTool
+              ref="rulerToolRef"
+              v-model="dashboard.presetLine"
+              class="vueRuler"
+              :step-length="50"
+              :parent="true"
+              :position="'relative'"
+              :is-scale-revise="true"
+              v-model:visible="dashboard.presetLineVisible"
+              :style="{
+                width: +bigscreenWidth + 18 + 'px',
+                height: +bigscreenHeight + 18 + 'px',
+                transform: `scale(${currentScale})`,
+                transformOrigin: '0 0'
+              }"
+            >
+              <div
+                id="workbench"
+                class="relative p-0 m-0 select-none bg-[#1e1e1e] origin-top-left"
+                :style="{
+                  width: bigscreenWidth + 'px',
+                  height: bigscreenHeight + 'px',
+                  'background-color': dashboard.backgroundColor,
+                  'background-image': 'url(' + dashboard.backgroundImageUrl + ')',
+                  'background-position': '0% 0%',
+                  'background-size': '100% 100%',
+                  'background-repeat': 'initial',
+                  'background-attachment': 'initial',
+                  'background-origin': 'initial',
+                  'background-clip': 'initial'
+                }"
+                @click.self="setOptionsOnClickScreen"
+                @drop="widgetOnDragged($event)"
+                @dragover="dragOver($event)"
+                @mousedown.self="handleCanvasMouseDown($event)"
+                @mouseup="handleCanvasMouseUp($event)"
+                @mousemove="handleCanvasMouseMove($event)"
+              >
+                <div v-if="grade" class="bg-grid"></div>
+                <Widget
+                  ref="widgetRefs"
+                  v-for="(widget, index) in widgets"
+                  :key="index"
+                  v-model:value="widget.value"
+                  :index="index"
+                  :step="step"
+                  :snap="snapEnabled ? snapWidgetMove : undefined"
+                  :external-move="isGroupDragTarget(widget.value)"
+                  :type="widget.type"
+                  :bigscreen="{ bigscreenWidth, bigscreenHeight }"
+                  @on-activated="setOptionsOnClickWidget"
+                  @contextmenu.prevent="rightClick($event, index)"
+                  @mousedown.prevent="handleWidgetMousedown($event, index)"
+                  @mouseup.prevent="grade = false"
+                />
+                <!-- 吸附對齊的參考線：畫布座標，蓋在元件（啟用時 z-index 9999）之上，不擋滑鼠 -->
+                <div
+                  v-for="line in snapLines"
+                  :key="line.axis"
+                  class="pointer-events-none absolute z-10000 bg-[#f56c6c]"
+                  :style="getSnapLineStyle(line)"
+                ></div>
+              </div>
+            </RulerTool>
+          </div>
+        </div>
+      </div>
+
+      <div
+        ref="optionsPanelRef"
+        class="inline-block h-full"
+        :style="{ width: widthLeftForOptions + 'px' }"
+      >
+        <ElTabs v-model="activeName" type="border-card" :stretch="true">
+          <ElTabPane
+            v-if="!isEmpty(widgetOptions.setup) || !isEmpty(widgetOptions.collapse)"
+            name="first"
+            label="配置"
+          >
+            <DynamicForm
+              :options="widgetOptions.setup"
+              :layer-widget="layerWidget"
+              :widget-index="widgetIndex"
+              :widget-params-config="widgetParamsConfig"
+              @on-changed="(val) => widgetValueChanged('setup', val)"
+            />
+          </ElTabPane>
+          <ElTabPane v-if="!isEmpty(widgetOptions.data)" name="second" label="資料">
+            <!-- 資料面板按元件重建（見 dataPanelOwner）：面板上未點「重新整理」的修改只屬於這個元件 -->
+            <DynamicForm
+              :key="dataPanelOwner"
+              :options="widgetOptions.data"
+              @on-changed="(val) => widgetValueChanged('data', val)"
+            />
+          </ElTabPane>
+          <ElTabPane v-if="!isEmpty(widgetOptions.position)" name="third" label="座標">
+            <DynamicForm
+              :options="widgetOptions.position"
+              @on-changed="(val) => widgetValueChanged('position', val)"
+            />
+          </ElTabPane>
+        </ElTabs>
+      </div>
+
+      <ContentMenu
+        v-model:visible="visibleContentMenu"
+        :style-obj="styleObj"
+        @delete-layer="deleteLayer"
+        @lock-layer="lockLayer"
+        @unlock-layer="unlockLayer"
+        @copy-layer="copyLayer"
+        @move-layer-to-top="moveLayerToTop"
+        @move-layer-to-bottom="moveLayerToBottom"
+        @move-layer-up="moveLayerUp"
+        @move-layer-down="moveLayerDown"
+        @alignment="alignment"
+        @group-layer="groupLayer"
+        @ungroup-layer="ungroupLayer"
+      />
+      <ShortcutHelp v-model="shortcutHelpVisible" />
+    </template>
+  </div>
+</template>

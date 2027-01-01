@@ -1,6 +1,6 @@
-// 通用入场动效（见 core/widgets/entrance.ts）。
-// 位移、缩放用独立的 translate、scale 属性，不占用组件自己的 transform（如旋转），动画结束后不留样式；
-// fill-mode 为 backwards：延迟期间停在起始帧（不先闪现再进入），结束后回到组件本来的样子
+// 通用入場動效（見 core/widgets/entrance.ts）。
+// 位移、縮放用獨立的 translate、scale 屬性，不佔用元件自己的 transform（如旋轉），動畫結束後不留樣式；
+// fill-mode 為 backwards：延遲期間停在起始幀（不先閃現再進入），結束後回到元件本來的樣子
 .aj-entrance {
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   animation-fill-mode: backwards;
@@ -95,7 +95,7 @@
   }
 }
 
-// 系统要求减少动态效果：不播放，组件直接显示
+// 系統要求減少動態效果：不播放，元件直接顯示
 @media (prefers-reduced-motion: reduce) {
   .aj-entrance {
     animation: none !important;

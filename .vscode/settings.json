@@ -4,7 +4,7 @@
   "volar.tsPluginStatus": false,
   "npm.packageManager": "pnpm",
   "editor.tabSize": 2,
-  "prettier.printWidth": 100, // 超过最大值换行
+  "prettier.printWidth": 100, // 超過最大值換行
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "files.eol": "\n",
   "search.exclude": {
@@ -102,7 +102,7 @@
   "i18n-ally.sourceLanguage": "en",
   "i18n-ally.displayLanguage": "zh-CN",
   "i18n-ally.enabledFrameworks": ["vue", "react"],
-  // i18n Ally 用 ts-node 隔离加载语言文件，需显式 rootDir，避免 TS5011
+  // i18n Ally 用 ts-node 隔離載入語言檔案，需顯式 rootDir，避免 TS5011
   "i18n-ally.parsers.typescript.compilerOptions": { "rootDir": "./" },
   "cSpell.words": [
     "xingyu",
@@ -142,7 +142,7 @@
   "MicroPython.executeButton": [
     {
       "text": "▶",
-      "tooltip": "运行",
+      "tooltip": "執行",
       "alignment": "left",
       "command": "extension.executeFile",
       "priority": 3.5
@@ -157,7 +157,7 @@
       "priority": 4
     }
   ],
-  // 控制相关文件嵌套展示
+  // 控制相關檔案巢狀展示
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {

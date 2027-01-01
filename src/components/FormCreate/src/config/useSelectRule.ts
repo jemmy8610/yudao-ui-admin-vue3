@@ -5,9 +5,9 @@ import { SelectRuleOption } from '@/components/FormCreate/src/type'
 import { cloneDeep } from 'lodash-es'
 
 /**
- * 通用选择器规则 hook
+ * 通用選擇器規則 hook
  *
- * @param option 规则配置
+ * @param option 規則配置
  */
 export const useSelectRule = (option: SelectRuleOption) => {
   const label = option.label
@@ -19,7 +19,7 @@ export const useSelectRule = (option: SelectRuleOption) => {
     name,
     event: option.event,
     rule() {
-      // 构建基础规则
+      // 構建基礎規則
       const baseRule: any = {
         type: name,
         field: generateUUID(),
@@ -27,7 +27,7 @@ export const useSelectRule = (option: SelectRuleOption) => {
         info: '',
         $required: false
       }
-      // 将自定义 props 的默认值添加到 rule 的 props 中
+      // 將自定義 props 的預設值新增到 rule 的 props 中
       if (option.props && option.props.length > 0) {
         baseRule.props = {}
         option.props.forEach((prop: any) => {

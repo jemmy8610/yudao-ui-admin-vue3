@@ -16,7 +16,7 @@ const layout = computed(() => appStore.getLayout)
 
 type LayoutOption = { className: string; label: string; type: VbenLayoutType }
 
-// 文案随当前语言响应式更新（设置抽屉常驻，不刷新切换语言后仍需同步）
+// 文案隨目前語言響應式更新（設定抽屜常駐，不重新整理切換語言後仍需同步）
 const layouts = computed<LayoutOption[]>(() => [
   {
     className: 'sidebar-nav',
@@ -53,7 +53,7 @@ const layouts = computed<LayoutOption[]>(() => [
 
 <template>
   <div :class="prefixCls" class="grid grid-cols-3 gap-14px">
-    <!-- 布局选项为原生 button，可键盘选择并带选中状态 -->
+    <!-- 佈局選項為原生 button，可鍵盤選擇並帶選中狀態 -->
     <button
       v-for="item in layouts"
       :key="item.type"
@@ -89,7 +89,7 @@ const layouts = computed<LayoutOption[]>(() => [
 <style lang="scss" scoped>
 $prefix-cls: #{$namespace}-layout-radio-picker;
 
-// :where 不增加优先级，只重置原生 button 默认样式，保留 focus outline
+// :where 不增加優先順序，只重設原生 button 預設樣式，保留 focus outline
 :where(.#{$prefix-cls}__option) {
   padding: 0;
   font: inherit;

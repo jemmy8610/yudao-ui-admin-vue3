@@ -1,7 +1,7 @@
 <template>
   <Dialog v-model="dialogVisible" class="file-preview-dialog" :title="title" width="1000px">
     <div class="file-preview-dialog__content">
-      <!-- 关闭时立即卸载预览，销毁 viewer 和当前文档 -->
+      <!-- 關閉時立即解除安裝預覽，銷燬 viewer 和目前文件 -->
       <FilePreview
         v-if="dialogVisible && previewOptions"
         :downloadable="previewOptions.downloadable"
@@ -24,8 +24,8 @@ defineOptions({ name: 'FilePreviewDialog' })
 
 const localeStore = useLocaleStore()
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const previewOptions = ref<FilePreviewOptions>() // 当前预览的文件
+const dialogVisible = ref(false) // 彈窗的是否展示
+const previewOptions = ref<FilePreviewOptions>() // 目前預覽的檔案
 
 const title = computed(
   () =>
@@ -33,12 +33,12 @@ const title = computed(
     getFilePreviewMessages(localeStore.getCurrentLocale.lang).dialogTitle
 )
 
-/** 打开文件预览；弹窗已打开时切换为新文件 */
+/** 開啟檔案預覽；彈窗已開啟時切換為新檔案 */
 const open = (options: FilePreviewOptions) => {
   previewOptions.value = { ...options }
   dialogVisible.value = true
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>
 
 <style lang="scss">
@@ -49,7 +49,7 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
     height: min(72vh, 760px);
   }
 
-  // 全屏时让预览区域占满标题栏以下的剩余高度
+  // 全屏時讓預覽區域佔滿標題欄以下的剩餘高度
   &.is-fullscreen {
     display: flex;
     max-width: none;

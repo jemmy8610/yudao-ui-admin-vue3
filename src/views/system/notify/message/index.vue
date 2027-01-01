@@ -2,7 +2,7 @@
   <doc-alert title="站內信配置" url="https://doc.iocoder.cn/notify/" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       class="-mb-15px"
       :model="queryParams"
@@ -34,19 +34,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板編碼" prop="templateCode">
+      <el-form-item label="範本編碼" prop="templateCode">
         <el-input
           v-model="queryParams.templateCode"
-          placeholder="請輸入模板編碼"
+          placeholder="請輸入範本編碼"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="模版型別" prop="templateType">
+      <el-form-item label="範本型別" prop="templateType">
         <el-select
           v-model="queryParams.templateType"
-          placeholder="請選擇模版型別"
+          placeholder="請選擇範本型別"
           clearable
           class="!w-240px"
         >
@@ -71,7 +71,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜尋</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重設</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -86,17 +86,17 @@
         </template>
       </el-table-column>
       <el-table-column label="使用者編號" align="center" prop="userId" width="80" />
-      <el-table-column label="模板編碼" align="center" prop="templateCode" width="80" />
+      <el-table-column label="範本編碼" align="center" prop="templateCode" width="80" />
       <el-table-column label="傳送人名稱" align="center" prop="templateNickname" width="180" />
       <el-table-column
-        label="模版內容"
+        label="範本內容"
         align="center"
         prop="templateContent"
         width="200"
         show-overflow-tooltip
       />
       <el-table-column
-        label="模版引數"
+        label="範本引數"
         align="center"
         prop="templateParams"
         width="180"
@@ -104,7 +104,7 @@
       >
         <template #default="scope"> {{ scope.row.templateParams }}</template>
       </el-table-column>
-      <el-table-column label="模版型別" align="center" prop="templateType" width="120">
+      <el-table-column label="範本型別" align="center" prop="templateType" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="scope.row.templateType" />
         </template>
@@ -193,7 +193,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

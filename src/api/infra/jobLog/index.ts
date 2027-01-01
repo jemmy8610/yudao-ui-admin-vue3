@@ -15,17 +15,17 @@ export interface JobLogVO {
   result: string
 }
 
-// 任务日志列表
+// 任務日誌列表
 export const getJobLogPage = (params: PageParam) => {
   return request.get({ url: '/infra/job-log/page', params })
 }
 
-// 任务日志详情
+// 任務日誌詳情
 export const getJobLog = (id: number) => {
   return request.get({ url: '/infra/job-log/get?id=' + id })
 }
 
-// 导出定时任务日志
+// 匯出排程任務日誌
 export const exportJobLog = (params) => {
   return request.download({
     url: '/infra/job-log/export-excel',

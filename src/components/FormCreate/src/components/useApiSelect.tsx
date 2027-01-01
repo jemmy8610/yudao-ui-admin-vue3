@@ -5,18 +5,18 @@ import { jsonParse } from '@/utils'
 import { getCurrentUserId } from '@/utils/auth'
 
 /**
- * 获得接口选择器的选项：请求配置的接口，并解析为 { label, value } 列表
+ * 獲得介面選擇器的選項：請求配置的介面，並解析為 { label, value } 列表
  *
- * 流程打印也使用它，把接口选择器的值转换为选项名称
+ * 流程列印也使用它，把介面選擇器的值轉換為選項名稱
  *
- * @param props 接口选择器的配置，例如 url、method、data、parseFunc、labelField、valueField 等
- * @param query 远程搜索时输入的值
+ * @param props 介面選擇器的配置，例如 url、method、data、parseFunc、labelField、valueField 等
+ * @param query 遠端搜尋時輸入的值
  */
 export const getApiSelectOptions = async (
   props: Record<string, any>,
   query?: any
 ): Promise<any[]> => {
-  // 接口选择器
+  // 介面選擇器
   if (isEmpty(props.url)) {
     return []
   }
@@ -45,21 +45,21 @@ export const getApiSelectOptions = async (
 }
 
 const parseOptions = (props: Record<string, any>, data: any) => {
-  //  情况一：如果有自定义解析函数优先使用自定义解析
+  //  情況一：如果有自定義解析函式優先使用自定義解析
   if (!isEmpty(props.parseFunc)) {
     return parseFunc(props)?.(data)
   }
-  // 情况二：返回的直接是一个列表
+  // 情況二：返回的直接是一個列表
   if (Array.isArray(data)) {
     return parseOptions0(props, data)
   }
-  // 情况二：返回的是分页数据,尝试读取 list
+  // 情況二：返回的是分頁資料,嘗試讀取 list
   data = data.list
   if (!!data && Array.isArray(data)) {
     return parseOptions0(props, data)
   }
-  // 情况三：不是 yudao-vue-pro 标准返回
-  console.warn(`接口[${props.url}] 返回结果不是 yudao-vue-pro 标准返回建议采用自定义解析函数处理`)
+  // 情況三：不是 yudao-vue-pro 標準返回
+  console.warn(`介面[${props.url}] 返回結果不是 yudao-vue-pro 標準返回建議採用自定義解析函式處理`)
   return []
 }
 
@@ -68,8 +68,8 @@ const parseOptions0 = (props: Record<string, any>, data: any[]) => {
     const label = parseExpression(item, props.labelField)
     let value = parseExpression(item, props.valueField)
 
-    // 根据 returnType 决定返回值
-    // 如果设置了 returnType 为 'name'，则返回 label 作为 value
+    // 根據 returnType 決定返回值
+    // 如果設定了 returnType 為 'name'，則返回 label 作為 value
     if (props.returnType === 'name') {
       value = label
     }
@@ -84,26 +84,26 @@ const parseOptions0 = (props: Record<string, any>, data: any[]) => {
 const parseFunc = (props: Record<string, any>) => {
   let parse: any = null
   if (!!props.parseFunc) {
-    // 解析字符串函数
+    // 解析字串函式
     parse = new Function(`return ${props.parseFunc}`)()
   }
   return parse
 }
 
 const parseExpression = (data: any, template: string) => {
-  // 检测是否使用了表达式
+  // 檢測是否使用了表示式
   if (template.indexOf('${') === -1) {
     return data[template]
   }
-  // 正则表达式匹配模板字符串中的 ${...}
+  // 正規表示式匹配範本字串中的 ${...}
   const pattern = /\$\{([^}]*)}/g
-  // 使用 replace 函数配合正则表达式和回调函数来进行替换
+  // 使用 replace 函式配合正規表示式和回撥函式來進行替換
   return template.replace(pattern, (_, expr) => {
-    // expr 是匹配到的 ${} 内的表达式（这里是属性名），从 data 中获取对应的值
-    const result = data[expr.trim()] // 去除前后空白，以防用户输入带空格的属性名
+    // expr 是匹配到的 ${} 內的表示式（這裡是屬性名），從 data 中取得對應的值
+    const result = data[expr.trim()] // 去除前後空白，以防使用者輸入帶空格的屬性名
     if (!result) {
       console.warn(
-        `接口选择器选项模版[${template}][${expr.trim()}] 解析值失败结果为[${result}], 请检查属性名称是否存在于接口返回值中,存在则忽略此条！！！`
+        `介面選擇器選項範本[${template}][${expr.trim()}] 解析值失敗結果為[${result}], 請檢查屬性名稱是否存在於介面返回值中,存在則忽略此條！！！`
       )
     }
     return result
@@ -114,62 +114,62 @@ export const useApiSelect = (option: ApiSelectProps) => {
   return defineComponent({
     name: option.name,
     props: {
-      // 选项标签
+      // 選項標籤
       labelField: {
         type: String,
         default: () => option.labelField ?? 'label'
       },
-      // 选项的值
+      // 選項的值
       valueField: {
         type: String,
         default: () => option.valueField ?? 'value'
       },
-      // api 接口
+      // api 介面
       url: {
         type: String,
         default: () => option.url ?? ''
       },
-      // 请求类型
+      // 請求型別
       method: {
         type: String,
         default: 'GET'
       },
-      // 选项解析函数
+      // 選項解析函式
       parseFunc: {
         type: String,
         default: ''
       },
-      // 请求参数
+      // 請求引數
       data: {
         type: String,
         default: ''
       },
-      // 选择器类型，下拉框 select、多选框 checkbox、单选框 radio
+      // 選擇器型別，下拉框 select、多選框 checkbox、單選框 radio
       selectType: {
         type: String,
         default: 'select'
       },
-      // 是否多选
+      // 是否多選
       multiple: {
         type: Boolean,
         default: false
       },
-      // 是否远程搜索
+      // 是否遠端搜尋
       remote: {
         type: Boolean,
         default: false
       },
-      // 远程搜索时携带的参数
+      // 遠端搜尋時攜帶的引數
       remoteField: {
         type: String,
         default: 'label'
       },
-      // 返回值类型（用于部门选择器等）：id 返回 ID，name 返回名称
+      // 返回值型別（用於部門選擇器等）：id 返回 ID，name 返回名稱
       returnType: {
         type: String,
         default: 'id'
       },
-      // 是否默认选中当前用户（仅 UserSelect 使用）
+      // 是否預設選中目前使用者（僅 UserSelect 使用）
       defaultCurrentUser: {
         type: Boolean,
         default: false
@@ -177,11 +177,11 @@ export const useApiSelect = (option: ApiSelectProps) => {
     },
     setup(props, { emit }) {
       const attrs = useAttrs()
-      const options = ref<any[]>([]) // 下拉数据
-      const loading = ref(false) // 是否正在从远程获取数据
-      const queryParam = ref<any>() // 当前输入的值
+      const options = ref<any[]>([]) // 下拉資料
+      const loading = ref(false) // 是否正在從遠端取得資料
+      const queryParam = ref<any>() // 目前輸入的值
 
-      // 检查是否有有效的预设值
+      // 檢查是否有有效的預設值
       const hasValidPresetValue = (): boolean => {
         const value = attrs.modelValue
         if (value === undefined || value === null || value === '') {
@@ -193,21 +193,21 @@ export const useApiSelect = (option: ApiSelectProps) => {
         return true
       }
 
-      // 设置默认当前用户（仅当 defaultCurrentUser 为 true 且无预设值时）
+      // 設定預設目前使用者（僅當 defaultCurrentUser 為 true 且無預設值時）
       const setDefaultCurrentUser = () => {
-        // 仅当组件名为 UserSelect 且 defaultCurrentUser 为 true 时处理
+        // 僅當元件名為 UserSelect 且 defaultCurrentUser 為 true 時處理
         if (option.name !== 'UserSelect' || !props.defaultCurrentUser) {
           return
         }
-        // 检查是否已有预设值（预设值优先级高于默认当前用户）
+        // 檢查是否已有預設值（預設值優先順序高於預設目前使用者）
         if (hasValidPresetValue()) {
           return
         }
 
-        // 获取当前用户 ID
+        // 取得目前使用者 ID
         const currentUserId = getCurrentUserId()
         if (currentUserId) {
-          // 根据多选/单选模式设置默认值
+          // 根據多選/單選模式設定預設值
           const defaultValue = props.multiple ? [currentUserId] : currentUserId
           emit('update:modelValue', defaultValue)
         }
@@ -233,13 +233,13 @@ export const useApiSelect = (option: ApiSelectProps) => {
 
       onMounted(async () => {
         await getOptions()
-        // 设置默认当前用户（在数据加载完成后）
+        // 設定預設目前使用者（在資料載入完成後）
         setDefaultCurrentUser()
       })
 
       const buildSelect = () => {
         if (props.multiple) {
-          // fix：多写此步是为了解决 multiple 属性问题
+          // fix：多寫此步是為了解決 multiple 屬性問題
           return (
             <el-select
               class="w-1/1"
@@ -272,8 +272,8 @@ export const useApiSelect = (option: ApiSelectProps) => {
       const buildCheckbox = () => {
         if (isEmpty(options.value)) {
           options.value = [
-            { label: '选项1', value: '选项1' },
-            { label: '选项2', value: '选项2' }
+            { label: '選項1', value: '選項1' },
+            { label: '選項2', value: '選項2' }
           ]
         }
         return (
@@ -287,8 +287,8 @@ export const useApiSelect = (option: ApiSelectProps) => {
       const buildRadio = () => {
         if (isEmpty(options.value)) {
           options.value = [
-            { label: '选项1', value: '选项1' },
-            { label: '选项2', value: '选项2' }
+            { label: '選項1', value: '選項1' },
+            { label: '選項2', value: '選項2' }
           ]
         }
         return (

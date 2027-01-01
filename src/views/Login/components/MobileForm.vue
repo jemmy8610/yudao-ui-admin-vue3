@@ -10,7 +10,7 @@
     size="large"
   >
     <el-row class="mx-[-10px]">
-      <!-- 租户名 -->
+      <!-- 租戶名 -->
       <el-col :span="24" class="px-10px">
         <el-form-item>
           <LoginFormTitle class="w-full" />
@@ -27,7 +27,7 @@
           />
         </el-form-item>
       </el-col>
-      <!-- 手机号 -->
+      <!-- 手機號碼 -->
       <el-col :span="24" class="px-10px">
         <el-form-item prop="mobileNumber">
           <el-input
@@ -37,7 +37,7 @@
           />
         </el-form-item>
       </el-col>
-      <!-- 验证码 -->
+      <!-- 驗證碼 -->
       <el-col :span="24" class="px-10px">
         <el-form-item prop="code">
           <el-row :gutter="5" justify="space-between" style="width: 100%">
@@ -58,7 +58,7 @@
                     {{ t('login.getSmsCode') }}
                   </span>
                   <span v-if="mobileCodeTimer > 0" class="getMobileCode" style="cursor: pointer">
-                    {{ mobileCodeTimer }}秒后可重新获取
+                    {{ mobileCodeTimer }}秒後可重新取得
                   </span>
                 </template>
               </el-input>
@@ -67,7 +67,7 @@
           </el-row>
         </el-form-item>
       </el-col>
-      <!-- 登录按钮 / 返回按钮 -->
+      <!-- 登入按鈕 / 返回按鈕 -->
       <el-col :span="24" class="px-10px">
         <el-form-item>
           <el-button :loading="loginLoading" class="w-full" type="primary" @click="signIn()">
@@ -124,7 +124,7 @@ const loginData = reactive({
   },
   loginForm: {
     uuid: '',
-    tenantName: '芋道源码',
+    tenantName: '芋道原始碼',
     mobileNumber: '',
     code: ''
   }
@@ -146,7 +146,7 @@ const getSmsCode = async () => {
   smsVO.smsCode.mobile = loginData.loginForm.mobileNumber
   await sendSmsCode(smsVO.smsCode).then(async () => {
     message.success(t('login.SmsSendMsg'))
-    // 设置倒计时
+    // 設定倒計時
     mobileCodeTimer.value = 60
     let msgTimer = setInterval(() => {
       mobileCodeTimer.value = mobileCodeTimer.value - 1
@@ -165,21 +165,21 @@ watch(
     immediate: true
   }
 )
-// 获取租户 ID
+// 取得租戶 ID
 const getTenantId = async () => {
   if (loginData.tenantEnable === 'true') {
     const res = await getTenantIdByName(loginData.loginForm.tenantName)
     setTenantId(res)
   }
 }
-// 登录
+// 登入
 const signIn = async () => {
   await getTenantId()
   const data = await validForm()
   if (!data) return
   ElLoading.service({
     lock: true,
-    text: '正在加载系统中...',
+    text: '正在載入系統中...',
     background: 'rgba(0, 0, 0, 0.7)'
   })
   loginLoading.value = true
@@ -191,7 +191,7 @@ const signIn = async () => {
       if (!redirect.value) {
         redirect.value = '/'
       }
-      // 整串交给路由解析，原样保留 query、hash（{ path } 形式会丢弃 query 并重复编码 hash）；只接受站内绝对路径
+      // 整串交給路由解析，原樣保留 query、hash（{ path } 形式會丟棄 query 並重複編碼 hash）；只接受站內絕對路徑
       push(resolveLoginRedirect(redirect.value))
     })
     .catch(() => {})

@@ -5,7 +5,7 @@
 defineOptions({ name: 'Redirect' })
 
 const { currentRoute, replace } = useRouter()
-// hash 随 query 一起转发，刷新页签后保留原锚点
+// hash 隨 query 一起轉發，重新整理頁籤後保留原錨點
 const { params, query, hash } = unref(currentRoute)
 const { path, _redirect_type = 'path' } = params
 
@@ -14,8 +14,8 @@ Reflect.deleteProperty(params, 'path')
 
 const _path = Array.isArray(path) ? path.join('/') : path
 
-// 守卫抛错、懒加载失败时 replace 会 reject，错误已交给 router.onError；命名路由不存在时 replace 同步抛错。
-// async 封装使两者都成为拒绝（函数体同步执行，跳转时机不变），输出到控制台后收口，避免未处理的异常
+// 守衛拋錯、懶載入失敗時 replace 會 reject，錯誤已交給 router.onError；命名路由不存在時 replace 同步拋錯。
+// async 封裝使兩者都成為拒絕（函式體同步執行，跳轉時機不變），輸出到控制檯後收口，避免未處理的異常
 const navigate = async () => {
   if (_redirect_type === 'name') {
     return replace({

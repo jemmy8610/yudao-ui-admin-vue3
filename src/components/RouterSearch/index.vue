@@ -18,7 +18,7 @@
     </el-select>
   </ElDialog>
   <div v-else class="header-action" @click.stop="setTopSearch(!showTopSearch)">
-    <!-- 原生 button 便于键盘聚焦与读屏；不单独绑定点击，激活后冒泡到外层统一切换，只切换一次 -->
+    <!-- 原生 button 便於鍵盤聚焦與讀屏；不單獨繫結點選，啟用後冒泡到外層統一切換，只切換一次 -->
     <button
       :aria-expanded="showTopSearch"
       :aria-label="t('layout.menuSearch')"
@@ -64,20 +64,20 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-const router = useRouter() // 路由对象
-const showSearch = ref(false) // 是否显示弹框
-const showTopSearch = ref(false) // 是否显示顶部搜索框
-const topSelectRef = ref() // 顶部搜索框
-const keyword = ref('') // 用户输入的值
-// 路由表快照：router.getRoutes() 不是响应式，动态路由在本组件创建后注册，登出、重新登录时也会撤销、重新注册；
-// 每次打开搜索和每次输入回调时重新读取，相同关键词也能拿到最新路由
+const router = useRouter() // 路由物件
+const showSearch = ref(false) // 是否顯示彈框
+const showTopSearch = ref(false) // 是否顯示頂部搜尋框
+const topSelectRef = ref() // 頂部搜尋框
+const keyword = ref('') // 使用者輸入的值
+// 路由錶快照：router.getRoutes() 不是響應式，動態路由在本元件建立後註冊，登出、重新登入時也會撤銷、重新註冊；
+// 每次開啟搜尋和每次輸入回撥時重新讀取，相同關鍵詞也能拿到最新路由
 const routes = shallowRef<RouteRecordNormalized[]>([])
 const refreshRoutes = () => {
   routes.value = router.getRoutes()
 }
 
-// 可搜索的路由：有标题；不是只做重定向的目录；动态参数可由菜单参数（meta.params）补齐；
-// 隐藏路由只有 canTo 时可搜索（与菜单一致），登录、错误页等隐藏路由不出现
+// 可搜尋的路由：有標題；不是隻做重定向的目錄；動態引數可由選單引數（meta.params）補齊；
+// 隱藏路由只有 canTo 時可搜尋（與選單一致），登入、錯誤頁等隱藏路由不出現
 const isSearchable = (route: RouteRecordNormalized): boolean => {
   const { meta } = route
   if (!meta?.title || route.redirect) return false
@@ -88,12 +88,12 @@ const isSearchable = (route: RouteRecordNormalized): boolean => {
 }
 
 const options = computed(() => {
-  // 提示选项
+  // 提示選項
   if (!keyword.value) {
     return []
   }
-  // 从路由表快照筛选；按原始标题（静态路由的语言 key，兼容原有搜索）、展示标题（静态路由翻译后、后端菜单原文）及路径搜索，
-  // 按展示标题显示（切换语言时随之更新）
+  // 從路由錶快照篩選；按原始標題（靜態路由的語言 key，相容原有搜尋）、展示標題（靜態路由翻譯後、後端選單原文）及路徑搜尋，
+  // 按展示標題顯示（切換語言時隨之更新）
   const list = routes.value
     .filter(isSearchable)
     .map((item) => ({ item, title: getRouteTitle(item.meta) }))
@@ -117,7 +117,7 @@ function remoteMethod(data: string) {
   keyword.value = data
 }
 
-// 与菜单点击一致：外链菜单新窗口打开；站内路由带上菜单配置的 query、hash、params
+// 與選單點選一致：外鏈選單新視窗開啟；站內路由帶上選單配置的 query、hash、params
 function handleChange(path: string) {
   hiddenSearch()
   hiddenTopSearch()
@@ -144,7 +144,7 @@ function hiddenTopSearch() {
   showTopSearch.value = false
 }
 
-// 顶部搜索框展开时聚焦输入，可直接键入
+// 頂部搜尋框展開時聚焦輸入，可直接鍵入
 function setTopSearch(visible: boolean) {
   showTopSearch.value = visible
   if (visible) {
@@ -152,7 +152,7 @@ function setTopSearch(visible: boolean) {
   }
 }
 
-// 打开搜索时刷新路由快照（弹框：Ctrl+K、openSearch；顶栏：点击图标、openSearch）
+// 開啟搜尋時重新整理路由快照（彈框：Ctrl+K、openSearch；頂欄：點選圖示、openSearch）
 watch([showSearch, showTopSearch], ([modalVisible, topVisible]) => {
   if (modalVisible || topVisible) refreshRoutes()
 })
@@ -175,12 +175,12 @@ onUnmounted(() => {
   window.removeEventListener('click', hiddenTopSearch)
 })
 
-// 监听 ctrl + k：只由弹框模式的实例（App.vue 中的全局搜索）响应，切换弹框；
-// 顶栏模式（ToolHeader 中 isModal=false）不响应，避免同一快捷键同时打开两个搜索
+// 監聽 ctrl + k：只由彈框模式的例項（App.vue 中的全域性搜尋）響應，切換彈框；
+// 頂欄模式（ToolHeader 中 isModal=false）不響應，避免同一快捷鍵同時開啟兩個搜尋
 function listenKey(event: KeyboardEvent) {
   if (!props.isModal) return
   if ((event.ctrlKey || event.metaKey) && event.key?.toLowerCase() === 'k') {
-    // 阻止触发浏览器默认事件
+    // 阻止觸發瀏覽器預設事件
     event.preventDefault()
     showSearch.value = !showSearch.value
   }
@@ -192,7 +192,7 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-// :where 不增加优先级，只重置原生 button 默认样式，图标仍在外层 header-action 中居中，保留 focus outline
+// :where 不增加優先順序，只重設原生 button 預設樣式，圖示仍在外層 header-action 中居中，保留 focus outline
 :where(.router-search-trigger) {
   display: inline-flex;
   padding: 0;

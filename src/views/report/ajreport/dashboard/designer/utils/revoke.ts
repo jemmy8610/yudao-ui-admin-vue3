@@ -1,16 +1,16 @@
 /**
-  撤销重做功能
+  撤銷重做功能
  * @Author: eyas66
  * @Mail: 33955341@qq.com
  * @Date: 2021-12-13 10:09:23
  * @Last Modified by:   eyas66
  * @Last Modified time: 2021-12-13 10:09:23
  *
- * 每条记录除快照外带一句可读的说明（如「新增 柱状图」「移动 文本框」），由与上一条记录的差异得出，
- * 供设计器的「操作历史」面板列出并跳转（见 list、goTo）；撤销、重做、合并的规则不变
+ * 每條記錄除快照外帶一句可讀的說明（如「新增 柱狀圖」「移動 文字框」），由與上一條記錄的差異得出，
+ * 供設計器的「操作歷史」面板列出並跳轉（見 list、goTo）；撤銷、重做、合併的規則不變
  */
 
-/** 快照里一个组件的摘要：只用于比较两条记录的差异、生成说明 */
+/** 快照裡一個元件的摘要：只用於比較兩條記錄的差異、生成說明 */
 interface WidgetSummary {
   id: string
   name: string
@@ -22,31 +22,27 @@ interface WidgetSummary {
   groupId: string
 }
 
-/** 一条历史记录 */
+/** 一條歷史記錄 */
 interface HistoryEntry {
   snapshot: string
-  /** 可读说明 */
-  label: string
-  /** 记录时间（毫秒） */
-  time: number
+  label: string // 可讀說明
+  time: number // 記錄時間（毫秒）
   summary: WidgetSummary[]
 }
 
-/** 历史面板的一行 */
+/** 歷史面板的一行 */
 export interface HistoryItem {
-  /** 在全部记录里的位置，传给 goTo */
-  index: number
+  index: number // 在全部記錄裡的位置，傳給 goTo
   label: string
   time: number
-  /** past 已做（可撤销到）、current 当前、future 已撤销（可重做到） */
-  state: 'past' | 'current' | 'future'
+  state: 'past' | 'current' | 'future' // past 已做（可撤銷到）、current 當前、future 已撤銷（可重做到）
 }
 
-/** 组件的显示名称：图层名称，没有时用组件类型 */
+/** 元件的顯示名稱：圖層名稱，沒有時用元件型別 */
 const widgetName = (widget: any) =>
-  String(widget?.value?.setup?.layerName || widget?.type || '组件').trim() || '组件'
+  String(widget?.value?.setup?.layerName || widget?.type || '元件').trim() || '元件'
 
-/** 记录 → 各组件的摘要 */
+/** 記錄 → 各元件的摘要 */
 const summarize = (record: unknown): WidgetSummary[] =>
   (Array.isArray(record) ? record : []).map((widget: any, index) => {
     const value = widget?.value || {}
@@ -63,80 +59,95 @@ const summarize = (record: unknown): WidgetSummary[] =>
     }
   })
 
-/** 多个组件时只说个数 */
+/** 多個元件時只說個數 */
 const describe = (verb: string, names: string[]) =>
-  names.length === 1 ? `${verb} ${names[0]}` : `${verb} ${names.length} 个组件`
+  names.length === 1 ? `${verb} ${names[0]}` : `${verb} ${names.length} 個元件`
 
 /**
- * 两条记录的差异 → 说明。先看增删，再看图层顺序，最后看各组件改了什么；
- * 同一步里多种修改时按「锁定 / 编组 / 缩放 / 移动 / 配置 / 数据」取最先命中的一种
+ * 兩條記錄的差異 → 說明。先看增刪，再看圖層順序，最後看各元件改了什麼；
+ * 同一步裡多種修改時按「鎖定 / 編組 / 縮放 / 移動 / 配置 / 資料」取最先命中的一種
  */
 export const describeChange = (before: WidgetSummary[] | null, after: WidgetSummary[]) => {
-  if (!before) return '打开大屏'
+  if (!before) {
+    return '開啟大屏'
+  }
   const beforeIds = new Set(before.map((item) => item.id))
   const afterIds = new Set(after.map((item) => item.id))
   const added = after.filter((item) => !beforeIds.has(item.id))
   const removed = before.filter((item) => !afterIds.has(item.id))
-  if (added.length && !removed.length)
+  if (added.length && !removed.length) {
     return describe(
       '新增',
       added.map((item) => item.name)
     )
-  if (removed.length && !added.length)
+  }
+  if (removed.length && !added.length) {
     return describe(
-      '删除',
+      '刪除',
       removed.map((item) => item.name)
     )
-  if (added.length && removed.length) return '替换组件'
+  }
+  if (added.length && removed.length) {
+    return '替換元件'
+  }
   const order = (list: WidgetSummary[]) => list.map((item) => item.id).join('|')
-  if (order(before) !== order(after)) return '调整图层顺序'
+  if (order(before) !== order(after)) {
+    return '調整圖層順序'
+  }
   const beforeMap = new Map(before.map((item) => [item.id, item]))
   const changed = (key: keyof WidgetSummary) =>
     after.filter((item) => beforeMap.get(item.id)![key] !== item[key]).map((item) => item.name)
   const locked = after.filter((item) => beforeMap.get(item.id)!.locked !== item.locked)
   if (locked.length) {
     return describe(
-      locked[0].locked ? '锁定' : '解锁',
+      locked[0].locked ? '鎖定' : '解鎖',
       locked.map((item) => item.name)
     )
   }
   const grouped = changed('groupId')
   if (grouped.length) {
     return after.some((item) => item.groupId && beforeMap.get(item.id)!.groupId !== item.groupId)
-      ? describe('编组', grouped)
-      : describe('解除编组', grouped)
+      ? describe('編組', grouped)
+      : describe('解除編組', grouped)
   }
   const resized = changed('size')
-  if (resized.length) return describe('缩放', resized)
+  if (resized.length) {
+    return describe('縮放', resized)
+  }
   const moved = changed('position')
-  if (moved.length) return describe('移动', moved)
+  if (moved.length) {
+    return describe('移動', moved)
+  }
   const setup = changed('setup')
-  if (setup.length) return describe('修改配置', setup)
+  if (setup.length) {
+    return describe('修改配置', setup)
+  }
   const data = changed('data')
-  if (data.length) return describe('修改数据', data)
+  if (data.length) {
+    return describe('修改資料', data)
+  }
   return '更新'
 }
 
 export class Revoke {
-  // 历史记录
+  // 歷史記錄
   recordList: HistoryEntry[] = []
 
-  // 撤销记录，用于重做
+  // 撤銷記錄，用於重做
   redoList: HistoryEntry[] = []
 
-  // 当前记录用currentRecord变量暂时存储，当用户修改时，再存放到recordList
+  // 當前記錄用currentRecord變數暫時儲存，當使用者修改時，再存放到recordList
   currentRecord: HistoryEntry | null = null
 
-  // 撤销、重做、跳转后要恢复成当前记录的那一条：设计器换上快照后紧接着的一次 push 认领它，保留原说明和时间
+  // 撤銷、重做、跳轉後要恢復成當前記錄的那一條：設計器換上快照後緊接著的一次 push 認領它，保留原說明和時間
   private restoring: HistoryEntry | null = null
 
-  // 上次插入数据时间
+  // 上次插入資料時間
   time = 0
 
-  /** 最多保留的记录数（不含当前记录），超过时丢弃最早的 */
-  static readonly MAX = 2000
+  static readonly MAX = 2000 // 最多保留的記錄數（不含當前記錄），超過時丟棄最早的
 
-  /** 新记录的说明：与上一条已入栈的记录比较 */
+  /** 新記錄的說明：與上一條已入棧的記錄比較 */
   private entryOf(snapshot: string, record: unknown): HistoryEntry {
     const summary = summarize(record)
     const previous = this.recordList[this.recordList.length - 1]
@@ -149,15 +160,15 @@ export class Revoke {
   }
 
   /**
-   * 插入历史记录；与上次间隔小于 100ms 时只替换当前记录并返回 false。与当前记录相同的快照不插入。
-   * separate 为 true 时（设计器整组拖动松手）作为独立的一步：不与前一次合并，下一次插入也不与它合并。
-   * 撤销、重做、跳转之后的第一次修改总是新的一步（新分支）：不与跳转前的修改合并，并清掉旧的可重做记录
+   * 插入歷史記錄；與上次間隔小於 100ms 時只替換當前記錄並返回 false。與當前記錄相同的快照不插入。
+   * separate 為 true 時（設計器整組拖動鬆手）作為獨立的一步：不與前一次合併，下一次插入也不與它合併。
+   * 撤銷、重做、跳轉之後的第一次修改總是新的一步（新分支）：不與跳轉前的修改合併，並清掉舊的可重做記錄
    */
   push(record: unknown, separate = false): boolean {
     const nowTime = Date.now()
     const snapshot = JSON.stringify(record)
-    // 撤销、重做、跳转换上的快照：认领要恢复的那条记录（说明、时间不变），不算新的修改。
-    // 设计器换上快照后若顺带补齐了字段（快照与记录不完全一致），按补齐后的快照认领，仍保留原说明、时间和可重做记录
+    // 撤銷、重做、跳轉換上的快照：認領要恢復的那條記錄（說明、時間不變），不算新的修改。
+    // 設計器換上快照後若順帶補齊了欄位（快照與記錄不完全一致），按補齊後的快照認領，仍保留原說明、時間和可重做記錄
     if (this.restoring) {
       const restoring = this.restoring
       this.restoring = null
@@ -169,11 +180,11 @@ export class Revoke {
         return false
       }
     }
-    // 与当前记录相同（如深度监听重复触发）：不是新的修改，不插入，也不清掉可重做记录
+    // 與當前記錄相同（如深度監聽重複觸發）：不是新的修改，不插入，也不清掉可重做記錄
     if (this.currentRecord && snapshot === this.currentRecord.snapshot) {
       return false
     }
-    // 防止重复添加：间隔小于 100ms 时只替换当前记录（说明按合并后的结果重算）
+    // 防止重複新增：間隔小於 100ms 時只替換當前記錄（說明按合併後的結果重算）
     if (!separate && this.time + 100 > nowTime) {
       this.currentRecord = this.entryOf(snapshot, record)
       return false
@@ -181,16 +192,16 @@ export class Revoke {
 
     this.time = separate ? 0 : nowTime
 
-    // 判断之前是否已经存在 currentRecord 记录，有则存储到 recordList
+    // 判斷之前是否已經存在 currentRecord 記錄，有則儲存到 recordList
     if (this.currentRecord) {
       this.recordList.push(this.currentRecord)
-      // 增加记录后清空重做记录
+      // 增加記錄後清空重做記錄
       this.redoList.splice(0, this.redoList.length)
     }
 
     this.currentRecord = this.entryOf(snapshot, record)
 
-    // 超过上限时删除最早的
+    // 超過上限時刪除最早的
     if (this.recordList.length > Revoke.MAX) {
       this.recordList.shift()
     }
@@ -199,8 +210,8 @@ export class Revoke {
   }
 
   /**
-   * 清空历史：下一次 push 的记录作为起点（不可再撤销到它之前）。
-   * 设计器首次载入大屏时调用，载入前的空画布不进历史，否则它是否成为一条记录取决于载入快慢（100ms 合并）
+   * 清空歷史：下一次 push 的記錄作為起點（不可再撤銷到它之前）。
+   * 設計器首次載入大屏時呼叫，載入前的空畫布不進歷史，否則它是否成為一條記錄取決於載入快慢（100ms 合併）
    */
   reset(): void {
     this.recordList = []
@@ -210,7 +221,7 @@ export class Revoke {
     this.time = 0
   }
 
-  /** 全部记录，从旧到新：已做的、当前、已撤销的 */
+  /** 全部記錄，從舊到新：已做的、當前、已撤銷的 */
   private all(): HistoryEntry[] {
     return [
       ...this.recordList,
@@ -219,7 +230,7 @@ export class Revoke {
     ]
   }
 
-  /** 历史面板的列表，从旧到新 */
+  /** 歷史面板的列表，從舊到新 */
   list(): HistoryItem[] {
     const past = this.recordList.length
     const hasCurrent = !!this.currentRecord
@@ -232,42 +243,46 @@ export class Revoke {
   }
 
   /**
-   * 跳到第 index 条记录（list 里的位置），返回它的快照；越界、就是当前记录或当前记录尚未生成时返回 false。
-   * 之前的记录可再撤销，之后的记录可再重做；设计器换上快照后的那次 push 恢复它为当前记录
+   * 跳到第 index 條記錄（list 裡的位置），返回它的快照；越界、就是當前記錄或當前記錄尚未生成時返回 false。
+   * 之前的記錄可再撤銷，之後的記錄可再重做；設計器換上快照後的那次 push 恢復它為當前記錄
    */
   goTo(index: number): unknown[] | false {
-    if (!this.currentRecord) return false
+    if (!this.currentRecord) {
+      return false
+    }
     const all = this.all()
-    if (index < 0 || index >= all.length || all[index] === this.currentRecord) return false
+    if (index < 0 || index >= all.length || all[index] === this.currentRecord) {
+      return false
+    }
     const target = all[index]
     this.recordList = all.slice(0, index)
     this.redoList = all.slice(index + 1).reverse()
     this.currentRecord = null
     this.restoring = target
-    // 跳转前 100ms 内的修改不再与之后的修改合并：跳转后的第一次修改从恢复的记录另起一步，清掉旧的可重做记录
+    // 跳轉前 100ms 內的修改不再與之後的修改合併：跳轉後的第一次修改從恢復的記錄另起一步，清掉舊的可重做記錄
     this.time = 0
     return JSON.parse(target.snapshot)
   }
 
-  /** 撤销：返回上一条记录，没有可撤销的记录时返回 false */
+  /** 撤銷：返回上一條記錄，沒有可撤銷的記錄時返回 false */
   undo(): unknown[] | false {
-    // 起点（载入的大屏）在 currentRecord 里，第一次修改后 recordList 才有记录；为空时没有可撤销的记录
+    // 起點（載入的大屏）在 currentRecord 裡，第一次修改後 recordList 才有記錄；為空時沒有可撤銷的記錄
     if (this.recordList.length === 0 || !this.currentRecord) {
       return false
     }
     return this.goTo(this.recordList.length - 1)
   }
 
-  /** 重做：返回最近撤销的记录，没有时返回 false */
+  /** 重做：返回最近撤銷的記錄，沒有時返回 false */
   redo(): unknown[] | false {
-    // 没有重做记录
+    // 沒有重做記錄
     if (this.redoList.length === 0 || !this.currentRecord) {
       return false
     }
     return this.goTo(this.recordList.length + 1)
   }
 
-  /** 是否可撤销、可重做（工具栏按钮状态） */
+  /** 是否可撤銷、可重做（工具欄按鈕狀態） */
   canUndo(): boolean {
     return this.recordList.length > 0 && !!this.currentRecord
   }

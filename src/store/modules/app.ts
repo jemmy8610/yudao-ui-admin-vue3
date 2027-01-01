@@ -13,8 +13,8 @@ import { store } from '../index'
 const { wsCache } = useCache()
 
 /**
- * 主题分为主色、菜单、头部三部分：用户显式设置过的部分（customThemeParts）按已保存颜色以内联变量渲染；
- * 未设置的部分不写内联，由 var.css 按明暗提供默认值
+ * 主題分為主色、選單、頭部三部分：使用者顯式設定過的部分（customThemeParts）按已儲存顏色以內聯變數渲染；
+ * 未設定的部分不寫內聯，由 var.css 按明暗提供預設值
  */
 export type ThemePart = 'primary' | 'menu' | 'header'
 
@@ -53,8 +53,8 @@ const removeCssVar = (prop: string) => {
 }
 
 /**
- * 已自定义的主题部分：无 THEME 缓存为全新默认（忽略残留标记）；
- * 有 THEME 缓存时只认合法标记，标记缺失或异常一律视为全部自定义，不按颜色推断用户意图
+ * 已自定義的主題部分：無 THEME 快取為全新預設（忽略殘留標記）；
+ * 有 THEME 快取時只認合法標記，標記缺失或異常一律視為全部自定義，不按顏色推斷使用者意圖
  */
 const resolveCustomThemeParts = (): ThemePart[] => {
   if (!wsCache.get(CACHE_KEY.THEME)) {
@@ -67,38 +67,38 @@ const resolveCustomThemeParts = (): ThemePart[] => {
   return [...THEME_PARTS]
 }
 
-// 按菜单背景色推导菜单主题（原 setMenuTheme 规则，由 Setting 移入）
+// 按選單背景色推導選單主題（原 setMenuTheme 規則，由 Setting 移入）
 const getMenuThemeByColor = (color: string): Recordable => {
   const primaryColor = useCssVar('--el-color-primary', document.documentElement)
   const isDarkColor = colorIsDark(color)
   return {
-    // 左侧菜单边框颜色
+    // 左側選單邊框顏色
     leftMenuBorderColor: isDarkColor ? 'inherit' : '#eee',
-    // 左侧菜单背景颜色
+    // 左側選單背景顏色
     leftMenuBgColor: color,
-    // 左侧菜单浅色背景颜色
+    // 左側選單淺色背景顏色
     leftMenuBgLightColor: isDarkColor ? lighten(color!, 6) : color,
-    // 左侧菜单选中背景颜色
+    // 左側選單選中背景顏色
     leftMenuBgActiveColor: isDarkColor
       ? 'var(--el-color-primary)'
       : hexToRGB(primaryColor.value || '#409eff', 0.1),
-    // 左侧菜单收起选中背景颜色
+    // 左側選單收起選中背景顏色
     leftMenuCollapseBgActiveColor: isDarkColor
       ? 'var(--el-color-primary)'
       : hexToRGB(primaryColor.value || '#409eff', 0.1),
-    // 左侧菜单字体颜色
+    // 左側選單字型顏色
     leftMenuTextColor: isDarkColor ? '#bfcbd9' : '#333',
-    // 左侧菜单选中字体颜色
+    // 左側選單選中字型顏色
     leftMenuTextActiveColor: isDarkColor ? '#fff' : 'var(--el-color-primary)',
-    // logo字体颜色
-    // 浅色菜单取上游浅色 Logo 标题色，避免继承暗色模式正文浅色字后在白底上不可读
+    // logo字型顏色
+    // 淺色選單取上游淺色 Logo 標題色，避免繼承暗色模式正文淺色字後在白底上不可讀
     logoTitleTextColor: isDarkColor ? '#fff' : '#172033',
-    // logo边框颜色
+    // logo邊框顏色
     logoBorderColor: isDarkColor ? color : '#eee'
   }
 }
 
-// 按头部背景色推导头部主题（原 setHeaderTheme 规则）
+// 按頭部背景色推導頭部主題（原 setHeaderTheme 規則）
 const getHeaderThemeByColor = (color: string): Recordable => {
   const isDarkColor = colorIsDark(color)
   return {
@@ -144,66 +144,66 @@ export const useAppStore = defineStore('app', {
   state: (): AppState => {
     return {
       sizeMap: ['default', 'large', 'small'],
-      mobile: false, // 是否是移动端
-      title: import.meta.env.VITE_APP_TITLE, // 标题
-      pageLoading: false, // 路由跳转loading
+      mobile: false, // 是否是移動端
+      title: import.meta.env.VITE_APP_TITLE, // 標題
+      pageLoading: false, // 路由跳轉loading
 
-      breadcrumb: true, // 面包屑
-      breadcrumbIcon: true, // 面包屑图标
-      // 折叠菜单：刷新后恢复桌面端上次的折叠状态，只认布尔 true
+      breadcrumb: true, // 麵包屑
+      breadcrumbIcon: true, // 麵包屑圖示
+      // 摺疊選單：重新整理後恢復桌面端上次的摺疊狀態，只認布林 true
       collapse: wsCache.get(CACHE_KEY.COLLAPSE) === true,
-      uniqueOpened: false, // 是否只保持一个子菜单的展开
-      hamburger: true, // 折叠图标
-      screenfull: true, // 全屏图标
-      search: true, // 搜索图标
-      size: true, // 尺寸图标
-      locale: true, // 多语言图标
-      message: true, // 消息图标
-      im: true, //IM即时通讯图标
-      tagsView: true, // 标签页
-      tagsViewImmerse: false, // 标签页沉浸
-      tagsViewIcon: true, // 是否显示标签图标
+      uniqueOpened: false, // 是否只保持一個子選單的展開
+      hamburger: true, // 摺疊圖示
+      screenfull: true, // 全屏圖示
+      search: true, // 搜尋圖示
+      size: true, // 尺寸圖示
+      locale: true, // 多語言圖示
+      message: true, // 訊息圖示
+      im: true, //IM即時通訊圖示
+      tagsView: true, // 頁籤
+      tagsViewImmerse: false, // 頁籤沉浸
+      tagsViewIcon: true, // 是否顯示標籤圖示
       logo: true, // logo
       fixedHeader: true, // 固定toolheader
-      footer: true, // 显示页脚
-      greyMode: false, // 是否开始灰色模式，用于特殊悼念日
-      fixedMenu: wsCache.get(CACHE_KEY.FIXED_MENU) || false, // 是否固定菜单
+      footer: true, // 顯示頁尾
+      greyMode: false, // 是否開始灰色模式，用於特殊悼念日
+      fixedMenu: wsCache.get(CACHE_KEY.FIXED_MENU) || false, // 是否固定選單
 
-      layout: normalizeLayout(wsCache.get(CACHE_KEY.LAYOUT)), // layout布局
+      layout: normalizeLayout(wsCache.get(CACHE_KEY.LAYOUT)), // layout佈局
       isDark: wsCache.get(CACHE_KEY.IS_DARK) || false, // 是否是暗黑模式
-      currentSize: wsCache.get(CACHE_KEY.CURRENT_SIZE) || 'default', // 组件尺寸
-      // 已显式自定义的主题部分（见 resolveCustomThemeParts），只有显式设置主题时才会增加
+      currentSize: wsCache.get(CACHE_KEY.CURRENT_SIZE) || 'default', // 元件尺寸
+      // 已顯式自定義的主題部分（見 resolveCustomThemeParts），只有顯式設定主題時才會增加
       customThemeParts: resolveCustomThemeParts(),
-      // 已保存的主题缓存原样使用；仅无缓存时采用默认主题对象（仅作展示与拷贝，未自定义的部分不按它渲染）：
-      // 主色 #409eff + 浅色菜单（选中背景为主色 10%，Logo 标题 #172033）
+      // 已儲存的主題快取原樣使用；僅無快取時採用預設主題物件（僅作展示與複製，未自定義的部分不按它渲染）：
+      // 主色 #409eff + 淺色選單（選中背景為主色 10%，Logo 標題 #172033）
       theme: wsCache.get(CACHE_KEY.THEME) || {
-        // 主题色
+        // 主題色
         elColorPrimary: '#409eff',
-        // 左侧菜单边框颜色
+        // 左側選單邊框顏色
         leftMenuBorderColor: '#eee',
-        // 左侧菜单背景颜色
+        // 左側選單背景顏色
         leftMenuBgColor: '#fff',
-        // 左侧菜单浅色背景颜色
+        // 左側選單淺色背景顏色
         leftMenuBgLightColor: '#fff',
-        // 左侧菜单选中背景颜色
+        // 左側選單選中背景顏色
         leftMenuBgActiveColor: 'RGBA(64,158,255,0.1)',
-        // 左侧菜单收起选中背景颜色
+        // 左側選單收起選中背景顏色
         leftMenuCollapseBgActiveColor: 'RGBA(64,158,255,0.1)',
-        // 左侧菜单字体颜色
+        // 左側選單字型顏色
         leftMenuTextColor: '#333',
-        // 左侧菜单选中字体颜色
+        // 左側選單選中字型顏色
         leftMenuTextActiveColor: 'var(--el-color-primary)',
-        // logo字体颜色
+        // logo字型顏色
         logoTitleTextColor: '#172033',
-        // logo边框颜色
+        // logo邊框顏色
         logoBorderColor: '#eee',
-        // 头部背景颜色
+        // 頭部背景顏色
         topHeaderBgColor: '#fff',
-        // 头部字体颜色（与 var.css 浅色默认一致）
+        // 頭部字型顏色（與 var.css 淺色預設一致）
         topHeaderTextColor: '#526077',
-        // 头部悬停颜色
+        // 頭部懸停顏色
         topHeaderHoverColor: '#f4f5fb',
-        // 头部边框颜色
+        // 頭部邊框顏色
         topToolBorderColor: '#eee'
       }
     }
@@ -295,7 +295,7 @@ export const useAppStore = defineStore('app', {
     setPrimaryLight() {
       if (this.customThemeParts.includes('primary') && this.theme.elColorPrimary) {
         const elColorPrimary = this.theme.elColorPrimary
-        // 与 Element Plus 一致：light-* 明色混白、暗色混暗色背景 #141414；dark-2 明色混黑、暗色混白
+        // 與 Element Plus 一致：light-* 明色混白、暗色混暗色背景 #141414；dark-2 明色混黑、暗色混白
         const lightBase = this.isDark ? '#141414' : '#ffffff'
         const darkBase = this.isDark ? '#ffffff' : '#000000'
         const lightList = [3, 5, 7, 8, 9]
@@ -304,28 +304,28 @@ export const useAppStore = defineStore('app', {
         })
         setCssVar(`--el-color-primary-dark-2`, mix(darkBase, elColorPrimary, 0.2))
       } else {
-        // 未自定义主色：主色及色阶由 var.css 按明暗提供
+        // 未自定義主色：主色及色階由 var.css 按明暗提供
         removeCssVar('--el-color-primary')
         PRIMARY_LEVEL_VARS.forEach(removeCssVar)
       }
       this.setAllColorRgbVars()
     },
 
-    // 处理element自带的主题色和辅助色的-rgb切换主题变化，如：--el-color-primary-rgb
+    // 處理element自帶的主題色和輔助色的-rgb切換主題變化，如：--el-color-primary-rgb
     setAllColorRgbVars() {
-      // 需要处理的颜色类型列表
+      // 需要處理的顏色型別列表
       const colorTypes = ['primary', 'success', 'warning', 'danger', 'error', 'info']
 
       colorTypes.forEach((type) => {
-        // 获取当前颜色值
+        // 取得目前顏色值
         const colorValue = getCssColorVariable(`--el-color-${type}`)
         if (colorValue) {
-          // 转换为rgba并提取RGB部分
+          // 轉換為rgba並提取RGB部分
           const rgbaString = hexToRGB(colorValue, 1)
           const rgbValues = rgbaString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i)
           if (rgbValues) {
             const [, r, g, b] = rgbValues
-            // 设置对应的RGB变量
+            // 設定對應的RGB變數
             setCssVar(`--el-color-${type}-rgb`, `${r}, ${g}, ${b}`)
           }
         }
@@ -339,7 +339,7 @@ export const useAppStore = defineStore('app', {
     },
     setCollapse(collapse: boolean) {
       this.collapse = collapse
-      // 移动端的自动收起、抽屉开合不写入缓存，避免回到桌面端刷新后沿用移动端状态
+      // 移動端的自動收起、抽屜開合不寫入快取，避免回到桌面端重新整理後沿用移動端狀態
       if (!this.mobile) {
         wsCache.set(CACHE_KEY.COLLAPSE, collapse)
       }
@@ -393,18 +393,18 @@ export const useAppStore = defineStore('app', {
     setLayout(layout: LayoutType) {
       const normalizedLayout = normalizeLayout(layout)
       if (this.mobile && normalizedLayout !== 'sidebar-nav') {
-        ElMessage.warning('移动端模式下不支持切换其他布局')
+        ElMessage.warning('移動端模式下不支援切換其他佈局')
         return
       }
       this.layout = normalizedLayout
-      // 移动端强制的 sidebar-nav 只用于显示，不写入缓存，回到桌面端由 restoreLayout 恢复用户选择的布局
+      // 移動端強制的 sidebar-nav 只用於顯示，不寫入快取，回到桌面端由 restoreLayout 恢復使用者選擇的佈局
       if (!this.mobile) {
         wsCache.set(CACHE_KEY.LAYOUT, this.layout)
       }
-      // 顶部导航布局的菜单跟随头部色显示：只重新渲染，不改已保存的主题
+      // 頂部導航佈局的選單跟隨頭部色顯示：只重新渲染，不改已儲存的主題
       this.setCssVarTheme()
     },
-    // 从移动端回到桌面端时，恢复缓存中用户选择的布局
+    // 從移動端回到桌面端時，恢復快取中使用者選擇的佈局
     restoreLayout() {
       const layout = normalizeLayout(wsCache.get(CACHE_KEY.LAYOUT))
       if (layout !== this.layout) {
@@ -434,7 +434,7 @@ export const useAppStore = defineStore('app', {
     setMobile(mobile: boolean) {
       this.mobile = mobile
     },
-    // 显式设置主题（设置抽屉选色或外部直接调用）：合并并持久化，传入键所属部分记为已自定义，随后渲染
+    // 顯式設定主題（設定抽屜選色或外部直接呼叫）：合併並持久化，傳入鍵所屬部分記為已自定義，隨後渲染
     setTheme(theme: ThemeTypes) {
       this.theme = Object.assign(this.theme, theme)
       Object.keys(theme).forEach((key) => {
@@ -447,11 +447,11 @@ export const useAppStore = defineStore('app', {
       wsCache.set(CACHE_KEY.THEME_CUSTOM_PARTS, this.customThemeParts)
       this.setCssVarTheme()
     },
-    // 按已保存主题渲染 CSS 变量；加载、切换布局、明暗切换等自动路径只走这里，不写缓存、不改主题对象。
-    // 已自定义部分写内联变量，未自定义部分移除内联由 var.css 提供；顶部导航布局下菜单显示跟随头部色
+    // 按已儲存主題渲染 CSS 變數；載入、切換佈局、明暗切換等自動路徑只走這裡，不寫快取、不改主題物件。
+    // 已自定義部分寫內聯變數，未自定義部分移除內聯由 var.css 提供；頂部導航佈局下選單顯示跟隨頭部色
     setCssVarTheme() {
       const isCustom = (part: ThemePart) => this.customThemeParts.includes(part)
-      // 先渲染主色，菜单推导选中色时读取的是当前生效主色
+      // 先渲染主色，選單推導選中色時讀取的是目前生效主色
       if (isCustom('primary') && this.theme.elColorPrimary) {
         setCssVar('--el-color-primary', this.theme.elColorPrimary)
       }
@@ -474,19 +474,19 @@ export const useAppStore = defineStore('app', {
           removeCssVar(prop)
         }
       }
-      // 已自定义头部色时暗色工具栏保持原 --el-bg-color 底色；默认主题跟随头部色（var.css）
+      // 已自定義頭部色時暗色工具列保持原 --el-bg-color 底色；預設主題跟隨頭部色（var.css）
       if (isCustom('header')) {
         setCssVar('--top-tool-dark-bg-color', 'var(--el-bg-color)')
       } else {
         removeCssVar('--top-tool-dark-bg-color')
       }
     },
-    // 按头部背景色设置头部主题（显式选色，由 Setting 移入）；
-    // 顶部导航布局下菜单显示跟随头部色由 setCssVarTheme 渲染，不改写已保存的菜单色
+    // 按頭部背景色設定頭部主題（顯式選色，由 Setting 移入）；
+    // 頂部導航佈局下選單顯示跟隨頭部色由 setCssVarTheme 渲染，不改寫已儲存的選單色
     setHeaderTheme(color: string) {
       this.setTheme(getHeaderThemeByColor(color))
     },
-    // 按菜单背景色设置菜单主题（显式选色，由 Setting 移入）
+    // 按選單背景色設定選單主題（顯式選色，由 Setting 移入）
     setMenuTheme(color: string) {
       this.setTheme(getMenuThemeByColor(color))
     },

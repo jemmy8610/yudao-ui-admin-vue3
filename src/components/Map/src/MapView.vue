@@ -1,4 +1,4 @@
-<!-- 地图只读预览组件：基于百度地图 GL 展示单个 BD09 坐标点，进入视口时创建、离开视口时移除 -->
+<!-- 地圖只讀預覽元件：基於百度地圖 GL 展示單個 BD09 座標點，進入視口時建立、離開視口時移除 -->
 <template>
   <div ref="containerRef" class="relative overflow-hidden">
     <iframe
@@ -8,13 +8,13 @@
       :srcdoc="previewHtml"
       class="pointer-events-none block h-full w-full border-0"
       tabindex="-1"
-      title="地图预览"
+      title="地圖預覽"
     ></iframe>
     <div
       v-if="loadFailed"
       class="absolute inset-0 flex items-center justify-center bg-[var(--el-fill-color-light)] text-12px text-[var(--el-text-color-secondary)]"
     >
-      地图加载失败
+      地圖載入失敗
     </div>
   </div>
 </template>
@@ -26,33 +26,33 @@ defineOptions({ name: 'MapView' })
 
 const props = withDefaults(
   defineProps<{
-    latitude: number // BD09 纬度
-    longitude: number // BD09 经度
-    zoom?: number // 缩放级别
+    latitude: number // BD09 緯度
+    longitude: number // BD09 經度
+    zoom?: number // 縮放層級
   }>(),
   {
     zoom: 15
   }
 )
 
-const containerRef = ref<HTMLElement>() // 预览容器
-const frameRef = ref<HTMLIFrameElement>() // 预览 iframe
-const visible = ref(false) // 是否在视口内
-const frameFailed = ref(false) // 预览页面是否上报加载失败
-let observer: IntersectionObserver | undefined // 视口观察器
+const containerRef = ref<HTMLElement>() // 預覽容器
+const frameRef = ref<HTMLIFrameElement>() // 預覽 iframe
+const visible = ref(false) // 是否在視口內
+const frameFailed = ref(false) // 預覽頁面是否上報載入失敗
+let observer: IntersectionObserver | undefined // 視口觀察器
 
 /**
- * 预览页面（iframe srcdoc）
+ * 預覽頁面（iframe srcdoc）
  *
- * 百度 GL SDK 的 destroy 会延迟清空实例，并清理同页其他地图共用的样式与全局状态，仍在排队的瓦片回调随后读取已清空的配置而抛错，
- * 公开 API 没有可等待的完成时机。因此每个预览运行在独立 iframe 中且不调用 destroy，离开视口或坐标变化时移除、重建 iframe
+ * 百度 GL SDK 的 destroy 會延遲清空例項，並清理同頁其他地圖共用的樣式與全域性狀態，仍在排隊的瓦片回撥隨後讀取已清空的配置而拋錯，
+ * 公開 API 沒有可等待的完成時機。因此每個預覽執行在獨立 iframe 中且不呼叫 destroy，離開視口或座標變化時移除、重建 iframe
  */
 const previewHtml = computed(() =>
   buildBaiduMapPreviewHtml(props.longitude, props.latitude, props.zoom)
 )
 const loadFailed = computed(() => !previewHtml.value || frameFailed.value)
 
-/** 接收预览页面的加载失败消息，只处理当前 iframe 发出的消息 */
+/** 接收預覽頁面的載入失敗訊息，只處理目前 iframe 發出的訊息 */
 const handleMessage = (event: MessageEvent) => {
   const frameWindow = frameRef.value?.contentWindow
   if (frameWindow && event.source === frameWindow && event.data?.type === BAIDU_MAP_PREVIEW_ERROR) {
@@ -60,7 +60,7 @@ const handleMessage = (event: MessageEvent) => {
   }
 }
 
-// 重新进入视口或坐标变化时会创建新的预览页面，清除上一次的失败状态
+// 重新進入視口或座標變化時會建立新的預覽頁面，清除上一次的失敗狀態
 watch([visible, previewHtml], () => {
   frameFailed.value = false
 })

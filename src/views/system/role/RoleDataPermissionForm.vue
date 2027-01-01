@@ -133,13 +133,13 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
-  // 重置選項
+  // 重設選項
   treeNodeAll.value = false
   deptExpand.value = true
   checkStrictly.value = true
-  // 重置表單
+  // 重設表單
   Object.assign(formData, {
     id: undefined,
     name: '',

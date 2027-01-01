@@ -11,7 +11,7 @@ import {
 const { default_headers } = config
 
 const request = (option: any) => {
-  // requestKey 只用于取消登记，不传给 axios
+  // requestKey 只用於取消登記，不傳給 axios
   const { headersType, headers, requestKey, ...otherOption } = option
   const send = (signal?: AbortSignal) =>
     service({
@@ -22,8 +22,8 @@ const request = (option: any) => {
         ...headers
       }
     })
-  // 调用方自行传入 signal / cancelToken 时保持原样，不纳入 cancelRequest / cancelAllRequest 管理；
-  // 取消键：传入 requestKey 时按它登记，同一 url 的不同业务请求可分别取消；未传时沿用 url
+  // 呼叫方自行傳入 signal / cancelToken 時保持原樣，不納入 cancelRequest / cancelAllRequest 管理；
+  // 取消鍵：傳入 requestKey 時按它登記，同一 url 的不同業務請求可分別取消；未傳時沿用 url
   return hasCallerCancellation(option)
     ? send()
     : runCancellableRequest(requestKey ?? option.url, send)
@@ -59,13 +59,13 @@ export default {
     return res as unknown as Promise<T>
   },
   /**
-   * 取消指定取消键下所有进行中的请求，同一取消键并发的请求一并取消：
-   * 发起时传了 requestKey 的请求按 requestKey 取消（不再按 url 匹配），未传的按 url（与发起时传入的 url 完全一致，不含 baseURL / params）取消。
-   * 仅作用于通过本封装发起、且未自行传入 signal / cancelToken 的请求；空键、已结束的请求忽略。
-   * 被取消的请求以 axios CanceledError 拒绝（axios.isCancel 为 true），不弹出错误提示；
-   * 处于 401 刷新令牌等待中的请求同样立即拒绝，刷新完成后不再重发
+   * 取消指定取消鍵下所有進行中的請求，同一取消鍵併發的請求一併取消：
+   * 發起時傳了 requestKey 的請求按 requestKey 取消（不再按 url 匹配），未傳的按 url（與發起時傳入的 url 完全一致，不含 baseURL / params）取消。
+   * 僅作用於透過本封裝發起、且未自行傳入 signal / cancelToken 的請求；空鍵、已結束的請求忽略。
+   * 被取消的請求以 axios CanceledError 拒絕（axios.isCancel 為 true），不彈出錯誤提示；
+   * 處於 401 重新整理權杖等待中的請求同樣立即拒絕，重新整理完成後不再重發
    */
   cancelRequest,
-  /** 取消全部进行中的请求，范围与 cancelRequest 相同 */
+  /** 取消全部進行中的請求，範圍與 cancelRequest 相同 */
   cancelAllRequest
 }

@@ -10,10 +10,10 @@
           :text="qrcode.qrContent"
           :logo="logoImg"
           :disabled="!!error"
-          disabled-text="请刷新二维码"
+          disabled-text="請重新整理QR Code"
         />
-        <p class="mt-12px text-14px">{{ error || '请使用管理后台手机端扫一扫，并确认登录' }}</p>
-        <el-button v-if="error" class="mt-8px" @click="createQrcode">刷新二维码</el-button>
+        <p class="mt-12px text-14px">{{ error || '請使用管理後台手機端掃一掃，並確認登入' }}</p>
+        <el-button v-if="error" class="mt-8px" @click="createQrcode">重新整理QR Code</el-button>
       </el-card>
     </el-col>
     <el-divider class="enter-x">{{ t('login.qrcode') }}</el-divider>
@@ -59,7 +59,7 @@ const createQrcode = async () => {
     if (stopped) return
     stopPolling()
     loading.value = false
-    error.value = qrcode.value ? '二维码已失效，请刷新后重新扫码' : '二维码生成失败，请刷新后重试'
+    error.value = qrcode.value ? 'QR Code已失效，請重新整理後重新掃碼' : 'QR Code生成失敗，請重新整理後重試'
   }
   qrcode.value = undefined
   error.value = ''
@@ -88,7 +88,7 @@ const createQrcode = async () => {
         stopPolling()
         deleteUserCache()
         setToken(result.login)
-        // 重载以清除内存中的用户/权限及动态路由，目标只允许同源站内路径。
+        // 過載以清除記憶體中的使用者/許可權及動態路由，目標只允許同源站內路徑。
         const redirect = route.query.redirect
         let target = new URL(router.resolve('/').href, location.origin)
         try {
@@ -96,7 +96,7 @@ const createQrcode = async () => {
           const candidate = new URL(router.resolve(path).href, location.origin)
           if (candidate.origin === location.origin) target = candidate
         } catch {
-          // 无效的跳转参数返回首页。
+          // 無效的跳轉引數返回首頁。
         }
         location.assign(target.pathname + target.search + target.hash)
       } catch {

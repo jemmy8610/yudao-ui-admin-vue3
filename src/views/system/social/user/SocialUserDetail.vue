@@ -1,7 +1,7 @@
 <template>
   <Dialog v-model="dialogVisible" title="詳情" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="社交平臺" min-width="160">
+      <el-descriptions-item label="社交平台" min-width="160">
         <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="detailData.type" />
       </el-descriptions-item>
       <el-descriptions-item label="使用者暱稱" min-width="120">

@@ -1,11 +1,11 @@
 import request from '@/config/axios'
 
-// 获得授权信息
+// 獲得授權資訊
 export const getAuthorize = (clientId: string) => {
   return request.get({ url: '/system/oauth2/authorize?clientId=' + clientId })
 }
 
-// 发起授权
+// 發起授權
 export const authorize = (
   responseType: string,
   clientId: string,
@@ -15,7 +15,7 @@ export const authorize = (
   checkedScopes: string[],
   uncheckedScopes: string[]
 ) => {
-  // 构建 scopes
+  // 構建 scopes
   const scopes = {}
   for (const scope of checkedScopes) {
     scopes[scope] = true
@@ -23,7 +23,7 @@ export const authorize = (
   for (const scope of uncheckedScopes) {
     scopes[scope] = false
   }
-  // 发起请求
+  // 發起請求
   return request.post({
     url: '/system/oauth2/authorize',
     headers: {

@@ -1,5 +1,5 @@
 @use './variables.scss' as *;
-// 导出变量
+// 匯出變數
 :export {
   namespace: $namespace;
   elNamespace: $elNamespace;

@@ -28,42 +28,42 @@ export interface FileConfigVO {
   createTime: Date
 }
 
-// 查询文件配置列表
+// 查詢檔案設定列表
 export const getFileConfigPage = (params: PageParam) => {
   return request.get({ url: '/infra/file-config/page', params })
 }
 
-// 查询文件配置详情
+// 查詢檔案設定詳情
 export const getFileConfig = (id: number) => {
   return request.get({ url: '/infra/file-config/get?id=' + id })
 }
 
-// 更新文件配置为主配置
+// 更新檔案設定為主配置
 export const updateFileConfigMaster = (id: number) => {
   return request.put({ url: '/infra/file-config/update-master?id=' + id })
 }
 
-// 新增文件配置
+// 新增檔案設定
 export const createFileConfig = (data: FileConfigVO) => {
   return request.post({ url: '/infra/file-config/create', data })
 }
 
-// 修改文件配置
+// 修改檔案設定
 export const updateFileConfig = (data: FileConfigVO) => {
   return request.put({ url: '/infra/file-config/update', data })
 }
 
-// 删除文件配置
+// 刪除檔案設定
 export const deleteFileConfig = (id: number) => {
   return request.delete({ url: '/infra/file-config/delete?id=' + id })
 }
 
-// 批量删除文件配置
+// 批次刪除檔案設定
 export const deleteFileConfigList = (ids: number[]) => {
   return request.delete({ url: '/infra/file-config/delete-list', params: { ids: ids.join(',') } })
 }
 
-// 测试文件配置
+// 測試檔案設定
 export const testFileConfig = (id: number) => {
   return request.get({ url: '/infra/file-config/test?id=' + id })
 }

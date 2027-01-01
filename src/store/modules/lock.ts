@@ -14,8 +14,8 @@ export const useLockStore = defineStore('lock', {
   state: (): LockState => {
     return {
       lockInfo: {
-        // isLock: false, // 是否锁定屏幕
-        // password: '' // 锁屏密码
+        // isLock: false, // 是否鎖定螢幕
+        // password: '' // 鎖屏密碼
       }
     }
   },

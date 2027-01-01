@@ -1,5 +1,5 @@
 export function resetSize(vm) {
-  let img_width, img_height, bar_width, bar_height //图片的宽度、高度，移动条的宽度、高度
+  let img_width, img_height, bar_width, bar_height //圖片的寬度、高度，移動條的寬度、高度
   const EmployeeWindow = window as any
   const parentWidth = vm.$el.parentNode.offsetWidth || EmployeeWindow.offsetWidth
   const parentHeight = vm.$el.parentNode.offsetHeight || EmployeeWindow.offsetHeight

@@ -28,7 +28,7 @@ export interface SmsLoginVO {
   code: string
 }
 
-// 登录
+// 登入
 export const login = (data: UserLoginVO) => {
   return request.post({
     url: '/system/auth/login',
@@ -39,7 +39,7 @@ export const login = (data: UserLoginVO) => {
   })
 }
 
-// 沿用登录页已选择的租户，不携带旧登录态。
+// 沿用登入頁已選擇的租戶，不攜帶舊登入態。
 export const createQrcode = () => {
   return request.post<AuthQrcodeCreateRespVO>({
     url: '/system/auth/create-qrcode',
@@ -55,17 +55,17 @@ export const pollQrcode = (data: { qrcodeId: string; secret: string }) => {
   })
 }
 
-// 注册
+// 註冊
 export const register = (data: RegisterVO) => {
   return request.post({ url: '/system/auth/register', data })
 }
 
-// 使用租户名，获得租户编号
+// 使用租戶名，獲得租戶編號
 export const getTenantIdByName = (name: string) => {
   return request.get({ url: '/system/tenant/get-id-by-name?name=' + name })
 }
 
-// 使用租户域名，获得租户信息
+// 使用租戶域名，獲得租戶資訊
 export const getTenantByWebsite = (website: string) => {
   return request.get({ url: '/system/tenant/get-by-website?website=' + website })
 }
@@ -75,7 +75,7 @@ export const loginOut = () => {
   return request.post({ url: '/system/auth/logout' })
 }
 
-// 获取用户权限信息
+// 取得使用者許可權資訊
 export const getInfo = () => {
   return request.get({
     url: '/system/auth/get-permission-info',
@@ -85,17 +85,17 @@ export const getInfo = () => {
   })
 }
 
-//获取登录验证码
+//取得登入驗證碼
 export const sendSmsCode = (data: SmsCodeVO) => {
   return request.post({ url: '/system/auth/send-sms-code', data })
 }
 
-// 短信验证码登录
+// 簡訊驗證碼登入
 export const smsLogin = (data: SmsLoginVO) => {
   return request.post({ url: '/system/auth/sms-login', data })
 }
 
-// 社交快捷登录，使用 code 授权码
+// 社交快捷登入，使用 code 授權碼
 export function socialLogin(type: string, code: string, state: string) {
   return request.post({
     url: '/system/auth/social-login',
@@ -107,23 +107,23 @@ export function socialLogin(type: string, code: string, state: string) {
   })
 }
 
-// 社交授权的跳转
+// 社交授權的跳轉
 export const socialAuthRedirect = (type: number, redirectUri: string) => {
   return request.get({
     url: '/system/auth/social-auth-redirect?type=' + type + '&redirectUri=' + redirectUri
   })
 }
-// 获取验证图片以及 token
+// 取得驗證圖片以及 token
 export const getCode = (data: any) => {
   return request.postOriginal({ url: 'system/captcha/get', data })
 }
 
-// 滑动或者点选验证
+// 滑動或者點選驗證
 export const reqCheck = (data: any) => {
   return request.postOriginal({ url: 'system/captcha/check', data })
 }
 
-// 通过短信重置密码
+// 透過簡訊重設密碼
 export const smsResetPassword = (data: any) => {
   return request.post({ url: '/system/auth/reset-password', data })
 }

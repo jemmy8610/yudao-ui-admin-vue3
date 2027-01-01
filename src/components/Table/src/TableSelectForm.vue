@@ -1,5 +1,5 @@
-<!-- 列表选择通用组件，参考 ProductList 组件使用 -->
-<!-- TODO 芋艿：可能会移除 -->
+<!-- 列表選擇通用元件，參考 ProductList 元件使用 -->
+<!-- TODO 芋艿：可能會移除 -->
 <template>
   <Dialog v-model="dialogVisible" :appendToBody="true" :scroll="true" :title="title" width="60%">
     <el-table
@@ -13,7 +13,7 @@
       <el-table-column type="selection" width="55" />
       <slot></slot>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       v-model:limit="queryParams.pageSize"
       v-model:page="queryParams.pageNo"
@@ -21,7 +21,7 @@
       @pagination="getList"
     />
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">確 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
@@ -37,18 +37,18 @@ withDefaults(
     modelValue?: any[]
     title?: string
   }>(),
-  { modelValue: () => [], title: '选择' }
+  { modelValue: () => [], title: '選擇' }
 )
-const list = ref([]) // 列表的数据
-const total = ref(0) // 列表的总页数
-const loading = ref(false) // 列表的加载中
-const dialogVisible = ref(false) // 弹窗的是否展示
+const list = ref([]) // 列表的資料
+const total = ref(0) // 列表的總頁數
+const loading = ref(false) // 列表的載入中
+const dialogVisible = ref(false) // 彈窗的是否展示
 const formLoading = ref(false)
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10
 })
-// 确认选择时的触发事件
+// 確認選擇時的觸發事件
 const emits = defineEmits<{
   (e: 'update:modelValue', v: number[]): void
 }>()
@@ -57,14 +57,14 @@ const multipleSelection = ref<any[]>([])
 const handleSelectionChange = (val: any[]) => {
   multipleSelection.value = val
 }
-/** 触发 */
+/** 觸發 */
 const submitForm = () => {
   formLoading.value = true
   try {
-    emits('update:modelValue', multipleSelection.value) // 返回选择的原始数据由使用方处理
+    emits('update:modelValue', multipleSelection.value) // 返回選擇的原始資料由使用方處理
   } finally {
     formLoading.value = false
-    // 关闭弹窗
+    // 關閉彈窗
     dialogVisible.value = false
   }
 }
@@ -80,7 +80,7 @@ const getList = async (getListFunc: Function) => {
   }
 }
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (getListFunc: Function) => {
   dialogVisible.value = true
   await nextTick()
@@ -89,5 +89,5 @@ const open = async (getListFunc: Function) => {
   }
   await getList(getListFunc)
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>

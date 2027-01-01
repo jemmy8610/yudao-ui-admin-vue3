@@ -1,10 +1,10 @@
 <template>
-  <doc-alert title="代码生成（单表）" url="https://doc.iocoder.cn/new-feature/" />
-  <doc-alert title="代码生成（树表）" url="https://doc.iocoder.cn/new-feature/tree/" />
-  <doc-alert title="代码生成（主子表）" url="https://doc.iocoder.cn/new-feature/master-sub/" />
-  <doc-alert title="单元测试" url="https://doc.iocoder.cn/unit-test/" />
+  <doc-alert title="程式碼產生（單表）" url="https://doc.iocoder.cn/new-feature/" />
+  <doc-alert title="程式碼產生（樹表）" url="https://doc.iocoder.cn/new-feature/tree/" />
+  <doc-alert title="程式碼產生（主子表）" url="https://doc.iocoder.cn/new-feature/master-sub/" />
+  <doc-alert title="單元測試" url="https://doc.iocoder.cn/unit-test/" />
 
-  <!-- 搜索 -->
+  <!-- 搜尋 -->
   <ContentWrap>
     <el-form
       ref="queryFormRef"
@@ -13,12 +13,12 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="表名称" prop="tableName">
+      <el-form-item label="表名稱" prop="tableName">
         <el-input
           v-model="queryParams.tableName"
           class="!w-240px"
           clearable
-          placeholder="请输入表名称"
+          placeholder="請輸入表名稱"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
@@ -27,17 +27,17 @@
           v-model="queryParams.tableComment"
           class="!w-240px"
           clearable
-          placeholder="请输入表描述"
+          placeholder="請輸入表描述"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item label="建立時間" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-placeholder="結束日期"
+          start-placeholder="開始日期"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -45,15 +45,15 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          搜尋
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
         <el-button v-hasPermi="['infra:codegen:create']" type="primary" @click="openImportTable()">
           <Icon class="mr-5px" icon="ep:zoom-in" />
-          导入
+          匯入
         </el-button>
         <el-button
           v-hasPermi="['infra:codegen:delete']"
@@ -62,7 +62,7 @@
           @click="handleDeleteBatch"
         >
           <Icon class="mr-5px" icon="ep:delete" />
-          批量删除
+          批次刪除
         </el-button>
       </el-form-item>
     </el-form>
@@ -72,14 +72,14 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column align="center" label="数据源">
+      <el-table-column align="center" label="資料來源">
         <template #default="scope">
           {{
             dataSourceConfigList.find((config) => config.id === scope.row.dataSourceConfigId)?.name
           }}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="表名称" prop="tableName" width="200" />
+      <el-table-column align="center" label="表名稱" prop="tableName" width="200" />
       <el-table-column
         :show-overflow-tooltip="true"
         align="center"
@@ -87,18 +87,18 @@
         prop="tableComment"
         width="200"
       />
-      <el-table-column align="center" label="实体" prop="className" width="200" />
+      <el-table-column align="center" label="實體" prop="className" width="200" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        label="建立時間"
         prop="createTime"
         width="180"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        label="更新時間"
         prop="createTime"
         width="180"
       />
@@ -110,7 +110,7 @@
             type="primary"
             @click="handlePreview(scope.row)"
           >
-            预览
+            預覽
           </el-button>
           <el-button
             v-hasPermi="['infra:codegen:update']"
@@ -118,7 +118,7 @@
             type="primary"
             @click="handleUpdate(scope.row.id)"
           >
-            编辑
+            編輯
           </el-button>
           <el-button
             v-hasPermi="['infra:codegen:delete']"
@@ -126,7 +126,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            刪除
           </el-button>
           <el-button
             v-hasPermi="['infra:codegen:update']"
@@ -142,12 +142,12 @@
             type="primary"
             @click="handleGenTable(scope.row)"
           >
-            生成代码
+            生成程式碼
           </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分頁 -->
     <Pagination
       v-model:limit="queryParams.pageSize"
       v-model:page="queryParams.pageNo"
@@ -156,9 +156,9 @@
     />
   </ContentWrap>
 
-  <!-- 弹窗：导入表 -->
+  <!-- 彈窗：匯入表 -->
   <ImportTable ref="importRef" @success="getList" />
-  <!-- 弹窗：预览代码 -->
+  <!-- 彈窗：預覽程式碼 -->
   <PreviewCode ref="previewRef" />
 </template>
 <script lang="ts" setup>
@@ -171,13 +171,13 @@ import PreviewCode from './PreviewCode.vue'
 
 defineOptions({ name: 'InfraCodegen' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
-const { push } = useRouter() // 路由跳转
+const message = useMessage() // 訊息彈窗
+const { t } = useI18n() // 國際化
+const { push } = useRouter() // 路由跳轉
 
-const loading = ref(true) // 列表的加载中
-const total = ref(0) // 列表的总页数
-const list = ref<CodegenApi.CodegenTableVO[]>([]) // 列表的数据
+const loading = ref(true) // 列表的載入中
+const total = ref(0) // 列表的總頁數
+const list = ref<CodegenApi.CodegenTableVO[]>([]) // 列表的資料
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -185,10 +185,10 @@ const queryParams = reactive({
   tableComment: undefined,
   createTime: []
 })
-const queryFormRef = ref() // 搜索的表单
-const dataSourceConfigList = ref<DataSourceConfigApi.DataSourceConfigVO[]>([]) // 数据源列表
+const queryFormRef = ref() // 搜尋的表單
+const dataSourceConfigList = ref<DataSourceConfigApi.DataSourceConfigVO[]>([]) // 資料來源列表
 
-/** 查询列表 */
+/** 查詢列表 */
 const getList = async () => {
   loading.value = true
   try {
@@ -200,49 +200,49 @@ const getList = async () => {
   }
 }
 
-/** 搜索按钮操作 */
+/** 搜尋按鈕操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
   getList()
 }
 
-/** 重置按钮操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
 }
 
-/** 导入操作 */
+/** 匯入操作 */
 const importRef = ref()
 const openImportTable = () => {
   importRef.value.open()
 }
 
-/** 编辑操作 */
+/** 編輯操作 */
 const handleUpdate = (id: number) => {
   push('/codegen/edit?id=' + id)
 }
 
-/** 预览操作 */
+/** 預覽操作 */
 const previewRef = ref()
 const handlePreview = (row: CodegenApi.CodegenTableVO) => {
   previewRef.value.open(row.id)
 }
 
-/** 删除按钮操作 */
+/** 刪除按鈕操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起删除
+    // 發起刪除
     await CodegenApi.deleteCodegenTable(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
-/** 批量删除操作 */
+/** 批次刪除操作 */
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (rows: CodegenApi.CodegenTableVO[]) => {
   checkedIds.value = rows.map((row) => row.id)
@@ -250,29 +250,29 @@ const handleRowCheckboxChange = (rows: CodegenApi.CodegenTableVO[]) => {
 
 const handleDeleteBatch = async () => {
   try {
-    // 删除的二次确认
+    // 刪除的二次確認
     await message.delConfirm()
-    // 发起批量删除
+    // 發起批次刪除
     await CodegenApi.deleteCodegenTableList(checkedIds.value)
     checkedIds.value = []
     message.success(t('common.delSuccess'))
-    // 刷新列表
+    // 重新整理列表
     await getList()
   } catch {}
 }
 
 /** 同步操作  */
 const handleSyncDB = async (row: CodegenApi.CodegenTableVO) => {
-  // 基于 DB 同步
+  // 基於 DB 同步
   const tableName = row.tableName
   try {
-    await message.confirm('确认要强制同步' + tableName + '表结构吗?', t('common.reminder'))
+    await message.confirm('確認要強制同步' + tableName + '表結構嗎?', t('common.reminder'))
     await CodegenApi.syncCodegenFromDB(row.id)
     message.success('同步成功')
   } catch {}
 }
 
-/** 生成代码操作 */
+/** 生成程式碼操作 */
 const handleGenTable = async (row: CodegenApi.CodegenTableVO) => {
   const res = await CodegenApi.downloadCodegen(row.id)
   download.zip(res, 'codegen-' + row.className + '.zip')

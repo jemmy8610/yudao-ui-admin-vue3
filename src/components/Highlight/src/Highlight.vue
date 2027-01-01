@@ -15,14 +15,14 @@ export default defineComponent({
   setup(props, { emit, slots }) {
     const instance = getCurrentInstance()
 
-    // 调用方是否监听了 click：click 为声明的 emit，监听器不在 $attrs 中，从组件 vnode 原始 props 读取
+    // 呼叫方是否監聽了 click：click 為宣告的 emit，監聽器不在 $attrs 中，從元件 vnode 原始 props 讀取
     const hasClickListener = () => {
       const vnodeProps = instance?.vnode.props
       return !!(vnodeProps?.onClick || vnodeProps?.onClickOnce)
     }
 
-    // 每次命中单独创建节点，同一关键词多次出现不复用同一 VNode；
-    // 有 click 监听时，关键词同时可键盘聚焦并以 Enter / 空格触发；无监听时不产生无效的 Tab 停靠点
+    // 每次命中單獨建立節點，同一關鍵詞多次出現不復用同一 VNode；
+    // 有 click 監聽時，關鍵詞同時可鍵盤聚焦並以 Enter / 空格觸發；無監聽時不產生無效的 Tab 停靠點
     const renderKey = (key: string) => {
       const keyboardProps = hasClickListener()
         ? {
@@ -52,8 +52,8 @@ export default defineComponent({
       )
     }
 
-    // 按字面量切分文本（参考 IAgree）：关键词不作为正则，正文中的数字、{{0}} 不会误判为命中；
-    // 每次取当前位置之后最早命中的关键词，同一位置按 keys 顺序优先；跳过空关键词
+    // 按字面量切分文字（參考 IAgree）：關鍵詞不作為正則，正文中的數字、{{0}} 不會誤判為命中；
+    // 每次取目前位置之後最早命中的關鍵詞，同一位置按 keys 順序優先；跳過空關鍵詞
     const parseText = (text: string) => {
       const nodes: Array<string | VNode> = []
       let index = 0
@@ -85,7 +85,7 @@ export default defineComponent({
       if (!slots?.default) return null
       const node = slots?.default()[0].children
 
-      // 非文本内容原样渲染
+      // 非文字內容原樣渲染
       if (!node || typeof node !== 'string') {
         return slots?.default()[0]
       }

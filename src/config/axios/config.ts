@@ -5,22 +5,22 @@ const config: {
   request_timeout: number
 } = {
   /**
-   * api请求基础路径
+   * api請求基礎路徑
    */
   base_url: import.meta.env.VITE_BASE_URL + import.meta.env.VITE_API_URL,
   /**
-   * 接口成功返回状态码
+   * 介面成功返回狀態碼
    */
   result_code: 200,
 
   /**
-   * 接口请求超时时间
+   * 介面請求超時時間
    */
   request_timeout: 30000,
 
   /**
-   * 默认接口请求类型
-   * 可选值：application/x-www-form-urlencoded multipart/form-data
+   * 預設介面請求型別
+   * 可選值：application/x-www-form-urlencoded multipart/form-data
    */
   default_headers: 'application/json'
 }

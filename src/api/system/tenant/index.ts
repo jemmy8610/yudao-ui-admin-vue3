@@ -42,7 +42,7 @@ export const getTenant = (id: number) => {
   return request.get({ url: '/system/tenant/get?id=' + id })
 }
 
-// 獲取租戶精簡資訊列表
+// 取得租戶精簡資訊列表
 export const getTenantList = () => {
   return request.get({ url: '/system/tenant/simple-list' })
 }

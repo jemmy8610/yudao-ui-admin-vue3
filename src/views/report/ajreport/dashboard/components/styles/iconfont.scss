@@ -1,9 +1,9 @@
 /*
- * 大屏设计器、查看器用到的 iconfont 图标，类名与 AJ 原版 assets/iconfont、iconfont2 的 css 一致，限定在两个根类下。
- * 两套字体互补、不重复：iconfont 有 127 个图标；iconfont2 只有 icon-ditu1（地图）、icon-24gf-chartScatter（散点图）两个，
- * 码点和字形都不在 iconfont 里，所以这两个类单独指定 ajreport-iconfont2。字体改名是为了不覆盖其他同名的 iconfont。
- * 只保留 woff2：宿主构建目标的浏览器都支持，原来的 woff、ttf 不会被加载。
- * 图标类名是第三方图标库生成的，不符合 kebab-case 约定。
+ * 大屏設計器、檢視器用到的 iconfont 圖示，類名與 AJ 原版 assets/iconfont、iconfont2 的 css 一致，限定在兩個根類下。
+ * 兩套字型互補、不重複：iconfont 有 127 個圖示；iconfont2 只有 icon-ditu1（地圖）、icon-24gf-chartScatter（散點圖）兩個，
+ * 碼點和字形都不在 iconfont 裡，所以這兩個類單獨指定 ajreport-iconfont2。字型改名是為了不覆蓋其他同名的 iconfont。
+ * 只保留 woff2：宿主構建目標的瀏覽器都支援，原來的 woff、ttf 不會被載入。
+ * 圖示類名是第三方圖示庫生成的，不符合 kebab-case 約定。
  */
 /* stylelint-disable selector-class-pattern */
 @font-face {
@@ -534,7 +534,7 @@
     content: '\e654';
   }
 
-  /* 只存在于第二套字体里的图标 */
+  /* 只存在於第二套字型裡的圖示 */
   .iconfont.icon-24gf-chartScatter {
     font-family: 'ajreport-iconfont2' !important;
   }

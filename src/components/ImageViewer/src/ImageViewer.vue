@@ -22,7 +22,7 @@ const getBindValue = computed(() => {
   return propsData
 })
 
-// 关闭时通知外部（程序式 createImageViewer 据此卸载并移除容器）
+// 關閉時通知外部（程式式 createImageViewer 據此解除安裝並移除容器）
 const emit = defineEmits<{ (e: 'close'): void }>()
 
 const show = ref(props.show)

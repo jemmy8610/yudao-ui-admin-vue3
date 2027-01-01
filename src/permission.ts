@@ -21,14 +21,14 @@ const { start, done } = useNProgress()
 
 const { loadStart, loadDone } = usePageLoading()
 
-// 首次加载的结果：成功；失败（已清理登录状态）；过期（加载期间已登出，结果作废，未改动任何状态）
+// 首次載入的結果：成功；失敗（已清理登入狀態）；過期（載入期間已登出，結果作廢，未改動任何狀態）
 type BootstrapResult = 'success' | 'failed' | 'stale'
 
-// 正在进行的首次加载（用户信息、生成菜单路由、注册动态路由）及其所属会话。
-// 只在同一会话内复用：登出后旧会话的加载仍可能在进行中，新会话不等待、不沿用它的结果
+// 正在進行的首次載入（使用者資訊、生成選單路由、註冊動態路由）及其所屬會話。
+// 只在同一會話內複用：登出後舊會話的載入仍可能在進行中，新會話不等待、不沿用它的結果
 let bootstrapTask: { epoch: number; promise: Promise<BootstrapResult> } | undefined
 
-// 收集输入记录（含各级子路由）的全部路由名
+// 收集輸入記錄（含各級子路由）的全部路由名
 const collectRouteNames = (routes: RouteRecordRaw[], names: Set<string | symbol>) => {
   routes.forEach((route) => {
     if (route.name) names.add(route.name)
@@ -36,11 +36,11 @@ const collectRouteNames = (routes: RouteRecordRaw[], names: Set<string | symbol>
   })
 }
 
-// 在不影响 router 的临时 matcher 中完整注册整批动态路由（与之后实际注册的是同一批记录）：
-// 路径非法等会使 router.addRoute 注册到一半时抛错的问题在这里暴露，此时 router 尚未改动。
-// 同时检查与初始静态路由同名，避免 addRoute 覆盖、删除静态路由（同名的动态路由按 vue-router 规则替换，不视为冲突）。
-// 同名检查遍历输入的全部原始记录，而不是临时 matcher 中最终保留的记录：同名的父路由后注册时会移除先注册的父路由及其子路由，
-// 被移除的子路由在 router 中注册时仍会占用其名称，移除时再按名称删掉，与它同名的静态路由也随之失效
+// 在不影響 router 的臨時 matcher 中完整註冊整批動態路由（與之後實際註冊的是同一批記錄）：
+// 路徑非法等會使 router.addRoute 註冊到一半時拋錯的問題在這裡暴露，此時 router 尚未改動。
+// 同時檢查與初始靜態路由同名，避免 addRoute 覆蓋、刪除靜態路由（同名的動態路由按 vue-router 規則替換，不視為衝突）。
+// 同名檢查遍歷輸入的全部原始記錄，而不是臨時 matcher 中最終保留的記錄：同名的父路由後註冊時會移除先註冊的父路由及其子路由，
+// 被移除的子路由在 router 中註冊時仍會佔用其名稱，移除時再按名稱刪掉，與它同名的靜態路由也隨之失效
 const validateRoutes = (routes: RouteRecordRaw[]): void => {
   const matcher = createRouterMatcher([], router.options)
   routes.forEach((route) => matcher.addRoute(route))
@@ -48,15 +48,15 @@ const validateRoutes = (routes: RouteRecordRaw[]): void => {
   collectRouteNames(routes, inputNames)
   inputNames.forEach((name) => {
     if (isStaticRouteName(name)) {
-      throw new Error(`动态路由与已注册的路由同名：${String(name)}`)
+      throw new Error(`動態路由與已註冊的路由同名：${String(name)}`)
     }
   })
 }
 
-// 首次加载，成功返回 success；失败时清理登录状态并返回 failed，由调用方跳转登录页（带 redirect，重新登录后回到原目标）。
-// 失败处理在这里只执行一次，并在 bootstrapTask 清空、下一次加载开始前完成，不会清掉之后加载的结果。
-// 加载期间已登出（会话代号已变）时返回 stale：不写入、不注册、也不清理，避免清掉之后登录的用户的登录状态。
-// 生成、注册菜单路由失败时同样跳转登录页，而不是抛错停留：首次导航出错会使 router.isReady() 拒绝，应用无法挂载
+// 首次載入，成功返回 success；失敗時清理登入狀態並返回 failed，由呼叫方跳轉登入頁（帶 redirect，重新登入後回到原目標）。
+// 失敗處理在這裡只執行一次，並在 bootstrapTask 清空、下一次載入開始前完成，不會清掉之後載入的結果。
+// 載入期間已登出（會話代號已變）時返回 stale：不寫入、不註冊、也不清理，避免清掉之後登入的使用者的登入狀態。
+// 生成、註冊選單路由失敗時同樣跳轉登入頁，而不是拋錯停留：首次導航出錯會使 router.isReady() 拒絕，應用無法掛載
 const bootstrap = async (epoch: number): Promise<BootstrapResult> => {
   const userStore = useUserStoreWithOut()
   const permissionStore = usePermissionStoreWithOut()
@@ -65,34 +65,34 @@ const bootstrap = async (epoch: number): Promise<BootstrapResult> => {
     await userStore.setUserInfoAction()
   } catch {
     if (!isCurrentSession(epoch)) return 'stale'
-    // 没有用户缓存，且加载用户信息失败时，清理本地登录状态并跳转登录页，避免页面一直 loading
-    // 详见 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/IBJ6SP
+    // 沒有使用者快取，且載入使用者資訊失敗時，清理本地登入狀態並跳轉登入頁，避免頁面一直 loading
+    // 詳見 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/IBJ6SP
     removeToken()
     deleteUserCache()
     return 'failed'
   } finally {
-    // 过期的加载不复位：新会话的加载可能正在进行，由它自己复位
+    // 過期的載入不復位：新會話的載入可能正在進行，由它自己復位
     if (isCurrentSession(epoch)) isRelogin.show = false
   }
-  // 写入菜单状态前确认仍是当前会话；写入之后再登出时，由 userStore.clearSession() 清空菜单并重置路由
+  // 寫入選單狀態前確認仍是目前會話；寫入之後再登出時，由 userStore.clearSession() 清空選單並重設路由
   if (!isCurrentSession(epoch)) return 'stale'
   const removeRoutes: (() => void)[] = []
   try {
-    // 后端过滤菜单
+    // 後端過濾選單
     await permissionStore.generateRoutes()
     if (!isCurrentSession(epoch)) return 'stale'
-    // getAddRouters 每次读取都会深拷贝，只读取一次，保证预检与注册的是同一批记录；
-    // 与静态路由一样加上首次加载失败时跳转登录页的守卫
+    // getAddRouters 每次讀取都會深複製，只讀取一次，保證預檢與註冊的是同一批記錄；
+    // 與靜態路由一樣加上首次載入失敗時跳轉登入頁的守衛
     const routes = withBootstrapFailureGuard(
       permissionStore.getAddRouters as unknown as RouteRecordRaw[]
     )
     validateRoutes(routes)
     routes.forEach((route) => {
-      removeRoutes.push(router.addRoute(route)) // 动态添加可访问路由表
+      removeRoutes.push(router.addRoute(route)) // 動態新增可存取路由表
     })
   } catch (error) {
-    // 菜单数据异常等导致生成、注册失败：撤销本次已注册的路由，清除用户、菜单状态，避免被视为已加载。
-    // 预检失败时 router 未改动；预检通过后 addRoute 不会再因记录本身抛错，removeRoutes 仅作兜底
+    // 選單資料異常等導致生成、註冊失敗：撤銷本次已註冊的路由，清除使用者、選單狀態，避免被視為已載入。
+    // 預檢失敗時 router 未改動；預檢透過後 addRoute 不會再因記錄本身拋錯，removeRoutes 僅作兜底
     console.error(error)
     removeRoutes.forEach((removeRoute) => removeRoute())
     if (!isCurrentSession(epoch)) return 'stale'
@@ -105,7 +105,7 @@ const bootstrap = async (epoch: number): Promise<BootstrapResult> => {
   return 'success'
 }
 
-// 路由不重定向白名单：未登录时按路径放行；已登录时仍照常加载字典、用户信息和菜单（如已登录访问 /login 会回首页）
+// 路由不重定向白名單：未登入時按路徑放行；已登入時仍照常載入字典、使用者資訊和選單（如已登入訪問 /login 會回首頁）
 const whiteList = [
   '/login',
   '/social-login',
@@ -116,14 +116,14 @@ const whiteList = [
   '/pms/kb/document/share'
 ]
 
-// 公开分享页的静态路由名：凭分享自身的访问令牌打开，与后台登录无关。无论是否有后台令牌都直接放行，
-// 不加载后台字典、用户信息和菜单，避免本地残留的已失效后台令牌把访客送去登录页，或后台请求 401 弹出重新登录框挡住分享
+// 公開分享頁的靜態路由名：憑分享自身的訪問權杖開啟，與後台登入無關。無論是否有後台權杖都直接放行，
+// 不載入後台字典、使用者資訊和選單，避免本地殘留的已失效後台權杖把訪客送去登入頁，或後台請求 401 彈出重新登入框擋住分享
 const publicRouteNames = new Set<string | symbol>(['ReportAjShareLink'])
 
-// 最近一次进入全局前置守卫的目标路由，用于判断出错的导航是否仍是最新导航
+// 最近一次進入全域性前置守衛的目標路由，用於判斷出錯的導航是否仍是最新導航
 let pendingTo: RouteLocationNormalized | undefined
 
-// 路由加载前
+// 路由載入前
 router.beforeEach(async (to, from, next) => {
   pendingTo = to
   start()
@@ -136,23 +136,23 @@ router.beforeEach(async (to, from, next) => {
     } else {
       const dictStore = useDictStoreWithOut()
       const userStore = useUserStoreWithOut()
-      // 异步加载字典
-      // 另外，间接 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ID9FLI
+      // 非同步載入字典
+      // 另外，間接 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ID9FLI
       if (!dictStore.getIsSetDict) {
         dictStore.setDictMap().then()
       }
       const epoch = getSessionEpoch()
-      // 当前会话的加载进行中时，即使用户信息已写入（菜单路由尚未注册），也等待同一次加载
+      // 目前會話的載入進行中時，即使使用者資訊已寫入（選單路由尚未註冊），也等待同一次載入
       if (!userStore.getIsSetUser || bootstrapTask?.epoch === epoch) {
         const redirectPath = from.query.redirect
-        // 修复跳转时不带参数的问题。与登录表单一致，只接受站内绝对路径；相对、协议相对等无效值回退到当前目标
+        // 修復跳轉時不帶引數的問題。與登入表單一致，只接受站內絕對路徑；相對、協議相對等無效值回退到目前目標
         const redirect =
           typeof redirectPath === 'string' &&
           redirectPath.startsWith('/') &&
           !redirectPath.startsWith('//')
             ? redirectPath
             : to.fullPath
-        // 并发跳转时，共用同一次加载，避免先后返回的成功、失败结果互相覆盖登录状态
+        // 併發跳轉時，共用同一次載入，避免先後返回的成功、失敗結果互相覆蓋登入狀態
         if (!bootstrapTask || bootstrapTask.epoch !== epoch) {
           const promise: Promise<BootstrapResult> = bootstrap(epoch).finally(() => {
             if (bootstrapTask?.promise === promise) bootstrapTask = undefined
@@ -160,18 +160,18 @@ router.beforeEach(async (to, from, next) => {
           bootstrapTask = { epoch, promise }
         }
         const result = await bootstrapTask.promise
-        // 不在这里直接 next(目标)，而是放行后由路由记录的 beforeEnter（失败、过期时）或 beforeResolve 跳转，见下方说明
+        // 不在這裡直接 next(目標)，而是放行後由路由記錄的 beforeEnter（失敗、過期時）或 beforeResolve 跳轉，見下方說明
         if (result === 'stale') {
-          // 加载期间已登出：按跳转时的目标重新进入守卫，由当前会话（未登录或新登录的用户）决定去向。
-          // 同样延后到 Vue Router 的取消检查之后：登出后已有新导航（如新用户登录后的跳转）时，本导航已被取代，
-          // 不会再跳转覆盖新导航；没有新导航（如首次加载期间登出）时照常跳转，不中止导航，router.isReady() 仍能完成。
-          // 按失败目标登记，由 beforeEnter 提前取走，不先加载原目标的页面组件
+          // 載入期間已登出：按跳轉時的目標重新進入守衛，由目前會話（未登入或新登入的使用者）決定去向。
+          // 同樣延後到 Vue Router 的取消檢查之後：登出後已有新導航（如新使用者登入後的跳轉）時，本導航已被取代，
+          // 不會再跳轉覆蓋新導航；沒有新導航（如首次載入期間登出）時照常跳轉，不中止導航，router.isReady() 仍能完成。
+          // 按失敗目標登記，由 beforeEnter 提前取走，不先載入原目標的頁面元件
           setBootstrapTarget(to, redirect, true)
         } else if (result === 'failed') {
           setBootstrapTarget(to, `/login?redirect=${encodeURIComponent(redirect)}`, true)
         } else {
-          // 动态路由注册后按 URL 重新匹配，不沿用注册前匹配到的路由名、参数；
-          // 按 Vue Router 自身的规则解析，原样保留无值、重复的 query 参数及已编码的 hash
+          // 動態路由註冊後按 URL 重新匹配，不沿用註冊前匹配到的路由名、引數；
+          // 按 Vue Router 自身的規則解析，原樣保留無值、重複的 query 引數及已編碼的 hash
           const { path, query, hash } = router.resolve(redirect)
           setBootstrapTarget(to, { path, query, hash, replace: true }, false)
         }
@@ -184,34 +184,34 @@ router.beforeEach(async (to, from, next) => {
     if (whiteList.some((path) => to.path === path || to.path.startsWith(`${path}/`))) {
       next()
     } else {
-      next(`/login?redirect=${encodeURIComponent(to.fullPath)}`) // 否则全部重定向到登录页
+      next(`/login?redirect=${encodeURIComponent(to.fullPath)}`) // 否則全部重定向到登入頁
     }
   }
 })
 
-// 等待首次加载的导航在这里才跳转。若在 beforeEach 中直接 next(目标)，重定向先于 Vue Router 的取消检查生效，
-// 等待期间已被更新的导航（包括不经过 beforeEach 的重复导航）取代的旧导航会再次跳转、覆盖新导航。
-// 放行 beforeEach 后，Vue Router 在每组守卫之后检查导航是否已被取代：被取代的旧导航走不到这里，以 cancelled 结束；
-// 多个导航共用同一次加载时，只有最新的一个跳转。跳转后的导航没有跳转目标，不会重复跳转。
-// 加载失败的目标通常已由路由记录的 beforeEnter 提前取走（见 router/bootstrapTarget.ts），这里处理加载成功、
-// 以及没有新进入的路由记录（不执行 beforeEnter）时的失败目标
+// 等待首次載入的導航在這裡才跳轉。若在 beforeEach 中直接 next(目標)，重定向先於 Vue Router 的取消檢查生效，
+// 等待期間已被更新的導航（包括不經過 beforeEach 的重複導航）取代的舊導航會再次跳轉、覆蓋新導航。
+// 放行 beforeEach 後，Vue Router 在每組守衛之後檢查導航是否已被取代：被取代的舊導航走不到這裡，以 cancelled 結束；
+// 多個導航共用同一次載入時，只有最新的一個跳轉。跳轉後的導航沒有跳轉目標，不會重複跳轉。
+// 載入失敗的目標通常已由路由記錄的 beforeEnter 提前取走（見 router/bootstrapTarget.ts），這裡處理載入成功、
+// 以及沒有新進入的路由記錄（不執行 beforeEnter）時的失敗目標
 router.beforeResolve((to) => consumeBootstrapTarget(to))
 
 router.afterEach((to, _from, failure) => {
-  // 旧导航被新导航取代（cancelled）时，若新导航已进入前置守卫，加载状态由新导航结束，这里不提前结束。
-  // 其它失败（中止、重复导航等）照常结束：重复导航不经过前置守卫，但它本身会取代进行中的导航
+  // 舊導航被新導航取代（cancelled）時，若新導航已進入前置守衛，載入狀態由新導航結束，這裡不提前結束。
+  // 其它失敗（中止、重複導航等）照常結束：重複導航不經過前置守衛，但它本身會取代進行中的導航
   if (isNavigationFailure(failure, NavigationFailureType.cancelled) && to !== pendingTo) return
-  // 导航被中止、取消时，当前路由未变化，不更新标题
+  // 導航被中止、取消時，目前路由未變化，不更新標題
   if (!failure) {
     useTitle(to?.meta?.title as string, isBackendTitle(to?.meta))
   }
-  done() // 结束Progress
+  done() // 結束Progress
   loadDone()
 })
 
-// 守卫抛错、懒加载失败时 Vue Router 不调用 afterEach，在这里结束进度条和页面加载状态。
-// 只处理最新导航的错误：被新导航取代后才出错的旧导航不结束新导航的加载状态。
-// 动态导入失败的整页刷新由 router/index.ts 中先注册的 onError 处理，这里不影响
+// 守衛拋錯、懶載入失敗時 Vue Router 不呼叫 afterEach，在這裡結束進度條和頁面載入狀態。
+// 只處理最新導航的錯誤：被新導航取代後才出錯的舊導航不結束新導航的載入狀態。
+// 動態匯入失敗的整頁重新整理由 router/index.ts 中先註冊的 onError 處理，這裡不影響
 router.onError((_error, to) => {
   if (to !== pendingTo) return
   done()

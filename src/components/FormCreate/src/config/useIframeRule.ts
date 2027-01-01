@@ -2,10 +2,10 @@ import { generateUUID } from '@/utils'
 import { localeProps, makeRequiredRule } from '@/components/FormCreate/src/utils'
 
 /**
- * iframe 组件规则
+ * iframe 元件規則
  */
 export const useIframeRule = () => {
-  const label = '网页 iframe'
+  const label = '網頁 iframe'
   const name = 'IframeComponent'
 
   return {
@@ -29,42 +29,42 @@ export const useIframeRule = () => {
           field: 'url',
           title: 'URL 地址',
           value: '',
-          info: '请输入完整的 HTTP 或 HTTPS 地址'
+          info: '請輸入完整的 HTTP 或 HTTPS 地址'
         },
         {
           type: 'input',
           field: 'height',
           title: 'iframe 高度',
           value: '500px',
-          info: '支持 px、%、vh 等单位'
+          info: '支援 px、%、vh 等單位'
         },
         {
           type: 'input',
           field: 'width',
-          title: 'iframe 宽度',
+          title: 'iframe 寬度',
           value: '100%',
-          info: '支持 px、%、vw 等单位'
+          info: '支援 px、%、vw 等單位'
         },
         {
           type: 'select',
           field: 'loading',
-          title: '加载方式',
+          title: '載入方式',
           value: 'lazy',
           options: [
-            { label: '懒加载', value: 'lazy' },
-            { label: '立即加载', value: 'eager' }
+            { label: '懶載入', value: 'lazy' },
+            { label: '立即載入', value: 'eager' }
           ]
         },
         {
           type: 'switch',
           field: 'allowfullscreen',
-          title: '允许全屏',
+          title: '允許全屏',
           value: true
         },
         {
           type: 'input',
           field: 'sandbox',
-          title: 'sandbox 属性',
+          title: 'sandbox 屬性',
           value: '',
           info: '安全沙箱限制，如：allow-scripts allow-same-origin'
         }

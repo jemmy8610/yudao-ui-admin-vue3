@@ -2,21 +2,21 @@ import { spawn } from 'child_process'
 import type { ChildProcess } from 'child_process'
 import type { Plugin, ViteDevServer } from 'vite'
 
-// dev 启动后复制服务地址（本地实现、不新增依赖）：
-// 仅 VITE_DEV_URL_COPY=local|network 时启用，复制 Vite 实际监听的首个 local / network 地址（端口被占用自动换口时为新端口）；
-// build、preview 及 CI 环境不触发。通过系统剪贴板命令的 stdin 写入，不经过 shell；任何失败只提示，不影响 dev 服务。
+// dev 啟動後複製服務地址（本地實現、不新增依賴）：
+// 僅 VITE_DEV_URL_COPY=local|network 時啟用，複製 Vite 實際監聽的首個 local / network 地址（埠被佔用自動換口時為新埠）；
+// build、preview 及 CI 環境不觸發。透過系統剪貼簿命令的 stdin 寫入，不經過 shell；任何失敗只提示，不影響 dev 服務。
 
 type CopyMode = 'local' | 'network'
 
-// 剪贴板命令最长等待时间，超时结束子进程
+// 剪貼簿命令最長等待時間，超時結束子程序
 const COPY_TIMEOUT = 3000
 
-// 本进程最近一次复制的地址：vite.config 变更触发 server 重启且地址未变时，不重复写入剪贴板
+// 本程序最近一次複製的地址：vite.config 變更觸發 server 重啟且地址未變時，不重複寫入剪貼簿
 const LAST_COPIED_KEY = Symbol.for('yudao:url-copy:last')
 
 const isCI = () => !!process.env.CI && process.env.CI !== 'false'
 
-// 按平台依次尝试的剪贴板命令，前一个不存在时尝试下一个
+// 按平台依次嘗試的剪貼簿命令，前一個不存在時嘗試下一個
 const getClipboardCommands = (): [string, string[]][] => {
   if (process.platform === 'darwin') return [['pbcopy', []]]
   if (process.platform === 'win32') return [['clip', []]]
@@ -24,12 +24,12 @@ const getClipboardCommands = (): [string, string[]][] => {
     ['xclip', ['-selection', 'clipboard']],
     ['xsel', ['--clipboard', '--input']]
   ]
-  // wl-copy 仅在 Wayland 会话中可用
+  // wl-copy 僅在 Wayland 會話中可用
   if (process.env.WAYLAND_DISPLAY) commands.unshift(['wl-copy', []])
   return commands
 }
 
-// 执行剪贴板命令并通过 stdin 写入文本；命令不存在返回 'missing'，成功返回 'ok'，其余返回失败原因
+// 執行剪貼簿命令並透過 stdin 寫入文字；命令不存在返回 'missing'，成功返回 'ok'，其餘返回失敗原因
 const runCommand = (command: string, args: string[], text: string, children: Set<ChildProcess>) =>
   new Promise<string>((resolve) => {
     let settled = false
@@ -45,13 +45,13 @@ const runCommand = (command: string, args: string[], text: string, children: Set
     children.add(child)
     timer = setTimeout(() => {
       child.kill()
-      finish(`${command} 超时`)
+      finish(`${command} 超時`)
     }, COPY_TIMEOUT)
     child.on('error', (error: NodeJS.ErrnoException) => {
       finish(error.code === 'ENOENT' ? 'missing' : `${command}: ${error.message}`)
     })
-    child.on('close', (code) => finish(code === 0 ? 'ok' : `${command} 退出码 ${code}`))
-    // 命令提前退出时写入会 EPIPE，结果以 close / error 为准
+    child.on('close', (code) => finish(code === 0 ? 'ok' : `${command} 退出碼 ${code}`))
+    // 命令提前退出時寫入會 EPIPE，結果以 close / error 為準
     child.stdin?.on('error', () => {})
     child.stdin?.end(text)
   })
@@ -65,8 +65,8 @@ const copyServerUrl = async (
   const url = server.resolvedUrls?.[mode][0]
   if (!url) {
     logger.warn(
-      `[url-copy] 没有可复制的 ${mode} 地址` +
-        (mode === 'network' ? '（server.host 需监听外部地址）' : '')
+      `[url-copy] 沒有可複製的 ${mode} 地址` +
+        (mode === 'network' ? '（server.host 需監聽外部地址）' : '')
     )
     return
   }
@@ -78,15 +78,15 @@ const copyServerUrl = async (
     if (result === 'missing') continue
     if (result === 'ok') {
       store[LAST_COPIED_KEY] = url
-      logger.info(`[url-copy] 已复制 ${mode} 地址到剪贴板：${url}`)
+      logger.info(`[url-copy] 已複製 ${mode} 地址到剪貼簿：${url}`)
     } else {
-      logger.warn(`[url-copy] 复制地址失败（${result}），dev 服务不受影响`)
+      logger.warn(`[url-copy] 複製地址失敗（${result}），dev 服務不受影響`)
     }
     return
   }
   logger.warn(
-    `[url-copy] 未找到剪贴板命令（${commands.map(([command]) => command).join(' / ')}），` +
-      'dev 服务不受影响'
+    `[url-copy] 未找到剪貼簿命令（${commands.map(([command]) => command).join(' / ')}），` +
+      'dev 服務不受影響'
   )
 }
 
@@ -98,14 +98,14 @@ export const createUrlCopyPlugin = (env: Record<string, string> = {}): Plugin | 
     apply: 'serve',
     configureServer(server) {
       const httpServer = server.httpServer
-      // 中间件模式没有自身的 http 服务，CI 环境不操作剪贴板
+      // 中介軟體模式沒有自身的 http 服務，CI 環境不操作剪貼簿
       if (!httpServer || isCI()) return
       const children = new Set<ChildProcess>()
-      // Vite 在 listen 时以 prependListener 写入 resolvedUrls，此监听执行时已是实际监听地址
+      // Vite 在 listen 時以 prependListener 寫入 resolvedUrls，此監聽執行時已是實際監聽地址
       httpServer.once('listening', () => {
         void copyServerUrl(server, mode, children)
       })
-      // 服务关闭（含重启）时结束仍在运行的剪贴板命令，不遗留子进程
+      // 服務關閉（含重啟）時結束仍在執行的剪貼簿命令，不遺留子程序
       httpServer.once('close', () => {
         for (const child of children) child.kill()
         children.clear()

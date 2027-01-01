@@ -1,9 +1,9 @@
 /**
- * CRON 表达式工具类
- * 提供 CRON 表达式的解析、格式化、验证等功能
+ * CRON 表示式工具類
+ * 提供 CRON 表示式的解析、格式化、驗證等功能
  */
 
-/** CRON 字段类型枚举 */
+/** CRON 欄位型別列舉 */
 export enum CronFieldType {
   SECOND = 'second',
   MINUTE = 'minute',
@@ -14,20 +14,20 @@ export enum CronFieldType {
   YEAR = 'year'
 }
 
-/** CRON 字段配置 */
+/** CRON 欄位配置 */
 export interface CronFieldConfig {
   key: CronFieldType
   label: string
   min: number
   max: number
-  names?: Record<string, number> // 名称映射，如月份名称
+  names?: Record<string, number> // 名稱對映，如月份名稱
 }
 
-/** CRON 字段配置常量 */
+/** CRON 欄位配置常量 */
 export const CRON_FIELD_CONFIGS: Record<CronFieldType, CronFieldConfig> = {
   [CronFieldType.SECOND]: { key: CronFieldType.SECOND, label: '秒', min: 0, max: 59 },
   [CronFieldType.MINUTE]: { key: CronFieldType.MINUTE, label: '分', min: 0, max: 59 },
-  [CronFieldType.HOUR]: { key: CronFieldType.HOUR, label: '时', min: 0, max: 23 },
+  [CronFieldType.HOUR]: { key: CronFieldType.HOUR, label: '時', min: 0, max: 23 },
   [CronFieldType.DAY]: { key: CronFieldType.DAY, label: '日', min: 1, max: 31 },
   [CronFieldType.MONTH]: {
     key: CronFieldType.MONTH,
@@ -67,7 +67,7 @@ export const CRON_FIELD_CONFIGS: Record<CronFieldType, CronFieldConfig> = {
   [CronFieldType.YEAR]: { key: CronFieldType.YEAR, label: '年', min: 1970, max: 2099 }
 }
 
-/** 解析后的 CRON 字段 */
+/** 解析後的 CRON 欄位 */
 export interface ParsedCronField {
   type: 'any' | 'specific' | 'range' | 'step' | 'list' | 'last' | 'weekday' | 'nth'
   values: number[]
@@ -75,7 +75,7 @@ export interface ParsedCronField {
   description: string
 }
 
-/** 解析后的 CRON 表达式 */
+/** 解析後的 CRON 表示式 */
 export interface ParsedCronExpression {
   second: ParsedCronField
   minute: ParsedCronField
@@ -89,7 +89,7 @@ export interface ParsedCronExpression {
   nextExecutionTime?: Date
 }
 
-/** 常用 CRON 表达式预设 */
+/** 常用 CRON 表示式預設 */
 export const CRON_PRESETS = {
   EVERY_SECOND: '* * * * * ?',
   EVERY_MINUTE: '0 * * * * ?',
@@ -98,14 +98,14 @@ export const CRON_PRESETS = {
   EVERY_WEEK: '0 0 0 ? * 1',
   EVERY_MONTH: '0 0 0 1 * ?',
   EVERY_YEAR: '0 0 0 1 1 ?',
-  WORKDAY_9AM: '0 0 9 ? * 2-6', // 工作日上午9点
-  WORKDAY_6PM: '0 0 18 ? * 2-6', // 工作日下午6点
-  WEEKEND_10AM: '0 0 10 ? * 1,7' // 周末上午10点
+  WORKDAY_9AM: '0 0 9 ? * 2-6', // 工作日上午9點
+  WORKDAY_6PM: '0 0 18 ? * 2-6', // 工作日下午6點
+  WEEKEND_10AM: '0 0 10 ? * 1,7' // 週末上午10點
 } as const
 
-/** CRON 表达式工具类 */
+/** CRON 表示式工具類 */
 export class CronUtils {
-  /** 验证 CRON 表达式格式 */
+  /** 驗證 CRON 表示式格式 */
   static validate(cronExpression: string): boolean {
     if (!cronExpression || typeof cronExpression !== 'string') {
       return false
@@ -113,17 +113,17 @@ export class CronUtils {
 
     const parts = cronExpression.trim().split(/\s+/)
 
-    // 支持 5-7 个字段的 CRON 表达式
+    // 支援 5-7 個欄位的 CRON 表示式
     if (parts.length < 5 || parts.length > 7) {
       return false
     }
 
-    // 基本格式验证
+    // 基本格式驗證
     const cronRegex = /^[0-9*\/\-,?LW#]+$/
     return parts.every((part) => cronRegex.test(part))
   }
 
-  /** 解析单个 CRON 字段 */
+  /** 解析單個 CRON 欄位 */
   static parseField(
     fieldValue: string,
     fieldType: CronFieldType,
@@ -136,21 +136,21 @@ export class CronUtils {
       description: ''
     }
 
-    // 处理特殊字符
+    // 處理特殊字元
     if (fieldValue === '*' || fieldValue === '?') {
       field.type = 'any'
       field.description = `每${config.label}`
       return field
     }
 
-    // 处理最后一天 (L)
+    // 處理最後一天 (L)
     if (fieldValue === 'L' && fieldType === CronFieldType.DAY) {
       field.type = 'last'
-      field.description = '每月最后一天'
+      field.description = '每月最後一天'
       return field
     }
 
-    // 处理范围 (-)
+    // 處理範圍 (-)
     if (fieldValue.includes('-')) {
       const [start, end] = fieldValue.split('-').map(Number)
       if (!isNaN(start) && !isNaN(end) && start >= config.min && end <= config.max) {
@@ -161,7 +161,7 @@ export class CronUtils {
       return field
     }
 
-    // 处理步长 (/)
+    // 處理步長 (/)
     if (fieldValue.includes('/')) {
       const [base, step] = fieldValue.split('/')
       const stepNum = Number(step)
@@ -171,13 +171,13 @@ export class CronUtils {
           field.description = `每${stepNum}${config.label}`
         } else {
           const startNum = Number(base)
-          field.description = `从${startNum}开始每${stepNum}${config.label}`
+          field.description = `從${startNum}開始每${stepNum}${config.label}`
         }
       }
       return field
     }
 
-    // 处理列表 (,)
+    // 處理列表 (,)
     if (fieldValue.includes(',')) {
       const values = fieldValue
         .split(',')
@@ -191,7 +191,7 @@ export class CronUtils {
       return field
     }
 
-    // 处理具体数值
+    // 處理具體數值
     const numValue = Number(fieldValue)
     if (!isNaN(numValue) && numValue >= config.min && numValue <= config.max) {
       field.type = 'specific'
@@ -202,12 +202,12 @@ export class CronUtils {
     return field
   }
 
-  /** 解析完整的 CRON 表达式 */
+  /** 解析完整的 CRON 表示式 */
   static parse(cronExpression: string): ParsedCronExpression {
     const result: ParsedCronExpression = {
       second: { type: 'any', values: [], original: '*', description: '每秒' },
       minute: { type: 'any', values: [], original: '*', description: '每分' },
-      hour: { type: 'any', values: [], original: '*', description: '每时' },
+      hour: { type: 'any', values: [], original: '*', description: '每時' },
       day: { type: 'any', values: [], original: '*', description: '每日' },
       month: { type: 'any', values: [], original: '*', description: '每月' },
       week: { type: 'any', values: [], original: '?', description: '任意周' },
@@ -216,7 +216,7 @@ export class CronUtils {
     }
 
     if (!this.validate(cronExpression)) {
-      result.description = '无效的 CRON 表达式'
+      result.description = '無效的 CRON 表示式'
       return result
     }
 
@@ -230,7 +230,7 @@ export class CronUtils {
       CronFieldType.WEEK
     ]
 
-    // 如果只有5个字段，则第一个字段是分钟
+    // 如果只有5個欄位，則第一個欄位是分鐘
     const startIndex = parts.length === 5 ? 1 : 0
 
     for (let i = 0; i < parts.length; i++) {
@@ -241,7 +241,7 @@ export class CronUtils {
       }
     }
 
-    // 处理年份字段（如果存在）
+    // 處理年份欄位（如果存在）
     if (parts.length === 7) {
       const yearConfig = CRON_FIELD_CONFIGS[CronFieldType.YEAR]
       result.year = this.parseField(parts[6], CronFieldType.YEAR, yearConfig)
@@ -253,34 +253,34 @@ export class CronUtils {
     return result
   }
 
-  /** 生成 CRON 表达式的可读描述 */
+  /** 生成 CRON 表示式的可讀描述 */
   static generateDescription(parsed: ParsedCronExpression): string {
     const parts: string[] = []
 
-    // 构建时间部分描述
+    // 構建時間部分描述
     if (parsed.hour.type === 'specific' && parsed.minute.type === 'specific') {
       const hour = parsed.hour.values[0]
       const minute = parsed.minute.values[0]
       parts.push(`${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`)
     } else if (parsed.hour.type === 'specific') {
-      parts.push(`每天${parsed.hour.values[0]}点`)
+      parts.push(`每天${parsed.hour.values[0]}點`)
     } else if (parsed.minute.type === 'specific' && parsed.minute.values[0] === 0) {
       if (parsed.hour.type === 'any') {
-        parts.push('每小时整点')
+        parts.push('每小時整點')
       }
     } else if (parsed.minute.type === 'step') {
       const step = parsed.minute.original.split('/')[1]
-      parts.push(`每${step}分钟`)
+      parts.push(`每${step}分鐘`)
     } else if (parsed.hour.type === 'step') {
       const step = parsed.hour.original.split('/')[1]
-      parts.push(`每${step}小时`)
+      parts.push(`每${step}小時`)
     }
 
-    // 构建日期部分描述
+    // 構建日期部分描述
     if (parsed.day.type === 'specific') {
       parts.push(`每月${parsed.day.values[0]}日`)
     } else if (parsed.week.type === 'specific') {
-      const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+      const weekNames = ['週日', '週一', '週二', '週三', '週四', '週五', '週六']
       const weekDay = parsed.week.values[0]
       if (weekDay >= 0 && weekDay <= 6) {
         parts.push(`每${weekNames[weekDay]}`)
@@ -289,15 +289,15 @@ export class CronUtils {
       parts.push('工作日')
     }
 
-    // 构建月份部分描述
+    // 構建月份部分描述
     if (parsed.month.type === 'specific') {
       parts.push(`${parsed.month.values[0]}月`)
     }
 
-    return parts.length > 0 ? parts.join(' ') : '自定义时间规则'
+    return parts.length > 0 ? parts.join(' ') : '自定義時間規則'
   }
 
-  /** 格式化 CRON 表达式为可读文本 */
+  /** 格式化 CRON 表示式為可讀文字 */
   static format(cronExpression: string): string {
     if (!cronExpression) return ''
 
@@ -305,7 +305,7 @@ export class CronUtils {
     return parsed.isValid ? parsed.description : cronExpression
   }
 
-  /** 获取预设的 CRON 表达式列表 */
+  /** 取得預設的 CRON 表示式列表 */
   static getPresets() {
     return Object.entries(CRON_PRESETS).map(([key, value]) => ({
       label: this.format(value),
@@ -314,7 +314,7 @@ export class CronUtils {
     }))
   }
 
-  /** 计算 CRON 表达式的下次执行时间 */
+  /** 計算 CRON 表示式的下次執行時間 */
   static getNextExecutionTime(cronExpression: string, fromDate?: Date): Date | null {
     const parsed = this.parse(cronExpression)
     if (!parsed.isValid) {
@@ -323,12 +323,12 @@ export class CronUtils {
 
     const now = fromDate || new Date()
     // eslint-disable-next-line prefer-const
-    let nextTime = new Date(now.getTime() + 1000) // 从下一秒开始
+    let nextTime = new Date(now.getTime() + 1000) // 從下一秒開始
 
-    // 简化版本：处理常见的 CRON 表达式模式
-    // 对于复杂的 CRON 表达式，建议使用专门的库如 node-cron 或 cron-parser
+    // 簡化版本：處理常見的 CRON 表示式模式
+    // 對於複雜的 CRON 表示式，建議使用專門的庫如 node-cron 或 cron-parser
 
-    // 处理每分钟执行
+    // 處理每分鐘執行
     if (parsed.second.type === 'specific' && parsed.minute.type === 'any') {
       const targetSecond = parsed.second.values[0]
       nextTime.setSeconds(targetSecond, 0)
@@ -338,7 +338,7 @@ export class CronUtils {
       return nextTime
     }
 
-    // 处理每小时执行
+    // 處理每小時執行
     if (
       parsed.second.type === 'specific' &&
       parsed.minute.type === 'specific' &&
@@ -353,7 +353,7 @@ export class CronUtils {
       return nextTime
     }
 
-    // 处理每天执行
+    // 處理每天執行
     if (
       parsed.second.type === 'specific' &&
       parsed.minute.type === 'specific' &&
@@ -370,7 +370,7 @@ export class CronUtils {
       return nextTime
     }
 
-    // 处理步长执行
+    // 處理步長執行
     if (parsed.minute.type === 'step') {
       const step = parseInt(parsed.minute.original.split('/')[1])
       const currentMinute = nextTime.getMinutes()
@@ -384,49 +384,49 @@ export class CronUtils {
       return nextTime
     }
 
-    // 对于其他复杂情况，返回一个估算时间
-    return new Date(now.getTime() + 60000) // 1分钟后
+    // 對於其他複雜情況，返回一個估算時間
+    return new Date(now.getTime() + 60000) // 1分鐘後
   }
 
-  /** 获取 CRON 表达式的执行频率描述 */
+  /** 取得 CRON 表示式的執行頻率描述 */
   static getFrequencyDescription(cronExpression: string): string {
     const parsed = this.parse(cronExpression)
     if (!parsed.isValid) {
-      return '无效表达式'
+      return '無效表示式'
     }
 
-    // 计算大概的执行频率
+    // 計算大概的執行頻率
     if (parsed.second.type === 'any' && parsed.minute.type === 'any') {
-      return '每秒执行'
+      return '每秒執行'
     }
 
     if (parsed.minute.type === 'any' && parsed.hour.type === 'any') {
-      return '每分钟执行'
+      return '每分鐘執行'
     }
 
     if (parsed.hour.type === 'any' && parsed.day.type === 'any') {
-      return '每小时执行'
+      return '每小時執行'
     }
 
     if (parsed.day.type === 'any' && parsed.month.type === 'any') {
-      return '每天执行'
+      return '每天執行'
     }
 
     if (parsed.month.type === 'any') {
-      return '每月执行'
+      return '每月執行'
     }
 
-    return '按计划执行'
+    return '按計劃執行'
   }
 
-  /** 检查 CRON 表达式是否会在指定时间执行 */
+  /** 檢查 CRON 表示式是否會在指定時間執行 */
   static willExecuteAt(cronExpression: string, targetDate: Date): boolean {
     const parsed = this.parse(cronExpression)
     if (!parsed.isValid) {
       return false
     }
 
-    // 检查各个字段是否匹配
+    // 檢查各個欄位是否匹配
     const second = targetDate.getSeconds()
     const minute = targetDate.getMinutes()
     const hour = targetDate.getHours()
@@ -444,7 +444,7 @@ export class CronUtils {
     )
   }
 
-  /** 检查字段值是否匹配 */
+  /** 檢查欄位值是否匹配 */
   private static fieldMatches(field: ParsedCronField, value: number): boolean {
     if (field.type === 'any') {
       return true

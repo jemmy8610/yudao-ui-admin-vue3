@@ -21,22 +21,22 @@ const permissionStore = usePermissionStore()
 
 const pageLoading = computed(() => appStore.getPageLoading)
 
-// 标签页
+// 頁籤
 const tagsView = computed(() => appStore.getTagsView)
 
-// 菜单折叠
+// 選單摺疊
 const collapse = computed(() => appStore.getCollapse)
 
 // logo
 const logo = computed(() => appStore.logo)
 
-// 固定头部
+// 固定頭部
 const fixedHeader = computed(() => appStore.getFixedHeader)
 
-// 是否是移动端
+// 是否是移動端
 const mobile = computed(() => appStore.getMobile)
 
-// 固定菜单
+// 固定選單
 const fixedMenu = computed(() => appStore.getFixedMenu)
 
 const layout = computed(() => appStore.getLayout)
@@ -59,7 +59,7 @@ export const useRenderLayout = () => {
               class={[
                 'bg-[var(--left-menu-bg-color)] relative',
                 {
-                  // 移动端收起时侧栏宽度为 0：裁掉 Logo 链接左右内距撑出的区域，避免遮挡并截获工具栏折叠按钮的点击
+                  // 移動端收起時側欄寬度為 0：裁掉 Logo 連結左右內距撐出的區域，避免遮擋並截獲工具列摺疊按鈕的點選
                   '!pl-0 overflow-hidden': mobile.value && collapse.value,
                   'w-[var(--left-menu-min-width)]': appStore.getCollapse,
                   'w-[var(--left-menu-max-width)]': !appStore.getCollapse
@@ -140,7 +140,7 @@ export const useRenderLayout = () => {
             'relative flex items-center bg-[var(--top-header-bg-color)] layout-border__bottom dark:bg-[var(--top-tool-dark-bg-color)]'
           ]}
         >
-          {/* 窄屏时 Logo 标题省略让位（最小保留图片 58px + 右内距 15px），根菜单至少保留左右内距 20px + “更多”64px */}
+          {/* 窄屏時 Logo 標題省略讓位（最小保留圖片 58px + 右內距 15px），根選單至少保留左右內距 20px + “更多”64px */}
           {logo.value ? (
             <Logo class="header-action !w-auto !pr-15px min-w-[73px]"></Logo>
           ) : undefined}

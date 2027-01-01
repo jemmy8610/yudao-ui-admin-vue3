@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="人员选择" width="800">
+  <Dialog v-model="dialogVisible" title="人員選擇" width="800">
     <el-row class="gap2" v-loading="formLoading">
       <el-col :span="6">
         <ContentWrap class="h-1/1">
@@ -18,9 +18,9 @@
       <el-col :span="17">
         <el-transfer
           v-model="selectedUserIdList"
-          :titles="['未选', '已选']"
+          :titles="['未選', '已選']"
           filterable
-          filter-placeholder="搜索成员"
+          filter-placeholder="搜尋成員"
           :data="transferUserList"
           :props="{ label: 'nickname', key: 'id' }"
         />
@@ -32,7 +32,7 @@
         type="primary"
         @click="submitForm"
       >
-        确 定
+        確 定
       </el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
@@ -47,51 +47,51 @@ defineOptions({ name: 'UserSelectForm' })
 const emit = defineEmits<{
   confirm: [id: any, userList: any[]]
 }>()
-const { t } = useI18n() // 国际
-const message = useMessage() // 消息弹窗
-const deptTree = ref<Tree[]>([]) // 部门树形结构化
-const deptList = ref<any[]>([]) // 保存扁平化的部门列表数据
-const userList = ref<UserApi.UserVO[]>([]) // 所有用户列表
-const filteredUserList = ref<UserApi.UserVO[]>([]) // 当前部门过滤后的用户列表
-const selectedUserIdList: any = ref([]) // 选中的用户列表
-const dialogVisible = ref(false) // 弹窗的是否展示
-const formLoading = ref(false) // 表单的加载中
+const { t } = useI18n() // 國際
+const message = useMessage() // 訊息彈窗
+const deptTree = ref<Tree[]>([]) // 部門樹形結構化
+const deptList = ref<any[]>([]) // 儲存扁平化的部門列表資料
+const userList = ref<UserApi.UserVO[]>([]) // 所有使用者列表
+const filteredUserList = ref<UserApi.UserVO[]>([]) // 目前部門過濾後的使用者列表
+const selectedUserIdList: any = ref([]) // 選中的使用者列表
+const dialogVisible = ref(false) // 彈窗的是否展示
+const formLoading = ref(false) // 表單的載入中
 const activityId = ref()
 
-/** 计算属性：合并已选择的用户和当前部门过滤后的用户 */
+/** 計算屬性：合併已選擇的使用者和目前部門過濾後的使用者 */
 const transferUserList = computed(() => {
-  // 1.1 获取所有已选择的用户
+  // 1.1 取得所有已選擇的使用者
   const selectedUsers = userList.value.filter((user: any) =>
     selectedUserIdList.value.includes(user.id)
   )
 
-  // 1.2 获取当前部门过滤后的未选择用户
+  // 1.2 取得目前部門過濾後的未選擇使用者
   const filteredUnselectedUsers = filteredUserList.value.filter(
     (user: any) => !selectedUserIdList.value.includes(user.id)
   )
 
-  // 2. 合并并去重
+  // 2. 合併並去重
   return [...selectedUsers, ...filteredUnselectedUsers]
 })
 
-/** 打开弹窗 */
+/** 開啟彈窗 */
 const open = async (id: number, selectedList?: any[]) => {
   activityId.value = id
   resetForm()
 
-  // 加载部门、用户列表
+  // 載入部門、使用者列表
   const deptData = await DeptApi.getSimpleDeptList()
-  deptList.value = deptData // 保存扁平结构的部门数据
-  deptTree.value = handleTree(deptData) // 转换成树形结构
+  deptList.value = deptData // 儲存扁平結構的部門資料
+  deptTree.value = handleTree(deptData) // 轉換成樹形結構
   userList.value = await UserApi.getSimpleUserList()
 
-  // 初始状态下，过滤列表等于所有用户列表
+  // 初始狀態下，過濾列表等於所有使用者列表
   filteredUserList.value = [...userList.value]
   selectedUserIdList.value = selectedList?.map((item: any) => item.id) || []
   dialogVisible.value = true
 }
 
-/** 获取指定部门及其所有子部门的ID列表 */
+/** 取得指定部門及其所有子部門的ID列表 */
 const getChildDeptIds = (deptId: number, deptList: any[]): number[] => {
   const ids = [deptId]
   const children = deptList.filter((dept) => dept.parentId === deptId)
@@ -101,42 +101,42 @@ const getChildDeptIds = (deptId: number, deptList: any[]): number[] => {
   return ids
 }
 
-/** 获取部门过滤后的用户列表 */
+/** 取得部門過濾後的使用者列表 */
 const filterUserList = async (deptId?: number) => {
   formLoading.value = true
   try {
     if (!deptId) {
-      // 如果没有选择部门，显示所有用户
+      // 如果沒有選擇部門，顯示所有使用者
       filteredUserList.value = [...userList.value]
       return
     }
 
-    // 直接使用已保存的部门列表数据进行过滤
+    // 直接使用已儲存的部門列表資料進行過濾
     const deptIds = getChildDeptIds(deptId, deptList.value)
 
-    // 过滤出这些部门下的用户
+    // 過濾出這些部門下的使用者
     filteredUserList.value = userList.value.filter((user) => deptIds.includes(user.deptId))
   } finally {
     formLoading.value = false
   }
 }
 
-/** 提交选择 */
+/** 提交選擇 */
 const submitForm = async () => {
   try {
     message.success(t('common.updateSuccess'))
     dialogVisible.value = false
-    // 从所有用户列表中筛选出已选择的用户
+    // 從所有使用者列表中篩選出已選擇的使用者
     const emitUserList = userList.value.filter((user: any) =>
       selectedUserIdList.value.includes(user.id)
     )
-    // 发送操作成功的事件
+    // 傳送操作成功的事件
     emit('confirm', activityId.value, emitUserList)
   } finally {
   }
 }
 
-/** 重置表单 */
+/** 重設表單 */
 const resetForm = () => {
   deptTree.value = []
   deptList.value = []
@@ -145,12 +145,12 @@ const resetForm = () => {
   selectedUserIdList.value = []
 }
 
-/** 处理部门被点击 */
+/** 處理部門被點選 */
 const handleNodeClick = (row: { [key: string]: any }) => {
   filterUserList(row.id)
 }
 
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 </script>
 
 <style lang="scss" scoped>

@@ -6,15 +6,15 @@ import { normalizeLayout } from '@/utils/layout'
 import type { VbenLayoutType } from '@/types/layout'
 import LayoutRadioPicker from '@/layout/components/Setting/src/components/LayoutRadioPicker.vue'
 
-// 顶部工具栏快捷切换页面布局：
-// 复用设置抽屉的 6 种布局选项与 appStore.setLayout（含缓存、移动端限制），不引入上游 4 种布局
-// 外部属性（如工具栏的 header-action）落到原生触发按钮上，使整个悬停区域都可点击打开弹层
+// 頂部工具列快捷切換頁面佈局：
+// 複用設定抽屜的 6 種佈局選項與 appStore.setLayout（含快取、移動端限制），不引入上游 4 種佈局
+// 外部屬性（如工具列的 header-action）落到原生觸發按鈕上，使整個懸停區域都可點選開啟彈層
 defineOptions({ name: 'LayoutSwitcher', inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
     color?: string
-    // 所在工具栏是否有空间显示本入口；由 ToolHeader 的宽度检测传入，空间不足时入口被隐藏
+    // 所在工具列是否有空間顯示本入口；由 ToolHeader 的寬度檢測傳入，空間不足時入口被隱藏
     available?: boolean
   }>(),
   { color: '', available: true }
@@ -28,7 +28,7 @@ const prefixCls = getPrefixCls('layout-switcher')
 
 const appStore = useAppStore()
 
-// 与设置抽屉 LayoutRadioPicker 的文案一致
+// 與設定抽屜 LayoutRadioPicker 的文案一致
 const layoutLabels: Record<VbenLayoutType, string> = {
   'sidebar-nav': 'setting.vertical',
   'sidebar-mixed-nav': 'setting.twoColumn',
@@ -46,7 +46,7 @@ const triggerRef = ref<HTMLButtonElement>()
 
 const panelRef = ref<HTMLElement>()
 
-// 弹层打开后焦点移到当前布局选项，键盘可直接 Tab 选择
+// 彈層開啟後焦點移到目前佈局選項，鍵盤可直接 Tab 選擇
 const focusActiveOption = () => {
   panelRef.value?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus()
 }
@@ -59,13 +59,13 @@ const close = () => {
 const isVisible = (el: HTMLElement | null): el is HTMLElement =>
   !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'
 
-// 选择布局后的焦点恢复：切换到不同渲染模式会重建工具栏，本组件与原触发器随之卸载，焦点落到 body；
-// 同一渲染模式复用工具栏时，快捷入口可能在稍后的宽度检测（ResizeObserver → 下一帧）中才被隐藏，焦点同样落到 body。
-// 逐帧检查满 RESTORE_FOCUS_MAX_FRAMES 帧后结束（不依赖本实例存活）：
-// - 焦点已被用户移到其它控件则立即停止，不抢焦点；
-// - 触发器连续 2 帧可见时聚焦它（已在其上则不动），之后继续观察迟到的隐藏；
-//   已恢复后触发器仍可见而焦点回到 body，视为用户主动移开，停止；
-// - 到期时触发器不可见且焦点丢失（或仍停在已隐藏的触发器上），回到工具栏中可见的项目配置按钮
+// 選擇佈局後的焦點恢復：切換到不同渲染模式會重建工具列，本元件與原觸發器隨之解除安裝，焦點落到 body；
+// 同一渲染模式複用工具列時，快捷入口可能在稍後的寬度檢測（ResizeObserver → 下一幀）中才被隱藏，焦點同樣落到 body。
+// 逐幀檢查滿 RESTORE_FOCUS_MAX_FRAMES 幀後結束（不依賴本例項存活）：
+// - 焦點已被使用者移到其它控制元件則立即停止，不搶焦點；
+// - 觸發器連續 2 幀可見時聚焦它（已在其上則不動），之後繼續觀察遲到的隱藏；
+//   已恢復後觸發器仍可見而焦點回到 body，視為使用者主動移開，停止；
+// - 到期時觸發器不可見且焦點丟失（或仍停在已隱藏的觸發器上），回到工具列中可見的專案配置按鈕
 const RESTORE_FOCUS_MAX_FRAMES = 30
 const restoreFocusAfterLayoutChange = () => {
   const toolHeader = `#${variables.namespace}-tool-header`
@@ -81,7 +81,7 @@ const restoreFocusAfterLayoutChange = () => {
     const trigger = document.querySelector<HTMLElement>(triggerSelector)
     const triggerVisible = isVisible(trigger)
     if (focusLost && restored && triggerVisible) return
-    // 触发器被隐藏后焦点丢失并非用户操作：清除已恢复标记，若稍后重新可见则再次恢复
+    // 觸發器被隱藏後焦點丟失並非使用者操作：清除已恢復標記，若稍後重新可見則再次恢復
     if (!triggerVisible) restored = false
     visibleFrames = triggerVisible ? visibleFrames + 1 : 0
     if (visibleFrames >= 2 && isVisible(trigger)) {
@@ -102,7 +102,7 @@ const restoreFocusAfterLayoutChange = () => {
   requestAnimationFrame(check)
 }
 
-// 点击任一布局选项（含当前布局）后关闭弹层
+// 點選任一佈局選項（含目前佈局）後關閉彈層
 const onPanelClick = (event: MouseEvent) => {
   if ((event.target as HTMLElement | null)?.closest('button')) {
     close()
@@ -110,13 +110,13 @@ const onPanelClick = (event: MouseEvent) => {
   }
 }
 
-// 窗口尺寸变化时关闭弹层：工具栏空间不足时触发器会被自动隐藏，避免弹层悬空
+// 視窗尺寸變化時關閉彈層：工具列空間不足時觸發器會被自動隱藏，避免彈層懸空
 useEventListener(window, 'resize', () => {
   visible.value = false
 })
 
-// 非窗口尺寸引起的空间不足（如路由切换后面包屑变长）同样会隐藏入口：此时关闭弹层；
-// 焦点原在弹层面板或触发器上时回到工具栏中可见的项目配置按钮，焦点在其它控件上则不动。重新有空间时入口照常可用
+// 非視窗尺寸引起的空間不足（如路由切換後麵包屑變長）同樣會隱藏入口：此時關閉彈層；
+// 焦點原在彈層面板或觸發器上時回到工具列中可見的專案配置按鈕，焦點在其它控制元件上則不動。重新有空間時入口照常可用
 watch(
   () => props.available,
   (available) => {
@@ -135,8 +135,8 @@ watch(
 
 <template>
   <div :class="prefixCls">
-    <!-- role="dialog"：Element Plus 仅在非 tooltip 角色时由触发器输出 aria-expanded / aria-haspopup / aria-controls
-         （默认 tooltip 角色会把触发器上自定义的 aria-expanded 合并为空）；title 作为弹层标题并成为对话框的可访问名称 -->
+    <!-- role="dialog"：Element Plus 僅在非 tooltip 角色時由觸發器輸出 aria-expanded / aria-haspopup / aria-controls
+         （預設 tooltip 角色會把觸發器上自定義的 aria-expanded 合併為空）；title 作為彈層標題併成為對話方塊的可存取名稱 -->
     <ElPopover
       v-model:visible="visible"
       :title="t('layout.layoutTitle')"
@@ -147,7 +147,7 @@ watch(
       @after-enter="focusActiveOption"
     >
       <template #reference>
-        <!-- 原生 button 作为触发器，可键盘聚焦并带可访问名称 -->
+        <!-- 原生 button 作為觸發器，可鍵盤聚焦並帶可存取名稱 -->
         <button
           ref="triggerRef"
           v-bind="$attrs"
@@ -158,7 +158,7 @@ watch(
           type="button"
         >
           <Icon :color="color" :size="18" icon="mdi:view-quilt-outline" />
-          <!-- 宽屏显示当前布局名称；较窄桌面只保留图标，避免工具栏拥挤 -->
+          <!-- 寬屏顯示目前佈局名稱；較窄桌面只保留圖示，避免工具列擁擠 -->
           <span class="ml-6px text-13px lt-xl:hidden">{{ currentLabel }}</span>
         </button>
       </template>
@@ -181,7 +181,7 @@ $prefix-cls: #{$namespace}-layout-switcher;
   align-items: center;
 }
 
-// 触发器原生 button：重置默认样式并沿用 flex 居中，保留 focus outline
+// 觸發器原生 button：重設預設樣式並沿用 flex 居中，保留 focus outline
 :where(.#{$prefix-cls}__trigger) {
   display: flex;
   padding: 0;

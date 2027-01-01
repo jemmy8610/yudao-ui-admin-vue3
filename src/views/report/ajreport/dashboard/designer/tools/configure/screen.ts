@@ -1,20 +1,18 @@
-// 大屏根配置（选中画布空白处时右侧面板显示的「大屏设置」），原在 tools/index.js
+// 大屏根配置（選中畫布空白處時右側面板顯示的「大屏設定」），原在 tools/index.js
 import type { ScreenConfig } from '@/views/report/ajreport/dashboard/designer/tools/types'
-import {
-  AJ_DASHBOARD_FIT_MODE,
-  AJ_DASHBOARD_FIT_OPTIONS
-} from '@/views/report/ajreport/utils/constants'
+import { AJ_DASHBOARD_FIT_MODE } from '@/utils/constants'
+import { AJ_DASHBOARD_FIT_OPTIONS } from '@/views/report/ajreport/utils'
 
 export const screenConfig = {
   code: 'screen',
   type: 'screen',
-  label: '大屏设置',
+  label: '大屏設定',
   icon: '',
   options: {
     setup: [
       {
         type: 'el-input-number',
-        label: '大屏宽度',
+        label: '大屏寬度',
         name: 'width',
         required: false,
         placeholder: 'px',
@@ -30,7 +28,7 @@ export const screenConfig = {
       },
       {
         type: 'el-input-text',
-        label: '标题',
+        label: '標題',
         name: 'title',
         require: false,
         placeholder: '',
@@ -38,7 +36,7 @@ export const screenConfig = {
       },
       {
         type: 'el-input-textarea',
-        label: '大屏简介',
+        label: '大屏簡介',
         name: 'description',
         required: false,
         placeholder: '',
@@ -46,7 +44,7 @@ export const screenConfig = {
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'backgroundColor',
         required: false,
         placeholder: '',
@@ -54,16 +52,16 @@ export const screenConfig = {
       },
       {
         type: 'image-select',
-        label: '图片地址',
+        label: '圖片地址',
         name: 'backgroundImageUrl',
         required: false,
         placeholder: '',
         value: ''
       },
-      // 整屏刷新间隔：按秒输入，0 ~ 14400，0 不刷新
+      // 整屏重新整理間隔：按秒輸入，0 ~ 14400，0 不重新整理
       {
         type: 'el-input-number',
-        label: '刷新间隔(秒)',
+        label: '重新整理間隔(秒)',
         name: 'refreshSeconds',
         require: false,
         placeholder: '',
@@ -73,10 +71,10 @@ export const screenConfig = {
           max: 14400
         }
       },
-      // 适配方式：后台预览、匿名分享按它缩放；缺省等比居中，同库里列默认值
+      // 適配方式：後臺預覽、匿名分享按它縮放；預設等比居中，同庫裡列預設值
       {
         type: 'el-select',
-        label: '适配方式',
+        label: '適配方式',
         name: 'fitMode',
         required: false,
         placeholder: '',

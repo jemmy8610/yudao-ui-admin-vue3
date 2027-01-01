@@ -3,7 +3,7 @@
   <doc-alert title="資料許可權" url="https://doc.iocoder.cn/data-permission" />
 
   <ContentWrap>
-    <!-- 搜尋工作欄 -->
+    <!-- 搜尋工作列 -->
     <el-form
       ref="queryFormRef"
       :inline="true"
@@ -57,7 +57,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
         <el-button
           v-hasPermi="['system:role:create']"
@@ -221,7 +221,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

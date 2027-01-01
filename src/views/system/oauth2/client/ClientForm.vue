@@ -33,10 +33,10 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="訪問令牌的有效期" prop="accessTokenValiditySeconds">
+      <el-form-item label="訪問權杖的有效期" prop="accessTokenValiditySeconds">
         <el-input-number v-model="formData.accessTokenValiditySeconds" placeholder="單位：秒" />
       </el-form-item>
-      <el-form-item label="重新整理令牌的有效期" prop="refreshTokenValiditySeconds">
+      <el-form-item label="重新整理權杖的有效期" prop="refreshTokenValiditySeconds">
         <el-input-number v-model="formData.refreshTokenValiditySeconds" placeholder="單位：秒" />
       </el-form-item>
       <el-form-item label="授權型別" prop="authorizedGrantTypes">
@@ -147,10 +147,10 @@ const formRules = reactive({
   logo: [{ required: true, message: '應用圖示不能為空', trigger: 'blur' }],
   status: [{ required: true, message: '狀態不能為空', trigger: 'blur' }],
   accessTokenValiditySeconds: [
-    { required: true, message: '訪問令牌的有效期不能為空', trigger: 'blur' }
+    { required: true, message: '訪問權杖的有效期不能為空', trigger: 'blur' }
   ],
   refreshTokenValiditySeconds: [
-    { required: true, message: '重新整理令牌的有效期不能為空', trigger: 'blur' }
+    { required: true, message: '重新整理權杖的有效期不能為空', trigger: 'blur' }
   ],
   redirectUris: [{ required: true, message: '可重定向的 URI 地址不能為空', trigger: 'blur' }],
   authorizedGrantTypes: [{ required: true, message: '授權型別不能為空', trigger: 'blur' }]
@@ -178,7 +178,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -201,7 +201,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

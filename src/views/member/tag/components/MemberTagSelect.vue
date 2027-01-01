@@ -1,5 +1,5 @@
 <template>
-  <el-select v-model="tagIds" placeholder="请选择用户标签" clearable multiple class="!w-240px">
+  <el-select v-model="tagIds" placeholder="請選擇使用者標籤" clearable multiple class="!w-240px">
     <el-option v-for="tag in tags" :key="tag.id" :label="tag.name" :value="tag.id" />
   </el-select>
   <el-button
@@ -10,10 +10,10 @@
     @click="openForm('create')"
     v-hasPermi="['member:tag:create']"
   >
-    新增标签
+    新增標籤
   </el-button>
 
-  <!-- 表单弹窗：添加 -->
+  <!-- 表單彈窗：新增 -->
   <TagForm ref="formRef" @success="getList" />
 </template>
 
@@ -24,12 +24,12 @@ import TagForm from '@/views/member/tag/TagForm.vue'
 defineOptions({ name: 'MemberTagSelect' })
 
 const props = defineProps({
-  /** 下拉框选中值 **/
+  /** 下拉框選中值 **/
   modelValue: {
     type: Array,
     default: undefined
   },
-  /** 是否显示“新增标签”按钮 **/
+  /** 是否顯示“新增標籤”按鈕 **/
   showAdd: {
     type: Boolean,
     default: false
@@ -55,7 +55,7 @@ const getList = async () => {
   tags.value = await TagApi.getSimpleTagList()
 }
 
-/** 添加用户标签表单弹框 */
+/** 新增使用者標籤表單彈框 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)

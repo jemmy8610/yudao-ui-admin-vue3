@@ -37,8 +37,8 @@
       <el-form-item label="聯絡電話" prop="phone">
         <el-input v-model="formData.phone" maxlength="11" placeholder="請輸入聯絡電話" />
       </el-form-item>
-      <el-form-item label="郵箱" prop="email">
-        <el-input v-model="formData.email" maxlength="50" placeholder="請輸入郵箱" />
+      <el-form-item label="信箱" prop="email">
+        <el-input v-model="formData.email" maxlength="50" placeholder="請輸入信箱" />
       </el-form-item>
       <el-form-item label="狀態" prop="status">
         <el-select v-model="formData.status" clearable placeholder="請選擇狀態">
@@ -89,7 +89,7 @@ const formRules = reactive<FormRules>({
   parentId: [{ required: true, message: '上級部門不能為空', trigger: 'blur' }],
   name: [{ required: true, message: '部門名稱不能為空', trigger: 'blur' }],
   sort: [{ required: true, message: '顯示排序不能為空', trigger: 'blur' }],
-  email: [{ type: 'email', message: '請輸入正確的郵箱地址', trigger: ['blur', 'change'] }],
+  email: [{ type: 'email', message: '請輸入正確的電子信箱', trigger: ['blur', 'change'] }],
   phone: [{ pattern: /^1[3-9]\d{9}$/, message: '請輸入正確的手機號碼', trigger: 'blur' }],
   status: [{ required: true, message: '狀態不能為空', trigger: 'blur' }]
 })
@@ -122,7 +122,7 @@ defineExpose({ open }) // 提供 open 方法，用於開啟彈窗
 /** 提交表單 */
 const emit = defineEmits(['success']) // 定義 success 事件，用於操作成功後的回撥
 const submitForm = async () => {
-  // 校驗表單
+  // 驗證表單
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
@@ -145,7 +145,7 @@ const submitForm = async () => {
   }
 }
 
-/** 重置表單 */
+/** 重設表單 */
 const resetForm = () => {
   formData.value = {
     id: undefined,

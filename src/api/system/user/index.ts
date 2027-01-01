@@ -18,7 +18,7 @@ export interface UserVO {
   createTime: Date
 }
 
-// 獲取使用者精簡資訊列表
+// 取得使用者精簡資訊列表
 export const getSimpleUserList = (): Promise<UserVO[]> => {
   return request.get({ url: '/system/user/simple-list' })
 }
@@ -76,12 +76,12 @@ export const exportUser = (params: any) => {
   return request.download({ url: '/system/user/export-excel', params })
 }
 
-// 下載使用者匯入模板
+// 下載使用者匯入範本
 export const importUserTemplate = () => {
   return request.download({ url: '/system/user/get-import-template' })
 }
 
-// 使用者密碼重置
+// 使用者密碼重設
 export const resetUserPassword = (id: number, password: string) => {
   const data = {
     id,

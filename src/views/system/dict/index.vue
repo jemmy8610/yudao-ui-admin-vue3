@@ -1,5 +1,5 @@
 <template>
-  <!-- 搜尋工作欄 -->
+  <!-- 搜尋工作列 -->
   <ContentWrap>
     <el-form
       ref="queryFormRef"
@@ -59,7 +59,7 @@
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          重設
         </el-button>
         <el-button
           v-hasPermi="['system:dict:create']"
@@ -197,7 +197,7 @@ const handleQuery = () => {
   getList()
 }
 
-/** 重置按鈕操作 */
+/** 重設按鈕操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()

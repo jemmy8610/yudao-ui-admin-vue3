@@ -14,7 +14,7 @@ export const defaultProps = {
   label: 'name',
   value: 'id',
   isLeaf: 'leaf',
-  emitPath: false // 用于 cascader 组件：在选中节点改变时，是否返回由该节点所在的各级菜单的值所组成的数组，若设置 false，则只返回该节点的值
+  emitPath: false // 用於 cascader 元件：在選中節點改變時，是否返回由該節點所在的各級選單的值所組成的陣列，若設定 false，則只返回該節點的值
 }
 
 const getConfig = (config: Partial<TreeHelperConfig>) => Object.assign({}, DEFAULT_CONFIG, config)
@@ -157,7 +157,7 @@ export const forEach = <T = any>(
   const list: any[] = [...tree]
   const { children } = config
   for (let i = 0; i < list.length; i++) {
-    // func 返回true就终止遍历，避免大量节点场景下无意义循环，引起浏览器卡顿
+    // func 返回true就終止遍歷，避免大量節點場景下無意義迴圈，引起瀏覽器卡頓
     if (func(list[i])) {
       return
     }
@@ -202,10 +202,10 @@ export const treeMapEach = (
 }
 
 /**
- * 递归遍历树结构
- * @param treeDatas 树
- * @param callBack 回调
- * @param parentNode 父节点
+ * 遞迴遍歷樹結構
+ * @param treeDatas 樹
+ * @param callBack 回撥
+ * @param parentNode 父節點
  */
 export const eachTree = (treeDatas: any[], callBack: Fn, parentNode = {}) => {
   treeDatas.forEach((element) => {
@@ -217,11 +217,11 @@ export const eachTree = (treeDatas: any[], callBack: Fn, parentNode = {}) => {
 }
 
 /**
- * 构造树型结构数据
- * @param {*} data 数据源
- * @param {*} id id字段 默认 'id'
- * @param {*} parentId 父节点字段 默认 'parentId'
- * @param {*} children 孩子节点字段 默认 'children'
+ * 構造樹型結構資料
+ * @param {*} data 資料來源
+ * @param {*} id id欄位 預設 'id'
+ * @param {*} parentId 父節點欄位 預設 'parentId'
+ * @param {*} children 孩子節點欄位 預設 'children'
  */
 export const handleTree = (data: any[], id?: string, parentId?: string, children?: string) => {
   if (!Array.isArray(data)) {
@@ -273,12 +273,12 @@ export const handleTree = (data: any[], id?: string, parentId?: string, children
 }
 
 /**
- * 构造树型结构数据
- * @param {*} data 数据源
- * @param {*} id id字段 默认 'id'
- * @param {*} parentId 父节点字段 默认 'parentId'
- * @param {*} children 孩子节点字段 默认 'children'
- * @param {*} rootId 根Id 默认 0
+ * 構造樹型結構資料
+ * @param {*} data 資料來源
+ * @param {*} id id欄位 預設 'id'
+ * @param {*} parentId 父節點欄位 預設 'parentId'
+ * @param {*} children 孩子節點欄位 預設 'children'
+ * @param {*} rootId 根Id 預設 0
  */
 // @ts-ignore
 export const handleTree2 = (data, id, parentId, children, rootId) => {
@@ -293,27 +293,27 @@ export const handleTree2 = (data, id, parentId, children, rootId) => {
       })
     ) ||
     0
-  // 对源数据深度克隆
+  // 對源資料深度克隆
   const cloneData = JSON.parse(JSON.stringify(data))
-  // 循环所有项
+  // 迴圈所有項
   const treeData = cloneData.filter((father) => {
     const branchArr = cloneData.filter((child) => {
-      // 返回每一项的子级数组
+      // 返回每一項的子級陣列
       return father[id] === child[parentId]
     })
     branchArr.length > 0 ? (father.children = branchArr) : ''
-    // 返回第一层
+    // 返回第一層
     return father[parentId] === rootId
   })
   return treeData !== '' ? treeData : data
 }
 
 /**
- * 校验选中的节点，是否为指定 level
+ * 驗證選中的節點，是否為指定 level
  *
- * @param tree 要操作的树结构数据
- * @param nodeId 需要判断在什么层级的数据
- * @param level 检查的级别, 默认检查到二级
+ * @param tree 要操作的樹結構資料
+ * @param nodeId 需要判斷在什麼層級的資料
+ * @param level 檢查的層級, 預設檢查到二級
  * @return true 是；false 否
  */
 export const checkSelectedNode = (tree: any[], nodeId: any, level = 2): boolean => {
@@ -322,15 +322,15 @@ export const checkSelectedNode = (tree: any[], nodeId: any, level = 2): boolean 
     return false
   }
 
-  // 校验是否是一级节点
+  // 驗證是否是一級節點
   if (tree.some((item) => item.id === nodeId)) {
     return false
   }
 
-  // 递归计数
+  // 遞迴計數
   let count = 1
 
-  // 深层次校验
+  // 深層次驗證
   function performAThoroughValidation(arr: any[]): boolean {
     count += 1
     for (const item of arr) {
@@ -348,7 +348,7 @@ export const checkSelectedNode = (tree: any[], nodeId: any, level = 2): boolean 
   for (const item of tree) {
     count = 1
     if (performAThoroughValidation(item.children)) {
-      // 找到后对比是否是期望的层级
+      // 找到後對比是否是期望的層級
       if (count >= level) {
         return true
       }
@@ -359,16 +359,16 @@ export const checkSelectedNode = (tree: any[], nodeId: any, level = 2): boolean 
 }
 
 /**
- * 获取节点的完整结构
- * @param tree 树数据
- * @param nodeId 节点 id
+ * 取得節點的完整結構
+ * @param tree 樹資料
+ * @param nodeId 節點 id
  */
 export const treeToString = (tree: any[], nodeId) => {
   if (typeof tree === 'undefined' || !Array.isArray(tree) || tree.length === 0) {
     console.warn('tree must be an array')
     return ''
   }
-  // 校验是否是一级节点
+  // 驗證是否是一級節點
   const node = tree.find((item) => item.id === nodeId)
   if (typeof node !== 'undefined') {
     return node.name

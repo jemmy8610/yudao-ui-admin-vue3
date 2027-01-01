@@ -30,7 +30,7 @@ const userStore = useUserStore()
 const cropperRef = ref()
 const handelUpload = async ({ data }) => {
   const { httpRequest } = useUpload()
-  // 裁剪结果为 PNG Blob，包装为带唯一文件名的 File，避免同日同名的头像相互覆盖
+  // 裁剪結果為 PNG Blob，包裝為帶唯一檔名的 File，避免同日同名的頭像相互覆蓋
   const file = new File([data], `avatar_${generateUUID()}.png`, { type: data.type })
   const avatar = (
     (await httpRequest({
@@ -40,7 +40,7 @@ const handelUpload = async ({ data }) => {
   ).data
   await updateUserProfile({ avatar })
 
-  // 关闭弹窗，并更新 userStore
+  // 關閉彈窗，並更新 userStore
   cropperRef.value.close()
   await userStore.setUserAvatarAction(avatar)
 }

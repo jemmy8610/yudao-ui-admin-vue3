@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 图片json
+ * @Descripttion: 圖片json
  * @version:
  * @Author: qianlishi
  * @Date: 2021-08-29 07:07:23
@@ -10,23 +10,23 @@ import type { WidgetTool } from '@/views/report/ajreport/dashboard/designer/tool
 export const widgetImage = {
   code: 'widget-image',
   type: 'text',
-  tabName: '文本栏',
-  label: '图片',
+  tabName: '文字欄',
+  label: '圖片',
   icon: 'icontupian',
   options: {
     // 配置
     setup: [
       {
         type: 'el-input-text',
-        label: '图层名称',
+        label: '圖層名稱',
         name: 'layerName',
         required: false,
         placeholder: '',
-        value: '图片'
+        value: '圖片'
       },
       {
         type: 'el-switch',
-        label: '开启旋转',
+        label: '開啟旋轉',
         name: 'startRotate',
         required: false,
         placeholder: '',
@@ -34,7 +34,7 @@ export const widgetImage = {
       },
       {
         type: 'el-slider',
-        label: '旋转速度',
+        label: '旋轉速度',
         name: 'rotationSpeed',
         required: false,
         placeholder: '',
@@ -50,7 +50,7 @@ export const widgetImage = {
       },
       {
         type: 'el-input-number',
-        label: '圆角',
+        label: '圓角',
         name: 'borderRadius',
         required: false,
         placeholder: '',
@@ -58,7 +58,7 @@ export const widgetImage = {
       },
       {
         type: 'image-select',
-        label: '图片地址',
+        label: '圖片地址',
         name: 'imageAdress',
         required: false,
         placeholder: '',
@@ -66,37 +66,37 @@ export const widgetImage = {
       },
       {
         type: 'vue-color',
-        label: '背景颜色',
+        label: '背景顏色',
         name: 'background',
         required: false,
         placeholder: ''
       },
-      // 默认关闭：开启后只在预览、匿名分享里点击图片放大查看，设计器里点击仍是选中、拖动
+      // 預設關閉：開啟後只在預覽、匿名分享裡點選圖片放大檢視，設計器裡點選仍是選中、拖動
       {
         type: 'el-switch',
-        label: '点击放大',
+        label: '點選放大',
         name: 'clickZoom',
         required: false,
         placeholder: '',
         value: false
       },
-      // 默认关闭：开启后在预览、匿名分享里铺满整个大屏、垫在其他组件下面，作为大屏背景（盖住大屏自身的背景图）；
-      // 绑定动态数据时随数据切换背景（上游 IAEUB0）。设计器里仍按左边距、上边距、宽高显示，便于选中
+      // 預設關閉：開啟後在預覽、匿名分享裡鋪滿整個大屏、墊在其他元件下面，作為大屏背景（蓋住大屏自身的背景圖）；
+      // 繫結動態資料時隨資料切換背景（上游 IAEUB0）。設計器裡仍按左邊距、上邊距、寬高顯示，便於選中
       {
         type: 'el-switch',
-        label: '作为大屏背景',
+        label: '作為大屏背景',
         name: 'asBackground',
         required: false,
         placeholder: '',
         value: false
       }
     ],
-    // 数据：静态数据即上面的「图片地址」；动态数据取数据集第一行映射字段的值作图片地址，
-    // 为空、地址无效或加载失败时显示「图片地址」配置的默认图（见 widgetImage.vue）
+    // 資料：靜態資料即上面的「圖片地址」；動態資料取資料集第一行對映欄位的值作圖片地址，
+    // 為空、地址無效或載入失敗時顯示「圖片地址」配置的預設圖（見 widgetImage.vue）
     data: [
       {
         type: 'el-radio-group',
-        label: '数据类型',
+        label: '資料型別',
         name: 'dataType',
         require: false,
         placeholder: '',
@@ -104,18 +104,18 @@ export const widgetImage = {
         selectOptions: [
           {
             code: 'staticData',
-            name: '静态数据'
+            name: '靜態資料'
           },
           {
             code: 'dynamicData',
-            name: '动态数据'
+            name: '動態資料'
           }
         ],
         value: 'staticData'
       },
       {
         type: 'el-input-number',
-        label: '刷新时间(毫秒)',
+        label: '重新整理時間(毫秒)',
         name: 'refreshTime',
         relactiveDom: 'dataType',
         relactiveDomValue: 'dynamicData',
@@ -134,11 +134,11 @@ export const widgetImage = {
         value: ''
       }
     ],
-    // 坐标
+    // 座標
     position: [
       {
         type: 'el-input-number',
-        label: '左边距',
+        label: '左邊距',
         name: 'left',
         required: false,
         placeholder: '',
@@ -146,7 +146,7 @@ export const widgetImage = {
       },
       {
         type: 'el-input-number',
-        label: '上边距',
+        label: '上邊距',
         name: 'top',
         required: false,
         placeholder: '',
@@ -154,10 +154,10 @@ export const widgetImage = {
       },
       {
         type: 'el-input-number',
-        label: '宽度',
+        label: '寬度',
         name: 'width',
         required: false,
-        placeholder: '该容器在1920px大屏中的宽度',
+        placeholder: '該容器在1920px大屏中的寬度',
         value: 300
       },
       {
@@ -165,7 +165,7 @@ export const widgetImage = {
         label: '高度',
         name: 'height',
         required: false,
-        placeholder: '该容器在1080px大屏中的高度',
+        placeholder: '該容器在1080px大屏中的高度',
         value: 200
       }
     ]

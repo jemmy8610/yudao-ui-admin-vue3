@@ -1,5 +1,5 @@
 <template>
-  <el-select v-model="levelId" placeholder="请选择用户等级" clearable class="!w-240px">
+  <el-select v-model="levelId" placeholder="請選擇使用者等級" clearable class="!w-240px">
     <el-option v-for="level in levelOptions" :key="level.id" :label="level.name" :value="level.id">
       <span class="flex items-center gap-x-8px">
         <el-avatar :src="level.icon" size="small" />
@@ -11,11 +11,11 @@
 <script lang="ts" setup>
 import * as LevelApi from '@/api/member/level'
 
-/** 会员等级选择框 **/
+/** 會員等級選擇框 **/
 defineOptions({ name: 'MemberLevelSelect' })
 
 const props = defineProps({
-  /** 下拉框选中值 **/
+  /** 下拉框選中值 **/
   modelValue: {
     type: Number,
     default: undefined

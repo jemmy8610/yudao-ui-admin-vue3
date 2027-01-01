@@ -1,4 +1,4 @@
-// 坐标点
+// 座標點
 export interface Point {
   x: number
   y: number
@@ -6,22 +6,22 @@ export interface Point {
 
 // 矩形
 export interface Rect {
-  // 左上角 X 轴坐标
+  // 左上角 X 軸座標
   left: number
-  // 左上角 Y 轴坐标
+  // 左上角 Y 軸座標
   top: number
-  // 右下角 X 轴坐标
+  // 右下角 X 軸座標
   right: number
-  // 右下角 Y 轴坐标
+  // 右下角 Y 軸座標
   bottom: number
-  // 矩形宽度
+  // 矩形寬度
   width: number
   // 矩形高度
   height: number
 }
 
 /**
- * 判断两个矩形是否重叠
+ * 判斷兩個矩形是否重疊
  * @param a 矩形 A
  * @param b 矩形 B
  */
@@ -34,9 +34,9 @@ export const isOverlap = (a: Rect, b: Rect): boolean => {
   )
 }
 /**
- * 检查坐标点是否在矩形内
+ * 檢查座標點是否在矩形內
  * @param hotArea 矩形
- * @param point 坐标
+ * @param point 座標
  */
 export const isContains = (hotArea: Rect, point: Point): boolean => {
   return (
@@ -48,19 +48,19 @@ export const isContains = (hotArea: Rect, point: Point): boolean => {
 }
 
 /**
- * 在两个坐标点中间，创建一个矩形
+ * 在兩個座標點中間，建立一個矩形
  *
- * 存在以下情况：
- * 1. 两个坐标点是同一个位置，只占一个位置的正方形，宽高都为 1
- * 2. X 轴坐标相同，只占一行的矩形，高度为 1
- * 3. Y 轴坐标相同，只占一列的矩形，宽度为 1
+ * 存在以下情況：
+ * 1. 兩個座標點是同一個位置，只佔一個位置的正方形，寬高都為 1
+ * 2. X 軸座標相同，只佔一行的矩形，高度為 1
+ * 3. Y 軸座標相同，只佔一列的矩形，寬度為 1
  * 4. 多行多列的矩形
  *
- * @param a 坐标点一
- * @param b 坐标点二
+ * @param a 座標點一
+ * @param b 座標點二
  */
 export const createRect = (a: Point, b: Point): Rect => {
-  // 计算矩形的范围
+  // 計算矩形的範圍
   const [left, left2] = [a.x, b.x].sort()
   const [top, top2] = [a.y, b.y].sort()
   const right = left2 + 1

@@ -28,7 +28,7 @@ watch(
   }
 )
 
-// 监听
+// 監聽
 watch(
   () => colorVal.value,
   (val: string) => {
@@ -40,7 +40,7 @@ watch(
 
 <template>
   <div :class="prefixCls" class="flex flex-wrap space-x-14px">
-    <!-- 颜色选项为原生 button，可键盘选择并带可访问名称与选中状态 -->
+    <!-- 顏色選項為原生 button，可鍵盤選擇並帶可存取名稱與選中狀態 -->
     <button
       v-for="(item, i) in schema"
       :key="`radio-${i}`"
@@ -62,8 +62,8 @@ watch(
 <style lang="scss" scoped>
 $prefix-cls: #{$namespace}-color-radio-picker;
 
-// :where 不增加优先级，只重置原生 button 默认样式（尺寸、边框、背景色仍由原子类与内联样式决定），保留 focus outline；
-// box-sizing 沿用全局 var.css 的 border-box，与原 span 同为 20×20
+// :where 不增加優先順序，只重設原生 button 預設樣式（尺寸、邊框、背景色仍由原子類與內聯樣式決定），保留 focus outline；
+// box-sizing 沿用全域性 var.css 的 border-box，與原 span 同為 20×20
 :where(.#{$prefix-cls}__option) {
   padding: 0;
   font: inherit;

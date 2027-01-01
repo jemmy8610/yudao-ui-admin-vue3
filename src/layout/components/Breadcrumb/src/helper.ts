@@ -8,7 +8,7 @@ export const filterBreadcrumb = (
   const res: AppRouteRecordRaw[] = []
 
   for (const route of routes) {
-    // 路由未配置 meta 时按空对象处理，避免读取属性报错
+    // 路由未配置 meta 時按空物件處理，避免讀取屬性報錯
     const meta = (route?.meta ?? {}) as RouteMeta
     if (meta.hidden && !meta.canTo) {
       continue
